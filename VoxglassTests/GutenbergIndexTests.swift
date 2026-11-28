@@ -243,6 +243,8 @@ struct GutenbergIndexRefreshTests {
             var index: Data?
             var requests: [String] = []
             var userAgents: [String] = []
+            var acceptEncodings: [String] = []
+            var cachePolicies: [URLRequest.CachePolicy] = []
             var delay: TimeInterval = 0
         }
         private static let state = State()
@@ -253,6 +255,8 @@ struct GutenbergIndexRefreshTests {
             state.index = index
             state.requests = []
             state.userAgents = []
+            state.acceptEncodings = []
+            state.cachePolicies = []
             state.delay = delay
             state.lock.unlock()
         }
@@ -265,6 +269,16 @@ struct GutenbergIndexRefreshTests {
         static var userAgents: [String] {
             state.lock.lock(); defer { state.lock.unlock() }
             return state.userAgents
+        }
+
+        static var acceptEncodings: [String] {
+            state.lock.lock(); defer { state.lock.unlock() }
+            return state.acceptEncodings
+        }
+
+        static var cachePolicies: [URLRequest.CachePolicy] {
+            state.lock.lock(); defer { state.lock.unlock() }
+            return state.cachePolicies
         }
 
         static var manifestRequests: Int {
@@ -280,6 +294,8 @@ struct GutenbergIndexRefreshTests {
             Self.state.lock.lock()
             Self.state.requests.append(name)
             Self.state.userAgents.append(request.value(forHTTPHeaderField: "User-Agent") ?? "")
+            Self.state.acceptEncodings.append(request.value(forHTTPHeaderField: "Accept-Encoding") ?? "")
+            Self.state.cachePolicies.append(request.cachePolicy)
             let manifest = Self.state.manifest
             let index = Self.state.index
             let delay = Self.state.delay
@@ -405,6 +421,11 @@ struct GutenbergIndexRefreshTests {
         #expect(MockMirrorServer.userAgents == [
             "Voxglass/1.1 (iOS; Read with AI)",
             "Voxglass/1.1 (iOS; Read with AI)"
+        ])
+        #expect(MockMirrorServer.acceptEncodings == ["identity", "identity"])
+        #expect(MockMirrorServer.cachePolicies == [
+            .reloadIgnoringLocalCacheData,
+            .reloadRevalidatingCacheData
         ])
         let results = await store.search("law")
         #expect(results.first?.epubURL?.absoluteString == "https://mirror.test/gutenberg/books/1/pg1.epub")

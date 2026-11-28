@@ -363,9 +363,17 @@ public final class GutenbergIndexStore {
 
         do {
             var request = URLRequest(url: manifestURL)
-            request.cachePolicy = .reloadRevalidatingCacheData
+            // Always bypass a cached manifest: a previously cached compressed
+            // or failed control response must not pin search offline.
+            request.cachePolicy = .reloadIgnoringLocalCacheData
             request.timeoutInterval = 20
             request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
+            request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+            // Cloudflare may otherwise return the manifest as zstd/br. Darwin
+            // URLSession versions differ in transparent decoding, and a
+            // compressed manifest breaks JSON decoding before the index can
+            // ever load. Keep catalog control data unencoded.
+            request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
             let (manifestData, response) = try await session.data(for: request)
             try Self.validate(response)
             let remoteManifest = try JSONDecoder().decode(GutenbergIndexManifest.self, from: manifestData)
@@ -378,6 +386,7 @@ public final class GutenbergIndexStore {
             indexRequest.cachePolicy = .reloadRevalidatingCacheData
             indexRequest.timeoutInterval = 60
             indexRequest.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
+            indexRequest.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
             let (compressed, indexResponse) = try await session.data(for: indexRequest)
             try Self.validate(indexResponse)
             guard compressed.count == remoteManifest.bytes else {
