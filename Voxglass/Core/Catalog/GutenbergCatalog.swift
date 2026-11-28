@@ -82,18 +82,17 @@ public struct GutenbergCatalogClient: Sendable {
         self.projectGutenbergSearchURL = projectGutenbergSearchURL
     }
 
-    /// Project Gutenberg's HTML search is primary; Gutendex is only a fallback
-    /// for non-cancellation failures of the primary request. A maintenance or
-    /// rate-limit response is terminal: waiting for Gutendex's cold origin only
-    /// turns a clear outage into an eight-second timeout.
+    /// Project Gutenberg's HTML search is primary; Gutendex is the last-resort
+    /// fallback for any non-cancellation failure, including a maintenance or
+    /// rate-limit response. The mirror index is the app's real primary path;
+    /// this client only runs when that mirror is unavailable, so rejecting an
+    /// official-Gutenberg 503 without trying Gutendex leaves Gutenberg search
+    /// permanently empty during maintenance.
     public func search(_ query: String) async throws -> [GutenbergBook] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return [] }
         do {
             return try await searchProjectGutenberg(trimmed)
-        } catch let error as GutenbergCatalogError where error.isOutage {
-            Self.logger.info("Gutenberg primary unavailable; not calling fallback")
-            throw error
         } catch {
             if Self.isCancellation(error) || Task.isCancelled { throw error }
             Self.logger.info("Gutenberg primary failed; trying Gutendex")

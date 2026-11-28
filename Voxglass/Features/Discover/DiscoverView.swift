@@ -797,8 +797,12 @@ struct BrowseView: View {
         if gutenbergIndex.isAvailable {
             let results = await gutenbergIndex.search(term, preferredLanguages: selectedLanguages)
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
-            gutenbergResults = results
-            return
+            if !results.isEmpty {
+                gutenbergResults = results
+                return
+            }
+            // The mirror returned no result; keep the legacy client as a
+            // last-resort safety net rather than reporting an empty search.
         }
 
         do {
@@ -874,7 +878,7 @@ struct BrowseView: View {
                     Text("Also available")
                         .voxFont(LibraryScreenTypography.card, weight: .semibold)
                         .foregroundStyle(Palette.ink3)
-                    ForEach(Array(result.alternates.prefix(2).enumerated()), id: \.element.id) { _, alternate in
+                    ForEach(Array(result.displayAlternates.enumerated()), id: \.element.id) { _, alternate in
                         Button {
                             openCombinedCandidate(alternate)
                         } label: {

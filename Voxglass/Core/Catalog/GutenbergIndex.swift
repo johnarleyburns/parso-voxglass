@@ -268,6 +268,9 @@ public final class GutenbergIndexStore {
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     private static let indexFileName = "index.json.zlib"
     private static let manifestFileName = "manifest.json"
+    /// The mirror's edge rules reject some anonymous agents; identify the app
+    /// explicitly on every catalog request, matching the fallback client.
+    private static let userAgent = "Voxglass/1.1 (iOS; Read with AI)"
 
     public init(
         baseURL: URL,
@@ -362,6 +365,7 @@ public final class GutenbergIndexStore {
             var request = URLRequest(url: manifestURL)
             request.cachePolicy = .reloadRevalidatingCacheData
             request.timeoutInterval = 20
+            request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
             let (manifestData, response) = try await session.data(for: request)
             try Self.validate(response)
             let remoteManifest = try JSONDecoder().decode(GutenbergIndexManifest.self, from: manifestData)
@@ -373,6 +377,7 @@ public final class GutenbergIndexStore {
             var indexRequest = URLRequest(url: indexURL(for: remoteManifest))
             indexRequest.cachePolicy = .reloadRevalidatingCacheData
             indexRequest.timeoutInterval = 60
+            indexRequest.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
             let (compressed, indexResponse) = try await session.data(for: indexRequest)
             try Self.validate(indexResponse)
             guard compressed.count == remoteManifest.bytes else {

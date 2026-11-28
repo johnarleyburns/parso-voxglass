@@ -242,6 +242,7 @@ struct GutenbergIndexRefreshTests {
             var manifest: Data?
             var index: Data?
             var requests: [String] = []
+            var userAgents: [String] = []
             var delay: TimeInterval = 0
         }
         private static let state = State()
@@ -251,6 +252,7 @@ struct GutenbergIndexRefreshTests {
             state.manifest = manifest
             state.index = index
             state.requests = []
+            state.userAgents = []
             state.delay = delay
             state.lock.unlock()
         }
@@ -258,6 +260,11 @@ struct GutenbergIndexRefreshTests {
         static var requests: [String] {
             state.lock.lock(); defer { state.lock.unlock() }
             return state.requests
+        }
+
+        static var userAgents: [String] {
+            state.lock.lock(); defer { state.lock.unlock() }
+            return state.userAgents
         }
 
         static var manifestRequests: Int {
@@ -272,6 +279,7 @@ struct GutenbergIndexRefreshTests {
             let name = request.url?.lastPathComponent ?? ""
             Self.state.lock.lock()
             Self.state.requests.append(name)
+            Self.state.userAgents.append(request.value(forHTTPHeaderField: "User-Agent") ?? "")
             let manifest = Self.state.manifest
             let index = Self.state.index
             let delay = Self.state.delay
@@ -394,6 +402,10 @@ struct GutenbergIndexRefreshTests {
 
         #expect(store.isAvailable)
         #expect(MockMirrorServer.requests == ["manifest.json", "index-abc.json.zlib"])
+        #expect(MockMirrorServer.userAgents == [
+            "Voxglass/1.1 (iOS; Read with AI)",
+            "Voxglass/1.1 (iOS; Read with AI)"
+        ])
         let results = await store.search("law")
         #expect(results.first?.epubURL?.absoluteString == "https://mirror.test/gutenberg/books/1/pg1.epub")
         #expect(results.first?.coverURL?.absoluteString
