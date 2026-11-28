@@ -797,8 +797,12 @@ struct BrowseView: View {
         if gutenbergIndex.isAvailable {
             let results = await gutenbergIndex.search(term, preferredLanguages: selectedLanguages)
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
-            gutenbergResults = results
-            return
+            if !results.isEmpty {
+                gutenbergResults = results
+                return
+            }
+            // The mirror returned no result; keep the legacy client as a
+            // last-resort safety net rather than reporting an empty search.
         }
 
         do {
