@@ -1,0 +1,51 @@
+name: TestFlight Status Report
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      ASC_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+    steps:
+      - name: Write App Store Connect API key
+        run: |
+          key="$RUNNER_TEMP/appstore-key.p8"
+          printf '%s\n' "$ASC_KEY" > "$key"
+          chmod 600 "$key"
+          echo "ASC_KEY_PATH=$key" >> "$GITHUB_ENV"
+      - name: Report build state
+        run: |
+          set -Eeuo pipefail
+          token=$(ruby -rjson -ropenssl -rbase64 -e '
+            h=Base64.urlsafe_encode64({alg:"ES256",kid:ENV.fetch("ASC_KEY_ID"),typ:"JWT"}.to_json,padding:false)
+            p=Base64.urlsafe_encode64({iss:ENV.fetch("ASC_ISSUER_ID"),aud:"appstoreconnect-v1",exp:Time.now.to_i+600}.to_json,padding:false)
+            key=OpenSSL::PKey.read(File.read(ENV.fetch("ASC_KEY_PATH")))
+            der=key.sign("SHA256", "#{h}.#{p}")
+            values=OpenSSL::ASN1.decode(der).value.map(&:value)
+            raw=values.map { |n| [n.to_s(16).rjust(64,"0")].pack("H*") }.join
+            print "#{h}.#{p}.#{Base64.urlsafe_encode64(raw,padding:false)}"')
+          auth=(-H "Authorization: Bearer $token")
+          for bundle in guru.parso.voxglass guru.parso.tonearm guru.parso.ios-workout-app; do
+            echo "=== $bundle"
+            apps=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[bundleId]=$bundle" 'https://api.appstoreconnect.apple.com/v1/apps')
+            app_id=$(printf '%s' "$apps" | jq -r '.data[0].id // empty')
+            [[ -n "$app_id" ]] || { echo "no app"; continue; }
+            builds=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[app]=$app_id" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=3' --data-urlencode 'include=preReleaseVersion' 'https://api.appstoreconnect.apple.com/v1/builds')
+            printf '%s' "$builds" | jq -r '(.included // []) as $i | .data[] | "build \(.attributes.version) state=\(.attributes.processingState) version=" + (($i[] | select(.id == .relationships.preReleaseVersion.data.id) | .attributes.version) // "?")' 2>/dev/null || true
+            latest=$(printf '%s' "$builds" | jq -r '.data[0].id // empty')
+            [[ -n "$latest" ]] || { echo "no builds"; continue; }
+            groups=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[app]=$app_id" --data-urlencode 'limit=50' 'https://api.appstoreconnect.apple.com/v1/betaGroups')
+            printf '%s' "$groups" | jq -r '.data[] | [.id,.attributes.name] | @tsv' | while IFS=$'\t' read -r gid gname; do
+              url="https://api.appstoreconnect.apple.com/v1/betaGroups/$gid/relationships/builds?limit=200"
+              found=no
+              while [[ -n "$url" ]]; do
+                body=$(curl -fsS "${auth[@]}" "$url")
+                if printf '%s' "$body" | jq -e --arg b "$latest" 'any(.data[]?; .id == $b)' >/dev/null; then found=yes; break; fi
+                url=$(printf '%s' "$body" | jq -r '.links.next // empty')
+              done
+              echo "  group=$gname latest=$found"
+            done
+          done
