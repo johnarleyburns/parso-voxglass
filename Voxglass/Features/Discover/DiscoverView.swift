@@ -372,6 +372,8 @@ struct BrowseView: View {
                         combinedResultSection
                     } else if isSearchingCurrentSource {
                         combinedLoadingSection
+                    } else if !gutenbergIndex.isAvailable, gutenbergIndex.lastRefreshError != nil {
+                        gutenbergUnavailablePanel
                     } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
                         EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
                     }
@@ -380,6 +382,8 @@ struct BrowseView: View {
                         gutenbergResultSection
                     } else if isSearchingGutenberg {
                         gutenbergLoadingSection
+                    } else if !gutenbergIndex.isAvailable, gutenbergIndex.lastRefreshError != nil {
+                        gutenbergUnavailablePanel
                     } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
                         EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
                     }
@@ -963,6 +967,41 @@ struct BrowseView: View {
         .padding(16)
         .raisedSurface()
         .accessibilityIdentifier("discover.combined.loading")
+    }
+
+    private var gutenbergUnavailablePanel: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Gutenberg catalog unavailable")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            if let error = gutenbergIndex.lastRefreshError {
+                Text(error)
+                    .voxFont(LibraryScreenTypography.card)
+                    .foregroundStyle(Palette.ink3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Button {
+                Task { await retryGutenbergCatalog() }
+            } label: {
+                Label("Retry catalog", systemImage: "arrow.clockwise")
+                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                    .foregroundStyle(Palette.brass)
+            }
+            .buttonStyle(.plain)
+            .disabled(gutenbergIndex.isRefreshing)
+            .accessibilityIdentifier("discover.gutenberg.retry")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.gutenberg.unavailable")
+    }
+
+    private func retryGutenbergCatalog() async {
+        await gutenbergIndex.refreshIfNeeded(force: true)
+        if searchLifecycle.isCurrent(draft: catalogStore.query) {
+            await runSearch()
+        }
     }
 
     private var gutenbergResultSection: some View {

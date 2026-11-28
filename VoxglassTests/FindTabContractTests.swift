@@ -43,6 +43,14 @@ import Testing
         #expect(sourceMenu.lowerBound < filter.lowerBound)
     }
 
+    @Test func gutenbergCatalogFailureIsVisibleAndRetryable() throws {
+        let text = try source("Voxglass/Features/Discover/DiscoverView.swift")
+        #expect(text.contains("discover.gutenberg.unavailable"))
+        #expect(text.contains("discover.gutenberg.retry"))
+        #expect(text.contains("gutenbergIndex.lastRefreshError"))
+        #expect(text.contains("refreshIfNeeded(force: true)"))
+    }
+
     @Test func allSourceUsesTheMergedRanker() throws {
         let text = try source("Voxglass/Features/Discover/DiscoverView.swift")
         #expect(text.contains("case .combined:"))
