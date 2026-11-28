@@ -172,10 +172,10 @@ assign_recent_builds() {
   local check="$tmp/group-check" add="$tmp/group-add" app_id group_id build_id code
 
   api_get "$apps" --get --data-urlencode "filter[bundleId]=$APP_BUNDLE_ID" \
-    'https://api.appstoreconnect.apple.com/v1/apps' || return 0
-  [[ "$HTTP_CODE" == 200 ]] || return 0
+    'https://api.appstoreconnect.apple.com/v1/apps' || { echo "::warning title=TestFlight distribution::App lookup failed"; return 0; }
+  [[ "$HTTP_CODE" == 200 ]] || { echo "::warning title=TestFlight distribution::App lookup HTTP $HTTP_CODE"; return 0; }
   app_id=$(jq -r '.data[0].id // empty' "$apps")
-  [[ -n "$app_id" ]] || return 0
+  [[ -n "$app_id" ]] || { echo "::warning title=TestFlight distribution::App $APP_BUNDLE_ID not found"; return 0; }
 
   api_get "$groups" --get --data-urlencode "filter[app]=$app_id" \
     --data-urlencode 'filter[name]=Internal QA' \
@@ -186,8 +186,10 @@ assign_recent_builds() {
 
   api_get "$builds" --get --data-urlencode "filter[app]=$app_id" \
     --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=10' \
-    'https://api.appstoreconnect.apple.com/v1/builds' || return 0
-  [[ "$HTTP_CODE" == 200 ]] || return 0
+    'https://api.appstoreconnect.apple.com/v1/builds' || { echo "::warning title=TestFlight distribution::Build lookup failed"; return 0; }
+  [[ "$HTTP_CODE" == 200 ]] || { echo "::warning title=TestFlight distribution::Build lookup HTTP $HTTP_CODE"; return 0; }
+  echo "TestFlight distribution scan: app=$app_id group=$group_id"
+  jq -r '.data[] | "  build \(.attributes.version) state=\(.attributes.processingState) id=\(.id)"' "$builds"
 
   while IFS= read -r build_id; do
     [[ -n "$build_id" ]] || continue
