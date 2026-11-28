@@ -69,6 +69,25 @@ public struct MergedSearchResult: Identifiable, Equatable, Sendable {
         self.alternates = alternates
         self.relevance = relevance
     }
+
+    /// Keep one human recording and one Read with AI edition visible when a
+    /// popular work has several LibriVox versions. Otherwise the Gutenberg
+    /// edition can sit third or lower and look missing from the All view.
+    public var displayAlternates: [MergedSearchCandidate] {
+        var visible: [MergedSearchCandidate] = []
+        if let human = alternates.first(where: \.isHumanNarrated) {
+            visible.append(human)
+        }
+        if let readByAI = alternates.first(where: { !$0.isHumanNarrated }) {
+            visible.append(readByAI)
+        }
+        for alternate in alternates where visible.count < 2 {
+            if !visible.contains(where: { $0.id == alternate.id }) {
+                visible.append(alternate)
+            }
+        }
+        return visible
+    }
 }
 
 /// Combines LibriVox and Gutenberg search results into one relevance-ranked list.

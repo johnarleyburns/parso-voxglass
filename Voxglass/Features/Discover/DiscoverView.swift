@@ -874,7 +874,7 @@ struct BrowseView: View {
                     Text("Also available")
                         .voxFont(LibraryScreenTypography.card, weight: .semibold)
                         .foregroundStyle(Palette.ink3)
-                    ForEach(Array(result.alternates.prefix(2).enumerated()), id: \.element.id) { _, alternate in
+                    ForEach(Array(result.displayAlternates.enumerated()), id: \.element.id) { _, alternate in
                         Button {
                             openCombinedCandidate(alternate)
                         } label: {

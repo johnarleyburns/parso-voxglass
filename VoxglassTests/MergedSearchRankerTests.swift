@@ -215,6 +215,30 @@ import Foundation
         #expect(primaryIsReadByAI(results[0]))
     }
 
+    @Test func displayAlternatesKeepsTheReadWithAIEditionVisible() {
+        let human1 = MergedSearchCandidate.libriVox(recording(
+            id: "version-1", title: "Frankenstein", creator: "Mary Shelley", downloads: 100
+        ))
+        let human2 = MergedSearchCandidate.libriVox(recording(
+            id: "version-2", title: "Frankenstein", creator: "Mary Shelley", downloads: 90
+        ))
+        let ai = MergedSearchCandidate.readByAI(book(
+            id: 84, title: "Frankenstein; or, The Modern Prometheus",
+            author: "Shelley, Mary Wollstonecraft"
+        ))
+        let result = MergedSearchResult(
+            id: "frankenstein|shelley",
+            workKey: "frankenstein|shelley",
+            primary: human1,
+            alternates: [human2, ai],
+            relevance: 100
+        )
+
+        #expect(result.displayAlternates.count == 2)
+        #expect(result.displayAlternates.contains { $0.isHumanNarrated })
+        #expect(result.displayAlternates.contains { !$0.isHumanNarrated })
+    }
+
     @Test func titleAndAuthorKeysStripVolumeAndCreditNoise() {
         #expect(MergedSearchRanker.titleCore("War and Peace, Book 01: 1805") == "war and peace")
         #expect(MergedSearchRanker.titleCore("Frankenstein, ou le Prométhée moderne") == "frankenstein")
