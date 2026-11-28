@@ -34,11 +34,11 @@ jobs:
             app_id=$(printf '%s' "$apps" | jq -r '.data[0].id // empty')
             [[ -n "$app_id" ]] || { echo "no app"; continue; }
             builds=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[app]=$app_id" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=3' --data-urlencode 'include=preReleaseVersion' 'https://api.appstoreconnect.apple.com/v1/builds')
-            printf '%s' "$builds" | jq -r '(.included // []) as $i | .data[] | . as $b | "build \($b.attributes.version) state=\($b.attributes.processingState) version=" + (($i[] | select(.id == $b.relationships.preReleaseVersion.data.id) | .attributes.version) // "?")' 2>/dev/null || true
+            printf '%s' "$builds" | jq -r '(.included // []) as $i | .data[] | . as $b | "build \($b.attributes.version) version=" + (($i[] | select(.id == $b.relationships.preReleaseVersion.data.id) | .attributes.version) // "?") + " state=\($b.attributes.processingState) review=\($b.attributes.betaReviewState // "-") minOS=\($b.attributes.minOsVersion // "-") audience=\($b.attributes.buildAudienceType // "-")"' 2>/dev/null || true
             latest=$(printf '%s' "$builds" | jq -r '.data[0].id // empty')
             [[ -n "$latest" ]] || { echo "no builds"; continue; }
             groups=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[app]=$app_id" --data-urlencode 'limit=50' 'https://api.appstoreconnect.apple.com/v1/betaGroups')
-            printf '%s' "$groups" | jq -r '.data[] | [.id,.attributes.name] | @tsv' | while IFS=$'\t' read -r gid gname; do
+            printf '%s' "$groups" | jq -r '.data[] | [.id,.attributes.name,(.attributes.isInternalGroup|tostring)] | @tsv' | while IFS=$'\t' read -r gid gname ginternal; do
               url="https://api.appstoreconnect.apple.com/v1/betaGroups/$gid/relationships/builds?limit=200"
               found=no
               while [[ -n "$url" ]]; do
@@ -46,6 +46,6 @@ jobs:
                 if printf '%s' "$body" | jq -e --arg b "$latest" 'any(.data[]?; .id == $b)' >/dev/null; then found=yes; break; fi
                 url=$(printf '%s' "$body" | jq -r '.links.next // empty')
               done
-              echo "  group=$gname latest=$found"
+              echo "  group=$gname internal=$ginternal latest=$found"
             done
           done
