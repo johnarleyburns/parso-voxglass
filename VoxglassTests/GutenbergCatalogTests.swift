@@ -204,17 +204,11 @@ struct GutenbergPrimarySearchTests {
         #expect(Recorder.hosts == ["primary.test", "gutendex.test"])
     }
 
-    @Test func primaryMaintenanceFailsFastWithRetryHint() async {
+    @Test func primaryMaintenanceFallsBackToGutendex() async throws {
         Recorder.reset(primaryStatus: 503, primaryRetryAfter: "21600")
-        do {
-            _ = try await client().search("law")
-            Issue.record("Expected a GutenbergCatalogError")
-        } catch let error as GutenbergCatalogError {
-            #expect(error == .temporarilyUnavailable(retryAfter: 21_600))
-        } catch {
-            Issue.record("Unexpected error: \(error)")
-        }
-        #expect(Recorder.hosts == ["primary.test"])
+        let books = try await client().search("law")
+        #expect(books.map(\.id) == [9])
+        #expect(Recorder.hosts == ["primary.test", "gutendex.test"])
     }
 
     @Test func primaryParseFailureFallsBackToGutendex() async throws {
