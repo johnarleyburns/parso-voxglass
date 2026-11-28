@@ -34,7 +34,7 @@ jobs:
             app_id=$(printf '%s' "$apps" | jq -r '.data[0].id // empty')
             [[ -n "$app_id" ]] || { echo "no app"; continue; }
             builds=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[app]=$app_id" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=3' --data-urlencode 'include=preReleaseVersion' 'https://api.appstoreconnect.apple.com/v1/builds')
-            printf '%s' "$builds" | jq -r '(.included // []) as $i | .data[] | "build \(.attributes.version) state=\(.attributes.processingState) version=" + (($i[] | select(.id == .relationships.preReleaseVersion.data.id) | .attributes.version) // "?")' 2>/dev/null || true
+            printf '%s' "$builds" | jq -r '(.included // []) as $i | .data[] | . as $b | "build \($b.attributes.version) state=\($b.attributes.processingState) version=" + (($i[] | select(.id == $b.relationships.preReleaseVersion.data.id) | .attributes.version) // "?")' 2>/dev/null || true
             latest=$(printf '%s' "$builds" | jq -r '.data[0].id // empty')
             [[ -n "$latest" ]] || { echo "no builds"; continue; }
             groups=$(curl -fsS "${auth[@]}" --get --data-urlencode "filter[app]=$app_id" --data-urlencode 'limit=50' 'https://api.appstoreconnect.apple.com/v1/betaGroups')
