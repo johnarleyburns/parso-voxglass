@@ -814,7 +814,9 @@ struct BrowseView: View {
             // off the main actor; only the assignment below touches view state.
             let results = try await GutenbergCatalogClient().search(term)
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
-            gutenbergResults = results
+            gutenbergResults = results.map {
+                $0.withMirrorURLs(gutenbergIndex.mirrorBaseURL)
+            }
         } catch {
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
             gutenbergResults = []
