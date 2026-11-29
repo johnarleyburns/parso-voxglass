@@ -22,4 +22,29 @@ struct EPUBImporterFixtureTests {
         #expect(document.plainText.trimmingCharacters(in: .whitespacesAndNewlines).count > 1_000,
                 "\(fixture) should produce substantial readable text")
     }
+
+    @Test func mirrorGutenbergEpubKeepsEverySpineChapter() async throws {
+        let url = try #require(Bundle.module.url(
+            forResource: "frankenstein-mirror",
+            withExtension: "epub",
+            subdirectory: "EPUB"
+        ))
+        let document = try await EPUBImporter().extract(from: url)
+
+        #expect(document.sections.count > 10)
+        #expect(document.sections.allSatisfy {
+            !($0.heading ?? "").localizedCaseInsensitiveContains("project gutenberg")
+        })
+    }
+
+    @Test func singleSpineEpubSplitsAtChapterHeadings() async throws {
+        let url = try #require(Bundle.module.url(
+            forResource: "single-spine-multi-chapter",
+            withExtension: "epub",
+            subdirectory: "EPUB"
+        ))
+        let document = try await EPUBImporter().extract(from: url)
+
+        #expect(document.sections.compactMap(\.heading) == ["Chapter 1", "Chapter 2", "Chapter 3"])
+    }
 }

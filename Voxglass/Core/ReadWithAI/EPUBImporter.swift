@@ -52,22 +52,10 @@ public struct EPUBImporter: SourceImporting {
                 continue
             }
 
-            let sectionPlain = parsed.blocks.map(\.text).joined(separator: "\n\n")
-            let sourceStart = plainTextParts.map(\.count).reduce(0, +) + max(0, plainTextParts.count) * 2
-
-            allSections.append(ExtractedSection(
-                heading: parsed.heading,
-                blocks: parsed.blocks.map { block in
-                    let start = plainTextParts.map(\.count).reduce(0, +) + max(0, plainTextParts.count) * 2
-                    return ExtractedBlock(
-                        kind: block.kind, text: block.text,
-                        sourceRange: start..<(start + block.text.count),
-                        headingLevel: block.headingLevel
-                    )
-                },
-                sourceStart: sourceStart
+            allSections.append(contentsOf: sections(
+                from: parsed,
+                plainTextParts: &plainTextParts
             ))
-            plainTextParts.append(sectionPlain)
             warnings.append(contentsOf: parsed.warnings)
         }
 
@@ -133,21 +121,10 @@ public struct EPUBImporter: SourceImporting {
                             warnings.append(ImportWarning(kind: .emptySection, message: "Empty section: \(href)"))
                             continue
                         }
-                        let sectionPlain = parsed.blocks.map(\.text).joined(separator: "\n\n")
-                        let sourceStart = plainTextParts.map(\.count).reduce(0, +) + max(0, plainTextParts.count) * 2
-                        allSections.append(ExtractedSection(
-                            heading: parsed.heading,
-                            blocks: parsed.blocks.map { block in
-                                let start = plainTextParts.map(\.count).reduce(0, +) + max(0, plainTextParts.count) * 2
-                                return ExtractedBlock(
-                                    kind: block.kind, text: block.text,
-                                    sourceRange: start..<(start + block.text.count),
-                                    headingLevel: block.headingLevel
-                                )
-                            },
-                            sourceStart: sourceStart
+                        allSections.append(contentsOf: sections(
+                            from: parsed,
+                            plainTextParts: &plainTextParts
                         ))
-                        plainTextParts.append(sectionPlain)
                         warnings.append(contentsOf: parsed.warnings)
                         continuation.yield(ProgressiveImportUpdate(sections: allSections, isComplete: false))
                     }
@@ -279,6 +256,84 @@ public struct EPUBImporter: SourceImporting {
         var heading: String?
         var blocks: [(kind: BlockKind, text: String, headingLevel: Int?)]
         var warnings: [ImportWarning]
+    }
+
+    /// Splits a spine document at repeated chapter-level headings. Some
+    /// Gutenberg EPUBs put the whole book in one XHTML file; without this the
+    /// importer produced a single chapter named after the PG header.
+    private func sections(
+        from parsed: ParsedXHTML,
+        plainTextParts: inout [String]
+    ) -> [ExtractedSection] {
+        let splitLevel = repeatedHeadingLevel(in: parsed.blocks)
+        var groups: [(heading: String?, blocks: [(kind: BlockKind, text: String, headingLevel: Int?)])] = []
+
+        if let splitLevel {
+            var heading = parsed.heading
+            var blocks: [(kind: BlockKind, text: String, headingLevel: Int?)] = []
+            for block in parsed.blocks {
+                if block.kind == .heading, block.headingLevel == splitLevel {
+                    if !blocks.isEmpty {
+                        groups.append((heading, blocks))
+                    }
+                    heading = block.text
+                    blocks = [block]
+                } else {
+                    blocks.append(block)
+                }
+            }
+            if !blocks.isEmpty {
+                groups.append((heading, blocks))
+            }
+        } else {
+            groups.append((parsed.heading, parsed.blocks))
+        }
+
+        var result: [ExtractedSection] = []
+        for group in groups {
+            let plain = group.blocks.map(\.text).joined(separator: "\n\n")
+            let start = plainTextParts.map(\.count).reduce(0, +) + max(0, plainTextParts.count) * 2
+            if !isGutenbergBoilerplate(heading: group.heading, text: plain) {
+                var cursor = start
+                let blocks = group.blocks.map { block -> ExtractedBlock in
+                    let range = cursor..<(cursor + block.text.count)
+                    cursor += block.text.count + 2
+                    return ExtractedBlock(
+                        kind: block.kind,
+                        text: block.text,
+                        sourceRange: range,
+                        headingLevel: block.headingLevel
+                    )
+                }
+                if !blocks.isEmpty {
+                    result.append(ExtractedSection(
+                        heading: group.heading,
+                        blocks: blocks,
+                        sourceStart: start
+                    ))
+                }
+            }
+            plainTextParts.append(plain)
+        }
+        return result
+    }
+
+    private func repeatedHeadingLevel(
+        in blocks: [(kind: BlockKind, text: String, headingLevel: Int?)]
+    ) -> Int? {
+        var counts: [Int: Int] = [:]
+        for block in blocks where block.kind == .heading {
+            guard let level = block.headingLevel else { continue }
+            counts[level, default: 0] += 1
+        }
+        return counts.filter { $0.value > 1 }.keys.min()
+    }
+
+    private func isGutenbergBoilerplate(heading: String?, text: String) -> Bool {
+        let value = ((heading ?? "") + "\n" + text).lowercased()
+        return value.contains("project gutenberg")
+            || value.contains("gutenberg ebook")
+            || value.contains("gutenberg license")
     }
 
     private func parseXHTML(_ xhtml: String) -> ParsedXHTML {
