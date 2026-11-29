@@ -74,17 +74,75 @@ struct ReadWithAIImportOwnershipTests {
 
     @Test(arguments: ["china-and-the-manchus", "china-and-the-chinese"])
     func gilesGutenbergEpubsImportIntoTheLibrary(_ fixture: String) async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let chapters = try await chapters(fromFixture: fixture, directory: directory)
+
+        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-\(fixture)-\(UUID())")
+        let repository = LibraryRepository(database: database)
+        let book = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Herbert Allen Giles"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-test-\(fixture)",
+            isPending: true,
+            chapters: chapters
+        ))
+        #expect(book.chapters.count >= 5)
+    }
+
+    @Test func reimportingGilesWithDuplicateHeadingsDoesNotCollide() async throws {
+        let fixture = "china-and-the-chinese"
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let chapters = try await chapters(fromFixture: fixture, directory: directory)
+        #expect(Set(chapters.map(\.title)).count < chapters.count)
+
+        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-giles-refresh-\(UUID())")
+        let repository = LibraryRepository(database: database)
+        let first = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Herbert Allen Giles"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-test-\(fixture)",
+            isPending: true,
+            chapters: chapters
+        ))
+
+        // Force the refresh path while duplicate headings exist. Reusing one
+        // existing chapter ID for both duplicates used to violate the chapters
+        // primary key, which surfaced as the synthetic NSURLError -3000.
+        let appendixURL = directory.appendingPathComponent("appendix.voxtext")
+        try "Appendix text.".write(to: appendixURL, atomically: true, encoding: .utf8)
+        let modified = chapters + [ReadWithAIChapterImport(title: "Appendix", textURL: appendixURL)]
+        let refreshed = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Herbert Allen Giles"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-test-\(fixture)",
+            isPending: true,
+            chapters: modified
+        ))
+
+        #expect(refreshed.book.id == first.book.id)
+        #expect(refreshed.chapters.count == modified.count)
+        #expect(Set(refreshed.chapters.map(\.id)).count == refreshed.chapters.count)
+    }
+
+    private func chapters(
+        fromFixture fixture: String,
+        directory: URL
+    ) async throws -> [ReadWithAIChapterImport] {
         let epubURL = try #require(Bundle.module.url(
             forResource: fixture,
             withExtension: "epub",
             subdirectory: "EPUB"
         ))
         let document = try await EPUBImporter().extract(from: epubURL)
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent(UUID().uuidString, isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-
         var chapters: [ReadWithAIChapterImport] = []
         for (index, section) in document.sections.enumerated() {
             let text = section.blocks.map(\.text).joined(separator: "\n\n")
@@ -98,19 +156,7 @@ struct ReadWithAIImportOwnershipTests {
                 textURL: url
             ))
         }
-
-        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-\(fixture)-\(UUID())")
-        let repository = LibraryRepository(database: database)
-        let book = try await repository.importReadWithAI(ReadWithAIImport(
-            title: fixture,
-            authors: ["Herbert Allen Giles"],
-            sourceTitle: "Project Gutenberg",
-            sourceURL: URL(string: "https://www.gutenberg.org/ebooks/\(fixture)"),
-            stableIdentifier: "gutenberg-test-\(fixture)",
-            isPending: true,
-            chapters: chapters
-        ))
-        #expect(book.chapters.count >= 5)
+        return chapters
     }
 
     @Test func migrationRestoresHiddenLocalReadWithAIImportsOnly() async throws {
