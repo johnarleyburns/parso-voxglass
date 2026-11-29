@@ -792,6 +792,39 @@ import VoxglassWatchProtocol
     }
 }
 
+@Suite struct WatchSyncAttentionResolverTests {
+    private func id(_ n: Int) -> WatchBookID { WatchBookID("00000000-0000-0000-0000-\(String(format: "%012d", n))") }
+    private func uuid(_ n: Int) -> UUID { UUID(uuidString: id(n).rawValue)! }
+
+    @Test func failedSelectedBooksNeedAttention() {
+        #expect(WatchSyncAttentionResolver.attentionBookIDs(
+            desiredStates: [id(1): .failed("x")],
+            storageStates: [:]
+        ) == [uuid(1)])
+    }
+
+    @Test func stalledInFlightTransfersNeedAttention() {
+        #expect(WatchSyncAttentionResolver.attentionBookIDs(
+            desiredStates: [id(1): .transferring],
+            storageStates: [uuid(1): .stalled(progress: 0.4)]
+        ) == [uuid(1)])
+    }
+
+    @Test func staleStorageWithoutACurrentSelectionDoesNotNeedAttention() {
+        #expect(WatchSyncAttentionResolver.attentionBookIDs(
+            desiredStates: [:],
+            storageStates: [uuid(1): .stalled(progress: 0.4)]
+        ).isEmpty)
+    }
+
+    @Test func downloadedBooksWithStaleStalledStorageDoNotNeedAttention() {
+        #expect(WatchSyncAttentionResolver.attentionBookIDs(
+            desiredStates: [id(1): .downloaded],
+            storageStates: [uuid(1): .stalled(progress: 0.4)]
+        ).isEmpty)
+    }
+}
+
 @Suite struct WatchTransferStatusBannerTests {
     private func id(_ n: Int) -> WatchBookID { WatchBookID("book-\(n)") }
     private func r(_ d: [WatchBookID: WatchDownloadState], _ s: [WatchBookID: WatchTransferState] = [:]) -> WatchTransferStatusBanner? {

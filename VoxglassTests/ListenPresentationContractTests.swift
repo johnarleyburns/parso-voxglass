@@ -40,6 +40,17 @@ import Testing
         #expect(!listen.contains("navigationDestination(item:"))
     }
 
+    @Test func supporterBadgeOccupiesTheLeadingToolbarSlot() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        let theme = try source("Voxglass/DesignSystem/VoxglassTheme.swift")
+
+        #expect(theme.contains("var headerLeadingContent: AnyView?"))
+        #expect(theme.contains("ToolbarItemGroup(placement: .topBarLeading)"))
+        #expect(listen.contains("headerLeadingContent: isSupporter ? AnyView(supporterBadge) : nil"))
+        #expect(listen.contains("headerTrailingContent: AnyView(settingsButton)"))
+        #expect(!listen.contains("if isSupporter { supporterBadge }"))
+    }
+
     @Test func rootNowPlayingSheetUsesTheSheetContext() throws {
         let root = try source("Voxglass/App/RootView.swift")
         #expect(root.contains("presentationContext: .nowPlayingSheet"))

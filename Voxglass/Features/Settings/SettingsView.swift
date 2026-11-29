@@ -14,6 +14,54 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
+/// A Settings section whose body starts collapsed, so long groups such as
+/// Languages, Storage & Cache, and Playback do not make the root page
+/// endless. Expansion is transient and resets when Settings is reopened.
+private struct CollapsibleSettingsSection<Content: View>: View {
+    let title: LocalizedStringKey
+    let identifier: String
+    @State private var isExpanded: Bool
+    @ViewBuilder var content: Content
+
+    init(
+        title: LocalizedStringKey,
+        identifier: String,
+        initiallyExpanded: Bool = false,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.title = title
+        self.identifier = identifier
+        _isExpanded = State(initialValue: initiallyExpanded)
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                withAnimation(Motion.standard) { isExpanded.toggle() }
+            } label: {
+                HStack(spacing: 8) {
+                    SectionTitle(title: title)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.right")
+                        .voxFont(.footnote, weight: .semibold)
+                        .foregroundStyle(Palette.ink3)
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier(identifier)
+            .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+
+            if isExpanded {
+                content
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+    }
+}
+
 struct SettingsView: View {
     @Binding var showingNowPlaying: Bool
 
@@ -24,18 +72,14 @@ struct SettingsView: View {
                     SupportDevelopmentCard()
                 }
 
-                VStack(alignment: .leading, spacing: 10) {
-                    SectionTitle(title: "Languages")
+                AppleWatchStatusSection()
+
+                CollapsibleSettingsSection(title: "Languages", identifier: "settings.languages") {
                     LanguagesCard()
                 }
 
-                VStack(alignment: .leading, spacing: 10) {
-                    SectionTitle(title: "Storage & Cache")
+                CollapsibleSettingsSection(title: "Storage & Cache", identifier: "settings.storage") {
                     CacheSettingsCard()
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
-                    SyncSettingsSection()
                 }
 
                 settingsGroup("Audio") {
@@ -43,13 +87,16 @@ struct SettingsView: View {
                     EQSettingsRow()
                 }
 
-                settingsGroup("Playback") {
-                    PrefetchDepthRow()
-                    SkipIntervalRow()
-                    // SkipSilenceRow()
-                    VolumeNormalizationRow()
-                    SleepTimerDefaultRow()
-                    WidgetSnapshotSettingsRow()
+                CollapsibleSettingsSection(title: "Playback", identifier: "settings.playback") {
+                    VStack(spacing: 0) {
+                        PrefetchDepthRow()
+                        SkipIntervalRow()
+                        // SkipSilenceRow()
+                        VolumeNormalizationRow()
+                        SleepTimerDefaultRow()
+                        WidgetSnapshotSettingsRow()
+                    }
+                    .raisedSurface()
                 }
 
                 settingsGroup("Insights") {
@@ -898,23 +945,37 @@ struct AboutView: View {
 private struct WatchSyncDiagnosticsCard: View {
     @EnvironmentObject private var phoneAudioRelay: PhoneAudioRelay
 
+    private var storageSummary: String {
+        let bytes = ByteCountFormatter.string(
+            fromByteCount: phoneAudioRelay.watchStoredBytes,
+            countStyle: .file
+        )
+        return String(localized: "\(phoneAudioRelay.watchStoredBookCount) downloaded books · \(bytes) on Watch")
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Choose books in Settings to listen on Apple Watch.")
-                .voxFont(.caption2)
-                .foregroundStyle(Palette.ink3)
-
-            Text("\(phoneAudioRelay.watchStoredBookCount) downloaded books · \(ByteCountFormatter.string(fromByteCount: phoneAudioRelay.watchStoredBytes, countStyle: .file)) on Watch")
+            Text(phoneAudioRelay.connectionStatusText).voxFont(.caption2)
+            Text(storageSummary)
                 .voxFont(.caption2)
                 .foregroundStyle(Palette.ink3)
                 .accessibilityIdentifier("watchsync.storageSummary")
 
-            if !phoneAudioRelay.watchStalledBookIDs.isEmpty {
-                VStack(alignment: .leading, spacing: 5) {
+            if let date = phoneAudioRelay.lastWatchReportDate {
+                LabeledContent("Last watch report", value: date.formatted())
+                    .voxFont(.caption2)
+            }
+            if let date = phoneAudioRelay.lastCatalogSentDate {
+                LabeledContent("Last iPhone catalog sent", value: date.formatted())
+                    .voxFont(.caption2)
+            }
+
+            if phoneAudioRelay.watchAttentionBookCount > 0 {
+                HStack(spacing: 8) {
                     Text("Sync needs attention").foregroundStyle(Palette.danger)
-                    ForEach(phoneAudioRelay.watchStalledBookTitles, id: \.self) { Text($0) }
-                    Button("Retry Sync") {
-                        Task { await phoneAudioRelay.syncWatchNow() }
+                    Spacer()
+                    Button("Sync Now") {
+                        Task { await phoneAudioRelay.retryFailedWatchTransfers() }
                     }
                     .voxFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.brass)
@@ -931,8 +992,17 @@ private struct WatchSyncDiagnosticsCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("watchsync.result")
             }
-
-
+            if let error = phoneAudioRelay.watchSyncError {
+                Text(error)
+                    .voxFont(.caption2)
+                    .foregroundStyle(Palette.danger)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text("Sent does not mean installed. Apple Watch confirms each completed book.")
+                .voxFont(.caption2)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(15)
         .raisedSurface()
@@ -1394,222 +1464,140 @@ private struct BackupImportSheet: View {
     }
 }
 
-// One control surface for manual sync, explicit audio selection and recovery.
-private struct SyncSettingsSection: View {
+// Status and usage only. My Books owns book selection and installed-audio
+// management; this section must never enumerate titles.
+private struct AppleWatchStatusSection: View {
     @EnvironmentObject private var relay: PhoneAudioRelay
-    @EnvironmentObject private var libraryStore: LibraryStore
-    @State private var selectedIDs = Set<UUID>()
-    @State private var loadedSelection = false
-    @State private var baselineIDs = Set<UUID>()
-    @State private var showingBooks = false
-    @State private var confirmChanges = false
-    @State private var confirmCellular = false
-    @State private var isRunning = false
-    @State private var isPausing = false
-    @State private var startedAt: Date?
-    @State private var syncTask: Task<Void, Never>?
+    @State private var isSyncing = false
+    @State private var isRetrying = false
     @State private var operationError: String?
 
-    private var libraryBooks: [BookWithChapters] { libraryStore.books.filter { !$0.book.isPending } }
-
-    private var candidates: [BookWithChapters] {
-        libraryBooks.filter { book in
-            guard selectedIDs.contains(book.book.id), watchDownloadSupported(book) else { return false }
-            switch relay.watchState(for: book.book.id) {
-            case .notAvailable, .failed, .stalled, .paused: return true
-            default: return false
-            }
-        }
-    }
-    private func watchDownloadSupported(_ book: BookWithChapters) -> Bool {
-        WatchDownloadEligibility.allowsTransfer(
-            isReadByAI: libraryStore.source(for: book.book)?.kind == .readWithAI,
-            chapterExtensions: book.chapters.flatMap { [$0.localURL?.pathExtension, $0.remoteURL?.pathExtension].compactMap { $0 } })
+    private var storageSummary: String {
+        let bytes = ByteCountFormatter.string(fromByteCount: relay.watchStoredBytes, countStyle: .file)
+        return String(localized: "\(relay.watchStoredBookCount) downloaded books · \(bytes) on Watch")
     }
 
-    private var removals: Set<UUID> {
-        Set(relay.watchSelectedBookIDs.subtracting(selectedIDs).filter {
-            relay.watchDesiredStates[WatchBookID($0.uuidString)] != .removing
-        })
+    private var statusIcon: String {
+        if !relay.isPaired { return "applewatch.slash" }
+        if !relay.isWatchAppInstalled { return "applewatch" }
+        return relay.isReachable ? "applewatch.radiowaves.left.and.right" : "applewatch"
+    }
+
+    private var statusColor: Color {
+        guard relay.isPaired else { return Palette.ink3 }
+        return relay.isReachable ? Palette.ok : Palette.brass
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VoxglassGroupedSection(title: "Sync") {
-                HStack(alignment: .top) {
-                    SyncStatusSummary(isRequesting: isRunning)
-                    Spacer(minLength: 12)
-                    Button {
-                        operationError = nil
-                        if candidates.isEmpty && removals.isEmpty { startSync(allowCellular: false) }
-                        else { confirmChanges = true }
-                    } label: {
-                        Label("Sync", systemImage: "arrow.triangle.2.circlepath")
+        VoxglassGroupedSection(title: "Apple Watch") {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: statusIcon)
+                        .voxFont(.body, weight: .semibold)
+                        .foregroundStyle(statusColor)
+                        .frame(width: 22)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(relay.connectionStatusText)
+                            .voxFont(.subheadline, weight: .medium)
+                            .foregroundStyle(Palette.ink)
+                        Text(storageSummary)
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink3)
+                            .accessibilityIdentifier("watchsync.storageSummary")
                     }
-                    .disabled(isRunning || isPausing || relay.isTransferringToWatch)
-                    .accessibilityIdentifier("sync.now")
+                    Spacer(minLength: 0)
+                    if isSyncing || isRetrying { ProgressView() }
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                if let startedAt, isRunning {
-                    LabeledContent("Started", value: startedAt.formatted(date: .omitted, time: .shortened))
-                        .voxFont(.caption2)
-                        .padding(.horizontal, 14)
-                }
-                if let operationError {
-                    Text(operationError).foregroundStyle(Palette.danger)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 14)
-                }
-                if isRunning || relay.isPreparingWatchAudio || hasActiveTransfers {
-                    Button("Pause") { pause() }
-                        .disabled(isPausing)
-                        .accessibilityIdentifier("sync.pause")
-                        .padding(.horizontal, 14)
-                }
-            }
-            VoxglassGroupedSection(title: "Apple Watch") {
-                DisclosureGroup("Apple Watch", isExpanded: $showingBooks) {
-                    Text("Choose books to keep on Apple Watch, then tap Sync. Turn a book off to remove only its watch copy.")
+
+                if let date = relay.lastWatchReportDate {
+                    LabeledContent("Last watch report", value: date.formatted())
                         .voxFont(.caption)
-                    if !relay.isPaired || !relay.isWatchAppInstalled {
-                        Text(relay.connectionStatusText).voxFont(.caption)
-                    }
-                    ForEach(libraryBooks) { book in
-                        if !watchDownloadSupported(book) {
-                            HStack {
-                                Text(book.book.title)
-                                Spacer()
-                                ReadByAIWatchInfoButton()
-                            }
-                            if relay.watchSelectedBookIDs.contains(book.book.id) {
-                                Toggle("On My Watch", isOn: Binding(
-                                    get: { selectedIDs.contains(book.book.id) },
-                                    set: { if $0 { selectedIDs.insert(book.book.id) } else { selectedIDs.remove(book.book.id) } }
-                                ))
-                                .disabled(isRunning)
-                            }
-                        } else {
-                            Toggle(isOn: Binding(
-                                get: { selectedIDs.contains(book.book.id) },
-                                set: { if $0 { selectedIDs.insert(book.book.id) } else { selectedIDs.remove(book.book.id) } }
-                            )) {
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(book.book.title)
-                                    Text(relay.watchBookStatus(for: book.book.id))
-                                        .voxFont(.caption2).foregroundStyle(.secondary)
-                                }
-                            }
-                            .disabled(isRunning || relay.isTransferringToWatch || !relay.isPaired || !relay.isWatchAppInstalled)
-                            .accessibilityIdentifier("sync.book.\(book.book.id.uuidString)")
-                        }
-                    }
-                    // Selected books deleted from the phone must remain removable.
-                    ForEach(relay.watchCatalogBooks.filter { dto in
-                        !libraryStore.books.contains { $0.book.id.uuidString == dto.id.rawValue }
-                    }, id: \.id) { book in
-                        if let id = UUID(uuidString: book.id.rawValue) {
-                            Toggle(book.title, isOn: Binding(
-                                get: { selectedIDs.contains(id) },
-                                set: { if $0 { selectedIDs.insert(id) } else { selectedIDs.remove(id) } }
-                            ))
-                            .disabled(isRunning)
-                        }
-                    }
-                    if libraryStore.books.isEmpty && relay.watchCatalogBooks.isEmpty {
-                        Text("No Audiobooks Yet")
-                    }
                 }
-                .accessibilityIdentifier("sync.books")
+                if let date = relay.lastCatalogSentDate {
+                    LabeledContent("Last iPhone catalog sent", value: date.formatted())
+                        .voxFont(.caption)
+                }
+
+                if relay.watchAttentionBookCount > 0 {
+                    Divider().overlay(Palette.hairline)
+                    HStack(spacing: 8) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Palette.danger)
+                        Text("Sync needs attention")
+                            .foregroundStyle(Palette.danger)
+                        Spacer()
+                        Button("Sync Now") { retry() }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(Palette.brass)
+                            .disabled(isSyncing || isRetrying)
+                            .accessibilityIdentifier("watchsync.stalled.retry")
+                    }
+                    .voxFont(.caption)
+                    .accessibilityIdentifier("watchsync.stalled")
+                }
+
+                if let operationError {
+                    Text(operationError)
+                        .voxFont(.caption2)
+                        .foregroundStyle(Palette.danger)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Divider().overlay(Palette.hairline)
+
+                HStack(spacing: 12) {
+                    Button {
+                        syncNow()
+                    } label: {
+                        Label("Sync Now", systemImage: "arrow.triangle.2.circlepath")
+                            .voxFont(.caption, weight: .semibold)
+                    }
+                    .disabled(isSyncing || isRetrying || !relay.isPaired)
+                    .accessibilityIdentifier("settings.watch.syncNow")
+
+                    Spacer()
+
+                    NavigationLink {
+                        SyncDiagnosticsView()
+                    } label: {
+                        Label("Sync Details", systemImage: "info.circle")
+                            .voxFont(.caption, weight: .semibold)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("settings.watch.details")
+                }
+                .foregroundStyle(Palette.brass)
+
+                Text("Sent does not mean installed. Apple Watch confirms each completed book.")
+                    .voxFont(.caption2)
+                    .foregroundStyle(Palette.ink3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .padding(15)
         }
-        .onAppear { reconcileSelection() }
-        .onChange(of: relay.watchSelectedBookIDs) { _, _ in reconcileSelection() }
-        .confirmationDialog("Sync selected books?", isPresented: $confirmChanges, titleVisibility: .visible) {
-            Button("Sync") { startSync(allowCellular: false) }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text(estimate)
-        }
-        .confirmationDialog("Send to Apple Watch on cellular data?", isPresented: $confirmCellular, titleVisibility: .visible) {
-            Button("Send now on cellular") { startSync(allowCellular: true) }
-            Button("Wait for Wi-Fi", role: .cancel) {}
-        } message: {
-            Text("Sending a book to the watch can use significant cellular data.")
-        }
+        .accessibilityIdentifier("settings.watch")
     }
 
-    private func reconcileSelection() {
-        let latest = Set(relay.watchSelectedBookIDs.filter {
-            relay.watchDesiredStates[WatchBookID($0.uuidString)] != .removing
-        })
-        selectedIDs = loadedSelection
-            ? WatchSyncSelection.reconcile(selected: selectedIDs, baseline: baselineIDs, latest: latest)
-            : latest
-        baselineIDs = latest
-        loadedSelection = true
-    }
-
-    private var hasActiveTransfers: Bool {
-        relay.watchDesiredStates.values.contains { [.queued, .preparing, .transferring, .installing].contains($0) }
-    }
-
-    private var estimate: String {
-        let bytes = candidates.reduce(Int64(0)) { total, book in
-            total + ByteFormatting.estimatedAudiobookBytes(duration: book.chapters.reduce(0) { $0 + ($1.duration ?? 0) })
-        }
-        var message = String(localized: "This will use approximately \(ByteFormatting.string(bytes)) of storage on your Apple Watch.")
-        if !removals.isEmpty { message += "\n" + String(localized: "Unselected books will be removed from Apple Watch. The iPhone originals are kept.") }
-        return message
-    }
-
-    private func startSync(allowCellular: Bool) {
-        guard !isRunning else { return }
-        let books = candidates
-        let removed = removals
-        isRunning = true
+    private func syncNow() {
+        guard !isSyncing else { return }
+        isSyncing = true
+        operationError = nil
         relay.beginSyncAttempt()
-        startedAt = SystemClock().now
-        syncTask = Task { @MainActor in
-            defer { isRunning = false; syncTask = nil }
-            for id in removed {
-                await relay.removeBookFromWatch(bookID: id)
-                guard !Task.isCancelled else { return }
-            }
-            for book in books {
-                let result = await relay.transferBookToWatch(book, allowCellularOverride: allowCellular)
-                guard !Task.isCancelled else { return }
-                switch result {
-                case .started: break
-                case .needsCellularConfirmation:
-                    confirmCellular = true
-                    return
-                case .failed(let message):
-                    operationError = message
-                    return
-                }
-            }
-            if relay.isPaired && relay.isWatchAppInstalled { await relay.syncWatchNow() }
+        Task {
+            await relay.syncWatchNow()
+            isSyncing = false
         }
     }
 
-    private func pause() {
-        guard !isPausing else { return }
-        isPausing = true
-        syncTask?.cancel()
-        relay.cancelWatchPreparation()
-        // Include preparation waiting on a phone download, not just handed-off files.
-        let ids = relay.watchSelectedBookIDs.union(relay.watchPreparationByBook.keys).filter { id in
-            relay.watchPreparationByBook[id] != nil || {
-                switch relay.watchDesiredStates[WatchBookID(id.uuidString)] {
-                case .queued, .preparing, .transferring, .installing: return true
-                default: return false
-                }
-            }()
-        }
+    private func retry() {
+        guard !isRetrying else { return }
+        isRetrying = true
+        operationError = nil
+        relay.beginSyncAttempt()
         Task {
-            defer { isPausing = false }
-            for id in ids { await relay.pauseBookTransferToWatch(bookID: id) }
+            await relay.retryFailedWatchTransfers()
+            operationError = relay.watchTransferError
+            isRetrying = false
         }
     }
 }
@@ -1671,13 +1659,19 @@ extension PhoneAudioRelay {
             selectedCount: states.count,
             pendingCount: states.filter { [.queued, .waitingForPhone].contains($0) }.count,
             installedCount: states.filter { $0 == .available }.count,
-            transferringCount: states.filter { if case .transferring = $0 { return true }; return false }.count,
-            failedCount: states.filter { if case .stalled = $0 { return true }; return $0 == .failed }.count,
+            transferringCount: states.filter {
+                if case .transferring = $0 { return true }
+                if case .stalled = $0 { return true }
+                return false
+            }.count,
+            // A stall is an in-flight transfer condition, not a terminal
+            // failure. Only an authoritative .failed desired state may raise
+            // the global "needs attention" status.
+            failedCount: states.filter { $0 == .failed }.count,
             pausedCount: states.filter { $0 == .paused }.count)
     }
 
     func syncStatusText(isRequesting: Bool = false) -> String {
-        if watchSyncError != nil, !isRequesting, !isTransferringToWatch { return String(localized: "Sync needs attention") }
         if case .downloadingOnPhone(let fraction)? = watchPreparationByBook.values.first {
             return String(localized: "Downloading \(Int(fraction * 100))%")
         }

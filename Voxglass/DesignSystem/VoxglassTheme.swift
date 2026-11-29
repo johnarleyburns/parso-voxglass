@@ -122,6 +122,9 @@ struct VoxglassScreen<Content: View>: View {
     var headerSecondaryActionSystemImage: String?
     var headerSecondaryAction: (() -> Void)?
     var headerSecondaryActionAccessibilityLabel: LocalizedStringKey?
+    /// A single leading navigation-bar item (for example, the Supporter
+    /// badge) kept visually separate from trailing actions.
+    var headerLeadingContent: AnyView? = nil
     /// Screens with more than two compact actions can provide one composed
     /// trailing group while keeping the shared title/header geometry.
     var headerTrailingContent: AnyView? = nil
@@ -157,6 +160,9 @@ struct VoxglassScreen<Content: View>: View {
                 .navigationTitle(title)
                 .navigationBarTitleDisplayMode(.large)
                 .toolbar {
+                    if let headerLeadingContent {
+                        ToolbarItemGroup(placement: .topBarLeading) { headerLeadingContent }
+                    }
                     if let headerActionTitle, let headerAction {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(LocalizedStringKey(headerActionTitle), action: headerAction)

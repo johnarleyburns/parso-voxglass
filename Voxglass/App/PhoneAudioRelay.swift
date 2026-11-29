@@ -101,9 +101,20 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
         )
     }
 
-    var watchStalledBookTitles: [String] {
-        watchStalledBookIDs.map { libraryStore?.book(withID: $0)?.book.title ?? String(localized: "Unknown book") }.sorted()
+    /// Authoritative failures plus recoverable in-flight stalls. Status
+    /// surfaces show only a count and a retry action; My Books owns the
+    /// per-book list.
+    var watchAttentionBookIDs: [UUID] {
+        let storage = watchStorageSnapshot?.books.mapValues { $0.state } ?? [:]
+        let selected = Set(watchSelectedBookIDs.map { WatchBookID($0.uuidString) })
+        let desired = watchDesiredStates.filter { selected.contains($0.key) }
+        return WatchSyncAttentionResolver.attentionBookIDs(
+            desiredStates: desired,
+            storageStates: storage
+        )
     }
+
+    var watchAttentionBookCount: Int { watchAttentionBookIDs.count }
 
     var watchStoredBookCount: Int {
         watchStorageSnapshot?.books.values.filter { $0.state == .available }.count ?? 0
@@ -125,23 +136,31 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
         refreshConnectionState()
         Task {
             if let watchProjectionStore {
-                // Existing explicit selections stay manageable, but originals must be
-                // re-sent by the user to adopt the new AAC96 profile; never auto-download.
+                // Drop phantom manifests left by the pre-AAC96 projection.
+                // They were never selectable and used to be recreated as
+                // permanent .failed entries, pinning "Sync needs attention."
                 let old = await watchProjectionStore.current()
-                for (id, root) in old.desiredRoots where old.selectedBooks[id] == nil {
-                    guard let source = libraryStore.books.first(where: { $0.book.id.uuidString == id.rawValue }) else { continue }
-                    let chapters = source.chapters.map { chapter in
-                        WatchChapterDTO(id: WatchChapterID(chapter.id.uuidString), index: chapter.index,
-                            title: chapter.title, duration: chapter.duration ?? 0, startTime: 0,
-                            expectedBytes: nil, expectedSHA256: nil, durableFilename: chapter.id.uuidString + ".m4a")
-                    }
-                    try? await watchProjectionStore.select(WatchBookDTO(id: id, title: source.book.title,
-                        author: source.book.authors.first, narrator: source.book.narrators.first,
-                        metadataRevision: root.revision, chapters: chapters))
-                    try? await watchProjectionStore.setDesired(.failed("Send again from iPhone to prepare the new watch AAC96 format."), for: id)
+                for (id, _) in old.desiredRoots where old.selectedBooks[id] == nil {
+                    try? await watchProjectionStore.discard(bookID: id)
                 }
-                // Stop old queued text-narration transfers after upgrading. Keep
-                // already installed copies until the person removes them in Sync.
+
+                // Clear the one-time AAC96 migration alarm created by earlier
+                // builds. The book remains available to send again from its
+                // Book Details, but it must not keep the global status red.
+                let legacyAAC96Message = "Send again from iPhone to prepare the new watch AAC96 format."
+                for (id, desired) in old.desired {
+                    guard case .failed(let message) = desired, message == legacyAAC96Message else { continue }
+                    if old.acknowledgements[id]?.complete == true {
+                        let revision = (try? await watchProjectionStore.nextRevision()) ?? 0
+                        try? await watchProjectionStore.remove(bookID: id, revision: revision)
+                    } else {
+                        try? await watchProjectionStore.discard(bookID: id)
+                    }
+                }
+
+                // Read by AI books can never transfer. Stop any old queued
+                // narration and forget the selection instead of presenting a
+                // permanent, unactionable failure.
                 let previous = await watchProjectionStore.current()
                 for book in libraryStore.books where !WatchDownloadEligibility.allowsTransfer(
                     isReadByAI: libraryStore.source(for: book.book)?.kind == .readWithAI,
@@ -149,11 +168,16 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
                 ) {
                     cancelOutstandingWatchTransfers(for: book.book.id)
                     let id = WatchBookID(book.book.id.uuidString)
-                    if previous.selectedBooks[id] != nil,
-                       previous.desired[id] != .downloaded, previous.desired[id] != .removing {
-                        try? await watchProjectionStore.setDesired(.failed(String(localized: "Read by AI books play on iPhone. Apple Watch downloads are available for books with recorded audio.")), for: id)
+                    guard previous.selectedBooks[id] != nil,
+                          previous.desired[id] != .removing else { continue }
+                    if previous.acknowledgements[id]?.complete == true {
+                        let revision = (try? await watchProjectionStore.nextRevision()) ?? 0
+                        try? await watchProjectionStore.remove(bookID: id, revision: revision)
+                    } else {
+                        try? await watchProjectionStore.discard(bookID: id)
                     }
                 }
+
                 let state = await watchProjectionStore.current()
                 watchSelectedBookIDs = Set(state.selectedBooks.keys.compactMap { UUID(uuidString: $0.rawValue) })
                 for value in state.acknowledgements.values { applyWatchAcknowledgement(value, desiredStates: state.desired) }
@@ -221,6 +245,29 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
         }
         await publishTypedWatchProjection(force: true)
         if isReachable { connectionToast = String(localized: "Apple Watch connected") }
+    }
+
+    /// Retry only the selected books that still need recovery. Status surfaces
+    /// expose this as a single action without listing book titles.
+    func retryFailedWatchTransfers() async {
+        guard let libraryStore else { return }
+        beginSyncAttempt()
+        let retryIDs = Set(watchAttentionBookIDs)
+        let books = libraryStore.books.filter { retryIDs.contains($0.book.id) }
+        for book in books {
+            let result = await transferBookToWatch(book)
+            switch result {
+            case .started:
+                continue
+            case .needsCellularConfirmation:
+                watchTransferError = String(localized: "Connect to Wi-Fi or start the download again and choose cellular.")
+                return
+            case .failed(let message):
+                watchTransferError = message
+                return
+            }
+        }
+        if isPaired && isWatchAppInstalled { await syncWatchNow() }
     }
 
     private func makeTypedWatchMessage(

@@ -5,15 +5,18 @@ import Testing
 /// Platform views need physical-device tests. These guards cover ownership of
 /// transfer consent/results and the pure summary used by the single sync surface.
 @Suite struct WatchTransferUIContractTests {
-    @Test func syncOwnsTransferConsentAndResults() throws {
+    @Test func settingsWatchSectionIsStatusAndUsageOnly() throws {
         let text = try source("Voxglass/Features/Settings/SettingsView.swift")
-        #expect(text.contains("struct SyncSettingsSection: View"))
-        #expect(text.contains("Send to Apple Watch on cellular data?"))
-        #expect(text.contains("case .needsCellularConfirmation"))
-        #expect(text.contains("case .failed(let message)"))
-        #expect(text.contains("pauseBookTransferToWatch"))
-        #expect(text.contains("cancelWatchPreparation"))
-        #expect(text.contains("sync.books"))
+        #expect(text.contains("struct AppleWatchStatusSection: View"))
+        #expect(text.contains("settings.watch.syncNow"))
+        #expect(text.contains("settings.watch.details"))
+        #expect(text.contains("watchsync.storageSummary"))
+        #expect(text.contains("watchsync.stalled.retry"))
+        #expect(text.contains("retryFailedWatchTransfers()"))
+        // My Books owns per-book selection and installation status.
+        #expect(!text.contains("ForEach(libraryBooks)"))
+        #expect(!text.contains("sync.book."))
+        #expect(!text.contains("Send to Apple Watch on cellular data?"))
     }
 
     @Test func playerAndLibraryDoNotOwnWatchTransport() throws {
@@ -128,8 +131,20 @@ import Testing
         let row = try source("Voxglass/Features/Player/BookPageActionRow.swift")
         #expect(row.contains("ReadByAIWatchInfoButton()"))
         let sync = try source("Voxglass/Features/Settings/SettingsView.swift")
-        #expect(sync.contains("watchDownloadSupported(book)"))
+        #expect(!sync.contains("ForEach(libraryBooks)"))
         #expect(sync.contains("struct ReadByAIWatchInfoButton: View"))
+    }
+
+    @Test func staleCatalogErrorDoesNotDriveTheSyncStatus() throws {
+        let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
+        let start = try #require(settings.range(of: "func syncStatusText(isRequesting: Bool = false) -> String {"))
+        let end = try #require(settings.range(
+            of: "func watchBookStatus(for id: UUID) -> String {",
+            range: start.upperBound..<settings.endIndex
+        ))
+        let body = settings[start.lowerBound..<end.lowerBound]
+        #expect(!body.contains("watchSyncError"))
+        #expect(body.contains("case .failed: return String(localized: \"Sync needs attention\")"))
     }
 
     @Test func activeTransferIsDistinctFromWaitingForInstallation() {

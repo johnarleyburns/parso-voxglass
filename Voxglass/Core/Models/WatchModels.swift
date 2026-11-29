@@ -470,6 +470,26 @@ public enum WatchStalledBookResolver {
     }
 }
 
+/// Books that deserve an explicit recovery affordance in status surfaces:
+/// authoritative failures plus recoverable in-flight stalls. Built from the
+/// current desired states, so orphaned historical entries never keep the UI
+/// asking for attention.
+public enum WatchSyncAttentionResolver {
+    public static func attentionBookIDs(
+        desiredStates: [WatchBookID: WatchDownloadState],
+        storageStates: [UUID: WatchTransferState]
+    ) -> [UUID] {
+        let failed = desiredStates.compactMap { key, desired -> UUID? in
+            guard case .failed = desired, let id = UUID(uuidString: key.rawValue) else { return nil }
+            return id
+        }
+        return Set(failed).union(WatchStalledBookResolver.stalledBookIDs(
+            desiredStates: desiredStates,
+            storageStates: storageStates
+        )).sorted { $0.uuidString < $1.uuidString }
+    }
+}
+
 /// Persistent global-chrome status: how many books are authoritatively downloaded on the watch
 /// and how many have failed.
 public struct WatchTransferStatusBanner: Equatable, Sendable {
