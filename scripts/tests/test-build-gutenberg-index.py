@@ -102,6 +102,26 @@ class BuildGutenbergIndexTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual([book["id"] for book in self.index(self.manifest())["books"]], [1])
 
+    def test_available_ids_remove_titles_without_an_epub(self) -> None:
+        self.catalog.write_text(
+            catalog(
+                [
+                    ("1", "One", "Author", "en"),
+                    ("2", "Two", "Author", "en"),
+                    ("3", "Three", "Author", "en"),
+                ]
+            ),
+            encoding="utf-8",
+        )
+        available = self.root / "available-ids"
+        available.write_text("1\n3\n", encoding="utf-8")
+        result = self.run_builder("--available-ids", str(available))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            [book["id"] for book in self.index(self.manifest())["books"]],
+            [1, 3],
+        )
+
     def test_manifest_matches_index_bytes(self) -> None:
         self.catalog.write_text(
             catalog([("42", "Book", "Author", "en")]), encoding="utf-8"

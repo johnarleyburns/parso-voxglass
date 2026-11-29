@@ -192,6 +192,7 @@ keys used by another bucket.
 | `GUTENBERG_UPLOADED_IDS_FILE` | `state/uploaded-ids` | Completed-ID progress file |
 | `GUTENBERG_UPSTREAM_SNAPSHOT` | `state/upstream-files` | Last committed upstream size/mtime snapshot |
 | `GUTENBERG_REFRESH_CURSOR` | `state/refresh-cursor` | Rotating-refresh cursor |
+| `GUTENBERG_AVAILABLE_IDS_FILE` | `state/available-epub-ids` | IDs with an upstream EPUB; used to exclude unplayable index records |
 | `GUTENBERG_STAGING_DIR` | `~/.cache/voxglass/gutenberg` | Local staging |
 | `GUTENBERG_STATE_DIR` | `~/.local/state/voxglass-gutenberg-mirror` | PID/lock/state/log |
 | `GUTENBERG_INTERVAL` | `86400` | Seconds between loop cycles |
@@ -490,9 +491,10 @@ The manifest is small and gets a short cache TTL:
 {"schema":1,"version":"2026-11-28T01:25:27Z","index":"index-9012491c19dc85b7.json.zlib","sha256":"901249...","bytes":6763085,"bookCount":78518}
 ```
 
-The index is a compact JSON array of every `Text` record in the catalog — all Gutenberg languages,
-not just English — with `id`, `title`, `authors`, `languages`, `subjects`, `bookshelves`, `issued`,
-`epub`, and `cover`. Paths are relative to `gutenberg/`, so the app prefixes them with its public
+The index is a compact JSON array of every `Text` record in the catalog that has an upstream
+no-images EPUB — all Gutenberg languages, not just English — with `id`, `title`, `authors`,
+`languages`, `subjects`, `bookshelves`, `issued`, `epub`, and `cover`. Titles with no EPUB in the
+committed upstream snapshot are omitted so Read with AI never offers an undownloadable result. Paths are relative to `gutenberg/`, so the app prefixes them with its public
 base URL. The default index is roughly **6–7 MB zlib-compressed** for ~78k books.
 
 The mirror script builds the index after fetching `pg_catalog.csv` (HTTP, then rsync fallback) and

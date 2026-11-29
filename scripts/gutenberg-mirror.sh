@@ -72,6 +72,7 @@ GUTENBERG_UPSTREAM_PENDING="${GUTENBERG_UPSTREAM_PENDING:-$GUTENBERG_STATE_DIR/u
 GUTENBERG_REFRESH_CURSOR="${GUTENBERG_REFRESH_CURSOR:-$GUTENBERG_STATE_DIR/refresh-cursor}"
 GUTENBERG_REFRESH_CURSOR_PENDING="${GUTENBERG_REFRESH_CURSOR_PENDING:-$GUTENBERG_STATE_DIR/refresh-cursor.pending}"
 GUTENBERG_REFRESH_REMOVED_FILE="${GUTENBERG_REFRESH_REMOVED_FILE:-$GUTENBERG_STATE_DIR/refresh-removed}"
+GUTENBERG_AVAILABLE_IDS_FILE="${GUTENBERG_AVAILABLE_IDS_FILE:-$GUTENBERG_STATE_DIR/available-epub-ids}"
 
 GUTENBERG_INTERVAL="${GUTENBERG_INTERVAL:-86400}"   # seconds between loop cycles
 GUTENBERG_ONLY_IDS="${GUTENBERG_ONLY_IDS:-}"
@@ -516,6 +517,16 @@ build_catalog_index() {
     args+=(--language "$GUTENBERG_INDEX_LANGUAGE")
   fi
 
+  # Only index titles whose EPUB exists in the committed upstream snapshot.
+  # Otherwise search can offer a Read with AI result with no downloadable file.
+  if [[ -s "$GUTENBERG_UPSTREAM_SNAPSHOT" ]]; then
+    awk -F '\t' '$2 == "epub" { print $1 }' "$GUTENBERG_UPSTREAM_SNAPSHOT" \
+      | LC_ALL=C sort -u > "$GUTENBERG_AVAILABLE_IDS_FILE"
+    if [[ -s "$GUTENBERG_AVAILABLE_IDS_FILE" ]]; then
+      args+=(--available-ids "$GUTENBERG_AVAILABLE_IDS_FILE")
+    fi
+  fi
+
   log "building on-device catalog index"
   run_child "${args[@]}" || return $?
 }
@@ -824,14 +835,6 @@ run_cycle() {
 
   local index_ok=1 books_ok=1 r=0
 
-  STATE_PHASE="catalog-index"; save_state
-  if build_catalog_index; then :; else
-    r=$?
-    index_ok=0
-    [[ $rc -eq 0 ]] && rc=$r
-    err="${err:+$err; }catalog index failed (exit $r)"
-  fi
-
   STATE_PHASE="rsync-catalog"; save_state
   if run_rsync_catalog; then :; else
     r=$?
@@ -867,6 +870,18 @@ run_cycle() {
         [[ $rc -eq 0 ]] && rc=$r
         err="${err:+$err; }rclone book copy failed (exit $r)"
       fi
+    fi
+  fi
+
+  # Build the index after the book batches, using the committed upstream
+  # EPUB snapshot to omit catalog records that have no EPUB to download.
+  if [[ "$books_ok" -eq 1 ]]; then
+    STATE_PHASE="catalog-index"; save_state
+    if build_catalog_index; then :; else
+      r=$?
+      index_ok=0
+      [[ $rc -eq 0 ]] && rc=$r
+      err="${err:+$err; }catalog index failed (exit $r)"
     fi
   fi
 
