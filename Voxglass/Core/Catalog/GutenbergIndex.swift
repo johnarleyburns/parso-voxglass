@@ -320,7 +320,7 @@ public final class GutenbergIndexStore {
                 guard SHA256Hex.hex(compressed) == manifest.sha256 else {
                     throw GutenbergIndexError.checksumMismatch
                 }
-                let data = try (compressed as NSData).decompressed(using: .zlib) as Data
+                let data = try Self.inflateIndex(compressed)
                 let decoded = try JSONDecoder().decode(GutenbergCatalogIndex.self, from: data)
                 guard !decoded.books.isEmpty,
                       decoded.books.count == manifest.bookCount else {
@@ -500,9 +500,23 @@ public final class GutenbergIndexStore {
 
     private static func decodeIndex(_ compressed: Data) async throws -> GutenbergCatalogIndex? {
         try await Task.detached(priority: .utility) {
-            let data = try (compressed as NSData).decompressed(using: .zlib) as Data
+            let data = try Self.inflateIndex(compressed)
             return try JSONDecoder().decode(GutenbergCatalogIndex.self, from: data)
         }.value
+    }
+
+    /// Apple's `NSData.decompressed(using: .zlib)` is actually raw DEFLATE
+    /// (RFC 1951), while mirrors built by Python's `zlib.compress` use the
+    /// RFC 1950 wrapper (two-byte header + Adler-32 trailer). Try Apple's raw
+    /// form first, then strip the wrapper header. `NSData` ignores the trailer.
+    nonisolated private static func inflateIndex(_ compressed: Data) throws -> Data {
+        do {
+            return try (compressed as NSData).decompressed(using: .zlib) as Data
+        } catch {
+            guard compressed.count > 2 else { throw error }
+            let raw = compressed.subdata(in: 2..<compressed.count)
+            return try (raw as NSData).decompressed(using: .zlib) as Data
+        }
     }
 
     private static func validate(_ response: URLResponse) throws {
