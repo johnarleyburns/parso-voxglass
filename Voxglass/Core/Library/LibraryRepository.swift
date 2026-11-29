@@ -1152,13 +1152,20 @@ public final class LibraryRepository: @unchecked Sendable {
         reusing existing: [Chapter] = []
     ) -> [Chapter] {
         // Reuse by title so a corrected re-import keeps positions/bookmarks
-        // for chapters whose text and heading did not change.
-        let byTitle = Dictionary(existing.map { ($0.title, $0) }, uniquingKeysWith: { first, _ in first })
+        // for chapters whose text and heading did not change. Ambiguous
+        // duplicate headings must NOT reuse one ID twice: the second insert
+        // would violate the chapters primary key.
+        let titleCounts = Dictionary(grouping: existing, by: \.title).mapValues(\.count)
+        let reusable = Dictionary(
+            uniqueKeysWithValues: existing
+                .filter { titleCounts[$0.title] == 1 }
+                .map { ($0.title, $0) }
+        )
         return request.chapters.enumerated().map { index, item in
             let estimated = item.estimatedDuration ?? (try? String(contentsOf: item.textURL, encoding: .utf8))
                 .map { ReadWithAIDurationEstimate.duration(for: $0) }
             return Chapter(
-                id: byTitle[item.title]?.id ?? UUID(),
+                id: reusable[item.title]?.id ?? UUID(),
                 bookID: bookID,
                 title: item.title,
                 sortKey: String(format: "%05d", index),
