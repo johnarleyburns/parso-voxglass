@@ -264,6 +264,10 @@ Publishing a catalog is ordered so the app can never observe a torn update:
 3. The immutable, content-addressed `index-<sha>.json.zlib` uploads first. The small
    `manifest.json` uploads last, after every index object exists. A client therefore sees either
    the old pair or the new pair, never a manifest pointing at a missing index.
+   `manifest.json` is uploaded as `application/octet-stream` with
+   `Cache-Control: no-transform`; if it were served as `application/json`, Cloudflare would
+   negotiate zstd/br compression, which some iOS URLSession versions do not decode before the
+   app's JSON parser sees the body.
 4. The app verifies the downloaded index's byte count and SHA-256 before replacing its in-memory
    snapshot, writes the index and manifest with atomic renames, and re-verifies the pair when
    loading from disk. A corrupt or mismatched local pair is discarded and repaired on the next

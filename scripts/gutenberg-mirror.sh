@@ -709,7 +709,13 @@ run_rclone_catalog() {
 
     if [[ -f "$STAGING_CATALOG/manifest.json" ]]; then
       log "rclone copy manifest last -> $R2_REMOTE_ROOT/catalog/manifest.json"
-      if ! run_child "$RCLONE_BIN" copyto "${direct[@]}" \
+      # application/json is compressed by Cloudflare's edge according to the
+      # client's Accept-Encoding. Some iOS URLSession/OS combinations do not
+      # transparently decode zstd/br, which breaks JSON decoding before the
+      # catalog index can load. Octet-stream is served verbatim.
+      if ! run_child "$RCLONE_BIN" copyto "${direct[@]}" --ignore-times \
+          --header-upload "Content-Type: application/octet-stream" \
+          --header-upload "Cache-Control: no-transform" \
           "$STAGING_CATALOG/manifest.json" "$R2_REMOTE_ROOT/catalog/manifest.json"; then
         warn "rclone could not upload the search-index manifest; the previous manifest remains active"
         return 1

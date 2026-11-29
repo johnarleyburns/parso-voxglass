@@ -54,6 +54,11 @@ done < "$LOG"
 [[ "${lines[1]}" != *"--exclude"* ]]
 [[ "${lines[2]}" != *"--include"* ]]
 [[ "${lines[2]}" != *"--exclude"* ]]
+# The edge must serve manifest JSON verbatim; application/json triggers
+# zstd/br negotiation that some iOS URLSessions do not decode.
+[[ "${lines[2]}" == *"--ignore-times"* ]]
+[[ "${lines[2]}" == *"--header-upload"*"application/octet-stream"* ]]
+[[ "${lines[2]}" == *"Cache-Control: no-transform"* ]]
 
 : > "$LOG"
 export FAKE_RCLONE_FAIL_ON="index-0123456789abcdef.json.zlib"
