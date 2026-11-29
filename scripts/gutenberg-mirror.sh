@@ -715,7 +715,7 @@ run_rclone_catalog() {
       # catalog index can load. Octet-stream is served verbatim.
       if ! run_child "$RCLONE_BIN" copyto "${direct[@]}" --ignore-times \
           --header-upload "Content-Type: application/octet-stream" \
-          --header-upload "Cache-Control: no-transform" \
+          --header-upload "Cache-Control: no-store, no-transform" \
           "$STAGING_CATALOG/manifest.json" "$R2_REMOTE_ROOT/catalog/manifest.json"; then
         warn "rclone could not upload the search-index manifest; the previous manifest remains active"
         return 1

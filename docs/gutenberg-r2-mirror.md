@@ -265,7 +265,7 @@ Publishing a catalog is ordered so the app can never observe a torn update:
    `manifest.json` uploads last, after every index object exists. A client therefore sees either
    the old pair or the new pair, never a manifest pointing at a missing index.
    `manifest.json` is uploaded as `application/octet-stream` with
-   `Cache-Control: no-transform`; if it were served as `application/json`, Cloudflare would
+   `Cache-Control: no-store, no-transform`; if it were served as `application/json`, Cloudflare would
    negotiate zstd/br compression, which some iOS URLSession versions do not decode before the
    app's JSON parser sees the body.
 4. The app verifies the downloaded index's byte count and SHA-256 before replacing its in-memory
