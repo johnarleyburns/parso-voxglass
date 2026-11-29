@@ -233,6 +233,35 @@ import Foundation
         #expect(store.lastRefreshError != nil)
     }
 
+    @Test @MainActor func loadAcceptsTheZlibWrappedMirrorIndexFormat() async throws {
+        // Python's zlib.compress produces RFC 1950 framing; Apple's
+        // NSData.decompressed(.zlib) expects raw DEFLATE. This fixture is the
+        // exact mirror format and used to fail with Cocoa 5377.
+        let base64 = "eNpdjr2OwjAQhF8Fbe0EOwVFOiQqREnFicKJR44hsSP/cAXi3XH2upOm+mZmZ9+UxgmLpl4JsvCIOsMcM/XUye7QKNV08iplz7qRoCGEZ6L+503OcCu7PKPmrxN2F/1bI7rkKcQtRKcAsTtrD7oLmrW3RVuwA7+hVIYHxszkXKJLaywGfuQ8T02YX3+N7XilLqUCww9K2UhVVTexlqEyruzVfrWqZSRoDC/EfxazdoFxZWkfq6XP/fMFa8xTRg=="
+        let compressed = try #require(Data(base64Encoded: base64))
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("gutenberg-zlib-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try compressed.write(to: directory.appendingPathComponent("index.json.zlib"))
+        let manifest = GutenbergIndexManifest(
+            schema: 1,
+            version: "2026-11-20T00:00:00Z",
+            index: "index.json.zlib",
+            sha256: SHA256Hex.hex(compressed),
+            bytes: compressed.count,
+            bookCount: 1
+        )
+        try JSONEncoder().encode(manifest)
+            .write(to: directory.appendingPathComponent("manifest.json"))
+
+        let store = GutenbergIndexStore(baseURL: baseURL, storageDirectory: directory)
+        await store.load()
+
+        #expect(store.isAvailable)
+        #expect(await store.search("law").map(\.id) == [1])
+    }
+
     @Test @MainActor func storeSearchAppliesPreferredLanguages() async throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("gutenberg-index-language-\(UUID().uuidString)", isDirectory: true)
