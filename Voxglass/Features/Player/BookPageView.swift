@@ -76,17 +76,23 @@ struct BookPageView: View {
                                         chipRow(resolved)
                                     }
                                     Spacer(minLength: 16)
-                                    if !resolved.book.isPending {
-                                        VStack(spacing: 0) {
-                                            scrubber(resolved)
-                                            transportControls(resolved)
-                                        }
+                                    // A pending catalog/Read with AI preview is still a
+                                    // playable book. Hiding playback and chapters here
+                                    // left the Preview sheet with metadata only.
+                                    VStack(spacing: 0) {
+                                        scrubber(resolved)
+                                        transportControls(resolved)
+                                    }
+                                    if resolved.book.isPending,
+                                       presentationContext == .nowPlayingSheet {
+                                        addToMyBooksButton
+                                            .padding(.top, 15)
                                     }
                                     if presentationContext != .nowPlayingSheet {
-                                        if !resolved.book.isPending {
-                                            aboutSection(resolved)
-                                            chapterList(resolved)
-                                        }
+                                        aboutSection(resolved)
+                                    }
+                                    chapterList(resolved)
+                                    if presentationContext != .nowPlayingSheet {
                                         discoveryLinks(resolved)
                                     }
                                 }
@@ -110,18 +116,16 @@ struct BookPageView: View {
                     .navigationBarBackButtonHidden(presentationContext == .nowPlayingSheet)
                     .toolbar {
                         ToolbarItemGroup(placement: .topBarLeading) {
-                            if !resolved.book.isPending {
-                                Button { showingBookDetails = true } label: {
-                                    Image(systemName: "book")
-                                }
-                                .accessibilityLabel("Book Details")
-                                .accessibilityIdentifier("nowplaying.info")
-                                Button { showingChapters = true } label: {
-                                    Image(systemName: "list.bullet")
-                                }
-                                .accessibilityLabel("Chapters")
-                                .accessibilityIdentifier("nowplaying.chapters")
+                            Button { showingBookDetails = true } label: {
+                                Image(systemName: "book")
                             }
+                            .accessibilityLabel("Book Details")
+                            .accessibilityIdentifier("nowplaying.info")
+                            Button { showingChapters = true } label: {
+                                Image(systemName: "list.bullet")
+                            }
+                            .accessibilityLabel("Chapters")
+                            .accessibilityIdentifier("nowplaying.chapters")
                         }
                         ToolbarItem(placement: .topBarTrailing) {
                             Button { showingOverflow = true } label: {
@@ -325,24 +329,28 @@ struct BookPageView: View {
         if resolved.book.isPending {
             VStack(alignment: .leading, spacing: 8) {
                 previewStateLabel(isPending: true)
-                Button {
-                    showAddToLibraryConfirm = true
-                } label: {
-                    Label("Add to My Books", systemImage: "plus")
-                        .voxFont(.subheadline, weight: .semibold)
-                        .foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 46)
-                        .raisedSurface()
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("bookpage.addToLibrary")
+                addToMyBooksButton
             }
             .padding(.top, 15)
         } else {
             previewStateLabel(isPending: false)
                 .padding(.top, 15)
         }
+    }
+
+    private var addToMyBooksButton: some View {
+        Button {
+            showAddToLibraryConfirm = true
+        } label: {
+            Label("Add to My Books", systemImage: "plus")
+                .voxFont(.subheadline, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+                .frame(maxWidth: .infinity)
+                .frame(height: 46)
+                .raisedSurface()
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("bookpage.addToLibrary")
     }
 
     private func previewStateLabel(isPending: Bool) -> some View {

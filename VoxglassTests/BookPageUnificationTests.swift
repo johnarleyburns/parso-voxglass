@@ -81,12 +81,16 @@ import Testing
         #expect(page.contains("Image(systemName: \"book\")"))  // It must use the book icon instead
     }
 
-    @Test func previewingBookHidesDetailsChaptersAndPlaybackAndIsTitledPreview() throws {
+    @Test func previewingBookStaysPlayableAndIsTitledPreview() throws {
         let page = try source("Voxglass/Features/Player/BookPageView.swift")
 
-        #expect(page.contains("resolved.book.isPending ? String(localized: \"Preview\")"))  // Previewing a book must title the page "Preview"
-        // Guards the toolbar's info/chapters buttons, the playback controls, and the about/chapters sections.
-        #expect(page.components(separatedBy: "if !resolved.book.isPending {").count - 1 == 3)
+        #expect(page.contains("resolved.book.isPending ? String(localized: \"Preview\")"))
+        // Preview must expose the transport, scrubber, and chapter list; it
+        // previously hid all of them and left a metadata-only dead end.
+        #expect(!page.contains("if !resolved.book.isPending {"))
+        #expect(page.contains("chapterList(resolved)"))
+        #expect(page.contains("addToMyBooksButton"))
+        #expect(page.contains("bookpage.addToLibrary"))
     }
 
     private var repoRoot: URL {

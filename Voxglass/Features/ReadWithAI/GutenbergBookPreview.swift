@@ -48,7 +48,11 @@ struct GutenbergBookPreview: View {
                 isPending: true
             )
             guard let imported = await libraryStore.importReadWithAI(request) else { throw URLError(.cannotCreateFile) }
+            guard !imported.chapters.isEmpty else { throw ReadWithAIImporter.ImportError.noReadableText }
             await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw ReadWithAIImporter.ImportError.noReadableText
+            }
             showingNowPlaying = true
             dismiss()
         } catch { self.error = error.localizedDescription }

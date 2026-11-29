@@ -25,6 +25,53 @@ struct ReadWithAIImportOwnershipTests {
         #expect(library.first(where: { $0.book.id == book.book.id })?.book.isPending == false)
     }
 
+    @Test func reimportingAStaleGutenbergPreviewReplacesItsChapters() async throws {
+        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-refresh-\(UUID())")
+        let repository = LibraryRepository(database: database)
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        func chapter(_ title: String, _ text: String) throws -> ReadWithAIChapterImport {
+            let url = directory.appendingPathComponent("\(UUID()).voxtext")
+            try text.write(to: url, atomically: true, encoding: .utf8)
+            return ReadWithAIChapterImport(title: title, textURL: url)
+        }
+
+        let stale = try await repository.importReadWithAI(ReadWithAIImport(
+            title: "Frankenstein",
+            authors: ["Mary Shelley", "mary shelley"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-84",
+            isPending: true,
+            chapters: [try chapter(
+                "The Project Gutenberg eBook of Frankenstein",
+                "Project Gutenberg header and license boilerplate."
+            )]
+        ))
+        #expect(stale.book.authors == ["Mary Shelley"])
+
+        let refreshed = try await repository.importReadWithAI(ReadWithAIImport(
+            title: "Frankenstein",
+            authors: ["Mary Shelley"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-84",
+            isPending: true,
+            chapters: [
+                try chapter("Chapter 1", "First chapter text."),
+                try chapter("Chapter 2", "Second chapter text."),
+                try chapter("Chapter 3", "Third chapter text.")
+            ]
+        ))
+
+        #expect(refreshed.book.id == stale.book.id)
+        #expect(refreshed.book.isPending)
+        #expect(refreshed.chapters.map(\.title) == ["Chapter 1", "Chapter 2", "Chapter 3"])
+        let stored = try await repository.bookWithChapters(forBookID: stale.book.id)
+        #expect(stored?.chapters.map(\.title) == ["Chapter 1", "Chapter 2", "Chapter 3"])
+    }
+
     @Test func migrationRestoresHiddenLocalReadWithAIImportsOnly() async throws {
         let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-repair-\(UUID())")
         try await database.prepare()
