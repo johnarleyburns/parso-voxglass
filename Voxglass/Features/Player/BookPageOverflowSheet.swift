@@ -10,7 +10,6 @@ struct BookPageOverflowSheet: View {
     @Binding var showingNowPlaying: Bool
     @Binding var showRemoveOfflineConfirm: Bool
     @Binding var showCellularPrompt: Bool
-    @Binding var showAddToLibraryConfirm: Bool
     @State private var showingPlaylistPicker = false
     @State private var showingBookmarks = false
     @State private var showingEQ = false
@@ -116,7 +115,7 @@ struct BookPageOverflowSheet: View {
             Text(book.book.title).voxType(.bookTitle)
             if book.book.isPending {
                 Button("Add to My Books") {
-                    showAddToLibraryConfirm = true
+                    Task { await libraryStore.confirmAddToLibrary(book.book.id) }
                     dismiss()
                 }
             } else {

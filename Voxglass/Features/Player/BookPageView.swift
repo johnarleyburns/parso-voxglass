@@ -20,7 +20,6 @@ struct BookPageView: View {
     @State private var showCellularPrompt = false
     @State private var showRemoveConfirm = false
     @State private var showRemoveOfflineConfirm = false
-    @State private var showAddToLibraryConfirm = false
     @State private var showingPlaylistPicker = false
     @State private var genre: LibriVoxBrowseCategory?
     @State private var bookmarkCount: Int?
@@ -34,6 +33,11 @@ struct BookPageView: View {
         deep: PlateRGB(red: 0.04, green: 0.03, blue: 0.02)
     )
     @State private var showCompactHeader = false
+    /// Chapter titles are parsed with an O(n²) grouping pass. Cache the
+    /// result per book instead of rebuilding it on every 1 Hz playback tick or
+    /// scroll-driven body update.
+    @State private var displayTitles: [UUID: ChapterDisplayTitle] = [:]
+    @State private var readWithAIVoiceLabel = ""
     @State private var showingReselect = false
     @State private var showingReconnect = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -103,7 +107,9 @@ struct BookPageView: View {
                             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                                 geometry.contentOffset.y + geometry.contentInsets.top
                             } action: { _, offset in
-                                showCompactHeader = offset > 320
+                                let shouldShow = offset > 320
+                                guard showCompactHeader != shouldShow else { return }
+                                showCompactHeader = shouldShow
                             }
                         }
                     }
@@ -145,6 +151,18 @@ struct BookPageView: View {
                 .task(id: resolved.book.id) {
                     await loadGenre(for: resolved)
                 }
+                .task(id: resolved.book.id) {
+                    let chapters = resolved.chapters
+                    let parsed = await Task.detached(priority: .utility) {
+                        ChapterDisplayTitles.make(for: chapters)
+                    }.value
+                    guard !Task.isCancelled else { return }
+                    displayTitles = parsed
+                    refreshReadWithAIVoiceLabel(for: resolved)
+                }
+                .onChange(of: selectedReadWithAIVoiceIdentifier) { _, _ in
+                    refreshReadWithAIVoiceLabel(for: resolved)
+                }
                 .task(id: resolved.book.coverURL) {
                     await loadAmbientPalette(for: resolved.book.coverURL)
                 }
@@ -167,19 +185,6 @@ struct BookPageView: View {
             }
         }
         .navigationBarBackButtonHidden(presentationContext == .nowPlayingSheet)
-        .confirmationDialog(
-            "Add to My Books?",
-            isPresented: $showAddToLibraryConfirm,
-            titleVisibility: .visible
-        ) {
-            Button("Add") {
-                guard let bookID = resolved?.book.id else { return }
-                Task { await libraryStore.confirmAddToLibrary(bookID) }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Keep this book in My Books so it's easy to find again.")
-        }
         .sheet(isPresented: $showingEQ) {
             NavigationStack {
                 EQView()
@@ -340,7 +345,8 @@ struct BookPageView: View {
 
     private var addToMyBooksButton: some View {
         Button {
-            showAddToLibraryConfirm = true
+            guard let bookID = resolved?.book.id else { return }
+            Task { await libraryStore.confirmAddToLibrary(bookID) }
         } label: {
             Label("Add to My Books", systemImage: "plus")
                 .voxFont(.subheadline, weight: .semibold)
@@ -469,7 +475,7 @@ struct BookPageView: View {
             authorLinks(resolved)
 
             if libraryStore.source(for: resolved.book)?.kind == .readWithAI {
-                Text("Read by AI ‘\(readWithAIVoiceName(for: resolved.book.id))’")
+                Text("Read by AI ‘\(readWithAIVoiceDisplayName(for: resolved.book.id))’")
                     .voxFont(.footnote)
                     .foregroundStyle(Palette.brass)
             } else if let narratorLine = resolved.book.narratorLine {
@@ -535,7 +541,7 @@ struct BookPageView: View {
     @ViewBuilder
     private func chapterLine(_ resolved: BookWithChapters) -> some View {
         if isActiveSession, let session = playback.currentSession {
-            let display = ChapterDisplayTitles.make(for: resolved.chapters)[session.chapter.id]
+            let display = displayTitles[session.chapter.id]
             VStack(spacing: 2) {
                 Text(display?.compactLine ?? session.chapter.title)
                     .voxFont(.caption)
@@ -779,7 +785,6 @@ struct BookPageView: View {
             showingNowPlaying: $showingNowPlaying,
             showRemoveOfflineConfirm: $showRemoveOfflineConfirm,
             showCellularPrompt: $showCellularPrompt,
-            showAddToLibraryConfirm: $showAddToLibraryConfirm,
             showRemoveConfirm: $showRemoveConfirm,
             showReconnectAudio: $showingReconnect,
             genre: genre,
@@ -792,13 +797,23 @@ struct BookPageView: View {
         .presentationDragIndicator(.visible)
     }
 
-    private func readWithAIVoiceName(for bookID: UUID) -> String {
-        // Observe the preference so this copy updates immediately after a
-        // selection, while the engine remains the single source of truth for
-        // automatic Premium/Enhanced voice resolution.
-        _ = selectedReadWithAIVoiceIdentifier
+    private func readWithAIVoiceDisplayName(for bookID: UUID) -> String {
+        // `readWithAIVoiceLabel` is refreshed once per book or voice change.
+        // Calling AVSpeechSynthesisVoice.speechVoices() from every body pass
+        // made preview scrolling stutter while narration was active.
+        guard readWithAIVoiceLabel.isEmpty else { return readWithAIVoiceLabel }
         return ReadWithAISpeechAudioEngine.voiceDisplayName(
             for: ReadWithAIVoicePreferences.preference(for: bookID)
+        )
+    }
+
+    private func refreshReadWithAIVoiceLabel(for resolved: BookWithChapters) {
+        guard libraryStore.source(for: resolved.book)?.kind == .readWithAI else {
+            readWithAIVoiceLabel = ""
+            return
+        }
+        readWithAIVoiceLabel = ReadWithAISpeechAudioEngine.voiceDisplayName(
+            for: ReadWithAIVoicePreferences.preference(for: resolved.book.id)
         )
     }
 
@@ -860,7 +875,6 @@ struct BookPageView: View {
     private func chapterList(_ resolved: BookWithChapters) -> some View {
         let allChapters = resolved.chapters
         let chapters = chapterPreview(resolved)
-        let displayTitles = ChapterDisplayTitles.make(for: allChapters)
         return VoxglassGroupedSection(title: "Chapters") {
             ForEach(chapters.indices, id: \.self) { index in
                 let chapter = chapters[index]

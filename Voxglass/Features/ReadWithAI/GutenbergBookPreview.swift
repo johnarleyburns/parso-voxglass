@@ -47,7 +47,11 @@ struct GutenbergBookPreview: View {
                 stableIdentifier: "gutenberg-\(book.id)", title: book.title, authors: book.authors.map(\.name),
                 isPending: true
             )
-            guard let imported = await libraryStore.importReadWithAI(request) else { throw URLError(.cannotCreateFile) }
+            guard let imported = await libraryStore.importReadWithAI(request) else {
+                throw ReadWithAIImporter.ImportError.libraryImportFailed(
+                    libraryStore.importError ?? "The library could not save this book."
+                )
+            }
             guard !imported.chapters.isEmpty else { throw ReadWithAIImporter.ImportError.noReadableText }
             await playback.present(imported)
             guard playback.currentSession?.book.id == imported.book.id else {
