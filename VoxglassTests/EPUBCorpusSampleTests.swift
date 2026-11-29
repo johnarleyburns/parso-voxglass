@@ -99,7 +99,7 @@ import Testing
                 at: workRoot.appendingPathComponent(file.deletingPathExtension().lastPathComponent)
             )
             if (offset + 1) % 25 == 0 || offset + 1 == files.count {
-                print("EPUB corpus \(offset + 1)/\(files.count), failures=\(failures.count)", flush=True)
+                print("EPUB corpus \(offset + 1)/\(files.count), failures=\(failures.count)")
             }
         }
 
