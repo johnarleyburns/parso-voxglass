@@ -78,7 +78,7 @@ jobs:
     # Hosted macOS runners occasionally spend several minutes compiling the
     # package before the serial suites begin; keep the test budget above that
     # runner variance while retaining a finite hang guard.
-    timeout-minutes: 30
+    timeout-minutes: 75
 
     steps:
       - name: Check out repository
@@ -109,6 +109,20 @@ jobs:
       # suites run in parallel; performance tests stay local.
       - name: Run logic tests (parallel; performance tests local-only)
         run: bash scripts/ci-logic-tests.sh
+
+      # One-off audit; the test is skipped unless this env var is present.
+      - name: Download one-off Gutenberg EPUB corpus
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/test/one-off-epub-corpus'
+        run: |
+          python3 scripts/gutenberg-epub-corpus.py \
+            --count 400 \
+            --output "$RUNNER_TEMP/epub-corpus"
+
+      - name: Run one-off Gutenberg EPUB corpus
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/test/one-off-epub-corpus'
+        env:
+          VOXGLASS_EPUB_CORPUS_DIR: ${{ runner.temp }}/epub-corpus
+        run: swift test --filter EPUBCorpusSampleTests
 
   guarded-tests:
     name: Guarded Tests
