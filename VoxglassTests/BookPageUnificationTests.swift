@@ -143,16 +143,17 @@ import Testing
         #expect(!overflow.contains("requestWatchDownload()"))
     }
 
-    @Test func syncViewOwnsConfirmationsAndTheBatchTransportCall() throws {
+    @Test func settingsStatusSectionDelegatesRetryToTheRelay() throws {
         let page = try read("Voxglass/Features/Player/BookPageView.swift")
         #expect(!page.contains("transferBookToWatch("))
         let sync = try read("Voxglass/Features/Settings/SettingsView.swift")
-        #expect(sync.components(separatedBy: "transferBookToWatch(").count == 2)
-        #expect(sync.contains("case .started:"))
-        #expect(sync.contains("case .needsCellularConfirmation:"))
-        #expect(sync.contains("case .failed(let message):"))
-        #expect(sync.contains("Sync selected books?"))
-        #expect(sync.contains("startSync(allowCellular: true)"))
+        #expect(!sync.contains("transferBookToWatch("))
+        #expect(sync.contains("retryFailedWatchTransfers()"))
+        #expect(!sync.contains("Sync selected books?"))
+        #expect(!sync.contains("startSync(allowCellular: true)"))
+        let relay = try read("Voxglass/App/PhoneAudioRelay.swift")
+        #expect(relay.contains("case .needsCellularConfirmation:"))
+        #expect(relay.contains("case .failed(let message):"))
     }
 
 }
@@ -185,11 +186,12 @@ import Testing
         #expect(guardRange.lowerBound < download.lowerBound)
     }
 
-    @Test func syncRendersPreparationForTheMatchingBook() throws {
-        let sync = try read("Voxglass/Features/Settings/SettingsView.swift")
-        #expect(sync.contains("watchPreparationByBook[id]"))
-        #expect(sync.contains("case .downloadingOnPhone(let fraction):"))
-        #expect(sync.contains("case .preparingAudio:"))
-        #expect(sync.contains("watchBookStatus(for: book.book.id)"))
+    @Test func bookQuickActionRendersPreparationForTheMatchingBook() throws {
+        let overflow = try read("Voxglass/Features/Player/BookPageOverflowSheet.swift")
+        #expect(overflow.contains("watchBookStatus(for: book.book.id)"))
+        let settings = try read("Voxglass/Features/Settings/SettingsView.swift")
+        #expect(settings.contains("watchPreparationByBook[id]"))
+        #expect(settings.contains("case .downloadingOnPhone(let fraction):"))
+        #expect(settings.contains("case .preparingAudio:"))
     }
 }
