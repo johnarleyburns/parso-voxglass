@@ -254,7 +254,13 @@ public final class GutenbergIndexStore {
     public private(set) var isRefreshing = false
     public private(set) var lastRefreshError: String?
 
-    public var isAvailable: Bool { index != nil }
+    public var isAvailable: Bool { hasUsableIndex }
+
+    private var hasUsableIndex: Bool {
+        guard let index, !index.books.isEmpty else { return false }
+        guard let manifest else { return true }
+        return index.books.count == manifest.bookCount
+    }
 
     @ObservationIgnored private let baseURL: URL
     @ObservationIgnored private let session: URLSession
@@ -313,16 +319,26 @@ public final class GutenbergIndexStore {
                 }
                 let data = try (compressed as NSData).decompressed(using: .zlib) as Data
                 let decoded = try JSONDecoder().decode(GutenbergCatalogIndex.self, from: data)
+                guard !decoded.books.isEmpty,
+                      decoded.books.count == manifest.bookCount else {
+                    throw GutenbergIndexError.invalidIndex
+                }
                 return (decoded, manifest, decoded.preparedForSearch())
             }.value
             index = loaded.0
             manifest = loaded.1
             preparedSearchIndex = loaded.2
         } catch {
-            // Never publish a corrupt or mismatched snapshot. Keep any older
-            // in-memory index that a concurrent refresh may have installed;
-            // the next refreshIfNeeded() downloads a verified replacement.
+            // Never publish a corrupt or mismatched snapshot. Keep a valid
+            // older in-memory index that a concurrent refresh may have
+            // installed; otherwise force the UI to show the unavailable state
+            // and let the next refresh download a verified replacement.
             lastRefreshError = error.localizedDescription
+            if !hasUsableIndex {
+                index = nil
+                manifest = nil
+                preparedSearchIndex = nil
+            }
         }
     }
 
@@ -332,16 +348,16 @@ public final class GutenbergIndexStore {
     /// the mirror even when the user searches before the background refresh
     /// finishes.
     public func prepareForSearch() async {
-        if index == nil {
+        if !hasUsableIndex {
             await load()
         }
-        if index == nil {
+        if !hasUsableIndex {
             await refreshIfNeeded()
         }
         // The first search can join a startup refresh that failed before the
         // network was ready. Retry once rather than falling through to the
         // legacy client and leaving the user with an empty first search.
-        if index == nil {
+        if !hasUsableIndex {
             await refreshIfNeeded(force: true)
         }
     }
@@ -368,7 +384,7 @@ public final class GutenbergIndexStore {
         defer { isRefreshing = false }
 
         do {
-            var request = URLRequest(url: manifestURL)
+            var request = URLRequest(url: manifestRequestURL())
             // Always bypass a cached manifest: a previously cached compressed
             // or failed control response must not pin search offline.
             request.cachePolicy = .reloadIgnoringLocalCacheData
@@ -384,7 +400,8 @@ public final class GutenbergIndexStore {
             try Self.validate(response)
             let remoteManifest = try JSONDecoder().decode(GutenbergIndexManifest.self, from: manifestData)
 
-            if !force, let manifest, manifest.sha256 == remoteManifest.sha256, index != nil {
+            if !force, hasUsableIndex, let manifest,
+               manifest.sha256 == remoteManifest.sha256 {
                 return
             }
 
@@ -401,7 +418,9 @@ public final class GutenbergIndexStore {
             guard SHA256Hex.hex(compressed) == remoteManifest.sha256 else {
                 throw GutenbergIndexError.checksumMismatch
             }
-            guard let decoded = try await Self.decodeIndex(compressed) else {
+            guard let decoded = try await Self.decodeIndex(compressed),
+                  !decoded.books.isEmpty,
+                  decoded.books.count == remoteManifest.bookCount else {
                 throw GutenbergIndexError.invalidIndex
             }
             let prepared = await Task.detached(priority: .utility) {
@@ -427,6 +446,11 @@ public final class GutenbergIndexStore {
             lastRefreshError = nil
         } catch {
             lastRefreshError = error.localizedDescription
+            if !hasUsableIndex {
+                index = nil
+                manifest = nil
+                preparedSearchIndex = nil
+            }
         }
     }
 
@@ -435,7 +459,7 @@ public final class GutenbergIndexStore {
         limit: Int = 50,
         preferredLanguages: Set<String> = []
     ) async -> [GutenbergBook] {
-        guard let index else { return [] }
+        guard hasUsableIndex, let index else { return [] }
         let baseURL = self.baseURL
         let prepared = preparedSearchIndex
         return await Task.detached(priority: .userInitiated) {
@@ -450,6 +474,21 @@ public final class GutenbergIndexStore {
 
     private var manifestURL: URL {
         baseURL.appendingPathComponent("gutenberg/catalog/manifest.json")
+    }
+
+    private func manifestRequestURL() -> URL {
+        guard var components = URLComponents(
+            url: manifestURL,
+            resolvingAgainstBaseURL: false
+        ) else { return manifestURL }
+        // A unique query bypasses a stale edge-cache variant (for example an
+        // old application/json/zstd response) whose origin metadata has since
+        // been corrected.
+        components.queryItems = [URLQueryItem(
+            name: "v",
+            value: String(Int(ProcessInfo.processInfo.systemUptime * 1_000_000))
+        )]
+        return components.url ?? manifestURL
     }
 
     private func indexURL(for manifest: GutenbergIndexManifest) -> URL {

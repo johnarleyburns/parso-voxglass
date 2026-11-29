@@ -818,7 +818,10 @@ struct BrowseView: View {
         } catch {
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
             gutenbergResults = []
-            catalogStore.catalogError = Self.gutenbergErrorMessage(for: error)
+            let mirrorState = gutenbergIndex.isAvailable
+                ? "Mirror index: \(gutenbergIndex.index?.books.count ?? 0) books."
+                : "Mirror unavailable: \(gutenbergIndex.lastRefreshError ?? "unknown error")"
+            catalogStore.catalogError = "\(Self.gutenbergErrorMessage(for: error))\n\(mirrorState)"
         }
     }
 
