@@ -32,6 +32,18 @@ def languages(value: str | None) -> list[str]:
     return [part.strip() for part in LANGUAGE_SPLIT.split(value or "") if part.strip()]
 
 
+def read_id_set(path: Path | None) -> set[int] | None:
+    if path is None:
+        return None
+    ids: set[int] = set()
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            value = line.strip()
+            if value.isdigit():
+                ids.add(int(value))
+    return ids
+
+
 def build_records(catalog: Path, language: str | None) -> list[dict]:
     records: list[dict] = []
     with catalog.open(newline="", encoding="utf-8-sig") as handle:
@@ -124,6 +136,11 @@ def main() -> int:
         help="optional language code to include (default: every language)",
     )
     parser.add_argument("--all-languages", action="store_true", help="include every language")
+    parser.add_argument(
+        "--available-ids",
+        type=Path,
+        help="optional file of IDs whose EPUB exists; omit unavailable titles",
+    )
     parser.add_argument("--limit", type=int, default=0, help="optional record limit for smoke tests")
     args = parser.parse_args()
 
@@ -131,6 +148,9 @@ def main() -> int:
         parser.error(f"catalog not found: {args.catalog}")
 
     records = build_records(args.catalog, None if args.all_languages else args.language)
+    available = read_id_set(args.available_ids)
+    if available is not None:
+        records = [record for record in records if record["id"] in available]
     if args.limit:
         records = records[: args.limit]
     if not records:
