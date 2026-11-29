@@ -47,6 +47,22 @@ public struct GutenbergBook: Codable, Equatable, Sendable, Identifiable {
         return URL(string: formatCover ?? "https://www.gutenberg.org/cache/epub/\(id)/pg\(id).cover.medium.jpg")
     }
     public var detailsURL: URL { URL(string: "https://www.gutenberg.org/ebooks/\(id)")! }
+
+    /// Fallback search results (Gutendex/HTML) still point at gutenberg.org.
+    /// Rewrite their download URLs to the mirror so preview never depends on
+    /// the official site being available. `detailsURL` stays as attribution.
+    public func withMirrorURLs(_ baseURL: URL) -> GutenbergBook {
+        var copy = self
+        let root = baseURL.appendingPathComponent("gutenberg")
+        copy.formats["application/epub+zip"] = root
+            .appendingPathComponent("books/\(id)/pg\(id).epub")
+            .absoluteString
+        copy.formats["application/epub"] = copy.formats["application/epub+zip"]
+        copy.formats["image/jpeg"] = root
+            .appendingPathComponent("books/\(id)/pg\(id).cover.medium.jpg")
+            .absoluteString
+        return copy
+    }
 }
 
 public struct GutenbergSearchResponse: Codable, Sendable {

@@ -256,6 +256,9 @@ public final class GutenbergIndexStore {
 
     public var isAvailable: Bool { hasUsableIndex }
 
+    /// Public mirror root for rewriting fallback-search book URLs.
+    public var mirrorBaseURL: URL { baseURL }
+
     private var hasUsableIndex: Bool {
         guard let index, !index.books.isEmpty else { return false }
         guard let manifest else { return true }

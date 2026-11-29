@@ -84,6 +84,26 @@ struct GutenbergCatalogTests {
         #expect(books.first?.authorLine == "Jane")
     }
 
+    @Test func fallbackResultsUseMirrorDownloadURLs() {
+        let book = GutenbergBook(
+            id: 84,
+            title: "Frankenstein",
+            authors: [],
+            subjects: [],
+            languages: ["en"],
+            formats: [
+                "application/epub+zip": "https://www.gutenberg.org/ebooks/84.epub.images",
+                "image/jpeg": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg"
+            ]
+        )
+        let mapped = book.withMirrorURLs(URL(string: "https://gutenberg.parso.guru")!)
+        #expect(mapped.epubURL?.absoluteString
+            == "https://gutenberg.parso.guru/gutenberg/books/84/pg84.epub")
+        #expect(mapped.coverURL?.absoluteString
+            == "https://gutenberg.parso.guru/gutenberg/books/84/pg84.cover.medium.jpg")
+        #expect(mapped.detailsURL.absoluteString == "https://www.gutenberg.org/ebooks/84")
+    }
+
     @Test func blankSearchAvoidsNetworkRequest() async throws {
         let books = try await client().search("   ")
         #expect(books.isEmpty)
