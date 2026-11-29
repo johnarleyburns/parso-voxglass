@@ -187,6 +187,18 @@ public actor PhoneWatchProjectionStore {
         if let revision { state.desiredRoots[bookID] = WatchManifest(bookID: bookID, revision: revision, requiredChapterIDs: []) }
         try persist()
     }
+    /// Forget a selection that can never transfer (for example a Read by AI
+    /// book or a legacy phantom manifest). Unlike `remove`, this does not ask
+    /// the watch to delete audio: callers use it only when nothing installed
+    /// needs acknowledgement.
+    public func discard(bookID: WatchBookID) throws {
+        state.desired.removeValue(forKey: bookID)
+        state.desiredRoots.removeValue(forKey: bookID)
+        state.acknowledgements.removeValue(forKey: bookID)
+        state.selectedBooks.removeValue(forKey: bookID)
+        state.submittedAt.removeValue(forKey: bookID)
+        try persist()
+    }
     public func isTruthfullyDownloaded(_ bookID: WatchBookID) -> Bool { state.acknowledgements[bookID]?.complete == true }
     private func persist() throws { try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true); try JSONEncoder().encode(state).write(to: url, options: .atomic) }
 }

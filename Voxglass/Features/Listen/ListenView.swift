@@ -43,12 +43,11 @@ struct ListenView: View {
     }
 
     private var content: some View {
-        VoxglassScreen(title: "Listen", headerTrailingContent: AnyView(
-            HStack(spacing: 14) {
-                if isSupporter { supporterBadge }
-                settingsButton
-            }
-        )) {
+        VoxglassScreen(
+            title: "Listen",
+            headerLeadingContent: isSupporter ? AnyView(supporterBadge) : nil,
+            headerTrailingContent: AnyView(settingsButton)
+        ) {
             VStack(alignment: .leading, spacing: 22) {
                 Button { showSettings = true } label: {
                     HStack {
@@ -360,6 +359,7 @@ struct ListenView: View {
         .foregroundStyle(Palette.brass)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
+        .fixedSize()
         .accessibilityIdentifier("home.supporterBadge")
     }
 
