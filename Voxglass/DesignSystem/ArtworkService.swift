@@ -70,7 +70,9 @@ final class ArtworkService: @unchecked Sendable {
         self.fileManager = SendableFileManager(fileManager)
         self.timeToLive = timeToLive
         self.fetcher = fetcher ?? { url in
-            let (data, response) = try await URLSession.shared.data(from: url)
+            var request = URLRequest(url: url)
+            request.setValue("Voxglass/1.1 (iOS; Read with AI)", forHTTPHeaderField: "User-Agent")
+            let (data, response) = try await URLSession.shared.data(for: request)
             return (data, response)
         }
         self.registerBytes = registerBytes ?? { key, bytes in
