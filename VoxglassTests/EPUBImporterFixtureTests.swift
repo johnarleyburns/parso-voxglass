@@ -23,6 +23,18 @@ struct EPUBImporterFixtureTests {
                 "\(fixture) should produce substantial readable text")
     }
 
+    @Test(arguments: ["china-and-the-manchus", "china-and-the-chinese"])
+    func gilesGutenbergEpubsAreNotTreatedAsEmpty(_ fixture: String) async throws {
+        let url = try #require(Bundle.module.url(
+            forResource: fixture,
+            withExtension: "epub",
+            subdirectory: "EPUB"
+        ))
+        let document = try await EPUBImporter().extract(from: url)
+        #expect(document.sections.count >= 5)
+        #expect(document.plainText.count > 10_000)
+    }
+
     @Test func mirrorGutenbergEpubKeepsEverySpineChapter() async throws {
         let url = try #require(Bundle.module.url(
             forResource: "frankenstein-mirror",

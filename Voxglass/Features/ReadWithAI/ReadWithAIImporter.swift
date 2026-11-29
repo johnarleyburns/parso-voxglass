@@ -6,6 +6,7 @@ enum ReadWithAIImporter {
         case noReadableText
         case missingEpub
         case downloadFailed(Int)
+        case libraryImportFailed(String)
 
         var errorDescription: String? {
             switch self {
@@ -15,6 +16,8 @@ enum ReadWithAIImporter {
                 return "This Project Gutenberg title has no EPUB file on the mirror."
             case .downloadFailed(let status):
                 return "The Project Gutenberg EPUB download failed (HTTP \(status))."
+            case .libraryImportFailed(let reason):
+                return "The book could not be added to the library. \(reason)"
             }
         }
     }

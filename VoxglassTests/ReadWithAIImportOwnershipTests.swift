@@ -72,6 +72,47 @@ struct ReadWithAIImportOwnershipTests {
         #expect(stored?.chapters.map(\.title) == ["Chapter 1", "Chapter 2", "Chapter 3"])
     }
 
+    @Test(arguments: ["china-and-the-manchus", "china-and-the-chinese"])
+    func gilesGutenbergEpubsImportIntoTheLibrary(_ fixture: String) async throws {
+        let epubURL = try #require(Bundle.module.url(
+            forResource: fixture,
+            withExtension: "epub",
+            subdirectory: "EPUB"
+        ))
+        let document = try await EPUBImporter().extract(from: epubURL)
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        var chapters: [ReadWithAIChapterImport] = []
+        for (index, section) in document.sections.enumerated() {
+            let text = section.blocks.map(\.text).joined(separator: "\n\n")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else { continue }
+            let url = directory.appendingPathComponent(String(format: "chapter-%05d.voxtext", index))
+            try text.write(to: url, atomically: true, encoding: .utf8)
+            let heading = section.heading?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            chapters.append(ReadWithAIChapterImport(
+                title: heading.isEmpty ? "Chapter \(chapters.count + 1)" : heading,
+                textURL: url
+            ))
+        }
+
+        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-\(fixture)-\(UUID())")
+        let repository = LibraryRepository(database: database)
+        let book = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Herbert Allen Giles"],
+            sourceTitle: "Project Gutenberg",
+            sourceURL: URL(string: "https://www.gutenberg.org/ebooks/\(fixture)"),
+            stableIdentifier: "gutenberg-test-\(fixture)",
+            isPending: true,
+            chapters: chapters
+        ))
+        #expect(book.chapters.count >= 5)
+    }
+
     @Test func migrationRestoresHiddenLocalReadWithAIImportsOnly() async throws {
         let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-repair-\(UUID())")
         try await database.prepare()
