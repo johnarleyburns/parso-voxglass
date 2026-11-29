@@ -205,6 +205,34 @@ import Foundation
         #expect(results.map(\.id) == [2, 1])
     }
 
+    @Test @MainActor func loadRejectsAnEmptyIndexThatDisagreesWithItsManifest() async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("gutenberg-empty-index-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let empty = GutenbergCatalogIndex(schema: 1, generatedAt: "2026-11-20T00:00:00Z", books: [])
+        let compressed = try (JSONEncoder().encode(empty) as NSData)
+            .compressed(using: .zlib) as Data
+        try compressed.write(to: directory.appendingPathComponent("index.json.zlib"))
+        let manifest = GutenbergIndexManifest(
+            schema: 1,
+            version: "2026-11-20T00:00:00Z",
+            index: "index.json.zlib",
+            sha256: SHA256Hex.hex(compressed),
+            bytes: compressed.count,
+            bookCount: 3
+        )
+        try JSONEncoder().encode(manifest)
+            .write(to: directory.appendingPathComponent("manifest.json"))
+
+        let store = GutenbergIndexStore(baseURL: baseURL, storageDirectory: directory)
+        await store.load()
+
+        #expect(!store.isAvailable)
+        #expect(store.lastRefreshError != nil)
+    }
+
     @Test @MainActor func storeSearchAppliesPreferredLanguages() async throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("gutenberg-index-language-\(UUID().uuidString)", isDirectory: true)
