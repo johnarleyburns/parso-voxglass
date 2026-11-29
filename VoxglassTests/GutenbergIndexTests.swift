@@ -245,11 +245,17 @@ struct GutenbergIndexRefreshTests {
             var userAgents: [String] = []
             var acceptEncodings: [String] = []
             var cachePolicies: [URLRequest.CachePolicy] = []
+            var manifestFailures: Int = 0
             var delay: TimeInterval = 0
         }
         private static let state = State()
 
-        static func reset(manifest: Data?, index: Data?, delay: TimeInterval = 0) {
+        static func reset(
+            manifest: Data?,
+            index: Data?,
+            delay: TimeInterval = 0,
+            manifestFailures: Int = 0
+        ) {
             state.lock.lock()
             state.manifest = manifest
             state.index = index
@@ -257,6 +263,7 @@ struct GutenbergIndexRefreshTests {
             state.userAgents = []
             state.acceptEncodings = []
             state.cachePolicies = []
+            state.manifestFailures = manifestFailures
             state.delay = delay
             state.lock.unlock()
         }
@@ -299,8 +306,21 @@ struct GutenbergIndexRefreshTests {
             let manifest = Self.state.manifest
             let index = Self.state.index
             let delay = Self.state.delay
+            var failManifest = false
+            if name == "manifest.json", Self.state.manifestFailures > 0 {
+                Self.state.manifestFailures -= 1
+                failManifest = true
+            }
             Self.state.lock.unlock()
             if delay > 0 { Thread.sleep(forTimeInterval: delay) }
+            if failManifest {
+                let response = HTTPURLResponse(
+                    url: request.url!, statusCode: 503, httpVersion: "HTTP/1.1", headerFields: nil
+                )!
+                client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+                client?.urlProtocolDidFinishLoading(self)
+                return
+            }
             guard let payload = name == "manifest.json" ? manifest : index else {
                 let response = HTTPURLResponse(
                     url: request.url!, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil
@@ -452,6 +472,28 @@ struct GutenbergIndexRefreshTests {
 
         #expect(store.isAvailable)
         #expect(MockMirrorServer.requests.isEmpty)
+    }
+
+    @Test @MainActor func prepareForSearchRetriesAFailedStartupRefresh() async throws {
+        let directory = try directory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let payload = try compressed(index())
+        MockMirrorServer.reset(
+            manifest: try manifest(indexName: "index-abc.json.zlib", compressed: payload),
+            index: payload,
+            manifestFailures: 1
+        )
+        let store = GutenbergIndexStore(
+            baseURL: baseURL,
+            session: session(),
+            storageDirectory: directory
+        )
+
+        await store.prepareForSearch()
+
+        #expect(store.isAvailable)
+        #expect(MockMirrorServer.requests.filter { $0 == "manifest.json" }.count >= 2)
     }
 
     @Test @MainActor func concurrentColdStartRefreshesShareOneManifestDownload() async throws {

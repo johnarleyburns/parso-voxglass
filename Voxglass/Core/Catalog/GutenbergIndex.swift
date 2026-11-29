@@ -338,6 +338,12 @@ public final class GutenbergIndexStore {
         if index == nil {
             await refreshIfNeeded()
         }
+        // The first search can join a startup refresh that failed before the
+        // network was ready. Retry once rather than falling through to the
+        // legacy client and leaving the user with an empty first search.
+        if index == nil {
+            await refreshIfNeeded(force: true)
+        }
     }
 
     /// Fetches the tiny manifest, and downloads the versioned index only when
