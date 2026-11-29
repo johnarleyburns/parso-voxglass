@@ -93,6 +93,31 @@ struct ReadWithAIImportOwnershipTests {
         #expect(book.chapters.count >= 5)
     }
 
+    @Test(arguments: EPUBRandomSample.fixtures)
+    func randomGutenbergSampleImportsIntoTheLibrary(_ fixture: String) async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let chapters = try await chapters(fromFixture: fixture, directory: directory)
+        #expect(!chapters.isEmpty)
+
+        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-sample-\(fixture)-\(UUID())")
+        let repository = LibraryRepository(database: database)
+        let book = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Project Gutenberg"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-random-\(fixture)",
+            isPending: true,
+            chapters: chapters
+        ))
+
+        #expect(!book.chapters.isEmpty)
+        #expect(book.chapters.allSatisfy { !$0.title.isEmpty })
+        #expect(Set(book.chapters.map(\.id)).count == book.chapters.count)
+    }
+
     @Test func reimportingGilesWithDuplicateHeadingsDoesNotCollide() async throws {
         let fixture = "china-and-the-chinese"
         let directory = FileManager.default.temporaryDirectory
@@ -155,6 +180,16 @@ struct ReadWithAIImportOwnershipTests {
                 title: heading.isEmpty ? "Chapter \(chapters.count + 1)" : heading,
                 textURL: url
             ))
+        }
+        // Mirrors ReadWithAIImporter.prepare's single-document fallback for
+        // valid EPUBs that expose no heading-delimited sections.
+        if chapters.isEmpty {
+            let text = document.plainText.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !text.isEmpty {
+                let url = directory.appendingPathComponent("chapter-00000.voxtext")
+                try text.write(to: url, atomically: true, encoding: .utf8)
+                chapters = [ReadWithAIChapterImport(title: "Book", textURL: url)]
+            }
         }
         return chapters
     }

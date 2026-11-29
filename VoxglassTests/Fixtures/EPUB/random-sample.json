@@ -1,0 +1,122 @@
+{
+  "seed": 20261129,
+  "catalogVersion": "2026-11-29T05:51:24Z",
+  "catalogBookCount": 78518,
+  "selection": "deterministic random shuffle of all EPUB-backed Gutenberg titles; first 10 valid EPUBs under 1.5 MB with at least 5,000 readable text characters",
+  "books": [
+    {
+      "id": 53138,
+      "title": "The Jesuit Relations and Allied Documents, Vol. 7: Quebec, Hurons, Cape Breton, 1634-1635",
+      "authors": [
+        "Thwaites, Reuben Gold, 1853-1913 [Editor]"
+      ],
+      "epub": "books/53138/pg53138.epub",
+      "bytes": 297222,
+      "sha256": "af7e2501faaa8fc11b7e17315300e30bb7d7b947913539cfb6921eb3d8e03cb9",
+      "fixture": "sample-53138-jesuit-relations-v7.epub"
+    },
+    {
+      "id": 36605,
+      "title": "The Sirdar's Oath: A Tale of the North-West Frontier",
+      "authors": [
+        "Mitford, Bertram, 1855-1914"
+      ],
+      "epub": "books/36605/pg36605.epub",
+      "bytes": 196657,
+      "sha256": "811af516264b6decfb375992a0f85266a5d029b8484a5976ba10b9c0727d77ad",
+      "fixture": "sample-36605-sirdars-oath.epub"
+    },
+    {
+      "id": 19419,
+      "title": "In the Rocky Mountains: A Tale of Adventure",
+      "authors": [
+        "Kingston, William Henry Giles, 1814-1880"
+      ],
+      "epub": "books/19419/pg19419.epub",
+      "bytes": 243240,
+      "sha256": "2b46d83b1e46dd801d58f88052debe7bd5887947a8864245ce9c00facc9e78c6",
+      "fixture": "sample-19419-in-the-rocky-mountains.epub"
+    },
+    {
+      "id": 34150,
+      "title": "Wilson's Tales of the Borders and of Scotland, Volume 13",
+      "authors": [
+        "Wilson, John Mackay, 1804-1835 [Compiler]",
+        "Leighton, Alexander, 1800-1874 [Editor]"
+      ],
+      "epub": "books/34150/pg34150.epub",
+      "bytes": 291210,
+      "sha256": "20c65bfd9d66d82756ba57499f57870ad79abab3c6792426e321d99135efb5ca",
+      "fixture": "sample-34150-wilsons-tales-v13.epub"
+    },
+    {
+      "id": 1820,
+      "title": "A Wasted Day",
+      "authors": [
+        "Davis, Richard Harding, 1864-1916"
+      ],
+      "epub": "books/1820/pg1820.epub",
+      "bytes": 79833,
+      "sha256": "dbfc32fd2acdd3f75d93d6e870669a78295f6c3ac6d2fcd016b421767a035aea",
+      "fixture": "sample-1820-a-wasted-day.epub"
+    },
+    {
+      "id": 23173,
+      "title": "How The Raven Died\n1902, From \"Wolfville Nights\"",
+      "authors": [
+        "Lewis, Alfred Henry, 1857-1914"
+      ],
+      "epub": "books/23173/pg23173.epub",
+      "bytes": 83339,
+      "sha256": "70ec46f561d4df214356e552172652be3350431a29826305de9b738bff9b0c89",
+      "fixture": "sample-23173-how-the-raven-died.epub"
+    },
+    {
+      "id": 61508,
+      "title": "Eneida; v.1 de 2",
+      "authors": [
+        "Virgil, 71 BCE-20 BCE",
+        "Caro, Miguel Antonio, 1843-1909 [Translator]"
+      ],
+      "epub": "books/61508/pg61508.epub",
+      "bytes": 241013,
+      "sha256": "b92a15fc4efc67436aefe369d42a2e2ce9051508586e59edaecf4034a6ffb21e",
+      "fixture": "sample-61508-eneida-v1.epub"
+    },
+    {
+      "id": 40368,
+      "title": "An Annapolis First Classman",
+      "authors": [
+        "Beach, Edward L. (Edward Latimer), 1867-1943",
+        "Merrill, Frank T., 1848-1923 [Illustrator]"
+      ],
+      "epub": "books/40368/pg40368.epub",
+      "bytes": 233732,
+      "sha256": "81ab8e25e722b444a779496e5a10f9da268abe870bb686a835f6ef3f655aee3c",
+      "fixture": "sample-40368-annapolis-first-classman.epub"
+    },
+    {
+      "id": 73990,
+      "title": "Nigeria and its tin fields",
+      "authors": [
+        "Calvert, Albert Frederick, 1872-1946"
+      ],
+      "epub": "books/73990/pg73990.epub",
+      "bytes": 304101,
+      "sha256": "f9e4e97deda5b16e636f926f9aeaab96a84cde2b4405d9ce7327a9ffc347d0ab",
+      "fixture": "sample-73990-nigeria-tin-fields.epub"
+    },
+    {
+      "id": 42532,
+      "title": "The Gold-Seekers: A Tale of California",
+      "authors": [
+        "Aimard, Gustave, 1818-1883",
+        "Wraxall, Lascelles, Sir, 1828-1865 [Translator]"
+      ],
+      "epub": "books/42532/pg42532.epub",
+      "bytes": 252354,
+      "sha256": "54d5c5041bd7456269eaa26d49a4c993c528187d0f54d88f7880300e6b13a2dd",
+      "fixture": "sample-42532-the-gold-seekers.epub"
+    }
+  ]
+}
