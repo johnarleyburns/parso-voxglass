@@ -4,10 +4,17 @@ import VoxglassCore
 enum ReadWithAIImporter {
     enum ImportError: LocalizedError {
         case noReadableText
+        case missingEpub
+        case downloadFailed(Int)
 
         var errorDescription: String? {
             switch self {
-            case .noReadableText: "This document did not contain readable text."
+            case .noReadableText:
+                return "This document did not contain readable text."
+            case .missingEpub:
+                return "This Project Gutenberg title has no EPUB file on the mirror."
+            case .downloadFailed(let status):
+                return "The Project Gutenberg EPUB download failed (HTTP \(status))."
             }
         }
     }
@@ -81,11 +88,25 @@ enum ReadWithAIImporter {
         stableIdentifier: String,
         title: String,
         authors: [String],
-        isPending: Bool = true
+        isPending: Bool = true,
+        session: URLSession = .shared
     ) async throws -> ReadWithAIImport {
-        let (data, response) = try await URLSession.shared.data(from: epubURL)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+        var request = URLRequest(url: epubURL)
+        request.cachePolicy = .reloadRevalidatingCacheData
+        request.timeoutInterval = 60
+        // The mirror's edge distinguishes known clients; use the same identity
+        // as the catalog requests rather than the anonymous URLSession default.
+        request.setValue("Voxglass/1.1 (iOS; Read with AI)", forHTTPHeaderField: "User-Agent")
+        request.setValue("application/epub+zip", forHTTPHeaderField: "Accept")
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
+        }
+        if http.statusCode == 404 {
+            throw ImportError.missingEpub
+        }
+        guard (200..<300).contains(http.statusCode), !data.isEmpty else {
+            throw ImportError.downloadFailed(http.statusCode)
         }
         let file = try makeBookDirectory().appendingPathComponent("source.epub")
         try data.write(to: file, options: .atomic)

@@ -43,6 +43,14 @@ import Testing
         #expect(sourceMenu.lowerBound < filter.lowerBound)
     }
 
+    @Test func gutenbergEpubDownloadUsesTheMirrorIdentityAndExplainsFailures() throws {
+        let text = try source("Voxglass/Features/ReadWithAI/ReadWithAIImporter.swift")
+        #expect(text.contains("Voxglass/1.1 (iOS; Read with AI)"))
+        #expect(text.contains("case missingEpub"))
+        #expect(text.contains("case downloadFailed"))
+        #expect(text.contains("statusCode == 404"))
+    }
+
     @Test func gutenbergCatalogFailureIsVisibleAndRetryable() throws {
         let text = try source("Voxglass/Features/Discover/DiscoverView.swift")
         #expect(text.contains("discover.gutenberg.unavailable"))
