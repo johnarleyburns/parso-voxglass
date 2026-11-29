@@ -1098,7 +1098,14 @@ public final class LibraryRepository: @unchecked Sendable {
            let row = try await database.query("SELECT id FROM books WHERE content_key = ? LIMIT 1", [.string(contentKey)]).first,
            let id = row.string("id").flatMap(UUID.init(uuidString:)),
            let existing = try await bookWithChapters(forBookID: id) {
-            return existing
+            // A book imported before chapter splitting existed can still hold
+            // the old single "Project Gutenberg eBook" section. Re-preparing
+            // the same stable book must replace those stale chapters, not
+            // silently return the broken row forever.
+            guard Self.readWithAIChaptersChanged(existing: existing, request: request) else {
+                return existing
+            }
+            return try await replaceReadWithAIChapters(existing: existing, request: request)
         }
 
         let source = Source(kind: .readWithAI, title: request.sourceTitle, url: request.sourceURL)
@@ -1109,21 +1116,14 @@ public final class LibraryRepository: @unchecked Sendable {
         let now = Date()
         let book = Book(
             title: request.title,
-            authors: request.authors.isEmpty ? ["Unknown author"] : request.authors,
+            authors: Self.uniqueAuthors(request.authors),
             summary: request.summary,
             sourceID: source.id,
             createdAt: now,
             updatedAt: now,
             isPending: request.isPending
         )
-        let chapters = request.chapters.enumerated().map { index, item in
-            let estimated = item.estimatedDuration ?? (try? String(contentsOf: item.textURL, encoding: .utf8))
-                .map { ReadWithAIDurationEstimate.duration(for: $0) }
-            return Chapter(
-                bookID: book.id, title: item.title, sortKey: String(format: "%05d", index), index: index,
-                duration: estimated, localURL: item.textURL
-            )
-        }
+        let chapters = Self.readWithAIChapters(from: request, bookID: book.id)
         try await insert(book: book, chapters: chapters, bookContentKey: contentKey)
         // Gutenberg's source URL is portable. Local EPUB imports deliberately
         // leave this unsynced because their Files URL is device-local.
@@ -1132,6 +1132,108 @@ public final class LibraryRepository: @unchecked Sendable {
            scheme == "https" || scheme == "http" {
         }
         return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    private static func uniqueAuthors(_ authors: [String]) -> [String] {
+        var result: [String] = []
+        for author in authors {
+            let trimmed = author.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty,
+                  !result.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame })
+            else { continue }
+            result.append(trimmed)
+        }
+        return result.isEmpty ? ["Unknown author"] : result
+    }
+
+    private static func readWithAIChapters(
+        from request: ReadWithAIImport,
+        bookID: UUID,
+        reusing existing: [Chapter] = []
+    ) -> [Chapter] {
+        // Reuse by title so a corrected re-import keeps positions/bookmarks
+        // for chapters whose text and heading did not change.
+        let byTitle = Dictionary(existing.map { ($0.title, $0) }, uniquingKeysWith: { first, _ in first })
+        return request.chapters.enumerated().map { index, item in
+            let estimated = item.estimatedDuration ?? (try? String(contentsOf: item.textURL, encoding: .utf8))
+                .map { ReadWithAIDurationEstimate.duration(for: $0) }
+            return Chapter(
+                id: byTitle[item.title]?.id ?? UUID(),
+                bookID: bookID,
+                title: item.title,
+                sortKey: String(format: "%05d", index),
+                index: index,
+                duration: estimated,
+                localURL: item.textURL
+            )
+        }
+    }
+
+    private static func readWithAIChaptersChanged(
+        existing: BookWithChapters,
+        request: ReadWithAIImport
+    ) -> Bool {
+        existing.chapters.map(\.title) != request.chapters.map(\.title)
+    }
+
+    private func replaceReadWithAIChapters(
+        existing: BookWithChapters,
+        request: ReadWithAIImport
+    ) async throws -> BookWithChapters {
+        var book = existing.book
+        book.title = request.title
+        book.authors = Self.uniqueAuthors(request.authors)
+        book.summary = request.summary ?? book.summary
+        book.updatedAt = Date()
+        let chapters = Self.readWithAIChapters(
+            from: request,
+            bookID: book.id,
+            reusing: existing.chapters
+        )
+        var statements: [(sql: String, bindings: [DatabaseValue])] = [
+            ("""
+            UPDATE books
+            SET title = ?, authors_json = ?, summary = ?, updated_at = ?
+            WHERE id = ?
+            """, [
+                .string(book.title),
+                .string(ModelMapping.authorsJSON(book.authors)),
+                ModelMapping.databaseValue(book.summary),
+                ModelMapping.databaseValue(book.updatedAt),
+                ModelMapping.databaseValue(book.id)
+            ]),
+            ("DELETE FROM chapters WHERE book_id = ?", [ModelMapping.databaseValue(book.id)])
+        ]
+        statements.append(contentsOf: chapters.map(Self.chapterInsertStatement))
+        try await database.executeBatch(statements)
+        return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    private static func chapterInsertStatement(_ chapter: Chapter) -> (sql: String, bindings: [DatabaseValue]) {
+        let chapterKey = ContentKey.chapter(
+            remoteURL: chapter.remoteURL,
+            localURL: chapter.localURL,
+            index: chapter.index,
+            title: chapter.title
+        )
+        return ("""
+        INSERT INTO chapters (id, book_id, title, sort_key, chapter_index, start_time_seconds, duration_seconds, remote_url, opus_url, local_url, local_bookmark, narrators_json, content_key)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, [
+            ModelMapping.databaseValue(chapter.id),
+            ModelMapping.databaseValue(chapter.bookID),
+            .string(chapter.title),
+            .string(chapter.sortKey),
+            .int(Int64(chapter.index)),
+            .double(chapter.startTime),
+            ModelMapping.databaseValue(chapter.duration),
+            ModelMapping.databaseValue(chapter.remoteURL),
+            ModelMapping.databaseValue(chapter.opusURL),
+            ModelMapping.databaseValue(chapter.localURL),
+            ModelMapping.databaseValue(chapter.localBookmark),
+            .string(ModelMapping.narratorsJSON(chapter.narrators)),
+            .string(chapterKey)
+        ])
     }
 
     /// Fills estimates for Read with AI books imported before duration metadata
@@ -1665,30 +1767,8 @@ public final class LibraryRepository: @unchecked Sendable {
         ])
 
         for chapter in chapters {
-            let chapterKey = ContentKey.chapter(
-                remoteURL: chapter.remoteURL,
-                localURL: chapter.localURL,
-                index: chapter.index,
-                title: chapter.title
-            )
-            try await database.execute("""
-            INSERT INTO chapters (id, book_id, title, sort_key, chapter_index, start_time_seconds, duration_seconds, remote_url, opus_url, local_url, local_bookmark, narrators_json, content_key)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, [
-                ModelMapping.databaseValue(chapter.id),
-                ModelMapping.databaseValue(chapter.bookID),
-                .string(chapter.title),
-                .string(chapter.sortKey),
-                .int(Int64(chapter.index)),
-                .double(chapter.startTime),
-                ModelMapping.databaseValue(chapter.duration),
-                ModelMapping.databaseValue(chapter.remoteURL),
-                ModelMapping.databaseValue(chapter.opusURL),
-                ModelMapping.databaseValue(chapter.localURL),
-                ModelMapping.databaseValue(chapter.localBookmark),
-                .string(ModelMapping.narratorsJSON(chapter.narrators)),
-                .string(chapterKey)
-            ])
+            let statement = Self.chapterInsertStatement(chapter)
+            try await database.execute(statement.sql, statement.bindings)
         }
     }
 
