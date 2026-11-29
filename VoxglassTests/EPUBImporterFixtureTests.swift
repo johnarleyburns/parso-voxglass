@@ -23,6 +23,18 @@ struct EPUBImporterFixtureTests {
                 "\(fixture) should produce substantial readable text")
     }
 
+    @Test(arguments: EPUBRandomSample.fixtures)
+    func randomGutenbergSampleExtractsReadableText(_ fixture: String) async throws {
+        let url = try #require(Bundle.module.url(
+            forResource: fixture,
+            withExtension: "epub",
+            subdirectory: "EPUB"
+        ))
+        let document = try await EPUBImporter().extract(from: url)
+
+        #expect(document.plainText.trimmingCharacters(in: .whitespacesAndNewlines).count > 1_000)
+    }
+
     @Test(arguments: ["china-and-the-manchus", "china-and-the-chinese"])
     func gilesGutenbergEpubsAreNotTreatedAsEmpty(_ fixture: String) async throws {
         let url = try #require(Bundle.module.url(
