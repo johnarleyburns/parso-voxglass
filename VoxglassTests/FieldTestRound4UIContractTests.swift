@@ -123,6 +123,18 @@ import Testing
         #expect(background.contains("mesh.opacity(0.18)"))
     }
 
+    @Test func supporterBadgeUsesSmallerCaptionText() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        let badge = try block(
+            in: listen,
+            from: "private var supporterBadge: some View {",
+            to: "private var settingsButton: some View {"
+        )
+        #expect(badge.contains(".voxFont(.caption2, weight: .bold)"))
+        #expect(badge.contains(".voxFont(.caption2, weight: .semibold)"))
+        #expect(!badge.contains("LibraryScreenTypography.card"))
+    }
+
     @Test func defaultReadingCopyIsDelayedUntilAIUnavailableOrTimesOut() throws {
         let listen = try source("Voxglass/Features/Listen/ListenView.swift")
         let composer = try source("Voxglass/Core/Reading/YourReadingSummary.swift")

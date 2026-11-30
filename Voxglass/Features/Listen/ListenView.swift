@@ -497,13 +497,13 @@ struct ListenView: View {
     private var supporterBadge: some View {
         HStack(spacing: 4) {
             Image(systemName: "heart.fill")
-                .voxFont(LibraryScreenTypography.card, weight: .bold)
+                .voxFont(.caption2, weight: .bold)
             Text("Supporter")
-                .voxFont(LibraryScreenTypography.card, weight: .semibold)
+                .voxFont(.caption2, weight: .semibold)
         }
         .foregroundStyle(Palette.brass)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
         .fixedSize()
         .accessibilityIdentifier("home.supporterBadge")
     }

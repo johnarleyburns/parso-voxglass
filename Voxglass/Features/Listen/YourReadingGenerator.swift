@@ -9,7 +9,6 @@ import FoundationModels
 /// Model. `nil` means the model is unavailable, failed, or took longer than the
 /// caller's timeout; the caller then shows the first-visit default copy.
 enum YourReadingGenerator {
-    @MainActor
     @available(iOS 27.0, *)
     static var isAvailable: Bool {
         #if canImport(FoundationModels)
@@ -20,7 +19,6 @@ enum YourReadingGenerator {
         return false
     }
 
-    @MainActor
     @available(iOS 27.0, *)
     static func summary(
         for context: YourReadingContext,
@@ -30,7 +28,7 @@ enum YourReadingGenerator {
 
         #if canImport(FoundationModels)
         return await withTaskGroup(of: String?.self) { group in
-            group.addTask { @MainActor in
+            group.addTask {
                 do {
                     let session = LanguageModelSession(instructions: """
                         You write short, friendly reading summaries for Voxglass, an audiobook app. \
