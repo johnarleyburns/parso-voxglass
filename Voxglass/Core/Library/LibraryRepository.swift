@@ -1152,13 +1152,15 @@ public final class LibraryRepository: @unchecked Sendable {
         reusing existing: [Chapter] = []
     ) -> [Chapter] {
         // Reuse by title so a corrected re-import keeps positions/bookmarks
-        // for chapters whose text and heading did not change. Ambiguous
-        // duplicate headings must NOT reuse one ID twice: the second insert
-        // would violate the chapters primary key.
-        let titleCounts = Dictionary(grouping: existing, by: \.title).mapValues(\.count)
+        // for chapters whose text and heading did not change. A title must be
+        // unique in BOTH the old and new chapter sets: if the old book had one
+        // "A CHINESE LIBRARY" but the corrected EPUB has two, reusing that one
+        // ID for both inserts violates the chapters primary key.
+        let oldTitleCounts = Dictionary(grouping: existing, by: \.title).mapValues(\.count)
+        let newTitleCounts = Dictionary(grouping: request.chapters, by: \.title).mapValues(\.count)
         let reusable = Dictionary(
             uniqueKeysWithValues: existing
-                .filter { titleCounts[$0.title] == 1 }
+                .filter { oldTitleCounts[$0.title] == 1 && newTitleCounts[$0.title] == 1 }
                 .map { ($0.title, $0) }
         )
         return request.chapters.enumerated().map { index, item in

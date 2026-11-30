@@ -158,6 +158,49 @@ struct ReadWithAIImportOwnershipTests {
         #expect(Set(refreshed.chapters.map(\.id)).count == refreshed.chapters.count)
     }
 
+    @Test func reimportingGilesOverAUniqueOldHeadingDoesNotCollide() async throws {
+        let fixture = "china-and-the-chinese"
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let chapters = try await chapters(fromFixture: fixture, directory: directory)
+        let duplicate = try #require(
+            Dictionary(grouping: chapters, by: \.title)
+                .first { $0.value.count > 1 }
+        )
+
+        // The old broken copy had only one chapter with this heading, while
+        // the corrected EPUB produces it twice. The old import path reused
+        // that single ID for both, producing SQLite's
+        // "UNIQUE constraint failed: chapters.id".
+        let staleURL = directory.appendingPathComponent("stale.voxtext")
+        try "Old heading text.".write(to: staleURL, atomically: true, encoding: .utf8)
+        let database = AppDatabase.makeTemporaryDatabase(named: "read-ai-giles-unique-old-\(UUID())")
+        let repository = LibraryRepository(database: database)
+        let stale = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Herbert Allen Giles"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-test-\(fixture)",
+            isPending: true,
+            chapters: [ReadWithAIChapterImport(title: duplicate.key, textURL: staleURL)]
+        ))
+
+        let refreshed = try await repository.importReadWithAI(ReadWithAIImport(
+            title: fixture,
+            authors: ["Herbert Allen Giles"],
+            sourceTitle: "Project Gutenberg",
+            stableIdentifier: "gutenberg-test-\(fixture)",
+            isPending: true,
+            chapters: chapters
+        ))
+
+        #expect(refreshed.book.id == stale.book.id)
+        #expect(refreshed.chapters.count == chapters.count)
+        #expect(Set(refreshed.chapters.map(\.id)).count == refreshed.chapters.count)
+    }
+
     private func chapters(
         fromFixture fixture: String,
         directory: URL
