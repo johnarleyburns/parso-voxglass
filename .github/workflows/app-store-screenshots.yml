@@ -2,9 +2,6 @@ name: App Store Screenshots
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feat/player-actions-filters-preview
 
 permissions:
   contents: read
