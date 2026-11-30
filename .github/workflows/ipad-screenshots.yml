@@ -30,11 +30,15 @@ jobs:
       - name: Boot 13-inch iPad simulator
         run: |
           set -euo pipefail
-          xcrun simctl list devices available
-          device=$(xcrun simctl list devices available \
-            | grep -E 'iPad Pro 13-inch' \
+          xcodebuild \
+            -project Voxglass.xcodeproj \
+            -scheme Voxglass \
+            -showdestinations > "$RUNNER_TEMP/destinations.txt"
+          cat "$RUNNER_TEMP/destinations.txt"
+          device=$(grep 'platform:iOS Simulator' "$RUNNER_TEMP/destinations.txt" \
+            | grep 'iPad Pro 13-inch' \
             | head -1 \
-            | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')
+            | sed -E 's/.*id:([0-9A-F-]+).*/\1/')
           test -n "$device"
           echo "SIMULATOR_UDID=$device" >> "$GITHUB_ENV"
           xcrun simctl boot "$device" || true
