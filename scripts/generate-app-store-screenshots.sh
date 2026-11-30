@@ -202,7 +202,7 @@ case "$base_mode" in
       capture_ios "$udid" "$prefix" "my-books" 5 -VoxglassInitialTab library
       capture_ios "$udid" "$prefix" "find" 25 \
         -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-      capture_ios "$udid" "$prefix" "listen" 6 -VoxglassInitialTab listen
+      capture_ios "$udid" "$prefix" "listen" 10 -VoxglassInitialTab listen
       capture_ios "$udid" "$prefix" "now-playing" 8 \
         -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
       capture_ios "$udid" "$prefix" "settings" 5 \
