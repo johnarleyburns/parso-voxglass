@@ -100,6 +100,11 @@ struct ListenView: View {
             Text(errorMessage)
         }
         .task {
+            if yourReadingText == nil {
+                // Paint a useful blurb immediately; the refresh below can
+                // replace it with the Foundation Model version.
+                yourReadingText = YourReadingSummaryComposer.fallback(for: yourReadingContext())
+            }
             scheduleHomeRefresh()
             #if DEBUG
             if ScreenshotAutomation.settingsRequested {
