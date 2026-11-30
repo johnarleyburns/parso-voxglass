@@ -2,21 +2,62 @@ name: App Store Screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Screenshot mode to generate
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - iphone
+          - iphone-dark
+          - ipad
+          - ipad-dark
+          - watch
+          - carplay
 
 permissions:
   contents: read
 
 jobs:
+  prepare:
+    name: Select screenshot modes
+    runs-on: ubuntu-latest
+    outputs:
+      modes: ${{ steps.modes.outputs.modes }}
+    steps:
+      - name: Resolve mode matrix
+        id: modes
+        env:
+          MODE: ${{ github.event.inputs.mode || 'all' }}
+        run: |
+          case "$MODE" in
+            all)
+              echo 'modes=["iphone","iphone-dark","ipad","ipad-dark","watch","carplay"]' >> "$GITHUB_OUTPUT"
+              ;;
+            iphone|iphone-dark|ipad|ipad-dark|watch|carplay)
+              echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "unknown screenshot mode: $MODE" >&2
+              exit 2
+              ;;
+          esac
+
   screenshots:
     name: ${{ matrix.mode }} screenshots
+    needs: prepare
     # One simulator per job. Running iPhone, iPad, Watch, and CarPlay
-    # simulators on the same macOS runner can crash the simulator service.
-    runs-on: macos-15-xlarge
+    # simulators on the same runner can crash the simulator service.
+    # Standard macOS runners are enough because each job boots exactly one
+    # simulator; larger xlarge runners require a paid spending limit.
+    runs-on: macos-15
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        mode: [iphone, iphone-dark, ipad, ipad-dark, watch, carplay]
+        mode: ${{ fromJSON(needs.prepare.outputs.modes) }}
 
     steps:
       - name: Check out repository
