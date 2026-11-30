@@ -89,11 +89,18 @@ struct RootView: View {
             WidgetSnapshotWriter.write(playback: playback)
             #if DEBUG
             if let title = ScreenshotAutomation.nowPlayingTitle {
+                // Let bootstrap's restorePresentedSession finish first; it
+                // must not replace the book we are about to present.
+                try? await Task.sleep(for: .seconds(2))
                 for _ in 0..<80 {
                     if let book = AppServices.shared.screenshotBook(matching: title) {
                         await playback.present(book)
+                        if playback.currentSession?.book.id != book.book.id {
+                            try? await Task.sleep(for: .seconds(1))
+                            await playback.present(book)
+                        }
                         miniPlayerRouter.presentNowPlayingFromMiniPlayer(
-                            currentBookID: book.book.id
+                            currentBookID: playback.currentSession?.book.id
                         )
                         return
                     }
