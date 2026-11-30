@@ -176,6 +176,10 @@ enum ScreenshotAutomation {
         value(for: "-VoxglassScreenshotNowPlaying")
     }
 
+    static var carPlayPreviewRequested: Bool {
+        value(for: "-VoxglassCarPlayScreenshot") != nil
+    }
+
     static var seedMarkerURL: URL {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return documents.appendingPathComponent("VoxglassScreenshotsSeeded")

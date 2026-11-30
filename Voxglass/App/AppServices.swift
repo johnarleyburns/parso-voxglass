@@ -318,3 +318,73 @@ extension AppServices {
     }
 }
 #endif
+
+#if DEBUG
+@MainActor
+extension AppServices {
+    /// DEBUG-only snapshot used by the CarPlay screenshot preview. It uses the
+    /// same pure `CarPlayMenuBuilder` the real CarPlay scene uses, with the
+    /// screenshot-seeded library as its data source.
+    func carPlayScreenshotState() -> CarPlayState {
+        let lastPlayedByID: [UUID: Date] = Dictionary(
+            uniqueKeysWithValues: libraryStore.recentlyPlayed.enumerated().map { index, book in
+                (book.book.id, Date(timeIntervalSinceNow: -Double(index)))
+            }
+        )
+        return CarPlayState(
+            books: libraryStore.books.map { carPlayScreenshotBook($0, lastPlayedAt: lastPlayedByID[$0.book.id]) },
+            recentlyPlayed: libraryStore.recentlyPlayed.map {
+                carPlayScreenshotBook($0, lastPlayedAt: lastPlayedByID[$0.book.id])
+            },
+            hasCurrentSession: playbackCoordinator.currentSession != nil,
+            currentBookID: playbackCoordinator.currentSession?.book.id,
+            searchTemplateSupported: CarPlaySearchAvailability.templateSupported,
+            keyboardLimited: false
+        )
+    }
+
+    private func carPlayScreenshotBook(_ book: BookWithChapters, lastPlayedAt: Date?) -> CarPlayBookSnapshot {
+        let download: CarPlayDownloadState
+        switch offlineDownloadManager.state(for: book.book.id) {
+        case .cached: download = .downloaded
+        case .downloading(let fraction): download = .downloading(fraction)
+        case .notCached, .failed: download = .notDownloaded
+        }
+
+        var progress: CarPlayProgress?
+        if let session = playbackCoordinator.currentSession, session.book.id == book.book.id {
+            progress = CarPlayProgress(
+                chapterIndex: session.chapterIndex,
+                chapterCount: session.chapters.count,
+                chapterTitle: session.chapter.title,
+                position: session.position,
+                chapterDuration: session.duration,
+                bookRemaining: session.bookRemaining,
+                isFinished: false
+            )
+        } else if let saved = libraryStore.progressByBook[book.book.id] {
+            let chapters = book.chapters.naturallySorted()
+            progress = CarPlayProgress.derive(
+                cumulativePosition: saved.lastPosition,
+                isFinished: saved.isFinished,
+                chapterTitles: chapters.map(\.title),
+                chapterDurations: chapters.map(\.duration)
+            )
+        }
+
+        return CarPlayBookSnapshot(
+            id: book.book.id,
+            title: book.book.title,
+            authorLine: book.book.authorLine,
+            authors: book.book.authors,
+            narrators: book.book.narrators,
+            coverURL: book.book.coverURL,
+            chapterCount: book.chapters.count,
+            isFavorite: book.book.isFavorite,
+            lastPlayedAt: lastPlayedAt,
+            progress: progress,
+            download: download
+        )
+    }
+}
+#endif

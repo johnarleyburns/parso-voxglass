@@ -76,6 +76,14 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
         }
         .overlay(alignment: .topLeading) { AdaptiveNavigationShortcuts(selection: tabSelection) }
+        #if DEBUG
+        .overlay {
+            if ScreenshotAutomation.carPlayPreviewRequested {
+                CarPlayScreenshotView()
+                    .ignoresSafeArea()
+            }
+        }
+        #endif
         .task {
             if libraryStore.books.isEmpty { await libraryStore.refresh() }
             WidgetSnapshotWriter.write(playback: playback)
@@ -211,3 +219,156 @@ enum VoxglassTab: Hashable {
         }
     }
 }
+
+#if DEBUG
+/// Debug-only CarPlay preview used by the screenshot generator. App Store
+/// Connect has no CarPlay screenshot slot; this renders the real
+/// `CarPlayMenuBuilder` output over the seeded library so the CarPlay surface
+/// can still be reviewed in the generated screenshot bundle.
+struct CarPlayScreenshotView: View {
+    private var interface: CarPlayInterface {
+        CarPlayMenuBuilder.root(AppServices.shared.carPlayScreenshotState())
+    }
+
+    private var tab: CarPlayTab? {
+        interface.tabs.first { $0.id == .continueListening } ?? interface.tabs.first
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            HStack(spacing: 0) {
+                sidebar
+                Rectangle().fill(Color.white.opacity(0.12)).frame(width: 1)
+                content
+            }
+            .frame(width: 1920, height: 1080)
+            .background(Color(red: 0.055, green: 0.06, blue: 0.07))
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        }
+        .accessibilityIdentifier("carplay.screenshot")
+    }
+
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 10) {
+                Image(systemName: "car.fill")
+                    .font(Font.system(size: 28, weight: .semibold))
+                Text("CarPlay")
+                    .font(Font.system(size: 28, weight: .semibold))
+                Spacer()
+                Text("9:41")
+                    .font(Font.system(size: 26, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.7))
+            }
+            .foregroundStyle(.white)
+            .padding(.bottom, 12)
+
+            ForEach(interface.tabs) { item in
+                HStack(spacing: 14) {
+                    Image(systemName: item.systemImage)
+                        .frame(width: 34)
+                    Text(item.title)
+                    Spacer(minLength: 0)
+                }
+                .font(Font.system(size: 26, weight: item.id == tab?.id ? .semibold : .regular))
+                .foregroundStyle(item.id == tab?.id ? Color.white : Color.white.opacity(0.62))
+                .padding(.horizontal, 16)
+                .frame(height: 58)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(item.id == tab?.id ? Color.white.opacity(0.12) : .clear)
+                )
+            }
+            Spacer()
+        }
+        .padding(30)
+        .frame(width: 380)
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(tab?.title ?? "Continue")
+                .font(Font.system(size: 52, weight: .bold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 34)
+                .padding(.top, 34)
+                .padding(.bottom, 18)
+
+            if let tab {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        ForEach(tab.sections.indices, id: \.self) { index in
+                            let section = tab.sections[index]
+                            if let header = section.header {
+                                Text(header)
+                                    .font(Font.system(size: 24, weight: .semibold))
+                                    .foregroundStyle(.white.opacity(0.55))
+                                    .padding(.top, index == 0 ? 0 : 10)
+                            }
+                            ForEach(section.items) { item in
+                                row(item)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 34)
+                    .padding(.bottom, 28)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func row(_ item: CarPlayItem) -> some View {
+        HStack(spacing: 20) {
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.white.opacity(0.10))
+                .frame(width: 74, height: 74)
+                .overlay {
+                    Image(systemName: "book.closed.fill")
+                        .font(Font.system(size: 28))
+                        .foregroundStyle(Color(red: 0.82, green: 0.62, blue: 0.28))
+                }
+            VStack(alignment: .leading, spacing: 5) {
+                Text(item.title)
+                    .font(Font.system(size: 28, weight: .semibold))
+                    .foregroundStyle(.white)
+                if let subtitle = item.subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(Font.system(size: 21))
+                        .foregroundStyle(.white.opacity(0.62))
+                }
+                if let progress = item.progress {
+                    GeometryReader { geometry in
+                        Capsule()
+                            .fill(Color.white.opacity(0.16))
+                            .overlay(alignment: .leading) {
+                                Capsule()
+                                    .fill(Color(red: 0.82, green: 0.62, blue: 0.28))
+                                    .frame(width: max(2, geometry.size.width * progress))
+                            }
+                    }
+                    .frame(height: 4)
+                    .padding(.top, 4)
+                }
+            }
+            Spacer(minLength: 12)
+            if let detail = item.detailText, !detail.isEmpty {
+                Text(detail)
+                    .font(Font.system(size: 20, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.55))
+            }
+            if item.accessory == .nowPlaying {
+                Image(systemName: "play.circle.fill")
+                    .font(Font.system(size: 32))
+                    .foregroundStyle(Color(red: 0.82, green: 0.62, blue: 0.28))
+            }
+        }
+        .padding(16)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.white.opacity(0.055))
+        )
+    }
+}
+#endif

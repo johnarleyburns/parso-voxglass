@@ -1,36 +1,39 @@
 #!/usr/bin/env bash
 #
-# Generate reproducible App Store iPad screenshots from a Debug build.
+# Generate reproducible App Store screenshots from a Debug build.
 #
-# The app accepts three DEBUG-only launch arguments used here:
+# The app accepts DEBUG-only launch arguments used here:
 #   -VoxglassScreenshotSeed 1
 #   -VoxglassScreenshotSearch "Alice in Wonderland"
 #   -VoxglassScreenshotNowPlaying "Alice"
+#   -VoxglassCarPlayScreenshot 1
+#
+# Each invocation runs ONE simulator only. Use separate macOS runners for
+# iPhone, iPad, Apple Watch, and CarPlay; running multiple simulators on one
+# standard runner can crash the simulator service.
 #
 # Usage:
-#   scripts/generate-app-store-screenshots.sh [--device NAME] [--output DIR]
-#       [--search QUERY] [--now-playing TITLE]
+#   scripts/generate-app-store-screenshots.sh --mode ipad|iphone|watch|carplay \
+#       --output DIR [--search QUERY] [--now-playing TITLE]
 #
-# Defaults: iPad Pro 13-inch (M4), ./AppStoreScreenshots, "Alice in Wonderland",
-# and "Alice".
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-device_name="${VOXGLASS_SCREENSHOT_DEVICE:-iPad Pro 13-inch (M4)}"
-output_dir="${VOXGLASS_SCREENSHOT_OUTPUT:-$ROOT/AppStoreScreenshots}"
+mode="ipad"
+output_dir=""
 search_query="Alice in Wonderland"
 now_playing_title="Alice"
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
 
 usage() {
-  sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --device) device_name="$2"; shift 2 ;;
+    --mode) mode="$2"; shift 2 ;;
     --output) output_dir="$2"; shift 2 ;;
     --search) search_query="$2"; shift 2 ;;
     --now-playing) now_playing_title="$2"; shift 2 ;;
@@ -39,99 +42,178 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+case "$mode" in
+  ipad|iphone|watch|carplay) ;;
+  *) echo "--mode must be ipad, iphone, watch, or carplay" >&2; exit 2 ;;
+esac
+test -n "$output_dir"
 mkdir -p "$output_dir"
-rm -f "$output_dir"/*.png
+find "$output_dir" -maxdepth 1 -name '*.png' -delete
 
-echo "Selecting an iPad simulator matching: $device_name"
 destinations="$(mktemp)"
-if ! xcodebuild \
-  -project Voxglass.xcodeproj \
-  -scheme Voxglass \
-  -showdestinations > "$destinations" 2> "$destinations.err"; then
-  cat "$destinations.err" >&2
-  exit 1
-fi
-
-simulator_id="$(grep 'platform:iOS Simulator' "$destinations" \
-  | grep "name:$device_name" \
-  | head -1 \
-  | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
-if [ -z "$simulator_id" ]; then
-  simulator_id="$(grep 'platform:iOS Simulator' "$destinations" \
-    | grep 'iPad Pro 13-inch' \
+select_simulator() {
+  local scheme="$1" platform="$2" preferred="$3" fallback="$4"
+  xcodebuild \
+    -project Voxglass.xcodeproj \
+    -scheme "$scheme" \
+    -showdestinations > "$destinations" 2> "$destinations.err" || {
+      cat "$destinations.err" >&2
+      exit 1
+    }
+  local id
+  id="$(grep "platform:$platform" "$destinations" \
+    | grep "name:$preferred" \
     | head -1 \
     | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
-fi
-if [ -z "$simulator_id" ]; then
-  echo "No matching iPad simulator found. Available destinations:" >&2
-  cat "$destinations" >&2
-  exit 1
-fi
-echo "Simulator UDID: $simulator_id"
-
-xcrun simctl boot "$simulator_id" 2>/dev/null || true
-xcrun simctl bootstatus "$simulator_id" -b
-
-echo "Building Voxglass for the simulator"
-xcodebuild build \
-  -project Voxglass.xcodeproj \
-  -scheme Voxglass \
-  -destination "platform=iOS Simulator,id=$simulator_id" \
-  -derivedDataPath "$derived_data" \
-  CODE_SIGNING_ALLOWED=NO
-
-app="$derived_data/Build/Products/Debug-iphonesimulator/Voxglass.app"
-test -d "$app"
-
-echo "Resetting Voxglass app data"
-xcrun simctl uninstall "$simulator_id" guru.parso.voxglass >/dev/null 2>&1 || true
-xcrun simctl install "$simulator_id" "$app"
-
-xcrun simctl status_bar "$simulator_id" override \
-  --time "9:41" \
-  --batteryState charged \
-  --batteryLevel 100 \
-  --wifiBars 3 \
-  --cellularBars 4 2>/dev/null || true
-
-capture() {
-  local name="$1"; shift
-  local delay="$1"; shift
-  xcrun simctl terminate "$simulator_id" guru.parso.voxglass >/dev/null 2>&1 || true
-  xcrun simctl launch "$simulator_id" guru.parso.voxglass "$@" >/dev/null
-  sleep "$delay"
-  xcrun simctl io "$simulator_id" screenshot "$output_dir/$name.png" >/dev/null
-  echo "Captured $output_dir/$name.png"
+  if [ -z "$id" ] && [ -n "$fallback" ]; then
+    id="$(grep "platform:$platform" "$destinations" \
+      | grep "$fallback" \
+      | head -1 \
+      | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
+  fi
+  if [ -z "$id" ]; then
+    echo "No matching simulator for $platform / $preferred. Available destinations:" >&2
+    cat "$destinations" >&2
+    exit 1
+  fi
+  echo "$id"
 }
 
-echo "Seeding library, covers, listening progress, and recent history"
-xcrun simctl launch "$simulator_id" guru.parso.voxglass -VoxglassScreenshotSeed 1 >/dev/null
-container="$(xcrun simctl get_app_container "$simulator_id" guru.parso.voxglass data)"
-marker="$container/Documents/VoxglassScreenshotsSeeded"
-for _ in $(seq 1 240); do
-  [ -f "$marker" ] && break
-  sleep 1
-done
-if [ ! -f "$marker" ]; then
-  echo "Timed out waiting for the screenshot seed to finish." >&2
+set_status_bar() {
+  xcrun simctl status_bar "$1" override \
+    --time "9:41" \
+    --batteryState charged \
+    --batteryLevel 100 \
+    --wifiBars 3 \
+    --cellularBars 4 2>/dev/null || true
+}
+
+boot() {
+  xcrun simctl boot "$1" 2>/dev/null || true
+  xcrun simctl bootstatus "$1" -b
+}
+
+capture_ios() {
+  local udid="$1" prefix="$2" name="$3" delay="$4"; shift 4
+  xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.voxglass "$@" >/dev/null
+  sleep "$delay"
+  xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
+  echo "Captured $output_dir/$prefix-$name.png"
+}
+
+seed_ios() {
+  local udid="$1"
+  xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.voxglass -VoxglassScreenshotSeed 1 >/dev/null
+  local container marker
+  container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
+  marker="$container/Documents/VoxglassScreenshotsSeeded"
+  for _ in $(seq 1 300); do
+    [ -f "$marker" ] && return 0
+    sleep 1
+  done
+  echo "Timed out waiting for screenshot seed on $udid" >&2
   exit 1
-fi
-echo "Seed complete"
+}
 
-capture "ipad-my-books" 5 -VoxglassInitialTab library
-capture "ipad-find" 25 -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-capture "ipad-listen" 6 -VoxglassInitialTab listen
-capture "ipad-now-playing" 8 -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+build_and_install_ios() {
+  local udid="$1" label="$2"
+  local device_name
+  device_name="$(grep "platform:iOS Simulator" "$destinations" \
+    | grep "id:$udid" \
+    | head -1 \
+    | sed -E 's/.*name:([^,}]+).*/\1/' | sed 's/[[:space:]]*$//')"
+  echo "Building Voxglass for $label ($device_name)"
+  xcodebuild build \
+    -project Voxglass.xcodeproj \
+    -scheme Voxglass \
+    -destination "platform=iOS Simulator,id=$udid" \
+    -derivedDataPath "$derived_data" \
+    CODE_SIGNING_ALLOWED=NO
+  local app="$derived_data/Build/Products/Debug-iphonesimulator/Voxglass.app"
+  test -d "$app"
+  xcrun simctl uninstall "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
+  xcrun simctl install "$udid" "$app"
+}
 
-xcrun simctl terminate "$simulator_id" guru.parso.voxglass >/dev/null 2>&1 || true
+case "$mode" in
+  ipad|iphone|carplay)
+    if [ "$mode" = "iphone" ]; then
+      pref_device="iPhone 17 Pro Max"
+      fallback_device="iPhone 17"
+      prefix="iphone"
+    else
+      pref_device="iPad Pro 13-inch (M4)"
+      fallback_device="iPad Pro 13-inch"
+      prefix="ipad"
+    fi
+    udid="$(select_simulator Voxglass "iOS Simulator" "$pref_device" "$fallback_device")"
+    echo "Using simulator $udid"
+    boot "$udid"
+    set_status_bar "$udid"
+    build_and_install_ios "$udid" "$prefix"
+    echo "Seeding library and listening history"
+    seed_ios "$udid"
+
+    if [ "$mode" = "carplay" ]; then
+      capture_ios "$udid" "$prefix" "carplay-full" 6 \
+        -VoxglassInitialTab listen -VoxglassCarPlayScreenshot 1
+      sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
+        --out "$output_dir/carplay-preview.png" >/dev/null
+      echo "Captured $output_dir/carplay-preview.png (1920x1080)"
+    else
+      capture_ios "$udid" "$prefix" "my-books" 5 -VoxglassInitialTab library
+      capture_ios "$udid" "$prefix" "find" 25 \
+        -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
+      capture_ios "$udid" "$prefix" "listen" 6 -VoxglassInitialTab listen
+      capture_ios "$udid" "$prefix" "now-playing" 8 \
+        -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+    fi
+
+    xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
+    ;;
+
+  watch)
+    watch_udid="$(select_simulator VoxglassWatch "watchOS Simulator" "Apple Watch Series 11 (46mm)" "Apple Watch")"
+    echo "Using watch simulator $watch_udid"
+    boot "$watch_udid"
+    echo "Building VoxglassWatch"
+    xcodebuild build \
+      -project Voxglass.xcodeproj \
+      -scheme VoxglassWatch \
+      -destination "platform=watchOS Simulator,id=$watch_udid" \
+      -derivedDataPath "$derived_data" \
+      CODE_SIGNING_ALLOWED=NO
+    watch_app="$(find "$derived_data/Build/Products" -type d -name 'VoxglassWatch.app' -path '*watchsimulator*' | head -1)"
+    test -n "$watch_app"
+    xcrun simctl uninstall "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
+    xcrun simctl install "$watch_udid" "$watch_app"
+
+    xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
+    xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
+      -VoxglassWatchScreenshotSeed 1 >/dev/null
+    sleep 5
+    xcrun simctl io "$watch_udid" screenshot "$output_dir/watch-home.png" >/dev/null
+    echo "Captured $output_dir/watch-home.png"
+
+    xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
+    xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
+      -VoxglassWatchScreenshotSeed 1 -VoxglassWatchScreenshotPlayer 1 >/dev/null
+    sleep 6
+    xcrun simctl io "$watch_udid" screenshot "$output_dir/watch-player.png" >/dev/null
+    echo "Captured $output_dir/watch-player.png"
+    xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
+    ;;
+esac
 
 cat > "$output_dir/manifest.txt" <<EOF
-device=$device_name
+mode=$mode
 search=$search_query
 nowPlaying=$now_playing_title
 generatedAt=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 EOF
 
-sips -g pixelWidth -g pixelHeight "$output_dir"/*.png
 echo
+sips -g pixelWidth -g pixelHeight "$output_dir"/*.png
 echo "Screenshots written to $output_dir"

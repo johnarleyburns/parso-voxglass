@@ -42,6 +42,7 @@ final class WatchAppServices: ObservableObject {
 
     private init() {
         let smoke = ProcessInfo.processInfo.arguments.contains("-uiTestSeed")
+            || ProcessInfo.processInfo.arguments.contains("-VoxglassWatchScreenshotSeed")
             || ProcessInfo.processInfo.environment["VOXGLASS_WATCH_SMOKE_ALICE"] == "1"
         playbackEngine = WatchPlaybackEngine(
             smokeMode: smoke,

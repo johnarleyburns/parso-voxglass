@@ -10,12 +10,16 @@ permissions:
   contents: read
 
 jobs:
-  ipad-screenshots:
-    name: Generate iPad screenshots
-    # The standard 3-core macOS runner cannot reliably boot the iOS 26
-    # simulator. Use the largest GitHub-hosted arm64 macOS runner.
+  screenshots:
+    name: ${{ matrix.mode }} screenshots
+    # One simulator per job. Running iPhone, iPad, Watch, and CarPlay
+    # simulators on the same macOS runner can crash the simulator service.
     runs-on: macos-15-xlarge
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [iphone, ipad, watch, carplay]
 
     steps:
       - name: Check out repository
@@ -26,14 +30,36 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_26.3.app
           xcodebuild -version
 
-      - name: Generate screenshots
+      - name: Generate ${{ matrix.mode }} screenshots
         run: |
           bash scripts/generate-app-store-screenshots.sh \
-            --output "$RUNNER_TEMP/screenshots"
+            --mode "${{ matrix.mode }}" \
+            --output "$RUNNER_TEMP/screenshots-${{ matrix.mode }}"
 
-      - name: Upload screenshots
+      - name: Upload ${{ matrix.mode }} screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.mode }}
+          path: ${{ runner.temp }}/screenshots-${{ matrix.mode }}
+          if-no-files-found: error
+
+  bundle:
+    name: Bundle all screenshots
+    needs: screenshots
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all screenshot artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: screenshots-*
+          path: screenshots
+          merge-multiple: true
+
+      - name: Upload combined screenshot bundle
         uses: actions/upload-artifact@v4
         with:
           name: app-store-screenshots
-          path: ${{ runner.temp }}/screenshots
+          path: screenshots
           if-no-files-found: error

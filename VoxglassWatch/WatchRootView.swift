@@ -39,6 +39,17 @@ struct WatchRootView: View {
         }
         .task {
             services.bootstrap()
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-VoxglassWatchScreenshotPlayer"),
+               let book = services.heroBook ?? services.visibleBooks.first {
+                services.play(
+                    book,
+                    chapterIndex: services.resumeChapterIndex(for: book),
+                    initialPosition: services.resumePosition(for: book)
+                )
+                path = [.player]
+            }
+            #endif
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .seconds(60)) } catch { return }
                 services.session.publishCurrentReports()
