@@ -21,17 +21,26 @@ permissions:
 jobs:
   compile:
     name: Compile (iOS)
-    # macOS 15 supplies the iOS 26 SDK without the macOS 26/Xcode 26.6 host-SDK mismatch.
-    runs-on: macos-15
+    # The xcode-27 image supplies the iOS 27 SDK and simulator runtimes
+    # required by Foundation Models and the iPad screenshot matrix.
+    runs-on: xcode-27
     timeout-minutes: 20
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Select Xcode 26.3 (iOS 26 SDK)
+      - name: Select Xcode 27 (iOS 27 SDK)
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          elif [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          elif [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
           xcodebuild -version
 
       # Resolving the xcodeproj's Swift packages (parso-audio-engine,
@@ -74,7 +83,7 @@ jobs:
 
   logic-tests:
     name: Logic Tests (swift test)
-    runs-on: macos-15
+    runs-on: xcode-27
     # Hosted macOS runners occasionally spend several minutes compiling the
     # package before the serial suites begin; keep the test budget above that
     # runner variance while retaining a finite hang guard.
@@ -87,9 +96,17 @@ jobs:
       - name: Enforce Swift 6 contract
         run: bash scripts/check-swift6.sh
 
-      - name: Select Xcode 26.3 (iOS 26 SDK)
+      - name: Select Xcode 27 (iOS 27 SDK)
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          elif [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          elif [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
           xcodebuild -version
 
       # `swift test` resolves and builds parso-audio-engine from scratch on
@@ -147,7 +164,7 @@ jobs:
       issues: write
       pull-requests: read
       actions: read
-    runs-on: macos-15
+    runs-on: xcode-27
     needs: [compile, logic-tests, guarded-tests]
     timeout-minutes: 45
     # Manual builds may be sent to TestFlight when only the broad logic-test
@@ -229,9 +246,17 @@ jobs:
           echo "version=$marketing_version" >> "$GITHUB_OUTPUT"
           echo "Using build number $build_number (marketing version $marketing_version)"
 
-      - name: Select Xcode 26.3 (iOS 26 SDK)
+      - name: Select Xcode 27 (iOS 27 SDK)
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          elif [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          elif [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
           xcodebuild -version
 
       # Same cache the compile job populates: this job runs after compile in

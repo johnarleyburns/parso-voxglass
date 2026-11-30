@@ -126,18 +126,21 @@ struct SwipeToRemoveRow<Content: View>: View {
 
     var body: some View {
         ZStack(alignment: .trailing) {
-            Button(role: .destructive) {
-                withAnimation { offset = 0 }
-                remove()
-            } label: {
-                Label("Remove", systemImage: "trash")
-                    .labelStyle(.iconOnly)
-                    .frame(width: 72)
-                    .frame(maxHeight: .infinity)
+            if offset < 0 {
+                Button(role: .destructive) {
+                    withAnimation { offset = 0 }
+                    remove()
+                } label: {
+                    Label("Remove", systemImage: "trash")
+                        .labelStyle(.iconOnly)
+                        .frame(width: 72)
+                        .frame(maxHeight: .infinity)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.white)
+                .background(Palette.danger)
+                .transition(.opacity)
             }
-            .buttonStyle(.plain)
-            .foregroundStyle(.white)
-            .background(Palette.danger)
 
             content
                 .offset(x: offset)

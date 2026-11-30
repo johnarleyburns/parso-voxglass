@@ -22,7 +22,6 @@ struct BookPageView: View {
     @State private var showRemoveOfflineConfirm = false
     @State private var showingPlaylistPicker = false
     @State private var genre: LibriVoxBrowseCategory?
-    @State private var bookmarkCount: Int?
     @State private var userToggleCount = 0
     @State private var skipBackCount = 0
     @State private var skipForwardCount = 0
@@ -97,7 +96,6 @@ struct BookPageView: View {
                                     if presentationContext != .nowPlayingSheet {
                                         aboutSection(resolved)
                                     }
-                                    chapterList(resolved)
                                     if presentationContext != .nowPlayingSheet {
                                         discoveryLinks(resolved)
                                     }
@@ -168,18 +166,11 @@ struct BookPageView: View {
                 .task(id: resolved.book.coverURL) {
                     await loadAmbientPalette(for: resolved.book.coverURL)
                 }
-                .task {
-                    await playback.refreshBookmarkCount(for: resolved.book.id)
-                    bookmarkCount = playback.bookmarkCount
-                }
                 .onAppear {
                     recentlyViewedRaw = RecentlyViewedBooksStore.recording(
                         bookID: resolved.book.id,
                         in: recentlyViewedRaw
                     )
-                }
-                .onChange(of: playback.bookmarkCount) { _, newValue in
-                    bookmarkCount = newValue
                 }
             } else {
                 ContentUnavailableView("Nothing Playing", systemImage: "headphones")
@@ -892,121 +883,6 @@ struct BookPageView: View {
                 .raisedSurface()
             }
             .padding(.top, 16)
-        }
-    }
-
-    /// How many chapters to preview inline before handing off to the
-    /// dedicated `ChaptersView` — previously this showed *every* chapter
-    /// unconditionally and then always appended an "All Chapters" link to
-    /// the exact same full list, which for a short book was barely
-    /// noticeable but for a many-chapter single-file local book (40+
-    /// chapters) meant the whole list rendered twice in a row.
-    private static let chapterPreviewLimit = 5
-
-    private func chapterPreview(_ resolved: BookWithChapters) -> [Chapter] {
-        let allChapters = resolved.chapters
-        guard allChapters.count > Self.chapterPreviewLimit else { return allChapters }
-
-        // Center the preview on whichever chapter is playing, so the page
-        // always shows "where you are" rather than always the first few
-        // chapters of the book.
-        let currentIndex = allChapters.firstIndex { chapter in
-            playback.currentSession?.chapter.id == chapter.id
-                && playback.currentSession?.book.id == resolved.book.id
-        }
-        let start = min(
-            max(0, (currentIndex ?? 0) - Self.chapterPreviewLimit / 2),
-            allChapters.count - Self.chapterPreviewLimit
-        )
-        return Array(allChapters[start..<(start + Self.chapterPreviewLimit)])
-    }
-
-    private func chapterList(_ resolved: BookWithChapters) -> some View {
-        let allChapters = resolved.chapters
-        let chapters = chapterPreview(resolved)
-        return VoxglassGroupedSection(title: "Chapters") {
-            ForEach(chapters.indices, id: \.self) { index in
-                let chapter = chapters[index]
-                let isCurrent = playback.currentSession?.chapter.id == chapter.id
-                    && playback.currentSession?.book.id == resolved.book.id
-                Button {
-                    if let session = playback.currentSession,
-                       session.book.id == resolved.book.id,
-                       chapter.id == session.chapter.id {
-                        Task { await playback.seek(to: 0) }
-                    } else {
-                        playback.selectAndPlay(resolved, chapter: chapter)
-                    }
-                } label: {
-                    VStack(spacing: 3) {
-                        HStack {
-                            let display = displayTitles[chapter.id]
-                            Text(display?.compactLine ?? chapter.title)
-                            Spacer()
-                            Text(TimeFormatting.clock(chapter.duration))
-                                .voxFont(.caption2, design: .monospaced) // mono-exempt: chapter duration
-                                .foregroundStyle(Color.white.opacity(0.58))
-                        }
-                        if let narrator = NarratorDisplay.chapterLine(chapter: chapter, bookNarrators: resolved.book.narrators) {
-                            HStack {
-                                Text(narrator)
-                                    .voxFont(.caption2)
-                                    .foregroundStyle(Color.white.opacity(0.45))
-                                Spacer()
-                            }
-                        }
-                    }
-                    .voxFont(.subheadline)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
-                    .foregroundStyle(isCurrent ? Palette.brass : Color.white.opacity(0.82))
-                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("chapter.row.\(index)")
-                                if index < chapters.count - 1 {
-                    VoxglassListDivider()
-                }
-            }
-
-            if !chapters.isEmpty {
-                VoxglassListDivider()
-            }
-
-            if let count = playback.bookmarkCount ?? bookmarkCount, count > 0 {
-                Button {
-                    showingBookmarks = true
-                } label: {
-                    DisclosureListRow(
-                        icon: "bookmark.fill",
-                        title: "Bookmarks",
-                        detail: "\(count) bookmarks",
-                        count: nil
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Bookmarks")
-                .accessibilityValue("\(count) bookmarks")
-                VoxglassListDivider()
-            }
-
-            if allChapters.count > Self.chapterPreviewLimit {
-                NavigationLink {
-                    ChaptersView(book: resolved, showingNowPlaying: $showingNowPlaying)
-                } label: {
-                    DisclosureListRow(
-                        icon: "list.bullet",
-                        title: "All Chapters",
-                        detail: "\(allChapters.count) total",
-                        count: nil
-                    )
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(.top, 16)
-        .accessibilityRotor("Chapters") {
-            AccessibilityRotorEntry("Chapter list", id: "chapters")
         }
     }
 

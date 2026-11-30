@@ -29,7 +29,7 @@ import Testing
         #expect(library.contains("library.watchBluetoothTip"))
         #expect(library.contains("For faster Apple Watch transfers"))
         #expect(library.contains("CompactBookRowView"))
-        #expect(library.contains("watchBookStatus(for:"))
+        #expect(library.contains("watchStatusLine("))
         #expect(library.contains("progressFraction"))
         #expect(library.contains("Try Again"))
         #expect(library.contains("retryStalledBookTransferToWatch"))

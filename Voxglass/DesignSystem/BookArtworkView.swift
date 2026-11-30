@@ -150,6 +150,131 @@ struct HorizontalBookCard: View {
     }
 }
 
+/// The larger iPad reading card: artwork on the left, title/author/metadata to
+/// the right, and the book description spanning the full card width below.
+struct LargeBookCard: View {
+    var title: String
+    var author: String?
+    var description: String?
+    var coverURL: URL?
+    var metadata: String?
+    var accessory: RowAccessory = .none
+    var progress: Double? = nil
+    var isImported = false
+    var style: LargeBookCardStyle = .card
+    var coverSize: CGFloat = LayoutMetrics.shelfCoverSize
+    var usesThreeSizeTypography = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 14) {
+                CoverPlate(title: title, author: author, coverURL: coverURL, size: coverSize)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                    if isImported {
+                        ImportedTag(usesThreeSizeTypography: usesThreeSizeTypography)
+                    } else if let author, !author.isEmpty {
+                        Text(author)
+                            .voxFont(LibraryScreenTypography.card)
+                            .foregroundStyle(Palette.ink2)
+                            .lineLimit(2)
+                    }
+                    if let metadata, !metadata.isEmpty {
+                        Text(metadata)
+                            .voxFont(LibraryScreenTypography.card)
+                            .foregroundStyle(Palette.brass)
+                            .lineLimit(2)
+                    }
+                    if let progress, progress > 0, progress < 1 {
+                        GeometryReader { geometry in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Palette.ink3.opacity(0.20))
+                                Capsule()
+                                    .fill(Palette.brass)
+                                    .frame(width: geometry.size.width * min(max(progress, 0), 1))
+                            }
+                        }
+                        .frame(height: 3)
+                        .frame(maxWidth: 220)
+                        .accessibilityHidden(true)
+                    }
+                }
+
+                Spacer(minLength: 8)
+
+                if hasAccessory {
+                    accessoryView
+                        .frame(width: 44, alignment: .trailing)
+                        .accessibilityHidden(true)
+                }
+            }
+
+            if let description, !description.isEmpty {
+                Text(description)
+                    .voxFont(LibraryScreenTypography.card)
+                    .foregroundStyle(Palette.ink2)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .modifier(LargeBookCardSurface(style: style))
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private var accessoryView: some View {
+        switch accessory {
+        case .navigation:
+            Image(systemName: "chevron.right")
+                .voxFont(.caption2, weight: .bold)
+                .foregroundStyle(Palette.ink3.opacity(0.7))
+                .frame(width: 24, height: 44)
+        case .play:
+            Image(systemName: "play.circle.fill")
+                .voxFont(.title, weight: .semibold)
+                .foregroundStyle(Palette.brass)
+                .frame(width: 44, height: 44)
+        case .loading:
+            ProgressView()
+                .frame(width: 44, height: 44)
+        default:
+            EmptyView()
+        }
+    }
+
+    private var hasAccessory: Bool {
+        if case .none = accessory { return false }
+        return true
+    }
+}
+
+enum LargeBookCardStyle {
+    case card
+    case grouped
+}
+
+private struct LargeBookCardSurface: ViewModifier {
+    let style: LargeBookCardStyle
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        switch style {
+        case .card:
+            content.raisedSurface()
+        case .grouped:
+            content
+        }
+    }
+}
+
 extension Book {
     /// A display-only author fallback for imported books and a filter for
     /// archive placeholder credits that should not appear in the UI.

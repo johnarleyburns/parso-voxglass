@@ -28,6 +28,9 @@ public struct AppPreferencesStore: DynamicProperty {
         /// The Supporter badge is shown by default after a contribution, but
         /// the contributor can hide the heart + label from Listen.
         public static let showSupporterBadge = "voxglass.showSupporterBadge"
+        /// The short, generated "Your reading" blurb on Listen. On by default;
+        /// turning it off hides the whole section.
+        public static let showYourReading = "voxglass.showYourReading"
         public static let widgetSnapshot = "settings.widgetSnapshot"
     }
 
