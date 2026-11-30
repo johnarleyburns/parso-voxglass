@@ -72,6 +72,14 @@ import Testing
         #expect(cleaned.hasSuffix("…"))
     }
 
+    @Test func defaultTextIsTheFourLineFirstVisitMessage() {
+        let text = YourReadingSummaryComposer.defaultText
+        #expect(text.contains("Welcome to Voxglass"))
+        #expect(text.contains("recommended"))
+        #expect(text.count >= 300)
+        #expect(text.count <= YourReadingSummaryComposer.maximumLength)
+    }
+
     @Test func archiveAuthorSuffixIsRemovedFromSpokenTitles() {
         #expect(YourReadingSummaryComposer.displayTitle("Alice's Adventures in Wonderland, by Lewis Carroll") == "Alice's Adventures in Wonderland")
         #expect(YourReadingSummaryComposer.displayTitle("Moby-Dick") == "Moby-Dick")

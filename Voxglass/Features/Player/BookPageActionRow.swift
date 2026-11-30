@@ -266,7 +266,7 @@ struct BookPageActionRow: View {
         case .downloading(let progress):
             ZStack {
                 Circle()
-                    .stroke(Color.white.opacity(0.18), lineWidth: 2)
+                    .stroke(Palette.hairline, lineWidth: 2)
                 Circle()
                     .trim(from: 0, to: CGFloat(min(max(progress, 0), 1)))
                     .stroke(Palette.brass, style: StrokeStyle(lineWidth: 2, lineCap: .round))

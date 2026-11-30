@@ -91,7 +91,7 @@ private struct LanguageChip: View {
             .frame(minHeight: 44)
             .padding(.horizontal, 4)
             .background(
-                isSelected ? Palette.brass : Color.white.opacity(0.07),
+                isSelected ? Palette.brass : Palette.hairline,
                 in: RoundedRectangle(cornerRadius: 11)
             )
         }

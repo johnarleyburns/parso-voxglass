@@ -42,7 +42,14 @@ public struct YourReadingContext: Equatable, Sendable {
 /// Models session lives in the app target; this type stays deterministic and
 /// host-testable.
 public enum YourReadingSummaryComposer {
-    public static let maximumLength = 320
+    public static let maximumLength = 420
+
+    /// The default non-AI copy. It is intentionally a welcoming first-visit
+    /// nudge rather than a data-driven summary, and is long enough to fill the
+    /// four-line surface on a phone.
+    public static let defaultText = sanitized("""
+        Welcome to Voxglass. Start with one of the recommended books below, or open My Books and choose something that catches your eye. Listen for a few minutes each day, and this space will become your weekly reading summary, with the books you have started and the ones you are close to finishing. Every feature is free, and your progress stays on this device.
+        """)
 
     public static func fallback(for context: YourReadingContext) -> String {
         if context.recentBooks.isEmpty {

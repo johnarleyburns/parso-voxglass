@@ -11,7 +11,7 @@ import Testing
         #expect(text.contains("settings.watch.syncNow"))
         #expect(text.contains("settings.watch.details"))
         #expect(text.contains("watchsync.storageSummary"))
-        #expect(text.contains("watchsync.stalled.retry"))
+        #expect(!text.contains("Sync needs attention"))
         #expect(text.contains("retryFailedWatchTransfers()"))
         // My Books owns per-book selection and installation status.
         #expect(!text.contains("ForEach(libraryBooks)"))
@@ -76,7 +76,7 @@ import Testing
 
         let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
         #expect(settings.contains("relay.beginSyncAttempt()"))
-        #expect(settings.contains("watchsync.stalled.retry"))
+        #expect(!settings.contains("Sync needs attention"))
     }
 
     @Test func sentCatalogIsNeverConfirmedAudio() {
@@ -151,7 +151,7 @@ import Testing
         ))
         let body = settings[start.lowerBound..<end.lowerBound]
         #expect(!body.contains("watchSyncError"))
-        #expect(body.contains("case .failed: return String(localized: \"Sync needs attention\")"))
+        #expect(body.contains("case .failed: return String(localized: \"Download failed\")"))
     }
 
     @Test func activeTransferIsDistinctFromWaitingForInstallation() {

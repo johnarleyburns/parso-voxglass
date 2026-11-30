@@ -122,11 +122,6 @@ struct ListenView: View {
             Text(errorMessage)
         }
         .task {
-            if yourReadingText == nil {
-                // Paint a useful blurb immediately; the refresh below can
-                // replace it with the Foundation Model version.
-                yourReadingText = YourReadingSummaryComposer.fallback(for: yourReadingContext())
-            }
             scheduleHomeRefresh()
             #if DEBUG
             if ScreenshotAutomation.settingsRequested {
@@ -293,7 +288,7 @@ struct ListenView: View {
                 resumeFromListen(book)
             } label: {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top, spacing: 14) {
+                    HStack(alignment: .center, spacing: 14) {
                         CoverPlate(
                             title: book.book.title,
                             author: book.book.displayAuthorLine,
@@ -306,7 +301,7 @@ struct ListenView: View {
                             Text(book.book.title)
                                 .voxFont(LibraryScreenTypography.controls, weight: .semibold)
                                 .foregroundStyle(Palette.ink)
-                                .lineLimit(4)
+                                .lineLimit(3)
                                 .multilineTextAlignment(.leading)
                             Text(book.book.displayAuthorLine ?? String(localized: "Imported"))
                                 .voxFont(LibraryScreenTypography.card)
@@ -318,6 +313,16 @@ struct ListenView: View {
                                     .foregroundStyle(Palette.ink2)
                                     .lineLimit(2)
                                     .accessibilityIdentifier("listen.continueListening.narrator")
+                            }
+                            if LayoutMetrics.isPad,
+                               let summary = book.book.summary,
+                               !summary.isEmpty {
+                                Text(summary)
+                                    .voxFont(LibraryScreenTypography.card)
+                                    .foregroundStyle(Palette.ink2)
+                                    .lineLimit(6)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .padding(.top, 2)
                             }
                             if let progress = continueProgress(for: book) {
                                 Text(verbatim: "\(progress.percent)% listened")
@@ -390,7 +395,7 @@ struct ListenView: View {
                             .foregroundStyle(Palette.ink2)
                             .lineLimit(4)
                             .multilineTextAlignment(.leading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(maxWidth: LayoutMetrics.isPad ? 520 : .infinity, alignment: .leading)
                             .fixedSize(horizontal: false, vertical: true)
                             .contentShape(Rectangle())
                     }
@@ -399,11 +404,15 @@ struct ListenView: View {
                     .accessibilityLabel(Text(yourReadingText))
                     .accessibilityHint("Shows the full reading summary")
                 } else {
-                    Text("Reading your week…")
-                        .voxFont(LibraryScreenTypography.controls)
-                        .foregroundStyle(Palette.ink3)
-                        .lineLimit(1) // lineLimit-exempt: loading placeholder
-                        .accessibilityIdentifier("listen.yourReading.loading")
+                    HStack(spacing: 8) {
+                        ProgressView()
+                            .controlSize(.small)
+                        Text("Reading your week…")
+                            .voxFont(LibraryScreenTypography.controls)
+                            .foregroundStyle(Palette.ink3)
+                            .lineLimit(1) // lineLimit-exempt: loading placeholder
+                    }
+                    .accessibilityIdentifier("listen.yourReading.loading")
                 }
             }
         }
@@ -441,16 +450,19 @@ struct ListenView: View {
         return books.joined(separator: ",") + "|" + context.recommendationTitles.joined(separator: "|")
     }
 
+    @MainActor
     private func refreshYourReading() async {
         let context = yourReadingContext()
         let signature = yourReadingSignature(for: context)
         if yourReadingText != nil, signature == lastYourReadingSignature { return }
         lastYourReadingSignature = signature
-        yourReadingText = YourReadingSummaryComposer.fallback(for: context)
-        guard #available(iOS 27.0, *) else { return }
-        let generated = await YourReadingGenerator.summary(for: context)
-        if generated != yourReadingText {
-            yourReadingText = generated
+
+        if #available(iOS 27.0, *), YourReadingGenerator.isAvailable {
+            yourReadingText = nil
+            let generated = await YourReadingGenerator.summary(for: context, timeout: .seconds(7))
+            yourReadingText = generated ?? YourReadingSummaryComposer.defaultText
+        } else {
+            yourReadingText = YourReadingSummaryComposer.defaultText
         }
     }
 
@@ -485,13 +497,13 @@ struct ListenView: View {
     private var supporterBadge: some View {
         HStack(spacing: 4) {
             Image(systemName: "heart.fill")
-                .voxFont(LibraryScreenTypography.card, weight: .bold)
+                .voxFont(.caption2, weight: .bold)
             Text("Supporter")
-                .voxFont(LibraryScreenTypography.card, weight: .semibold)
+                .voxFont(.caption2, weight: .semibold)
         }
         .foregroundStyle(Palette.brass)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
         .fixedSize()
         .accessibilityIdentifier("home.supporterBadge")
     }
@@ -514,13 +526,6 @@ struct ListenView: View {
         return JumpBackInPresenter.books(recentlyPlayed: libraryStore.recentlyPlayed, heroBookID: heroBookID)
     }
 
-    private var largeShelfRows: [GridItem] {
-        [
-            GridItem(.fixed(LayoutMetrics.largeCardHeight), spacing: 14),
-            GridItem(.fixed(LayoutMetrics.largeCardHeight), spacing: 14)
-        ]
-    }
-
     @ViewBuilder
     private var jumpBackIn: some View {
         let books = jumpBackInBooks
@@ -529,7 +534,7 @@ struct ListenView: View {
                 SectionTitle(title: "Jump Back In", usesThreeSizeTypography: true)
                 if LayoutMetrics.isPad {
                     ScrollView(.horizontal, showsIndicators: false) {
-                        LazyHGrid(rows: largeShelfRows, spacing: 14) {
+                        LazyHStack(spacing: 16) {
                             ForEach(books) { book in
                                 Button {
                                     playback.selectAndPlay(book)
@@ -721,7 +726,7 @@ struct ListenView: View {
                 Group {
                     if LayoutMetrics.isPad {
                         ScrollView(.horizontal, showsIndicators: false) {
-                            LazyHGrid(rows: largeShelfRows, spacing: 14) {
+                            LazyHStack(spacing: 16) {
                                 ForEach(results) { result in
                                     Button {
                                         Task { await presentResult(result) }

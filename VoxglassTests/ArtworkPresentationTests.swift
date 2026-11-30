@@ -43,7 +43,8 @@ import Testing
         // rows; the old fixed baseline was too short for narrator/status text.
         let library = try source("Voxglass/Features/Library/LibraryView.swift")
         #expect(library.contains("@ScaledMetric(relativeTo: .footnote) private var libraryRowMinimumHeight = BookListRow.libraryRowMinimumHeight"))
-        #expect(library.contains("LayoutMetrics.isPad ? LayoutMetrics.largeListRowMinimumHeight : libraryRowMinimumHeight"))
+        #expect(library.contains("LazyVGrid("))
+        #expect(library.contains("LayoutMetrics.largeCardHeight"))
         #expect(!library.contains(") * 104"))
 
     }

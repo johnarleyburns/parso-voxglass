@@ -449,7 +449,7 @@ public enum WatchDisplayStateResolver {
     }
 }
 
-/// Resolves which stalled cached transfers still deserve “Sync needs attention”.
+/// Resolves which stalled cached transfers still need recovery.
 /// A stale storage snapshot must not keep a book looking stalled after it was
 /// downloaded, removed, or is no longer in the authoritative desired state.
 public enum WatchStalledBookResolver {

@@ -191,7 +191,7 @@ struct LibraryView: View {
         let id = UUID(uuidString: book.id.rawValue)
         let libraryBook = id.flatMap { libraryStore.book(withID: $0) }
         let displayBook = libraryBook ?? watchPlaceholderBook(book)
-        let state = id.map { phoneAudioRelay.watchState(for: $0) } ?? .notAvailable
+        let state = id.map { phoneAudioRelay.watchDisplayState(for: $0) } ?? .notAvailable
 
         VStack(alignment: .leading, spacing: 4) {
             Button {
@@ -217,7 +217,6 @@ struct LibraryView: View {
 
             if watchShowsRetry(state), let libraryBook {
                 HStack {
-                    Spacer()
                     Button("Try Again") {
                         showWatchToast(String(localized: "Downloading to Apple Watch…"))
                         Task { await phoneAudioRelay.retryStalledBookTransferToWatch(libraryBook) }
@@ -225,6 +224,7 @@ struct LibraryView: View {
                     .voxFont(LibraryScreenTypography.card, weight: .semibold)
                     .foregroundStyle(Palette.brass)
                     .accessibilityIdentifier("library.watch.retry.\(book.id.rawValue)")
+                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 8)
@@ -341,6 +341,36 @@ struct LibraryView: View {
                 if books.isEmpty {
                     filteredEmptyState
                 } else {
+                    if LayoutMetrics.isPad {
+                        LazyVGrid(
+                            columns: [
+                                GridItem(.flexible(), spacing: 16),
+                                GridItem(.flexible(), spacing: 16)
+                            ],
+                            spacing: 16
+                        ) {
+                            ForEach(books) { book in
+                                Button {
+                                    playback.selectAndPlay(book)
+                                    showingNowPlaying = true
+                                } label: {
+                                    libraryRowLabel(book)
+                                        .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(playActionLabel(for: book))
+                                .accessibilityHint("Opens the player")
+                                .contextMenu {
+                                    Button("Open Details") {
+                                        selectedBookID = book.book.id
+                                    }
+                                    Button("Remove from My Books", role: .destructive) {
+                                        pendingDeletion = book
+                                    }
+                                }
+                            }
+                        }
+                    } else {
                     List {
                         ForEach(books) { book in
                         // Plain `Button` + `.navigationDestination(item:)`
@@ -397,8 +427,9 @@ struct LibraryView: View {
                     // present. An exact row-count frame clipped the final
                     // book and sometimes clipped the metadata of earlier
                     // rows as well.
-                    .frame(minHeight: CGFloat(max(1, books.count)) * (LayoutMetrics.isPad ? LayoutMetrics.largeListRowMinimumHeight : libraryRowMinimumHeight))
+                    .frame(minHeight: CGFloat(max(1, books.count)) * libraryRowMinimumHeight)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
                 }
             }
         }
@@ -682,11 +713,19 @@ private struct WatchBookPickerSheet: View {
     @State private var errorMessage: String?
     @State private var pendingCellularBook: BookWithChapters?
     @State private var showingCellularPrompt = false
+    @State private var activeBookID: UUID?
+
+    private var isTransferActive: Bool {
+        activeBookID != nil
+            || phoneAudioRelay.isTransferringToWatch
+            || phoneAudioRelay.activeWatchTransferBookID != nil
+            || !phoneAudioRelay.watchPreparationByBook.isEmpty
+    }
 
     private var candidates: [BookWithChapters] {
         libraryStore.visibleBooks
             .filter { book in
-                guard phoneAudioRelay.watchState(for: book.book.id) != .available else { return false }
+                guard phoneAudioRelay.watchDisplayState(for: book.book.id) != .available else { return false }
                 return WatchDownloadEligibility.allowsTransfer(
                     isReadByAI: libraryStore.source(for: book.book)?.kind == .readWithAI,
                     chapterExtensions: book.chapters.flatMap {
@@ -711,20 +750,25 @@ private struct WatchBookPickerSheet: View {
                     .padding(Spacing.gutter)
                 } else {
                     List(candidates) { book in
+                        let isActive = activeBookID == book.id
+                            || phoneAudioRelay.activeWatchTransferBookID == book.id
+                            || phoneAudioRelay.watchPreparationByBook[book.id] != nil
                         Button {
                             Task { await download(book) }
                         } label: {
                             CompactBookRowView(
                                 book: book,
                                 sourceTitle: libraryStore.source(for: book.book)?.title,
-                                metadata: nil,
-                                accessory: .download(.notCached, showsNavigation: false),
+                                metadata: statusText(for: book),
+                                accessory: isActive ? .loading : .download(.notCached, showsNavigation: false),
                                 style: .grouped,
+                                progress: progressFraction(for: book),
                                 usesThreeSizeTypography: true
                             )
                         }
                         .buttonStyle(.plain)
                         .listRowBackground(Color.clear)
+                        .disabled(isTransferActive)
                     }
                     .listStyle(.plain)
                     .scrollContentBackground(.hidden)
@@ -764,31 +808,84 @@ private struct WatchBookPickerSheet: View {
             } message: {
                 Text("Downloading a book to the watch can use significant cellular data.")
             }
+            .onChange(of: phoneAudioRelay.isTransferringToWatch) { _, transferring in
+                if !transferring, phoneAudioRelay.activeWatchTransferBookID == nil {
+                    activeBookID = nil
+                }
+            }
+            .onChange(of: phoneAudioRelay.activeWatchTransferBookID) { _, activeID in
+                if activeID == nil, !phoneAudioRelay.isTransferringToWatch {
+                    activeBookID = nil
+                }
+            }
         }
     }
 
+    private func statusText(for book: BookWithChapters) -> String? {
+        if let preparation = phoneAudioRelay.watchPreparationByBook[book.id] {
+            switch preparation {
+            case .preparingAudio:
+                return String(localized: "Preparing audio")
+            case .downloadingOnPhone(let fraction):
+                return String(localized: "Downloading \(Int(fraction * 100))%")
+            }
+        }
+        switch phoneAudioRelay.watchDisplayState(for: book.id) {
+        case .transferring(let fraction):
+            return String(localized: "Downloading \(Int(fraction * 100))%")
+        case .queued, .waitingForPhone:
+            return String(localized: "Waiting to send to Apple Watch")
+        case .failed, .stalled:
+            return String(localized: "Download failed")
+        case .paused:
+            return String(localized: "Paused")
+        case .available:
+            return nil
+        case .notAvailable:
+            return activeBookID == book.id ? String(localized: "Preparing…") : nil
+        }
+    }
+
+    private func progressFraction(for book: BookWithChapters) -> Double? {
+        if let preparation = phoneAudioRelay.watchPreparationByBook[book.id] {
+            switch preparation {
+            case .preparingAudio:
+                return nil
+            case .downloadingOnPhone(let fraction):
+                return fraction
+            }
+        }
+        return phoneAudioRelay.watchDisplayState(for: book.id).progressFraction
+    }
+
     private func download(_ book: BookWithChapters) async {
+        guard !isTransferActive else { return }
+        activeBookID = book.id
         let result = await phoneAudioRelay.transferBookToWatch(book, allowCellularOverride: false)
         switch result {
         case .started:
-            dismiss()
+            break
         case .needsCellularConfirmation:
             pendingCellularBook = book
             showingCellularPrompt = true
+            activeBookID = nil
         case .failed(let message):
             errorMessage = message
+            activeBookID = nil
         }
     }
 
     private func start(_ book: BookWithChapters, allowCellular: Bool) async {
+        activeBookID = book.id
         let result = await phoneAudioRelay.transferBookToWatch(book, allowCellularOverride: allowCellular)
         switch result {
         case .started:
-            dismiss()
+            break
         case .needsCellularConfirmation:
             break
         case .failed(let message):
             errorMessage = message
+            activeBookID = nil
         }
     }
 }

@@ -50,15 +50,15 @@ struct ScrubberView: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .fill(Color.white.opacity(0.16))
+                        .fill(Palette.ink3.opacity(0.25))
                         .frame(height: 7)
 
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .fill(isActiveBook ? Color.white.opacity(0.90) : Palette.brass.opacity(0.85))
+                        .fill(isActiveBook ? Palette.ink : Palette.brass.opacity(0.85))
                         .frame(width: max(geometry.size.width * CGFloat(chapterProgress), 0), height: 7)
 
                     Circle()
-                        .fill(.white)
+                        .fill(Palette.ink)
                         .frame(width: isScrubbing ? 20 : 13, height: isScrubbing ? 20 : 13)
                         .shadow(color: .black.opacity(0.25), radius: 2)
                         .offset(x: max(0, min(geometry.size.width - (isScrubbing ? 20 : 13), geometry.size.width * CGFloat(chapterProgress) - (isScrubbing ? 10 : 6.5))))
@@ -110,7 +110,7 @@ struct ScrubberView: View {
             }
             .voxFont(.caption2)
             .monospacedDigit()
-            .foregroundStyle(Color.white.opacity(0.55))
+            .foregroundStyle(Palette.ink3)
 
             if let totalBookDuration, totalBookDuration > 0 {
                 GeometryReader { geometry in

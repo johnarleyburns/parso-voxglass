@@ -174,15 +174,13 @@ struct BookPageView: View {
                 }
             } else {
                 ContentUnavailableView("Nothing Playing", systemImage: "headphones")
-                .foregroundStyle(.white)
+                .foregroundStyle(Palette.ink)
             }
         }
         .overlay(alignment: .bottom) { toastOverlay }
         .animation(Motion.standard, value: toastMessage)
-        // The Book page is an artwork-immersive surface. Its metadata and
-        // chapter list are designed for a dark backdrop; light mode left the
-        // title and chapter rows unreadable on dark cover palettes.
-        .preferredColorScheme(.dark)
+        // The artwork-immersive background now follows the system appearance;
+        // text and controls use the dynamic palette instead of forced white.
         .navigationBarBackButtonHidden(presentationContext == .nowPlayingSheet)
         .sheet(isPresented: $showingEQ) {
             NavigationStack {
@@ -568,12 +566,16 @@ struct BookPageView: View {
                     Text(narratorLine)
                         .voxFont(.footnote)
                         .foregroundStyle(Palette.brass)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.center)
                 }
                 .buttonStyle(.plain)
             } else {
                 Text(narratorLine)
                     .voxFont(.footnote)
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(Palette.ink3)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.center)
             }
         }
     }
@@ -585,22 +587,22 @@ struct BookPageView: View {
             VStack(spacing: 2) {
                 Text(display?.compactLine ?? session.chapter.title)
                     .voxFont(.caption)
-                    .foregroundStyle(Color.white.opacity(0.50))
+                    .foregroundStyle(Palette.ink3)
                     .contentTransition(.opacity)
                 if let narratorLine = NarratorDisplay.chapterLine(chapter: session.chapter, bookNarrators: resolved.book.narrators) {
                     Text(narratorLine)
                         .voxFont(.caption2)
-                        .foregroundStyle(Color.white.opacity(0.38))
+                        .foregroundStyle(Palette.ink3.opacity(0.8))
                 }
             }
         } else if let resumeChapter = resumeChapterTitle(for: resolved) {
             Text("Resume · \(resumeChapter)")
                 .voxFont(.caption)
-                .foregroundStyle(Color.white.opacity(0.50))
+                .foregroundStyle(Palette.ink3)
         } else if presentationContext != .nowPlayingSheet {
             Text("\(resolved.chapters.count) chapters")
                 .voxFont(.caption)
-                .foregroundStyle(Color.white.opacity(0.50))
+                .foregroundStyle(Palette.ink3)
         }
     }
 
@@ -612,16 +614,16 @@ struct BookPageView: View {
                     .foregroundStyle(Palette.brass)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 3)
-                    .background(Capsule().fill(Color.white.opacity(0.07)))
+                    .background(Capsule().fill(Palette.hairline))
                     .accessibilityLabel("Genre: \(genre.title)")
             }
 
             Text("\(resolved.chapters.count) chapters")
                 .voxFont(.caption2, weight: .semibold)
-                .foregroundStyle(Color.white.opacity(0.62))
+                .foregroundStyle(Palette.ink2)
                 .padding(.horizontal, 9)
                 .padding(.vertical, 3)
-                .background(Capsule().fill(Color.white.opacity(0.07)))
+                .background(Capsule().fill(Palette.hairline))
 
             if offlineState == .cached {
                 Text("Available offline")
@@ -629,14 +631,14 @@ struct BookPageView: View {
                     .foregroundStyle(Palette.brass)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 3)
-                    .background(Capsule().fill(Color.white.opacity(0.07)))
+                    .background(Capsule().fill(Palette.hairline))
             } else {
                 Text("Public domain")
                     .voxFont(.caption2, weight: .semibold)
-                    .foregroundStyle(Color.white.opacity(0.62))
+                    .foregroundStyle(Palette.ink2)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 3)
-                    .background(Capsule().fill(Color.white.opacity(0.07)))
+                    .background(Capsule().fill(Palette.hairline))
             }
         }
         .padding(.top, 9)
@@ -739,19 +741,19 @@ struct BookPageView: View {
                         if playback.decodeRecoveryAttempt != nil {
                             Image(systemName: "pause.fill")
                                 .voxFont(.title, weight: .bold)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Palette.ink)
                         } else if playback.playbackPhase == .preparing {
                             ProgressView()
-                                .tint(.white)
+                                .tint(Palette.ink)
                         } else {
                             Image(systemName: session.isPlaying ? "pause.fill" : "play.fill")
                                 .voxFont(.title, weight: .bold)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Palette.ink)
                                 .contentTransition(.symbolEffect(.replace.downUp))
                         }
                     }
                     .frame(width: 66, height: 66)
-                    .background(Circle().fill(Color.white.opacity(0.16)))
+                    .background(Circle().fill(Palette.ink.opacity(0.12)))
                 }
                 .disabled(playback.playbackPhase == .preparing && playback.decodeRecoveryAttempt == nil)
                 .accessibilityLabel(playback.decodeRecoveryAttempt != nil ? "Stop audio recovery" : (playback.playbackPhase == .preparing ? "Loading" : (session.isPlaying ? "Pause" : "Play"))) // l10n-exempt: state-dependent accessibility or status copy
@@ -952,11 +954,11 @@ struct BookPageView: View {
                     .frame(width: 32, height: 32)
                 Text(label)
                     .voxFont(.subheadline, weight: .medium)
-                    .foregroundStyle(Color.white.opacity(0.9))
+                    .foregroundStyle(Palette.ink)
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
                     .voxFont(.caption2, weight: .bold)
-                    .foregroundStyle(Color.white.opacity(0.5))
+                    .foregroundStyle(Palette.ink3)
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 50)
@@ -1016,7 +1018,7 @@ private struct ProgressRing: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Color.white.opacity(0.14), lineWidth: 3)
+                .stroke(Palette.hairline, lineWidth: 3)
             Circle()
                 .trim(from: 0, to: CGFloat(min(max(progress, 0), 1)))
                 .stroke(Palette.brass, style: StrokeStyle(lineWidth: 3, lineCap: .round))

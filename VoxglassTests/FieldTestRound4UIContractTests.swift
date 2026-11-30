@@ -1,0 +1,152 @@
+import Foundation
+import Testing
+
+/// Field-test round 4: the blank accessory slot, stick-up shelf text, iPad
+/// two-column grids, watch picker progress/retry, reader limits, and the
+/// default reading copy / light-mode audit.
+@Suite struct FieldTestRound4UIContractTests {
+    private func source(_ path: String) throws -> String {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
+    }
+
+    private func block(in text: String, from startMarker: String, to endMarker: String) throws -> Substring {
+        let start = try #require(text.range(of: startMarker))
+        let end = try #require(text.range(of: endMarker, range: start.upperBound..<text.endIndex))
+        return text[start.lowerBound..<end.lowerBound]
+    }
+
+    @Test func miniPlayerUsesTheEnabledFlagToRemoveTheBlankSlot() throws {
+        let root = try source("Voxglass/App/RootView.swift")
+        #expect(root.contains("tabViewBottomAccessory(isEnabled: !isSuppressed)"))
+        #expect(root.contains("MiniPlayerBottomAccessory(isSuppressed: selectedTab == .listen)"))
+    }
+
+    @Test func continueListeningSticksUpWithIpadDescription() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        let card = try block(
+            in: listen,
+            from: "private func continueCard(",
+            to: "private func continueProgress("
+        )
+
+        #expect(card.contains(".lineLimit(3)"))
+        #expect(card.contains(".lineLimit(2)"))
+        #expect(card.contains("if LayoutMetrics.isPad"))
+        #expect(card.contains("let summary = book.book.summary"))
+        #expect(card.contains(".lineLimit(6)"))
+        #expect(!card.contains("frame(minHeight:"))
+    }
+
+    @Test func ipadShelvesUseOneRowAndEightLineDescriptions() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        let artwork = try source("Voxglass/DesignSystem/BookArtworkView.swift")
+        let metrics = try source("Voxglass/DesignSystem/LayoutMetrics.swift")
+
+        #expect(listen.contains("LazyHStack(spacing: 16)"))
+        #expect(!listen.contains("LazyHGrid(rows: largeShelfRows"))
+        #expect(artwork.contains("var descriptionLineLimit = 8"))
+        #expect(artwork.contains(".lineLimit(descriptionLineLimit)"))
+        #expect(metrics.contains("largeCardHeight: CGFloat { 440 }"))
+    }
+
+    @Test func ipadMyBooksAndFindUseTwoColumnGrids() throws {
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        let discover = try source("Voxglass/Features/Discover/DiscoverView.swift")
+
+        #expect(library.contains("LazyVGrid("))
+        #expect(library.contains("GridItem(.flexible(), spacing: 16)"))
+        #expect(discover.contains("LazyVGrid(columns: discoverColumns"))
+        #expect(discover.contains("private var discoverColumns: [GridItem]"))
+    }
+
+    @Test func watchPickerShowsImmediateProgressAndKeepsTheSheetOpen() throws {
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        let picker = try block(
+            in: library,
+            from: "private struct WatchBookPickerSheet: View {",
+            to: "private struct AddArchiveURLSheet: View {"
+        )
+
+        #expect(picker.contains("@State private var activeBookID: UUID?"))
+        #expect(picker.contains("accessory: isActive ? .loading :"))
+        #expect(picker.contains("progress: progressFraction(for: book)"))
+        #expect(picker.contains("phoneAudioRelay.watchPreparationByBook[book.id]"))
+        #expect(picker.contains("onChange(of: phoneAudioRelay.isTransferringToWatch)"))
+        #expect(!picker.contains("case .started:\n            dismiss()"))
+    }
+
+    @Test func watchRetryIsLeadingAndUsesTheOptimisticDisplayState() throws {
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        let row = try block(
+            in: library,
+            from: "private func watchRow(",
+            to: "private func watchPlaceholderBook("
+        )
+
+        #expect(row.contains("phoneAudioRelay.watchDisplayState(for:"))
+        #expect(row.contains("Button(\"Try Again\")"))
+        #expect(row.contains("Spacer(minLength: 0)"))
+        #expect(!row.contains("Spacer()\n                    Button(\"Try Again\")"))
+    }
+
+    @Test func attentionCopyAndNotReachableDuringTransferAreGone() throws {
+        let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
+        let relay = try source("Voxglass/App/PhoneAudioRelay.swift")
+
+        #expect(!settings.contains("Sync needs attention"))
+        #expect(relay.contains("if isTransferringToWatch || isPreparingWatchAudio || activeWatchTransferBookID != nil"))
+        #expect(relay.contains("return String(localized: \"Downloading to Apple Watch…\")"))
+        #expect(settings.contains("func watchDisplayState(for id: UUID)"))
+    }
+
+    @Test func readersAreLimitedToThreeRows() throws {
+        let page = try source("Voxglass/Features/Player/BookPageView.swift")
+        let narrators = try block(
+            in: page,
+            from: "private func narratorsLink(",
+            to: "@ViewBuilder\n    private func chapterLine("
+        )
+        #expect(narrators.contains(".lineLimit(3)"))
+        #expect(narrators.contains(".multilineTextAlignment(.center)"))
+    }
+
+    @Test func lightAndDarkModeAreHonoredOnThePlayer() throws {
+        let page = try source("Voxglass/Features/Player/BookPageView.swift")
+        let background = try source("Voxglass/DesignSystem/ArtworkAmbientBackground.swift")
+
+        #expect(!page.contains(".preferredColorScheme(.dark)"))
+        #expect(!page.contains("Color.white"))
+        #expect(background.contains("@Environment(\\.colorScheme)"))
+        #expect(background.contains("mesh.opacity(0.18)"))
+    }
+
+    @Test func supporterBadgeUsesSmallerCaptionText() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        let badge = try block(
+            in: listen,
+            from: "private var supporterBadge: some View {",
+            to: "private var settingsButton: some View {"
+        )
+        #expect(badge.contains(".voxFont(.caption2, weight: .bold)"))
+        #expect(badge.contains(".voxFont(.caption2, weight: .semibold)"))
+        #expect(!badge.contains("LibraryScreenTypography.card"))
+    }
+
+    @Test func defaultReadingCopyIsDelayedUntilAIUnavailableOrTimesOut() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        let composer = try source("Voxglass/Core/Reading/YourReadingSummary.swift")
+        let generator = try source("Voxglass/Features/Listen/YourReadingGenerator.swift")
+
+        #expect(composer.contains("defaultText"))
+        #expect(composer.contains("Welcome to Voxglass"))
+        #expect(composer.contains("maximumLength = 420"))
+        #expect(generator.contains("withTaskGroup"))
+        #expect(generator.contains("Task.sleep(for: timeout)"))
+        #expect(listen.contains("YourReadingGenerator.isAvailable"))
+        #expect(listen.contains("YourReadingSummaryComposer.defaultText"))
+        #expect(!listen.contains("yourReadingText = YourReadingSummaryComposer.fallback"))
+    }
+}
