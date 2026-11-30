@@ -60,15 +60,27 @@ select_simulator() {
       cat "$destinations.err" >&2
       exit 1
     }
-  local id
-  id="$(grep "platform:$platform" "$destinations" \
+  local matches id
+  matches="$(grep "platform:$platform" "$destinations" \
     | grep "name:$preferred" \
-    | head -1 \
+    | grep 'arch:arm64' || true)"
+  if [ -z "$matches" ]; then
+    matches="$(grep "platform:$platform" "$destinations" | grep "name:$preferred" || true)"
+  fi
+  id="$(printf '%s\n' "$matches" \
+    | sort -t: -k5,5V \
+    | tail -1 \
     | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
   if [ -z "$id" ] && [ -n "$fallback" ]; then
-    id="$(grep "platform:$platform" "$destinations" \
+    matches="$(grep "platform:$platform" "$destinations" \
       | grep "$fallback" \
-      | head -1 \
+      | grep 'arch:arm64' || true)"
+    if [ -z "$matches" ]; then
+      matches="$(grep "platform:$platform" "$destinations" | grep "$fallback" || true)"
+    fi
+    id="$(printf '%s\n' "$matches" \
+      | sort -t: -k5,5V \
+      | tail -1 \
       | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
   fi
   if [ -z "$id" ]; then
@@ -90,7 +102,19 @@ set_status_bar() {
 
 boot() {
   xcrun simctl boot "$1" 2>/dev/null || true
-  xcrun simctl bootstatus "$1" -b
+  xcrun simctl bootstatus "$1" -b >/dev/null 2>&1 &
+  local pid=$!
+  local waited=0
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ "$waited" -ge 180 ]; then
+      kill "$pid" 2>/dev/null || true
+      echo "Simulator $1 did not finish booting within 180s; continuing." >&2
+      return 0
+    fi
+    sleep 2
+    waited=$((waited + 2))
+  done
+  wait "$pid" || true
 }
 
 capture_ios() {

@@ -92,6 +92,9 @@ struct RootView: View {
                 for _ in 0..<80 {
                     if let book = AppServices.shared.screenshotBook(matching: title) {
                         await playback.present(book)
+                        miniPlayerRouter.presentNowPlayingFromMiniPlayer(
+                            currentBookID: book.book.id
+                        )
                         return
                     }
                     try? await Task.sleep(for: .milliseconds(250))
@@ -235,16 +238,21 @@ struct CarPlayScreenshotView: View {
     }
 
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-            HStack(spacing: 0) {
-                sidebar
-                Rectangle().fill(Color.white.opacity(0.12)).frame(width: 1)
-                content
+        GeometryReader { proxy in
+            let scale = min(proxy.size.width / 1920, proxy.size.height / 1080)
+            ZStack {
+                Color.black.ignoresSafeArea()
+                HStack(spacing: 0) {
+                    sidebar
+                    Rectangle().fill(Color.white.opacity(0.12)).frame(width: 1)
+                    content
+                }
+                .frame(width: 1920, height: 1080)
+                .background(Color(red: 0.055, green: 0.06, blue: 0.07))
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .scaleEffect(scale)
+                .frame(width: proxy.size.width, height: proxy.size.height)
             }
-            .frame(width: 1920, height: 1080)
-            .background(Color(red: 0.055, green: 0.06, blue: 0.07))
-            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
         .accessibilityIdentifier("carplay.screenshot")
     }

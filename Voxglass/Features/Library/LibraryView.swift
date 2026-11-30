@@ -343,7 +343,7 @@ struct LibraryView: View {
     }
 
     private var shelfOptions: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 6) {
             shelfOption("In Progress", selected: !onMyWatchOnly && libraryStore.progressFilter == .inProgress) {
                 onMyWatchOnly = false
                 libraryStore.progressFilter = .inProgress
@@ -368,7 +368,7 @@ struct LibraryView: View {
             Text(title)
                 .voxFont(LibraryScreenTypography.controls)
                 .fixedSize()
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 10)
                 .frame(minHeight: 44)
                 .foregroundStyle(selected ? Palette.brass : Palette.ink)
                 .glassEffect(.regular.tint(selected ? Palette.brass.opacity(0.2) : .clear).interactive(), in: .capsule)
