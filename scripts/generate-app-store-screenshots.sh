@@ -66,35 +66,42 @@ select_simulator() {
       cat "$destinations.err" >&2
       exit 1
     }
-  local matches id
-  matches="$(grep "platform:$platform" "$destinations" \
-    | grep "name:$preferred" \
-    | grep 'arch:arm64' || true)"
-  if [ -z "$matches" ]; then
-    matches="$(grep "platform:$platform" "$destinations" | grep "name:$preferred" || true)"
-  fi
-  id="$(printf '%s\n' "$matches" \
-    | sort -t: -k5,5V \
-    | tail -1 \
-    | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
-  if [ -z "$id" ] && [ -n "$fallback" ]; then
+  pick_destination() {
+    local needle="$1" matches id
     matches="$(grep "platform:$platform" "$destinations" \
-      | grep "$fallback" \
+      | grep "name:$needle" \
       | grep 'arch:arm64' || true)"
     if [ -z "$matches" ]; then
-      matches="$(grep "platform:$platform" "$destinations" | grep "$fallback" || true)"
+      matches="$(grep "platform:$platform" "$destinations" | grep "name:$needle" || true)"
     fi
     id="$(printf '%s\n' "$matches" \
       | sort -t: -k5,5V \
       | tail -1 \
       | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
+    printf '%s' "$id"
+  }
+
+  # `preferred` may list several device names, one per line, so the same
+  # script works on runner images with different Xcode/iOS generations.
+  local name id
+  while IFS= read -r name; do
+    [ -z "$name" ] && continue
+    id="$(pick_destination "$name")"
+    if [ -n "$id" ]; then
+      echo "$id"
+      return
+    fi
+  done <<< "$preferred"
+  if [ -n "$fallback" ]; then
+    id="$(pick_destination "$fallback")"
+    if [ -n "$id" ]; then
+      echo "$id"
+      return
+    fi
   fi
-  if [ -z "$id" ]; then
-    echo "No matching simulator for $platform / $preferred. Available destinations:" >&2
-    cat "$destinations" >&2
-    exit 1
-  fi
-  echo "$id"
+  echo "No matching simulator for $platform / $preferred. Available destinations:" >&2
+  cat "$destinations" >&2
+  exit 1
 }
 
 set_status_bar() {
@@ -170,10 +177,10 @@ build_and_install_ios() {
 case "$base_mode" in
   ipad|iphone|carplay)
     if [ "$base_mode" = "iphone" ]; then
-      pref_device="iPhone 17 Pro Max"
-      fallback_device="iPhone 17"
+      pref_device=$'iPhone 18 Pro Max\niPhone 17 Pro Max\niPhone 16 Pro Max\niPhone 17'
+      fallback_device="iPhone"
     else
-      pref_device="iPad Pro 13-inch (M4)"
+      pref_device=$'iPad Pro 13-inch (M5)\niPad Pro 13-inch (M4)\niPad Pro 13-inch'
       fallback_device="iPad Pro 13-inch"
     fi
     udid="$(select_simulator Voxglass "iOS Simulator" "$pref_device" "$fallback_device")"
@@ -206,7 +213,7 @@ case "$base_mode" in
     ;;
 
   watch)
-    watch_udid="$(select_simulator VoxglassWatch "watchOS Simulator" "Apple Watch Series 11 (46mm)" "Apple Watch")"
+    watch_udid="$(select_simulator VoxglassWatch "watchOS Simulator" $'Apple Watch Series 12 (46mm)\nApple Watch Series 11 (46mm)\nApple Watch Series 10 (46mm)' "Apple Watch")"
     echo "Using watch simulator $watch_udid"
     boot "$watch_udid"
     echo "Building VoxglassWatch"
