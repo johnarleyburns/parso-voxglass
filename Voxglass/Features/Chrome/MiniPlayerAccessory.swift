@@ -35,16 +35,13 @@ struct MiniPlayerAccessory: View {
                 .accessibilityLabel(session.isPlaying ? "Pause" : "Play") // l10n-exempt: state-dependent accessibility or status copy
                 .accessibilityIdentifier("chrome.miniPlayer.playPause")
                 .sensoryFeedback(.impact(weight: .light), trigger: userToggleCount)
-                if placement == .expanded {
-                    expandedControls
-                }
             }
             .padding(.horizontal, 10)
             // Two title lines plus 44-point controls need real vertical
             // breathing room. A fixed 50/60-point frame put the glyphs and
             // descenders against the capsule edge on compact devices.
-            .padding(.vertical, placement == .inline ? 12 : 16)
-            .frame(minHeight: placement == .inline ? 72 : 88)
+            .padding(.vertical, placement == .inline ? 14 : 18)
+            .frame(minHeight: placement == .inline ? 78 : 94)
             .glassEffect(.regular, in: .capsule)
             .accessibilityIdentifier("chrome.miniPlayer")
             .accessibilityElement(children: .combine)
@@ -74,9 +71,9 @@ struct MiniPlayerAccessory: View {
 
     private func titleText(_ session: PlaybackSession) -> some View {
         Text(session.book.title)
-            .voxType(.body)
+            .voxType(.subheadline)
             .lineLimit(2)
-            .minimumScaleFactor(0.62)
+            .minimumScaleFactor(0.75)
             .allowsTightening(true)
     }
 
@@ -96,31 +93,4 @@ struct MiniPlayerAccessory: View {
             .contentTransition(.symbolEffect(.replace.downUp))
     }
 
-    @ViewBuilder
-    private var expandedControls: some View {
-        Button {
-            skipBackCount += 1
-            Task { await playback.skip(by: -TimeInterval(backInterval)) }
-        } label: {
-            Image(systemName: SkipSymbol.back(backInterval))
-                .frame(minWidth: 44, minHeight: 44)
-                .symbolEffect(.bounce.byLayer, value: skipBackCount)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Skip back \(backInterval) seconds")
-        .accessibilityIdentifier("chrome.miniPlayer.skipBackward")
-        .sensoryFeedback(.impact(flexibility: .soft), trigger: skipBackCount)
-        Button {
-            skipForwardCount += 1
-            Task { await playback.skip(by: TimeInterval(forwardInterval)) }
-        } label: {
-            Image(systemName: SkipSymbol.forward(forwardInterval))
-                .frame(minWidth: 44, minHeight: 44)
-                .symbolEffect(.bounce.byLayer, value: skipForwardCount)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Skip forward \(forwardInterval) seconds")
-        .accessibilityIdentifier("chrome.miniPlayer.skipForward")
-        .sensoryFeedback(.impact(flexibility: .soft), trigger: skipForwardCount)
-    }
 }

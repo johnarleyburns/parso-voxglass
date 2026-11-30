@@ -25,6 +25,9 @@ public struct AppPreferencesStore: DynamicProperty {
         /// reset by a later purchase failing or being skipped — this is a
         /// one-way supporter badge, not a re-checked entitlement.
         public static let isSupporter = "voxglass.isSupporter"
+        /// The Supporter badge is shown by default after a contribution, but
+        /// the contributor can hide the heart + label from Listen.
+        public static let showSupporterBadge = "voxglass.showSupporterBadge"
         public static let widgetSnapshot = "settings.widgetSnapshot"
     }
 

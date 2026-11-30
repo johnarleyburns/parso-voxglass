@@ -1,6 +1,309 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Show Supporter badge" : {
+      "comment" : "Settings toggle for the Supporter heart and label on Listen.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Supporter badge"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Supporter badge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supporter-Abzeichen anzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le badge de soutien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar la insignia de colaborador"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra il distintivo di sostenitore"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar o selo de apoiador"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supporterbadge tonen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サポーターバッジを表示"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示支持者徽章"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示支持者徽章"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать значок сторонника"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż odznakę wspierającego"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצגת תג התומך"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä tukijan merkki"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμφάνιση σήματος υποστηρικτή"
+          }
+        }
+      }
+    },
+    "Display the heart and Supporter label on Listen." : {
+      "comment" : "Supporter badge visibility toggle subtitle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display the heart and Supporter label on Listen."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display the heart and Supporter label on Listen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt Herz und „Supporter“ auf „Hören“ an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche le cœur et le libellé « Supporter » dans Écouter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra el corazón y la etiqueta «Supporter» en Escuchar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra il cuore e l’etichetta «Supporter» in Ascolta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o coração e o rótulo “Supporter” em Ouvir."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont het hart en het label ‘Supporter’ op Luisteren."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「聴く」にハートと「Supporter」ラベルを表示します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“收听”中显示爱心和“Supporter”标签。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「聆聽」中顯示愛心與「Supporter」標籤。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывает сердце и метку «Supporter» на экране «Слушать»."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuje serce i etykietę „Supporter” na ekranie Słuchaj."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מציג לב ותווית Supporter במסך האזנה."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näyttää sydämen ja Supporter-tunnisteen Kuuntele-näkymässä."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμφανίζει την καρδιά και την ετικέτα «Supporter» στην οθόνη Ακρόαση."
+          }
+        }
+      }
+    },
+    "For faster Apple Watch transfers, turn off Bluetooth in Control Center while your iPhone is on Wi-Fi. The watch reconnects automatically." : {
+      "comment" : "On My Watch guidance for faster phone-to-watch transfers.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For faster Apple Watch transfers, turn off Bluetooth in Control Center while your iPhone is on Wi-Fi. The watch reconnects automatically."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For faster Apple Watch transfers, turn off Bluetooth in Control Center while your iPhone is on Wi-Fi. The watch reconnects automatically."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für schnellere Übertragungen zur Apple Watch schalte Bluetooth im Kontrollzentrum aus, während dein iPhone mit Wi-Fi verbunden ist. Die Watch verbindet sich automatisch wieder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour des transferts plus rapides vers l’Apple Watch, désactivez le Bluetooth dans le Centre de contrôle lorsque votre iPhone est connecté au Wi-Fi. La montre se reconnecte automatiquement."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para transferencias más rápidas al Apple Watch, desactiva el Bluetooth en el Centro de control mientras tu iPhone está conectado a Wi-Fi. El reloj se vuelve a conectar automáticamente."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per trasferimenti più rapidi su Apple Watch, disattiva il Bluetooth nel Centro di Controllo mentre l’iPhone è connesso al Wi-Fi. L’orologio si riconnette automaticamente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para transferências mais rápidas para o Apple Watch, desative o Bluetooth na Central de Controle enquanto o iPhone estiver conectado ao Wi-Fi. O relógio se reconecta automaticamente."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor snellere overdrachten naar de Apple Watch schakel je Bluetooth uit in het Bedieningspaneel terwijl je iPhone met wifi is verbonden. De watch maakt automatisch opnieuw verbinding."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchへの転送を速くするには、iPhoneがWi-Fiに接続されている間にコントロールセンターでBluetoothをオフにしてください。Watchは自動的に再接続します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要让 Apple Watch 传输更快，请在 iPhone 连接 Wi-Fi 时在控制中心关闭蓝牙。手表会自动重新连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要讓 Apple Watch 傳輸更快，請在 iPhone 連接 Wi-Fi 時於控制中心關閉藍牙。手錶會自動重新連線。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы ускорить передачу на Apple Watch, отключите Bluetooth в Пункте управления, пока iPhone подключен к Wi-Fi. Часы подключатся снова автоматически."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby przyspieszyć przesyłanie na Apple Watch, wyłącz Bluetooth w Centrum sterowania, gdy iPhone jest połączony z Wi-Fi. Zegarek połączy się ponownie automatycznie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להעברה מהירה יותר ל-Apple Watch, כבו את Bluetooth במרכז השליטה כשהאייפון מחובר ל-Wi-Fi. השעון יתחבר מחדש אוטומטית."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nopeuttaaksesi Apple Watch -siirtoja kytke Bluetooth pois päältä Ohjauskeskuksessa, kun iPhone on yhteydessä Wi-Fiin. Kello yhdistää automaattisesti uudelleen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για ταχύτερες μεταφορές στο Apple Watch, απενεργοποιήστε το Bluetooth στο Κέντρο Ελέγχου όσο το iPhone είναι συνδεδεμένο σε Wi-Fi. Το ρολόι επανασυνδέεται αυτόματα."
+          }
+        }
+      }
+    },
     "Actions" : {
       "comment" : "Player overflow sheet title for playback, book, and manage actions.",
       "localizations" : {

@@ -298,6 +298,7 @@ struct ReadWithAIVoicePicker: View {
 /// Supporter badge on the home view. It never gates anything.
 private struct SupportDevelopmentCard: View {
     @AppStorage(AppPreferencesStore.Keys.isSupporter) private var isSupporter = false
+    @AppStorage(AppPreferencesStore.Keys.showSupporterBadge) private var showSupporterBadge = true
     @State private var isPurchasing = false
     @State private var resultMessage: String?
 
@@ -317,6 +318,24 @@ private struct SupportDevelopmentCard: View {
             .buttonStyle(.plain)
             .disabled(isPurchasing)
             .accessibilityIdentifier("settings.support")
+
+            if isSupporter {
+                VoxglassListDivider()
+                Toggle(isOn: $showSupporterBadge) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Show Supporter badge")
+                            .voxType(.body)
+                            .foregroundStyle(Palette.ink)
+                        Text("Display the heart and Supporter label on Listen.")
+                            .voxType(.meta)
+                            .foregroundStyle(Palette.ink3)
+                    }
+                }
+                .tint(Palette.brass)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .accessibilityIdentifier("settings.showSupporterBadge")
+            }
 
             if let resultMessage {
                 VoxglassListDivider()
