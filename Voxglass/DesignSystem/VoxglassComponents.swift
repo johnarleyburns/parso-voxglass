@@ -59,7 +59,7 @@ struct FilterChip: View {
             .foregroundStyle(isSelected ? Palette.onBrass : Palette.ink)
             .background {
                 Capsule()
-                    .fill(isSelected ? Palette.brass : Color.white.opacity(0.08))
+                    .fill(isSelected ? Palette.brass : Palette.hairline)
             }
             .overlay {
                 if !isSelected {
@@ -100,7 +100,7 @@ struct BookScopeBar<Selection: Hashable>: View {
                         .padding(.horizontal, 16)
                         .frame(minHeight: 44)
                         .foregroundStyle(selection == option.value ? Palette.onBrass : Palette.ink)
-                        .background(selection == option.value ? Palette.brass : Color.white.opacity(0.08), in: Capsule())
+                        .background(selection == option.value ? Palette.brass : Palette.hairline, in: Capsule())
                         .overlay(Capsule().stroke(selection == option.value ? Color.clear : Palette.hairline, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
@@ -447,7 +447,7 @@ struct DisclosureListRow: View {
                 .frame(width: 32, height: 32)
                 .background {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .fill(Color.white.opacity(0.07))
+                        .fill(Palette.hairline)
                 }
 
             VStack(alignment: .leading, spacing: 3) {
@@ -472,7 +472,7 @@ struct DisclosureListRow: View {
                     .frame(height: 24)
                     .background {
                         Capsule()
-                            .fill(Color.white.opacity(0.07))
+                            .fill(Palette.hairline)
                     }
             }
 

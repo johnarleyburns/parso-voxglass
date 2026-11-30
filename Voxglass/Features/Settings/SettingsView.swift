@@ -484,7 +484,7 @@ private struct CacheSettingsCard: View {
 
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.1))
+                    Capsule().fill(Palette.hairline)
                     Capsule()
                         .fill(LinearGradient(
                             colors: [Color(hex: 0xEEB35B), Color(hex: 0xCF8F34)],
@@ -504,7 +504,7 @@ private struct CacheSettingsCard: View {
             .padding(.top, 15)
 
             Divider()
-                .overlay(Color.white.opacity(0.1))
+                .overlay(Palette.hairline)
                 .padding(.vertical, 13)
 
             HStack {
@@ -567,7 +567,7 @@ private struct CacheSettingsCard: View {
             .frame(maxWidth: .infinity)
             .frame(minHeight: 44)
             .background(
-                selected ? Palette.brassDeep : Color.white.opacity(0.07),
+                selected ? Palette.brassDeep : Palette.hairline,
                 in: RoundedRectangle(cornerRadius: 11)
             )
         }
@@ -1009,20 +1009,6 @@ private struct WatchSyncDiagnosticsCard: View {
                     .voxFont(.caption2)
             }
 
-            if phoneAudioRelay.watchAttentionBookCount > 0 {
-                HStack(spacing: 8) {
-                    Text("Sync needs attention").foregroundStyle(Palette.danger)
-                    Spacer()
-                    Button("Sync Now") {
-                        Task { await phoneAudioRelay.retryFailedWatchTransfers() }
-                    }
-                    .voxFont(.caption2, weight: .semibold)
-                    .foregroundStyle(Palette.brass)
-                    .accessibilityIdentifier("watchsync.stalled.retry")
-                }
-                .voxFont(.caption2)
-                .accessibilityIdentifier("watchsync.stalled")
-            }
             if let status = phoneAudioRelay.watchSyncStatus {
                 Text(status)
                     .voxFont(.caption2)
@@ -1121,7 +1107,7 @@ private struct PrefetchDepthRow: View {
                     .frame(width: 32, height: 32)
                     .background {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .fill(Color.white.opacity(0.07))
+                            .fill(Palette.hairline)
                     }
                 Text("Prefetch Depth")
                     .voxFont(.subheadline, weight: .medium)
@@ -1166,7 +1152,7 @@ private struct SkipIntervalRow: View {
                     .frame(width: 32, height: 32)
                     .background {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .fill(Color.white.opacity(0.07))
+                            .fill(Palette.hairline)
                     }
                 Text("Skip Intervals")
                     .voxFont(.subheadline, weight: .medium)
@@ -1212,7 +1198,7 @@ private struct SkipSilenceRow: View {
                     .frame(width: 32, height: 32)
                     .background {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .fill(Color.white.opacity(0.07))
+                            .fill(Palette.hairline)
                     }
                 Text("Skip Silence")
                     .voxFont(.subheadline, weight: .medium)
@@ -1250,7 +1236,7 @@ private struct VolumeNormalizationRow: View {
                     .frame(width: 32, height: 32)
                     .background {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .fill(Color.white.opacity(0.07))
+                            .fill(Palette.hairline)
                     }
                 Text("Volume Normalization")
                     .voxFont(.subheadline, weight: .medium)
@@ -1290,7 +1276,7 @@ private struct SleepTimerDefaultRow: View {
                     .frame(width: 32, height: 32)
                     .background {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .fill(Color.white.opacity(0.07))
+                            .fill(Palette.hairline)
                     }
                 Text("Default Sleep Timer")
                     .voxFont(.subheadline, weight: .medium)
@@ -1537,13 +1523,22 @@ private struct AppleWatchStatusSection: View {
         return String(localized: "\(relay.watchStoredBookCount) downloaded books · \(bytes) on Watch")
     }
 
+    private var isActivelyTransferring: Bool {
+        relay.isTransferringToWatch
+            || relay.isPreparingWatchAudio
+            || relay.activeWatchTransferBookID != nil
+            || !relay.watchPreparationByBook.isEmpty
+    }
+
     private var statusIcon: String {
+        if isActivelyTransferring { return "arrow.down.circle" }
         if !relay.isPaired { return "applewatch.slash" }
         if !relay.isWatchAppInstalled { return "applewatch" }
         return relay.isReachable ? "applewatch.radiowaves.left.and.right" : "applewatch"
     }
 
     private var statusColor: Color {
+        if isActivelyTransferring { return Palette.brass }
         guard relay.isPaired else { return Palette.ink3 }
         return relay.isReachable ? Palette.ok : Palette.brass
     }
@@ -1575,24 +1570,6 @@ private struct AppleWatchStatusSection: View {
                 if let date = relay.lastCatalogSentDate {
                     LabeledContent("Last iPhone catalog sent", value: date.formatted())
                         .voxFont(.caption)
-                }
-
-                if relay.watchAttentionBookCount > 0 {
-                    Divider().overlay(Palette.hairline)
-                    HStack(spacing: 8) {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(Palette.danger)
-                        Text("Sync needs attention")
-                            .foregroundStyle(Palette.danger)
-                        Spacer()
-                        Button("Sync Now") { retry() }
-                            .buttonStyle(.borderless)
-                            .foregroundStyle(Palette.brass)
-                            .disabled(isSyncing || isRetrying)
-                            .accessibilityIdentifier("watchsync.stalled.retry")
-                    }
-                    .voxFont(.caption)
-                    .accessibilityIdentifier("watchsync.stalled")
                 }
 
                 if let operationError {
@@ -1710,6 +1687,22 @@ extension PhoneAudioRelay {
         WatchDisplayStateResolver.resolve(desiredState: watchDesiredStates[WatchBookID(id.uuidString)], storageState: watchStorageInfo(for: id)?.state)
     }
 
+    /// The visible per-book state. Preparation and the active transfer id are
+    /// prioritized so a retry immediately shows "Downloading…" instead of the
+    /// old failed state.
+    func watchDisplayState(for id: UUID) -> WatchTransferState {
+        if let preparation = watchPreparationByBook[id] {
+            switch preparation {
+            case .preparingAudio: return .transferring(progress: 0)
+            case .downloadingOnPhone(let fraction): return .transferring(progress: fraction)
+            }
+        }
+        if activeWatchTransferBookID == id {
+            return .transferring(progress: watchState(for: id).progressFraction ?? 0)
+        }
+        return watchState(for: id)
+    }
+
     func syncPresentation(isRequesting: Bool = false) -> WatchSyncPresentation {
         let states = watchSelectedBookIDs.map { watchState(for: $0) }
         return WatchSyncPresentation(isReachable: isReachable,
@@ -1739,8 +1732,8 @@ extension PhoneAudioRelay {
         case .ready: return String(localized: "Ready to sync")
         case .preparing: return String(localized: "Preparing audio")
         case .requesting: return String(localized: "Syncing…")
-        case .failed: return String(localized: "Sync needs attention")
-        case .paused: return String(localized: "Download paused.")
+        case .failed: return String(localized: "Download failed")
+        case .paused: return String(localized: "Paused")
         case .disconnected: return String(localized: "Waiting for Apple Watch")
         case .transferring: return String(localized: "Transferring audio to Apple Watch")
         case .waiting: return String(localized: "Waiting for Apple Watch to confirm books")
@@ -1757,14 +1750,14 @@ extension PhoneAudioRelay {
         }
         if case .failed(let message)? = watchDesiredStates[WatchBookID(id.uuidString)] { return message }
         if watchDesiredStates[WatchBookID(id.uuidString)] == .removing { return String(localized: "Removal sent to Apple Watch.") }
-        switch watchState(for: id) {
+        switch watchDisplayState(for: id) {
         case .available: return String(localized: "On My Watch")
         case .notAvailable: return String(localized: "Not on this watch")
-        case .paused: return String(localized: "Download paused.")
-        case .stalled: return String(localized: "Sync needs attention")
-        case .failed: return String(localized: "Sync needs attention")
-        case .transferring(let fraction): return String(localized: "Sending \(Int(fraction * 100))%")
-        case .queued, .waitingForPhone: return String(localized: "Waiting for Apple Watch")
+        case .paused: return String(localized: "Paused")
+        case .stalled: return String(localized: "Download failed")
+        case .failed: return String(localized: "Download failed")
+        case .transferring(let fraction): return String(localized: "Downloading \(Int(fraction * 100))%")
+        case .queued, .waitingForPhone: return String(localized: "Waiting to send to Apple Watch")
         }
     }
 }

@@ -442,45 +442,26 @@ struct BrowseView: View {
                             usesThreeSizeTypography: true
                         )
                     } else {
-                        LazyVStack(spacing: 0) {
-                            ForEach(Array(results.enumerated()), id: \.element.id) { index, result in
-                                Button {
-                                    Task { await presentResult(result) }
-                                } label: {
-                                    if LayoutMetrics.isPad {
-                                        LargeBookCard(
-                                            title: result.title,
-                                            author: result.displayAuthorLine,
-                                            description: result.description,
-                                            coverURL: result.coverURL,
-                                            metadata: libraryStore.cachedOwnedBook(for: result) != nil
-                                                ? "\(InternetArchiveResultRow.ownedLabel) · \(result.recordingDetailsLine)"
-                                                : result.recordingDetailsLine,
-                                            accessory: .navigation,
-                                            style: .grouped
-                                        )
-                                    } else {
-                                        InternetArchiveResultRow(
-                                            result: result,
-                                            style: .grouped,
-                                            isLoading: false,
-                                            isInMyBooks: libraryStore.cachedOwnedBook(for: result) != nil,
-                                            usesThreeSizeTypography: true
-                                        )
+                        Group {
+                            if LayoutMetrics.isPad {
+                                LazyVGrid(columns: discoverColumns, spacing: 16) {
+                                    ForEach(results) { result in
+                                        searchResultButton(result)
                                     }
                                 }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("discover.result.\(result.identifier)")
-                                .accessibilityHint(libraryStore.cachedOwnedBook(for: result) != nil ? String(localized: "Opens the existing item in My Books") : String(localized: "Opens a paused preview with Play and Add to My Books actions"))
-                                .disabled(catalogStore.isSearching)
-
-                                if index < results.count - 1 {
-                                    VoxglassListDivider()
+                            } else {
+                                LazyVStack(spacing: 0) {
+                                    ForEach(Array(results.enumerated()), id: \.element.id) { index, result in
+                                        searchResultButton(result)
+                                        if index < results.count - 1 {
+                                            VoxglassListDivider()
+                                        }
+                                    }
                                 }
+                                .padding(.top, 4)
+                                .raisedSurface()
                             }
                         }
-                        .padding(.top, 4)
-                        .raisedSurface()
                         .opacity(catalogStore.isSearching ? 0.5 : 1.0)
                     }
 
@@ -490,6 +471,48 @@ struct BrowseView: View {
                 }
             }
         }
+    }
+
+    private var discoverColumns: [GridItem] {
+        [
+            GridItem(.flexible(), spacing: 16),
+            GridItem(.flexible(), spacing: 16)
+        ]
+    }
+
+    @ViewBuilder
+    private func searchResultButton(_ result: InternetArchiveSearchResult) -> some View {
+        Button {
+            Task { await presentResult(result) }
+        } label: {
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: result.title,
+                    author: result.displayAuthorLine,
+                    description: result.description,
+                    coverURL: result.coverURL,
+                    metadata: libraryStore.cachedOwnedBook(for: result) != nil
+                        ? "\(InternetArchiveResultRow.ownedLabel) · \(result.recordingDetailsLine)"
+                        : result.recordingDetailsLine,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                InternetArchiveResultRow(
+                    result: result,
+                    style: .grouped,
+                    isLoading: false,
+                    isInMyBooks: libraryStore.cachedOwnedBook(for: result) != nil,
+                    usesThreeSizeTypography: true
+                )
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("discover.result.\(result.identifier)")
+        .accessibilityHint(libraryStore.cachedOwnedBook(for: result) != nil ? String(localized: "Opens the existing item in My Books") : String(localized: "Opens a paused preview with Play and Add to My Books actions"))
+        .disabled(catalogStore.isSearching)
     }
 
     private var isSearchingCurrentSource: Bool {
@@ -879,17 +902,27 @@ struct BrowseView: View {
         }
     }
 
+    @ViewBuilder
     private var combinedResultSection: some View {
-        LazyVStack(spacing: 0) {
-            ForEach(Array(combinedResults.enumerated()), id: \.element.id) { index, result in
-                combinedResultRow(result)
-                if index < combinedResults.count - 1 {
-                    VoxglassListDivider()
+        if LayoutMetrics.isPad {
+            LazyVGrid(columns: discoverColumns, spacing: 16) {
+                ForEach(combinedResults) { result in
+                    combinedResultRow(result)
                 }
             }
+            .padding(.top, 4)
+        } else {
+            LazyVStack(spacing: 0) {
+                ForEach(Array(combinedResults.enumerated()), id: \.element.id) { index, result in
+                    combinedResultRow(result)
+                    if index < combinedResults.count - 1 {
+                        VoxglassListDivider()
+                    }
+                }
+            }
+            .padding(.top, 4)
+            .raisedSurface()
         }
-        .padding(.top, 4)
-        .raisedSurface()
     }
 
     @ViewBuilder
@@ -944,8 +977,10 @@ struct BrowseView: View {
                         ? "\(InternetArchiveResultRow.ownedLabel) · \(result.recordingDetailsLine)"
                         : result.recordingDetailsLine,
                     accessory: .navigation,
-                    style: .grouped
+                    style: .card,
+                    descriptionLineLimit: 8
                 )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
             } else {
                 InternetArchiveResultRow(
                     result: result,
@@ -964,8 +999,10 @@ struct BrowseView: View {
                     coverURL: book.coverURL,
                     metadata: "READ WITH AI · PROJECT GUTENBERG",
                     accessory: .navigation,
-                    style: .grouped
+                    style: .card,
+                    descriptionLineLimit: 8
                 )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -1059,43 +1096,59 @@ struct BrowseView: View {
     private var gutenbergResultSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionTitle(title: "Project Gutenberg", usesThreeSizeTypography: true)
-            LazyVStack(spacing: 0) {
-                ForEach(gutenbergResults) { book in
-                    Button { selectedGutenbergBook = book } label: {
-                        if LayoutMetrics.isPad {
-                            LargeBookCard(
-                                title: book.title,
-                                author: book.authorLine,
-                                description: book.subjects.isEmpty ? nil : book.subjects.prefix(3).joined(separator: ", "),
-                                coverURL: book.coverURL,
-                                metadata: "READ WITH AI · PROJECT GUTENBERG",
-                                accessory: .navigation,
-                                style: .grouped
-                            )
-                        } else {
-                            HStack(spacing: 12) {
-                                CoverPlate(
-                                    title: book.title,
-                                    author: book.authorLine,
-                                    coverURL: book.coverURL,
-                                    size: 48,
-                                    shape: .portrait
-                                )
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
-                                    Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
-                                    Text("READ WITH AI · PROJECT GUTENBERG").voxFont(LibraryScreenTypography.card, weight: .bold).foregroundStyle(Palette.brass)
-                                }
-                                Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
-                            }.padding(14)
-                        }
+            if LayoutMetrics.isPad {
+                LazyVGrid(columns: discoverColumns, spacing: 16) {
+                    ForEach(gutenbergResults) { book in
+                        gutenbergResultButton(book)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("discover.gutenberg.\(book.id)")
                 }
-            }.raisedSurface()
+            } else {
+                LazyVStack(spacing: 0) {
+                    ForEach(gutenbergResults) { book in
+                        gutenbergResultButton(book)
+                    }
+                }
+                .raisedSurface()
+            }
         }
+    }
+
+    @ViewBuilder
+    private func gutenbergResultButton(_ book: GutenbergBook) -> some View {
+        Button { selectedGutenbergBook = book } label: {
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: book.title,
+                    author: book.authorLine,
+                    description: book.subjects.isEmpty ? nil : book.subjects.prefix(3).joined(separator: ", "),
+                    coverURL: book.coverURL,
+                    metadata: "READ WITH AI · PROJECT GUTENBERG",
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(
+                        title: book.title,
+                        author: book.authorLine,
+                        coverURL: book.coverURL,
+                        size: 48,
+                        shape: .portrait
+                    )
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text("READ WITH AI · PROJECT GUTENBERG").voxFont(LibraryScreenTypography.card, weight: .bold).foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }.padding(14)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("discover.gutenberg.\(book.id)")
     }
 
     private var gutenbergLoadingSection: some View {
@@ -1277,7 +1330,7 @@ private struct ExploreCollectionCard: View {
             Text("CURATED")
                 .voxFont(LibraryScreenTypography.card, weight: .bold)
         }
-        .foregroundStyle(.black)
+        .foregroundStyle(Palette.onBrass)
         .padding(.horizontal, 6)
         .padding(.vertical, 3)
         .background(Palette.brass)

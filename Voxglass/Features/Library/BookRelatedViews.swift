@@ -245,7 +245,7 @@ struct AddToPlaylistSheet: View {
             VoxglassBackground()
             VStack(spacing: 0) {
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(Color.white.opacity(0.35))
+                    .fill(Palette.hairline)
                     .frame(width: 36, height: 5)
                     .padding(.top, 6)
                 List {

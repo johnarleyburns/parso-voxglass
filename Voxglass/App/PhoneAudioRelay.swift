@@ -22,6 +22,9 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
     @Published private(set) var isActivated: Bool = false
     @Published private(set) var watchStorageSnapshot: WatchStorageSnapshot?
     @Published private(set) var isTransferringToWatch = false
+    /// The book currently being prepared or sent, so On My Watch can show a
+    /// transfer immediately instead of waiting for the first progress tick.
+    @Published private(set) var activeWatchTransferBookID: UUID?
     @Published private(set) var isPreparingWatchAudio = false
     /// Per-book phone-side preparation stage, so only the selected book animates.
     @Published private(set) var watchPreparationByBook: [UUID: PhoneWatchPreparationState] = [:]
@@ -74,6 +77,9 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
         if !WCSession.isSupported() { return String(localized: "Apple Watch is not supported on this iPhone.") }
         if !isPaired { return String(localized: "No Apple Watch is paired.") }
         if !isWatchAppInstalled { return String(localized: "Voxglass is not installed on the paired Apple Watch.") }
+        if isTransferringToWatch || isPreparingWatchAudio || activeWatchTransferBookID != nil || !watchPreparationByBook.isEmpty {
+            return String(localized: "Downloading to Apple Watch…")
+        }
         if !isActivated { return String(localized: "Connecting to Apple Watch…") }
         return isReachable ? String(localized: "Apple Watch connected") : String(localized: "Apple Watch not currently reachable")
     }
@@ -138,7 +144,7 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
             if let watchProjectionStore {
                 // Drop phantom manifests left by the pre-AAC96 projection.
                 // They were never selectable and used to be recreated as
-                // permanent .failed entries, pinning "Sync needs attention."
+                // permanent .failed entries that pin the global attention status.
                 let old = await watchProjectionStore.current()
                 for (id, _) in old.desiredRoots where old.selectedBooks[id] == nil {
                     try? await watchProjectionStore.discard(bookID: id)
@@ -552,8 +558,12 @@ final class PhoneAudioRelay: NSObject, ObservableObject {
         }
         isTransferringToWatch = true
         let preparingBookID = book.book.id
+        activeWatchTransferBookID = preparingBookID
         defer {
             isTransferringToWatch = false
+            if activeWatchTransferBookID == preparingBookID {
+                activeWatchTransferBookID = nil
+            }
             watchPreparationByBook[preparingBookID] = nil
             pausedPreparationBookIDs.remove(preparingBookID)
         }

@@ -6,19 +6,20 @@ struct ArtworkAmbientBackground: View {
     let palette: ArtworkPalette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorScheme) private var colorScheme
     @State private var drift = false
 
     var body: some View {
         Group {
             if reduceTransparency {
                 VoxglassTheme.paperRaised
+            } else if colorScheme == .light {
+                ZStack {
+                    VoxglassTheme.paper
+                    mesh.opacity(0.18)
+                }
             } else {
-                MeshGradient(
-                    width: 3,
-                    height: 3,
-                    points: points,
-                    colors: colors
-                )
+                mesh
             }
         }
         .onChange(of: reduceMotion, initial: true) { _, _ in
@@ -27,6 +28,15 @@ struct ArtworkAmbientBackground: View {
         .onChange(of: reduceTransparency, initial: true) { _, _ in
             updateDriftAnimation()
         }
+    }
+
+    private var mesh: some View {
+        MeshGradient(
+            width: 3,
+            height: 3,
+            points: points,
+            colors: colors
+        )
     }
 
     private func updateDriftAnimation() {

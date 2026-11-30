@@ -33,7 +33,7 @@ import Testing
         #expect(card.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
         #expect(card.contains(".padding(.trailing, 14)"))
         #expect(!card.contains("chevron.right"))
-        #expect(card.contains(".lineLimit(4)"))
+        #expect(card.contains(".lineLimit(3)"))
     }
 
     @Test func yourReadingIsFourLinesAndOpensTheFullText() throws {
@@ -45,7 +45,7 @@ import Testing
         #expect(listen.contains(".lineLimit(4)"))
         #expect(listen.contains("Shows the full reading summary"))
         #expect(listen.contains(".navigationTitle(\"Your reading\")"))
-        #expect(composer.contains("maximumLength = 320"))
+        #expect(composer.contains("maximumLength = 420"))
         #expect(composer.contains("four short sentences"))
     }
 

@@ -45,7 +45,7 @@ import Testing
         #expect(listen.contains(".lineLimit(4)"))
         #expect(listen.contains("showingYourReading = true"))
         #expect(listen.contains("Shows the full reading summary"))
-        #expect(listen.contains("YourReadingGenerator.summary(for: context)"))
+        #expect(listen.contains("YourReadingGenerator.summary(for: context, timeout:"))
         #expect(settings.contains("Show Your Reading"))
         #expect(settings.contains("settings.showYourReading"))
 
@@ -135,7 +135,7 @@ import Testing
         #expect(components.contains("if offset < 0"))
     }
 
-    @Test func ipadUsesLargerCardsAndTwoShelfRows() throws {
+    @Test func ipadUsesLargerCardsAndOneShelfRow() throws {
         let listen = try source("Voxglass/Features/Listen/ListenView.swift")
         let library = try source("Voxglass/Features/Library/LibraryView.swift")
         let discover = try source("Voxglass/Features/Discover/DiscoverView.swift")
@@ -148,7 +148,8 @@ import Testing
         #expect(artwork.contains("description: String?"))
 
         #expect(listen.contains("LargeBookCard("))
-        #expect(listen.contains("LazyHGrid(rows: largeShelfRows"))
+        #expect(listen.contains("LazyHStack(spacing: 16)"))
+        #expect(!listen.contains("LazyHGrid(rows: largeShelfRows"))
         #expect(listen.contains("LayoutMetrics.isPad"))
         #expect(library.contains("LargeBookCard("))
         #expect(library.contains("LayoutMetrics.isPad"))

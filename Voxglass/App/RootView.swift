@@ -202,8 +202,16 @@ private struct MiniPlayerBottomAccessory: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
-        content.tabViewBottomAccessory {
-            MiniPlayerAccessory(isSuppressed: isSuppressed).environment(playback)
+        if #available(iOS 26.1, *) {
+            // iOS 26.1 can remove the whole accessory slot; a zero-size
+            // accessory still left a blank capsule above the tab bar.
+            content.tabViewBottomAccessory(isEnabled: !isSuppressed) {
+                MiniPlayerAccessory().environment(playback)
+            }
+        } else {
+            content.tabViewBottomAccessory {
+                MiniPlayerAccessory(isSuppressed: isSuppressed).environment(playback)
+            }
         }
     }
 }

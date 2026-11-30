@@ -80,7 +80,7 @@ struct VisualSummaryRow: View {
     var body: some View {
         HStack(spacing: 12) {
             if artworkURL != nil { CoverPlate(title: fallbackTitle, author: nil, coverURL: artworkURL, size: 48) }
-            else { Image(systemName: systemImage).foregroundStyle(Palette.brass).frame(width: 44, height: 44).background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 9)) }
+            else { Image(systemName: systemImage).foregroundStyle(Palette.brass).frame(width: 44, height: 44).background(Palette.hairline, in: RoundedRectangle(cornerRadius: 9)) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).voxType(.bookTitle).foregroundStyle(Palette.ink).lineLimit(2).minimumScaleFactor(0.82)
                 Text(subtitle).voxType(.meta).foregroundStyle(Palette.ink3)
@@ -131,14 +131,12 @@ struct HorizontalBookCard: View {
                 .fontDesign(usesThreeSizeTypography ? .default : .serif)
                 .foregroundStyle(Palette.ink)
                 .lineLimit(3)
-                .frame(maxWidth: .infinity, minHeight: resolvedTitleHeight, maxHeight: resolvedTitleHeight, alignment: .topLeading)
                 .padding(.top, 7)
             if let author, !author.isEmpty {
                 Text(author)
                     .voxFont(usesThreeSizeTypography ? LibraryScreenTypography.card : .footnote)
                     .foregroundStyle(Palette.ink3)
                     .lineLimit(2)
-                    .frame(maxWidth: .infinity, minHeight: authorHeight, maxHeight: authorHeight, alignment: .topLeading)
                     .padding(.top, 1)
             } else {
                 Color.clear
@@ -164,6 +162,7 @@ struct LargeBookCard: View {
     var style: LargeBookCardStyle = .card
     var coverSize: CGFloat = LayoutMetrics.shelfCoverSize
     var usesThreeSizeTypography = true
+    var descriptionLineLimit = 8
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -218,7 +217,7 @@ struct LargeBookCard: View {
                 Text(description)
                     .voxFont(LibraryScreenTypography.card)
                     .foregroundStyle(Palette.ink2)
-                    .lineLimit(2)
+                    .lineLimit(descriptionLineLimit)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -306,6 +305,6 @@ struct ImportedTag: View {
             .foregroundStyle(Palette.ink2)
             .padding(.horizontal, 5)
             .padding(.vertical, 3)
-            .overlay { RoundedRectangle(cornerRadius: 4).stroke(Color.white.opacity(0.14)) }
+            .overlay { RoundedRectangle(cornerRadius: 4).stroke(Palette.hairline) }
     }
 }

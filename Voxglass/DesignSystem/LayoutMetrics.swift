@@ -20,7 +20,7 @@ enum LayoutMetrics {
     static var shelfCoverSize: CGFloat { isPad ? 200 : 132 }
 
     static var largeCardWidth: CGFloat { 460 }
-    static var largeCardHeight: CGFloat { 300 }
+    static var largeCardHeight: CGFloat { 440 }
     static var largeListRowMinimumHeight: CGFloat { 320 }
 
     static var jumpBackInColumns: Int { isPad ? 2 : 1 }
