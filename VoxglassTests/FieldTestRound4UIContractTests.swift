@@ -123,6 +123,19 @@ import Testing
         #expect(background.contains("mesh.opacity(0.18)"))
     }
 
+    @Test func purchaseScreenshotHookIsWired() throws {
+        let app = try source("Voxglass/App/VoxglassApp.swift")
+        let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
+        let script = try source("scripts/generate-app-store-screenshots.sh")
+
+        #expect(app.contains("purchaseRequested"))
+        #expect(settings.contains("ScreenshotAutomation.purchaseRequested"))
+        #expect(settings.contains("PurchaseConfirmationSheet"))
+        #expect(settings.contains("purchase.continue"))
+        #expect(script.contains("-VoxglassScreenshotPurchase 1"))
+        #expect(script.contains("\"purchase\""))
+    }
+
     @Test func supporterBadgeUsesSmallerCaptionText() throws {
         let listen = try source("Voxglass/Features/Listen/ListenView.swift")
         let badge = try block(

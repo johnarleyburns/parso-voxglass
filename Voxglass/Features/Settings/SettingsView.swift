@@ -76,12 +76,13 @@ private struct CollapsibleSettingsSection<Content: View>: View {
 
 struct SettingsView: View {
     @Binding var showingNowPlaying: Bool
+    @State private var showPurchaseConfirmation = false
 
     var body: some View {
         VoxglassScreen(title: "Settings", embedsNavigationStack: false) {
             VStack(alignment: .leading, spacing: 16) {
                 settingsGroup("Support") {
-                    SupportDevelopmentCard()
+                    SupportDevelopmentCard(showsPurchaseConfirmation: $showPurchaseConfirmation)
                 }
 
                 CollapsibleSettingsSection(title: "Apple Watch", identifier: "settings.watch", surfacesContent: true) {
@@ -172,6 +173,14 @@ struct SettingsView: View {
             .padding(.top, 12)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("settings.root")
+        }
+        .task {
+            #if DEBUG
+            if ScreenshotAutomation.purchaseRequested {
+                try? await Task.sleep(for: .seconds(1))
+                showPurchaseConfirmation = true
+            }
+            #endif
         }
     }
 
@@ -316,16 +325,84 @@ struct ReadWithAIVoicePicker: View {
 /// left — a purely optional, one-time "thank you" consumable, purchasing
 /// which sets `AppPreferencesStore.Keys.isSupporter` and shows a small
 /// Supporter badge on the home view. It never gates anything.
+/// A deterministic, app-owned confirmation shown before StoreKit's purchase
+/// sheet. It is also the surface captured for the attempted-purchase
+/// screenshot.
+private struct PurchaseConfirmationSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let isPurchasing: Bool
+    let onConfirm: () async -> Void
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                Image(systemName: "heart.fill")
+                    .scaledFont(size: 44, weight: .bold)
+                    .foregroundStyle(Palette.brass)
+                    .padding(.top, 10)
+
+                Text(SupportDevelopmentStore.displayName)
+                    .voxType(.heroTitle)
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+
+                Text("A one-time, optional $9.99 — every feature is already free")
+                    .voxType(.body)
+                    .foregroundStyle(Palette.ink2)
+                    .multilineTextAlignment(.center)
+
+                Spacer(minLength: 0)
+
+                Button {
+                    Task {
+                        await onConfirm()
+                        dismiss()
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        if isPurchasing {
+                            ProgressView()
+                                .tint(Palette.onBrass)
+                        }
+                        Text("Continue")
+                    }
+                    .voxFont(.headline, weight: .semibold)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
+                    .foregroundStyle(Palette.onBrass)
+                    .background(Palette.brass, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .disabled(isPurchasing)
+                .accessibilityIdentifier("purchase.continue")
+
+                Button("Cancel", role: .cancel) { dismiss() }
+                    .voxFont(.subheadline, weight: .semibold)
+                    .foregroundStyle(Palette.ink2)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("purchase.cancel")
+            }
+            .padding(24)
+            .background(VoxglassBackground())
+            .navigationTitle("Support")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+}
+
 private struct SupportDevelopmentCard: View {
     @AppStorage(AppPreferencesStore.Keys.isSupporter) private var isSupporter = false
     @AppStorage(AppPreferencesStore.Keys.showSupporterBadge) private var showSupporterBadge = true
+    @Binding var showsPurchaseConfirmation: Bool
     @State private var isPurchasing = false
     @State private var resultMessage: String?
 
     var body: some View {
         VStack(spacing: 0) {
             Button {
-                Task { await purchase() }
+                showsPurchaseConfirmation = true
             } label: {
                 DisclosureListRow(
                     icon: "heart.fill",
@@ -367,6 +444,11 @@ private struct SupportDevelopmentCard: View {
             }
         }
         .raisedSurface()
+        .sheet(isPresented: $showsPurchaseConfirmation) {
+            PurchaseConfirmationSheet(isPurchasing: isPurchasing) {
+                await purchase()
+            }
+        }
     }
 
     private func purchase() async {
