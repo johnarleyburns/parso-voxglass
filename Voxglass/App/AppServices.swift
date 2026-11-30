@@ -296,7 +296,7 @@ extension AppServices {
             ("Alice", 0, 720, 15),
             ("Pride and Prejudice", 1, 540, 60),
             ("Moby Dick", 2, 600, 120),
-            ("Frankenstein", 0, 300, 180),
+            ("Frankenstein", 3, 120, 180),
             ("Sherlock", 3, 900, 240),
             ("Time Machine", 1, 180, 300),
             ("Dracula", 0, 420, 360)

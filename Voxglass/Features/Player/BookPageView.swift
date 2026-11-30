@@ -188,6 +188,10 @@ struct BookPageView: View {
         }
         .overlay(alignment: .bottom) { toastOverlay }
         .animation(Motion.standard, value: toastMessage)
+        // The Book page is an artwork-immersive surface. Its metadata and
+        // chapter list are designed for a dark backdrop; light mode left the
+        // title and chapter rows unreadable on dark cover palettes.
+        .preferredColorScheme(.dark)
         .navigationBarBackButtonHidden(presentationContext == .nowPlayingSheet)
         .sheet(isPresented: $showingEQ) {
             NavigationStack {
