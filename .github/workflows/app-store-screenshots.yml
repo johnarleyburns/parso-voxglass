@@ -74,7 +74,7 @@ jobs:
 
       - name: Generate ${{ matrix.mode }} screenshots
         run: |
-          output="$(cd "$GITHUB_WORKSPACE/.." && pwd)/voxglass-screenshots"
+          output="$RUNNER_TEMP/voxglass-screenshots"
           bash scripts/generate-app-store-screenshots.sh \
             --mode "${{ matrix.mode }}" \
             --output "$output"
@@ -83,7 +83,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screenshots-${{ matrix.mode }}
-          path: ${{ github.workspace }}/../voxglass-screenshots
+          path: ${{ runner.temp }}/voxglass-screenshots
           if-no-files-found: error
 
   bundle:
