@@ -111,6 +111,28 @@ import Foundation
         #expect(inProgress.map(\.book.id) == [seeded.bookID])
     }
 
+    @Test @MainActor func justAddedFilterExcludesListenedBooks() async throws {
+        let database = AppDatabase.makeTemporaryDatabase(named: "just-added-\(UUID().uuidString)")
+        let repository = LibraryRepository(database: database)
+        let unplayed = try await seedBook(in: database, title: "Just Added")
+        let played = try await seedBook(in: database, title: "Listened")
+        let positions = SQLitePositionStore(database: database)
+        try await positions.save(PlaybackPosition(
+            bookID: played.bookID,
+            chapterID: played.chapterID,
+            position: 10,
+            duration: 120
+        ))
+
+        let store = LibraryStore(repository: repository)
+        await store.refresh()
+        store.progressFilter = .justAdded
+        #expect(store.visibleBooks.map(\.book.id) == [unplayed.bookID])
+
+        store.progressFilter = .inProgress
+        #expect(Set(store.visibleBooks.map(\.book.id)) == Set([unplayed.bookID, played.bookID]))
+    }
+
     @Test func downloadRecordsDriveDownloadedFilter() async throws {
         let database = AppDatabase.makeTemporaryDatabase(named: "downloaded-filter")
         let repository = LibraryRepository(database: database)

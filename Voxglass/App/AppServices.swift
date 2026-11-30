@@ -210,3 +210,111 @@ final class AppServices: ObservableObject {
         )
     }
 }
+import Foundation
+import VoxglassCore
+
+#if DEBUG
+@MainActor
+extension AppServices {
+    /// Debug-only screenshot corpus. Called only when the app is launched with
+    /// `-VoxglassScreenshotSeed` by `scripts/generate-app-store-screenshots.sh`.
+    func prepareScreenshotsIfRequested() async {
+        guard ScreenshotAutomation.seedLibraryRequested else { return }
+        let marker = ScreenshotAutomation.seedMarkerURL
+        try? FileManager.default.removeItem(at: marker)
+        await seedScreenshotLibrary()
+        try? Data("seeded".utf8).write(to: marker)
+    }
+
+    /// The App Store screenshot title match prefers a LibriVox recording so the
+    /// Now Playing page has real chapter audio URLs.
+    func screenshotBook(matching fragment: String) -> BookWithChapters? {
+        let matches = libraryStore.books.filter {
+            !$0.book.isPending && $0.book.title.localizedCaseInsensitiveContains(fragment)
+        }
+        return matches.first {
+            libraryStore.source(for: $0.book)?.kind == .librivox
+        } ?? matches.first
+    }
+
+    private func seedScreenshotLibrary() async {
+        let libriVoxIdentifiers = [
+            "art_of_war_librivox",
+            "alice_in_wonderland_librivox",
+            "pride_and_prejudice_librivox",
+            "moby_dick_librivox",
+            "adventures_holmes",
+            "dracula_librivox"
+        ]
+        let client = InternetArchiveClient()
+        for identifier in libriVoxIdentifiers {
+            do {
+                let metadata = try await client.metadata(for: identifier)
+                _ = await libraryStore.importInternetArchiveItem(metadata, sourceKind: .librivox)
+            } catch {
+                print("Screenshot seed: LibriVox \(identifier) failed: \(error)")
+            }
+        }
+
+        let gutenbergBooks: [(id: Int, title: String, authors: [String])] = [
+            (11, "Alice's Adventures in Wonderland", ["Lewis Carroll"]),
+            (84, "Frankenstein; or, The modern Prometheus", ["Mary Wollstonecraft Shelley"]),
+            (1661, "The Adventures of Sherlock Holmes", ["Arthur Conan Doyle"]),
+            (35, "The Time Machine", ["H. G. Wells"]),
+            (174, "The Picture of Dorian Gray", ["Oscar Wilde"]),
+            (55, "The Wonderful Wizard of Oz", ["L. Frank Baum"])
+        ]
+        for book in gutenbergBooks {
+            guard let epubURL = URL(
+                string: "https://gutenberg.parso.guru/gutenberg/books/\(book.id)/pg\(book.id).epub"
+            ) else { continue }
+            do {
+                let request = try await ReadWithAIImporter.downloadAndPrepare(
+                    epubURL: epubURL,
+                    sourceTitle: "Project Gutenberg",
+                    sourceURL: URL(string: "https://www.gutenberg.org/ebooks/\(book.id)"),
+                    stableIdentifier: "screenshot-gutenberg-\(book.id)",
+                    title: book.title,
+                    authors: book.authors,
+                    isPending: false
+                )
+                _ = await libraryStore.importReadWithAI(request)
+            } catch {
+                print("Screenshot seed: Gutenberg \(book.id) failed: \(error)")
+            }
+        }
+
+        await libraryStore.refresh()
+        await seedScreenshotProgress()
+        await libraryStore.refresh()
+        print("Screenshot seed: \(libraryStore.books.count) books ready")
+    }
+
+    private func seedScreenshotProgress() async {
+        let positionStore = SQLitePositionStore(database: database)
+        let seeds: [(title: String, chapterIndex: Int, position: TimeInterval, minutesAgo: Int)] = [
+            ("Alice", 0, 720, 15),
+            ("Pride and Prejudice", 1, 540, 60),
+            ("Moby Dick", 2, 600, 120),
+            ("Frankenstein", 0, 300, 180),
+            ("Sherlock", 3, 900, 240),
+            ("Time Machine", 1, 180, 300),
+            ("Dracula", 0, 420, 360)
+        ]
+        for seed in seeds {
+            guard let book = screenshotBook(matching: seed.title) else { continue }
+            let chapters = book.chapters.naturallySorted()
+            guard !chapters.isEmpty else { continue }
+            let chapter = chapters[min(seed.chapterIndex, chapters.count - 1)]
+            try? await positionStore.save(PlaybackPosition(
+                bookID: book.book.id,
+                chapterID: chapter.id,
+                position: seed.position,
+                duration: chapter.duration,
+                updatedAt: Date().addingTimeInterval(-Double(seed.minutesAgo) * 60),
+                isFinished: false
+            ))
+        }
+    }
+}
+#endif

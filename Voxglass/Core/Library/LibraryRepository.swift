@@ -15,6 +15,8 @@ public enum LibraryBookFilter: Equatable, Hashable, Sendable {
 public enum LibraryProgressFilter: Equatable, Hashable, Sendable {
     case all
     case inProgress
+    /// Owned books with no listening progress yet.
+    case justAdded
     case finished
 }
 

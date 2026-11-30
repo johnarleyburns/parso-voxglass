@@ -13,6 +13,7 @@ struct BookPageActionRow: View {
     @Binding var showingOverflow: Bool
     @Binding var showCellularPrompt: Bool
     @Binding var showRemoveOfflineConfirm: Bool
+    var onReadByAIWatchInfo: () -> Void = {}
     @State private var showCacheSizeWarning = false
     @State private var bookmarkCount = 0
     @State private var showingBookmarkPrompt = false
@@ -54,7 +55,7 @@ struct BookPageActionRow: View {
                     isReadByAI: libraryStore.source(for: book.book)?.kind == .readWithAI,
                     chapterExtensions: book.chapters.flatMap { [$0.localURL?.pathExtension, $0.remoteURL?.pathExtension].compactMap { $0 } }
                 ) {
-                    LabeledContent("Apple Watch") { ReadByAIWatchInfoButton() }
+                    ReadByAIWatchInfoButton(showsRow: true, action: onReadByAIWatchInfo)
                 }
             } else {
                 ViewThatFits(in: .horizontal) {

@@ -32,8 +32,12 @@ import Testing
         #expect(!root.contains("WatchTransferPill"))
         #expect(!root.contains("connectionToast"))
         let listen = try read("Voxglass/Features/Listen/ListenView.swift")
-        #expect(listen.contains("listen.sync"))
-        #expect(listen.contains("SyncStatusSummary(showsDetails: false)"))
+        #expect(!listen.contains("listen.sync"))
+        #expect(!listen.contains("SyncStatusSummary"))
+        // Watch sync status belongs on My Books > On My Watch.
+        let library = try read("Voxglass/Features/Library/LibraryView.swift")
+        #expect(library.contains("library.watchSyncStatus"))
+        #expect(library.contains("SyncStatusSummary(showsDetails: false)"))
     }
 
     @Test func foregroundingDoesNotInvokeRouteRecovery() throws {

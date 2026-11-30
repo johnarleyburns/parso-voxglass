@@ -113,33 +113,61 @@ struct LibraryView: View {
         }
     }
 
-    @ViewBuilder
     private var watchMirror: some View {
-        if phoneAudioRelay.watchCatalogBooks.isEmpty {
-            EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
-        } else {
-            ForEach(orderedWatchBooks, id: \.id) { book in
-                let id = UUID(uuidString: book.id.rawValue)
-                let storage = id.flatMap { phoneAudioRelay.watchStorageInfo(for: $0) }
-                let desired = phoneAudioRelay.watchDesiredStates[book.id]
-                let resolved = WatchDisplayStateResolver.resolve(desiredState: desired, storageState: storage?.state)
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(book.title).voxFont(LibraryScreenTypography.card, weight: .medium)
-                            if let author = book.author { Text(author).voxFont(LibraryScreenTypography.card).foregroundStyle(.secondary) }
+        VStack(alignment: .leading, spacing: 12) {
+            watchSyncStatusCard
+            if phoneAudioRelay.watchCatalogBooks.isEmpty {
+                EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
+            } else {
+                ForEach(orderedWatchBooks, id: \.id) { book in
+                    let id = UUID(uuidString: book.id.rawValue)
+                    let storage = id.flatMap { phoneAudioRelay.watchStorageInfo(for: $0) }
+                    let desired = phoneAudioRelay.watchDesiredStates[book.id]
+                    let resolved = WatchDisplayStateResolver.resolve(desiredState: desired, storageState: storage?.state)
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(book.title).voxFont(LibraryScreenTypography.card, weight: .medium)
+                                if let author = book.author { Text(author).voxFont(LibraryScreenTypography.card).foregroundStyle(.secondary) }
+                            }
+                            Spacer()
+                            if resolved == .available {
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                                    .accessibilityLabel("Installed on Apple Watch")
+                            }
                         }
-                        Spacer()
-                        if resolved == .available {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                                .accessibilityLabel("Installed on Apple Watch")
-                        }
-                    }
-                    Text(resolved == .available ? String(localized: "On My Watch") : String(localized: "Open Sync to manage this book"))
-                        .voxFont(LibraryScreenTypography.card).foregroundStyle(.secondary)
-                }.voxFont(LibraryScreenTypography.card).padding(14).raisedSurface()
+                        Text(resolved == .available ? String(localized: "On My Watch") : String(localized: "Open Sync to manage this book"))
+                            .voxFont(LibraryScreenTypography.card).foregroundStyle(.secondary)
+                    }.voxFont(LibraryScreenTypography.card).padding(14).raisedSurface()
+                }
             }
         }
+    }
+
+    /// Watch sync status belongs with the watch library, not on Listen.
+    private var watchSyncStatusCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "applewatch")
+                    .foregroundStyle(Palette.brass)
+                Text(phoneAudioRelay.connectionStatusText)
+                    .voxFont(LibraryScreenTypography.card, weight: .medium)
+                Spacer(minLength: 8)
+                Button("Sync Now") {
+                    Task { await phoneAudioRelay.syncWatchNow() }
+                }
+                .voxFont(LibraryScreenTypography.card, weight: .semibold)
+                .foregroundStyle(Palette.brass)
+                .disabled(!phoneAudioRelay.isPaired)
+                .accessibilityIdentifier("library.watchSyncNow")
+            }
+            SyncStatusSummary(showsDetails: false)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink2)
+        }
+        .padding(14)
+        .raisedSurface()
+        .accessibilityIdentifier("library.watchSyncStatus")
     }
 
     @ViewBuilder
@@ -320,11 +348,18 @@ struct LibraryView: View {
                 onMyWatchOnly = false
                 libraryStore.progressFilter = .inProgress
             }
+            shelfOption("Just Added", selected: !onMyWatchOnly && libraryStore.progressFilter == .justAdded) {
+                onMyWatchOnly = false
+                libraryStore.progressFilter = .justAdded
+            }
+            shelfOption("On My Watch", selected: onMyWatchOnly) {
+                libraryStore.progressFilter = .all
+                onMyWatchOnly = true
+            }
             shelfOption("Finished", selected: !onMyWatchOnly && libraryStore.progressFilter == .finished) {
                 onMyWatchOnly = false
                 libraryStore.progressFilter = .finished
             }
-            shelfOption("On My Watch", selected: onMyWatchOnly) { onMyWatchOnly = true }
         }
     }
 

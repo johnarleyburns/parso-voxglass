@@ -1,0 +1,39 @@
+name: App Store Screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/player-actions-filters-preview
+
+permissions:
+  contents: read
+
+jobs:
+  ipad-screenshots:
+    name: Generate iPad screenshots
+    # The standard 3-core macOS runner cannot reliably boot the iOS 26
+    # simulator. Use the largest GitHub-hosted arm64 macOS runner.
+    runs-on: macos-15-xlarge
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode 26.3
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcodebuild -version
+
+      - name: Generate screenshots
+        run: |
+          bash scripts/generate-app-store-screenshots.sh \
+            --output "$RUNNER_TEMP/screenshots"
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: error

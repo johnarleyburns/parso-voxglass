@@ -79,6 +79,17 @@ struct RootView: View {
         .task {
             if libraryStore.books.isEmpty { await libraryStore.refresh() }
             WidgetSnapshotWriter.write(playback: playback)
+            #if DEBUG
+            if let title = ScreenshotAutomation.nowPlayingTitle {
+                for _ in 0..<80 {
+                    if let book = AppServices.shared.screenshotBook(matching: title) {
+                        await playback.present(book)
+                        return
+                    }
+                    try? await Task.sleep(for: .milliseconds(250))
+                }
+            }
+            #endif
         }
         .task(id: "widget-snapshot-refresh") {
             while !Task.isCancelled {

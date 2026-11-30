@@ -6,6 +6,7 @@
 // Apple's App Store. Full text, including that permission: ../../LICENSE.
 // Source: https://github.com/johnarleyburns/parso-voxglass
 
+import Foundation
 import SwiftUI
 import VoxglassCore
 import os
@@ -30,7 +31,12 @@ struct VoxglassApp: App {
                 .environmentObject(services.playlistStore)
                 .environmentObject(services.libraryBackupService)
                 .environmentObject(services.phoneAudioRelay)
-                .task { await services.bootstrapOnce() }
+                .task {
+                    await services.bootstrapOnce()
+                    #if DEBUG
+                    await services.prepareScreenshotsIfRequested()
+                    #endif
+                }
                 .onChange(of: scenePhase) { _, newPhase in
                     services.playbackCoordinator.handleScenePhase(newPhase)
                 }
@@ -153,3 +159,34 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         }
     }
 }
+
+#if DEBUG
+/// Debug-only launch hooks used by `scripts/generate-app-store-screenshots.sh`.
+/// Compiled out of Release/App Store builds.
+enum ScreenshotAutomation {
+    static var seedLibraryRequested: Bool {
+        value(for: "-VoxglassScreenshotSeed") != nil
+    }
+
+    static var searchQuery: String? {
+        value(for: "-VoxglassScreenshotSearch")
+    }
+
+    static var nowPlayingTitle: String? {
+        value(for: "-VoxglassScreenshotNowPlaying")
+    }
+
+    static var seedMarkerURL: URL {
+        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return documents.appendingPathComponent("VoxglassScreenshotsSeeded")
+    }
+
+    private static func value(for flag: String) -> String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: flag),
+              arguments.indices.contains(index + 1) else { return nil }
+        let value = arguments[index + 1].trimmingCharacters(in: .whitespacesAndNewlines)
+        return value.isEmpty ? nil : value
+    }
+}
+#endif

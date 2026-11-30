@@ -79,6 +79,13 @@ struct BrowseView: View {
             async let counts: Void = coverStore.resolveCounts(for: collections, languages: selectedLanguages)
             _ = await (covers, counts)
         }
+        #if DEBUG
+        .task {
+            guard let query = ScreenshotAutomation.searchQuery else { return }
+            catalogStore.query = query
+            await runSearch()
+        }
+        #endif
         .onChange(of: selectedLanguagesRaw) { _, _ in
             catalogStore.selectedLanguages = selectedLanguages
             Task {

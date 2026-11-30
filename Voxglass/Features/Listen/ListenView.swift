@@ -49,19 +49,8 @@ struct ListenView: View {
             headerTrailingContent: AnyView(settingsButton)
         ) {
             VStack(alignment: .leading, spacing: 22) {
-                Button { showSettings = true } label: {
-                    HStack {
-                        Label("Sync", systemImage: "arrow.triangle.2.circlepath")
-                        Spacer()
-                        SyncStatusSummary(showsDetails: false)
-                            .voxFont(.caption)
-                            .foregroundStyle(Palette.ink2)
-                    }
-                    .padding(14)
-                    .raisedSurface()
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("listen.sync")
+                // Watch sync status lives in My Books > On My Watch. Do not
+                // surface a "waiting for Apple Watch" row on Listen.
                 continueListening
                 weekStrip
                 jumpBackIn

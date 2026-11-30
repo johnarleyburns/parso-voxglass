@@ -1712,19 +1712,29 @@ extension PhoneAudioRelay {
 }
 
 struct ReadByAIWatchInfoButton: View {
-    @State private var showingExplanation = false
+    var showsRow = false
+    let action: () -> Void
+
     var body: some View {
-        Button { showingExplanation = true } label: {
-            Image(systemName: "info.circle")
-                .frame(minWidth: 44, minHeight: 44)
+        Button(action: action) {
+            if showsRow {
+                HStack(spacing: 12) {
+                    Text("Apple Watch")
+                        .voxFont(.subheadline, weight: .medium)
+                        .foregroundStyle(Palette.ink)
+                    Spacer(minLength: 8)
+                    Image(systemName: "info.circle")
+                        .foregroundStyle(Palette.brass)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            } else {
+                Image(systemName: "info.circle")
+                    .frame(minWidth: 44, minHeight: 44)
+            }
         }
         .buttonStyle(.borderless)
         .accessibilityLabel("Apple Watch")
         .accessibilityIdentifier("watch.readByAI.info")
-        .alert("Apple Watch", isPresented: $showingExplanation) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Read by AI books play on iPhone. Apple Watch downloads are available for books with recorded audio.")
-        }
     }
 }

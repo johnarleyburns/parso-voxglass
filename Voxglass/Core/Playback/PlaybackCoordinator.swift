@@ -1502,8 +1502,12 @@ public final class PlaybackCoordinator {
 
     // MARK: - Equalizer (Pro, §2)
 
+    /// The user's persisted preference, independent of which engine is active.
+    /// `SwitchingAudioEngine` swaps to the speech engine for Read with AI, and
+    /// that engine reports EQ as unsupported; reading `engine.isEQEngaged`
+    /// made the switch flip back to Off after Done.
     public var isEQEngaged: Bool {
-        engine.isEQEngaged
+        eqSettings.isEngaged
     }
 
     public var eqGains: [Float] {
