@@ -32,6 +32,9 @@ struct ListenView: View {
     @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
     @AppStorage(AppPreferencesStore.Keys.isSupporter) private var isSupporter = false
     @AppStorage(AppPreferencesStore.Keys.showSupporterBadge) private var showSupporterBadge = true
+    @AppStorage(AppPreferencesStore.Keys.showYourReading) private var showYourReading = true
+    @State private var yourReadingText: String?
+    @State private var lastYourReadingSignature: String?
 
     var body: some View {
         content
@@ -53,6 +56,7 @@ struct ListenView: View {
                 // Watch sync status lives in My Books > On My Watch. Do not
                 // surface a "waiting for Apple Watch" row on Listen.
                 continueListening
+                yourReading
                 weekStrip
                 jumpBackIn
                 recommended
@@ -266,7 +270,7 @@ struct ListenView: View {
                         title: book.book.title,
                         author: book.book.displayAuthorLine,
                         coverURL: book.book.coverURL,
-                        size: 84,
+                        size: LayoutMetrics.shelfCoverSize,
                         shape: .portrait
                     )
 
@@ -289,14 +293,15 @@ struct ListenView: View {
                         }
                     }
 
-                    Spacer(minLength: 0)
+                    Spacer(minLength: 8)
                     Image(systemName: "chevron.right")
                         .voxFont(LibraryScreenTypography.controls, weight: .semibold)
                         .foregroundStyle(Palette.brass)
                         .frame(width: 44, height: 44)
+                        // Aligns with the chevron inside the padded "This week" card.
+                        .padding(.trailing, 14)
                 }
-                .padding(14)
-                .raisedSurface(tint: Palette.brass.opacity(0.20))
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .tactileTap()
@@ -314,6 +319,77 @@ struct ListenView: View {
             return String(localized: "Read by AI ‘\(voice)’")
         }
         return book.book.narratorLine
+    }
+
+    /// A short, generated weekly blurb. It is on by default; Settings can hide
+    /// the whole section. Foundation Models requires the iOS 27 SDK/runtime, so
+    /// older systems simply do not render it.
+    @ViewBuilder
+    private var yourReading: some View {
+        if #available(iOS 27.0, *), showYourReading {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "Your reading", usesThreeSizeTypography: true)
+                if let yourReadingText {
+                    TypewriterText(text: yourReadingText)
+                        .voxFont(LibraryScreenTypography.controls)
+                        .foregroundStyle(Palette.ink2)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("listen.yourReading")
+                } else {
+                    Text("Reading your week…")
+                        .voxFont(LibraryScreenTypography.controls)
+                        .foregroundStyle(Palette.ink3)
+                        .lineLimit(1)
+                        .accessibilityIdentifier("listen.yourReading.loading")
+                }
+            }
+        }
+    }
+
+    private func yourReadingContext() -> YourReadingContext {
+        let books = libraryStore.recentlyPlayed.prefix(6).map { book in
+            let progress = libraryStore.progressByBook[book.book.id]
+            let fraction: Double
+            if let progress, let total = book.totalDuration, total > 0 {
+                fraction = min(max(progress.lastPosition / total, 0), 1)
+            } else {
+                fraction = 0
+            }
+            return YourReadingBook(
+                title: book.book.title,
+                author: book.book.displayAuthorLine,
+                progress: fraction,
+                isFinished: progress?.isFinished == true
+            )
+        }
+        let weekday = Calendar.current.component(.weekday, from: Date())
+        return YourReadingContext(
+            recentBooks: Array(books),
+            recommendationTitles: recommendations.recommendations.prefix(4).map(\.title),
+            isBeginningOfWeek: weekday == 1 || weekday == 2 || weekday == 3,
+            hasLibrary: !libraryStore.books.isEmpty
+        )
+    }
+
+    private func yourReadingSignature(for context: YourReadingContext) -> String {
+        let books = context.recentBooks.map {
+            "\($0.title)|\(Int(($0.progress * 100).rounded()))|\($0.isFinished)"
+        }
+        return books.joined(separator: ",") + "|" + context.recommendationTitles.joined(separator: "|")
+    }
+
+    private func refreshYourReading() async {
+        let context = yourReadingContext()
+        let signature = yourReadingSignature(for: context)
+        if yourReadingText != nil, signature == lastYourReadingSignature { return }
+        lastYourReadingSignature = signature
+        yourReadingText = YourReadingSummaryComposer.fallback(for: context)
+        guard #available(iOS 27.0, *) else { return }
+        let generated = await YourReadingGenerator.summary(for: context)
+        if generated != yourReadingText {
+            yourReadingText = generated
+        }
     }
 
     private var weekStrip: some View {
@@ -376,34 +452,69 @@ struct ListenView: View {
         return JumpBackInPresenter.books(recentlyPlayed: libraryStore.recentlyPlayed, heroBookID: heroBookID)
     }
 
+    private var largeShelfRows: [GridItem] {
+        [
+            GridItem(.fixed(LayoutMetrics.largeCardHeight), spacing: 14),
+            GridItem(.fixed(LayoutMetrics.largeCardHeight), spacing: 14)
+        ]
+    }
+
     @ViewBuilder
     private var jumpBackIn: some View {
         let books = jumpBackInBooks
         if !books.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "Jump Back In", usesThreeSizeTypography: true)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 12) {
-                        ForEach(books) { book in
-                            // Tapping a Jump Back In book starts/resumes it and
-                            // opens the shared Now Playing sheet (the same path
-                            // My Books rows use) instead of pushing a detail page
-                            // with a back arrow.
-                            Button {
-                                playback.selectAndPlay(book)
-                                showingNowPlaying = true
-                            } label: {
-                                ListenBookCard(
-                                    book: book,
-                                    sourceTitle: libraryStore.source(for: book.book)?.title
-                                )
+                if LayoutMetrics.isPad {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        LazyHGrid(rows: largeShelfRows, spacing: 14) {
+                            ForEach(books) { book in
+                                Button {
+                                    playback.selectAndPlay(book)
+                                    showingNowPlaying = true
+                                } label: {
+                                    LargeBookCard(
+                                        title: book.book.title,
+                                        author: book.book.displayAuthorLine,
+                                        description: book.book.summary,
+                                        coverURL: book.book.coverURL,
+                                        metadata: libraryStore.source(for: book.book)?.title,
+                                        accessory: .none,
+                                        isImported: book.book.displayAuthorLine == nil
+                                    )
+                                    .frame(width: LayoutMetrics.largeCardWidth, height: LayoutMetrics.largeCardHeight)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Continue \(book.book.title) by \(book.book.displayAuthorLine)")
+                                .accessibilityHint("Opens Now Playing")
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Continue \(book.book.title) by \(book.book.displayAuthorLine)")
-                            .accessibilityHint("Opens Now Playing")
                         }
+                        .padding(.horizontal, 2)
                     }
-                    .padding(.horizontal, 2)
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        LazyHStack(spacing: 12) {
+                            ForEach(books) { book in
+                                // Tapping a Jump Back In book starts/resumes it and
+                                // opens the shared Now Playing sheet (the same path
+                                // My Books rows use) instead of pushing a detail page
+                                // with a back arrow.
+                                Button {
+                                    playback.selectAndPlay(book)
+                                    showingNowPlaying = true
+                                } label: {
+                                    ListenBookCard(
+                                        book: book,
+                                        sourceTitle: libraryStore.source(for: book.book)?.title
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Continue \(book.book.title) by \(book.book.displayAuthorLine)")
+                                .accessibilityHint("Opens Now Playing")
+                            }
+                        }
+                        .padding(.horizontal, 2)
+                    }
                 }
             }
         }
@@ -524,6 +635,9 @@ struct ListenView: View {
         statsTotalTime = stats.totalTime
         statsLast7DaysTotal = stats.last7DaysTotal
         statsDailyBars = stats.dailyBars
+        guard !Task.isCancelled, generation == refreshGeneration else { return }
+        await refreshYourReading()
+        guard !Task.isCancelled, generation == refreshGeneration else { return }
         let durationMilliseconds = Int(Date().timeIntervalSince(startedAt) * 1_000)
         performanceLogger.debug("listenRefreshCompleted generation=\(generation, privacy: .public) durationMs=\(durationMilliseconds, privacy: .public)")
     }
@@ -542,31 +656,70 @@ struct ListenView: View {
                     usesThreeSizeTypography: true
                 )
             } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 12) {
-                        ForEach(results) { result in
-                            Button {
-                                Task { await presentResult(result) }
-                            } label: {
-                                HorizontalCatalogCard(result: result, usesThreeSizeTypography: true)
-                            }
-                            .buttonStyle(.plain)
-                            .tactileTap()
-                            .accessibilityLabel("\(result.title) by \(result.authorLine)")
-                            .disabled(importingIdentifier == result.identifier)
-                            .overlay {
-                                if importingIdentifier == result.identifier {
-                                    RoundedRectangle(cornerRadius: 14)
-                                        .fill(Color.black.opacity(0.48))
-                                        .overlay {
-                                            ProgressView()
-                                                .tint(Palette.brass)
+                Group {
+                    if LayoutMetrics.isPad {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            LazyHGrid(rows: largeShelfRows, spacing: 14) {
+                                ForEach(results) { result in
+                                    Button {
+                                        Task { await presentResult(result) }
+                                    } label: {
+                                        LargeBookCard(
+                                            title: result.title,
+                                            author: result.displayAuthorLine,
+                                            description: result.description,
+                                            coverURL: result.coverURL,
+                                            metadata: result.recordingDetailsLine,
+                                            accessory: .none
+                                        )
+                                        .frame(width: LayoutMetrics.largeCardWidth, height: LayoutMetrics.largeCardHeight)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .tactileTap()
+                                    .accessibilityLabel("\(result.title) by \(result.authorLine)")
+                                    .disabled(importingIdentifier == result.identifier)
+                                    .overlay {
+                                        if importingIdentifier == result.identifier {
+                                            RoundedRectangle(cornerRadius: 14)
+                                                .fill(Color.black.opacity(0.48))
+                                                .overlay {
+                                                    ProgressView()
+                                                        .tint(Palette.brass)
+                                                }
                                         }
+                                    }
                                 }
                             }
+                            .padding(.horizontal, 2)
+                        }
+                    } else {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            LazyHStack(spacing: 12) {
+                                ForEach(results) { result in
+                                    Button {
+                                        Task { await presentResult(result) }
+                                    } label: {
+                                        HorizontalCatalogCard(result: result, usesThreeSizeTypography: true)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .tactileTap()
+                                    .accessibilityLabel("\(result.title) by \(result.authorLine)")
+                                    .disabled(importingIdentifier == result.identifier)
+                                    .overlay {
+                                        if importingIdentifier == result.identifier {
+                                            RoundedRectangle(cornerRadius: 14)
+                                                .fill(Color.black.opacity(0.48))
+                                                .overlay {
+                                                    ProgressView()
+                                                        .tint(Palette.brass)
+                                                }
+                                        }
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 2)
                         }
                     }
-                    .padding(.horizontal, 2)
                 }
                 .overlay(alignment: .topTrailing) {
                     if recommendations.isRefreshing {

@@ -92,17 +92,17 @@ struct BookPageOverflowSheet: View {
             .presentationDragIndicator(.visible)
         }
         .confirmationDialog(
-            "Send to Apple Watch on cellular data?",
+            "Download to Apple Watch on cellular data?",
             isPresented: $showWatchCellularPrompt,
             titleVisibility: .visible
         ) {
-            Button("Send now on cellular") { Task { await startWatchTransfer(allowCellular: true) } }
+            Button("Download now on cellular") { Task { await startWatchTransfer(allowCellular: true) } }
             Button("Wait for Wi-Fi", role: .cancel) {}
         } message: {
-            Text("Sending a book to the watch can use significant cellular data.")
+            Text("Downloading a book to the watch can use significant cellular data.")
         }
         .alert(
-            "Couldn't Send to Apple Watch",
+            "Couldn't Download to Apple Watch",
             isPresented: Binding(get: { watchTransferError != nil }, set: { if !$0 { watchTransferError = nil } })
         ) {
             Button("OK", role: .cancel) {}
@@ -174,21 +174,13 @@ struct BookPageOverflowSheet: View {
             }
             if watchTransferEligible {
                 if phoneAudioRelay.watchState(for: book.book.id) == .available {
-                    Button(role: .destructive) {
-                        Task { await phoneAudioRelay.removeBookFromWatch(bookID: book.book.id) }
-                    } label: {
-                        overflowRow(icon: "applewatch.slash", title: "Remove from Apple Watch")
-                    }
-                    .accessibilityIdentifier("nowplaying.watchRemove")
+                    overflowRow(icon: "applewatch", title: "Book on Apple Watch")
+                        .accessibilityIdentifier("nowplaying.watchInstalled")
                 } else {
                     Button {
                         Task { await startWatchTransfer(allowCellular: false) }
                     } label: {
-                        overflowRow(
-                            icon: "applewatch",
-                            title: "Send to Apple Watch",
-                            detail: phoneAudioRelay.watchBookStatus(for: book.book.id)
-                        )
+                        overflowRow(icon: "applewatch", title: "Download to Apple Watch")
                     }
                     .accessibilityIdentifier("nowplaying.watchDownload")
                     .disabled(phoneAudioRelay.isTransferringToWatch)

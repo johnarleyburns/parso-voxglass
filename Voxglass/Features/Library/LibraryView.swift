@@ -129,8 +129,8 @@ struct LibraryView: View {
             if phoneAudioRelay.watchCatalogBooks.isEmpty {
                 EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
             } else {
-                VStack(spacing: 10) {
-                    ForEach(orderedWatchBooks, id: \.id) { book in
+                VStack(spacing: 0) {
+                    ForEach(Array(orderedWatchBooks.enumerated()), id: \.element.id) { index, book in
                         SwipeToRemoveRow(
                             isEditing: false,
                             allowsSwipe: true,
@@ -139,8 +139,12 @@ struct LibraryView: View {
                             watchRow(book)
                         }
                         .accessibilityIdentifier("library.watch.row.\(book.id.rawValue)")
+                        if index < orderedWatchBooks.count - 1 {
+                            VoxglassListDivider()
+                        }
                     }
                 }
+                .raisedSurface()
             }
         }
         .overlay(alignment: .bottom) { watchToastOverlay }
@@ -179,9 +183,8 @@ struct LibraryView: View {
         let libraryBook = id.flatMap { libraryStore.book(withID: $0) }
         let displayBook = libraryBook ?? watchPlaceholderBook(book)
         let state = id.map { phoneAudioRelay.watchState(for: $0) } ?? .notAvailable
-        let status = id.map { phoneAudioRelay.watchBookStatus(for: $0) } ?? String(localized: "On My Watch")
 
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 4) {
             Button {
                 guard let libraryBook else { return }
                 playback.selectAndPlay(libraryBook)
@@ -190,7 +193,10 @@ struct LibraryView: View {
                 CompactBookRowView(
                     book: displayBook,
                     sourceTitle: libraryStore.source(for: displayBook.book)?.title,
-                    metadata: status,
+                    // Installed books show no extra status: being on this
+                    // shelf already means they are on the watch. Only
+                    // waiting/transferring/failed states need copy.
+                    metadata: watchStatusLine(state),
                     accessory: libraryBook == nil ? .none : .play,
                     style: .grouped,
                     progress: state.progressFraction,
@@ -204,17 +210,34 @@ struct LibraryView: View {
                 HStack {
                     Spacer()
                     Button("Try Again") {
-                        showWatchToast(String(localized: "Sending to Apple Watch"))
+                        showWatchToast(String(localized: "Downloading to Apple Watch…"))
                         Task { await phoneAudioRelay.retryStalledBookTransferToWatch(libraryBook) }
                     }
                     .voxFont(LibraryScreenTypography.card, weight: .semibold)
                     .foregroundStyle(Palette.brass)
                     .accessibilityIdentifier("library.watch.retry.\(book.id.rawValue)")
                 }
+                .padding(.horizontal, 14)
+                .padding(.bottom, 8)
             }
         }
-        .padding(14)
-        .raisedSurface()
+    }
+
+    private func watchStatusLine(_ state: WatchTransferState) -> String? {
+        switch state {
+        case .available:
+            return nil
+        case .notAvailable, .queued, .waitingForPhone:
+            return String(localized: "Waiting to send to Apple Watch")
+        case .transferring(let progress):
+            return "\(String(localized: "Downloading to Apple Watch…")) \(Int((progress * 100).rounded()))%"
+        case .stalled(let progress):
+            return "\(String(localized: "Download failed")) · \(Int((progress * 100).rounded()))%"
+        case .paused:
+            return String(localized: "Paused")
+        case .failed:
+            return String(localized: "Download failed")
+        }
     }
 
     private func watchPlaceholderBook(_ book: WatchBookDTO) -> BookWithChapters {
@@ -366,7 +389,7 @@ struct LibraryView: View {
                     // present. An exact row-count frame clipped the final
                     // book and sometimes clipped the metadata of earlier
                     // rows as well.
-                    .frame(minHeight: CGFloat(max(1, books.count)) * libraryRowMinimumHeight)
+                    .frame(minHeight: CGFloat(max(1, books.count)) * (LayoutMetrics.isPad ? LayoutMetrics.largeListRowMinimumHeight : libraryRowMinimumHeight))
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
             }
@@ -422,16 +445,32 @@ struct LibraryView: View {
 
     private func libraryRowLabel(_ book: BookWithChapters) -> some View {
         let isFinished = libraryStore.progressByBook[book.book.id]?.isFinished == true
-        return CompactBookRowView(
-            book: book,
-            sourceTitle: libraryStore.source(for: book.book)?.title,
-            metadata: progressText(for: book),
-            accessory: .play,
-            style: .grouped,
-            isMyNarration: isMyNarration(book),
-            progress: progressFraction(for: book),
-            usesThreeSizeTypography: true
-        )
+        return Group {
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: book.book.title,
+                    author: book.book.displayAuthorLine,
+                    description: book.book.summary,
+                    coverURL: book.book.coverURL,
+                    metadata: progressText(for: book),
+                    accessory: .play,
+                    progress: progressFraction(for: book),
+                    isImported: book.book.displayAuthorLine == nil,
+                    style: .card
+                )
+            } else {
+                CompactBookRowView(
+                    book: book,
+                    sourceTitle: libraryStore.source(for: book.book)?.title,
+                    metadata: progressText(for: book),
+                    accessory: .play,
+                    style: .grouped,
+                    isMyNarration: isMyNarration(book),
+                    progress: progressFraction(for: book),
+                    usesThreeSizeTypography: true
+                )
+            }
+        }
         .accessibilityIdentifier("library.play.\(book.book.id.uuidString)")
         .accessibilityActions {
             Button("Resume") {

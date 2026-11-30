@@ -20,6 +20,9 @@ struct ShareSheet: UIViewControllerRepresentable {
 private struct CollapsibleSettingsSection<Content: View>: View {
     let title: LocalizedStringKey
     let identifier: String
+    /// Most sections already draw their own card (Languages, Storage, Playback);
+    /// the plain grouped sections let this wrapper draw the shared surface.
+    let surfacesContent: Bool
     @State private var isExpanded: Bool
     @ViewBuilder var content: Content
 
@@ -27,10 +30,12 @@ private struct CollapsibleSettingsSection<Content: View>: View {
         title: LocalizedStringKey,
         identifier: String,
         initiallyExpanded: Bool = false,
+        surfacesContent: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.identifier = identifier
+        self.surfacesContent = surfacesContent
         _isExpanded = State(initialValue: initiallyExpanded)
         self.content = content()
     }
@@ -55,8 +60,15 @@ private struct CollapsibleSettingsSection<Content: View>: View {
             .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
             if isExpanded {
-                content
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                Group {
+                    if surfacesContent {
+                        VStack(spacing: 0) { content }
+                            .raisedSurface()
+                    } else {
+                        content
+                    }
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
     }
@@ -72,7 +84,9 @@ struct SettingsView: View {
                     SupportDevelopmentCard()
                 }
 
-                AppleWatchStatusSection()
+                CollapsibleSettingsSection(title: "Apple Watch", identifier: "settings.watch", surfacesContent: true) {
+                    AppleWatchStatusSection()
+                }
 
                 CollapsibleSettingsSection(title: "Languages", identifier: "settings.languages") {
                     LanguagesCard()
@@ -82,7 +96,7 @@ struct SettingsView: View {
                     CacheSettingsCard()
                 }
 
-                settingsGroup("Audio") {
+                CollapsibleSettingsSection(title: "Audio", identifier: "settings.audio", surfacesContent: true) {
                     ReadWithAIVoiceRow()
                     EQSettingsRow()
                 }
@@ -99,15 +113,21 @@ struct SettingsView: View {
                     .raisedSurface()
                 }
 
-                settingsGroup("Insights") {
+                if #available(iOS 27.0, *) {
+                    CollapsibleSettingsSection(title: "Reading", identifier: "settings.reading", surfacesContent: true) {
+                        YourReadingSettingsRow()
+                    }
+                }
+
+                CollapsibleSettingsSection(title: "Insights", identifier: "settings.insights", surfacesContent: true) {
                     ListeningStatsRow()
                 }
 
-                settingsGroup("Local Files") {
+                CollapsibleSettingsSection(title: "Local Files", identifier: "settings.localFiles", surfacesContent: true) {
                     FolderWatchRow()
                 }
 
-                settingsGroup("Library") {
+                CollapsibleSettingsSection(title: "Library", identifier: "settings.library", surfacesContent: true) {
                     NavigationLink {
                         SourcesView(showingNowPlaying: $showingNowPlaying)
                     } label: {
@@ -135,7 +155,7 @@ struct SettingsView: View {
                     LibraryBackupRow()
                 }
 
-                settingsGroup("About") {
+                CollapsibleSettingsSection(title: "About", identifier: "settings.about", surfacesContent: true) {
                     NavigationLink {
                         AboutView()
                     } label: {
@@ -1485,6 +1505,27 @@ private struct BackupImportSheet: View {
 
 // Status and usage only. My Books owns book selection and installed-audio
 // management; this section must never enumerate titles.
+private struct YourReadingSettingsRow: View {
+    @AppStorage(AppPreferencesStore.Keys.showYourReading) private var showYourReading = true
+
+    var body: some View {
+        Toggle(isOn: $showYourReading) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Show Your Reading")
+                    .voxType(.body)
+                    .foregroundStyle(Palette.ink)
+                Text("Show a short weekly reading summary on Listen.")
+                    .voxType(.meta)
+                    .foregroundStyle(Palette.ink3)
+            }
+        }
+        .tint(Palette.brass)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .accessibilityIdentifier("settings.showYourReading")
+    }
+}
+
 private struct AppleWatchStatusSection: View {
     @EnvironmentObject private var relay: PhoneAudioRelay
     @State private var isSyncing = false
@@ -1508,8 +1549,7 @@ private struct AppleWatchStatusSection: View {
     }
 
     var body: some View {
-        VoxglassGroupedSection(title: "Apple Watch") {
-            VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: statusIcon)
                         .voxFont(.body, weight: .semibold)
@@ -1593,8 +1633,7 @@ private struct AppleWatchStatusSection: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(15)
-        }
-        .accessibilityIdentifier("settings.watch")
+        .accessibilityIdentifier("settings.watch.status")
     }
 
     private func syncNow() {

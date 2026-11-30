@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6AE21765A63B27772DC12A95 /* YourReadingGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EE84AC45F5CEE549690F1B /* YourReadingGenerator.swift */; };
+		6238FFFAF743DFE31EA21155 /* TypewriterText.swift in Sources */ = {isa = PBXBuildFile; fileRef = C330C561BC2A87ADE3AAA30E /* TypewriterText.swift */; };
+		B63DEB5D5815C217BB08FD8D /* LayoutMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B018147BF4621BE96BD006B /* LayoutMetrics.swift */; };
 		00A7FDEC93990D541CB6D779 /* WatchResumeListeningIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72E0AB465E5315FCE366341 /* WatchResumeListeningIntent.swift */; };
 		00FFA880CAA14A1624EC1369 /* 1891_collection_bt_librivox.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 088AA4A9A7602E0A0C49E97C /* 1891_collection_bt_librivox.jpg */; };
 		0193ADEF7F113C634D383390 /* adventures_pinocchio_librivox.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C4982A67A97291048FEDCB58 /* adventures_pinocchio_librivox.jpg */; };
@@ -302,6 +305,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		38EE84AC45F5CEE549690F1B /* YourReadingGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YourReadingGenerator.swift; sourceTree = "<group>"; };
+		C330C561BC2A87ADE3AAA30E /* TypewriterText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypewriterText.swift; sourceTree = "<group>"; };
+		3B018147BF4621BE96BD006B /* LayoutMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutMetrics.swift; sourceTree = "<group>"; };
 		018C274D1C0769FF60E74A17 /* amateur_cracksman_librivox.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = amateur_cracksman_librivox.jpg; sourceTree = "<group>"; };
 		02958DDFE0C26B1D80F1DB91 /* ArtworkAmbientBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAmbientBackground.swift; sourceTree = "<group>"; };
 		034B5DB162C110775DD52953 /* art_war_ps_librivox.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = art_war_ps_librivox.jpg; sourceTree = "<group>"; };
@@ -621,6 +627,7 @@
 			isa = PBXGroup;
 			children = (
 				739CF70CFD45FD09DC69EB64 /* ListenView.swift */,
+				38EE84AC45F5CEE549690F1B /* YourReadingGenerator.swift */,
 			);
 			path = Listen;
 			sourceTree = "<group>";
@@ -807,6 +814,8 @@
 				62C62BECE471D6EB6CFB2370 /* PlatePalette.swift */,
 				247BB87796399244F0ADD8C7 /* RaisedSurface.swift */,
 				2C32F38CFF851AFE807E124B /* ScaledFontModifier.swift */,
+				C330C561BC2A87ADE3AAA30E /* TypewriterText.swift */,
+				3B018147BF4621BE96BD006B /* LayoutMetrics.swift */,
 				1E8ACE29C6DA4A589D92AFF3 /* TimeFormatting.swift */,
 				0D05CDEA73075148B3331D3D /* VoxglassComponents.swift */,
 				E6263EDA39C0F570D2A4A685 /* VoxglassTheme.swift */,
@@ -1420,6 +1429,9 @@
 				25BBCB32AF5A5A1EB54EED55 /* LanguageFilterPicker.swift in Sources */,
 				F4EB3C305249C34FE7D0EE3F /* LibraryView.swift in Sources */,
 				A1A49A4770F9A81018DA901C /* ListenView.swift in Sources */,
+				6AE21765A63B27772DC12A95 /* YourReadingGenerator.swift in Sources */,
+				6238FFFAF743DFE31EA21155 /* TypewriterText.swift in Sources */,
+				B63DEB5D5815C217BB08FD8D /* LayoutMetrics.swift in Sources */,
 				4E85D43B3AC0834F16B06791 /* ListeningStatsView.swift in Sources */,
 				CDCF23FE34277F53ADA5646C /* MiniPlayerAccessory.swift in Sources */,
 				2807AFBF91D6322D059EE50C /* MiniPlayerPresentationRouter.swift in Sources */,

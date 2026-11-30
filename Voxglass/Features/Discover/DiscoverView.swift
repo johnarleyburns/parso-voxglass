@@ -447,13 +447,27 @@ struct BrowseView: View {
                                 Button {
                                     Task { await presentResult(result) }
                                 } label: {
-                                    InternetArchiveResultRow(
-                                        result: result,
-                                        style: .grouped,
-                                        isLoading: false,
-                                        isInMyBooks: libraryStore.cachedOwnedBook(for: result) != nil,
-                                        usesThreeSizeTypography: true
-                                    )
+                                    if LayoutMetrics.isPad {
+                                        LargeBookCard(
+                                            title: result.title,
+                                            author: result.displayAuthorLine,
+                                            description: result.description,
+                                            coverURL: result.coverURL,
+                                            metadata: libraryStore.cachedOwnedBook(for: result) != nil
+                                                ? "\(InternetArchiveResultRow.ownedLabel) · \(result.recordingDetailsLine)"
+                                                : result.recordingDetailsLine,
+                                            accessory: .navigation,
+                                            style: .grouped
+                                        )
+                                    } else {
+                                        InternetArchiveResultRow(
+                                            result: result,
+                                            style: .grouped,
+                                            isLoading: false,
+                                            isInMyBooks: libraryStore.cachedOwnedBook(for: result) != nil,
+                                            usesThreeSizeTypography: true
+                                        )
+                                    }
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("discover.result.\(result.identifier)")
@@ -920,33 +934,59 @@ struct BrowseView: View {
     private func combinedCandidateLabel(_ candidate: MergedSearchCandidate) -> some View {
         switch candidate {
         case .libriVox(let result):
-            InternetArchiveResultRow(
-                result: result,
-                style: .grouped,
-                isLoading: false,
-                isInMyBooks: libraryStore.cachedOwnedBook(for: result) != nil,
-                usesThreeSizeTypography: true
-            )
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: result.title,
+                    author: result.displayAuthorLine,
+                    description: result.description,
+                    coverURL: result.coverURL,
+                    metadata: libraryStore.cachedOwnedBook(for: result) != nil
+                        ? "\(InternetArchiveResultRow.ownedLabel) · \(result.recordingDetailsLine)"
+                        : result.recordingDetailsLine,
+                    accessory: .navigation,
+                    style: .grouped
+                )
+            } else {
+                InternetArchiveResultRow(
+                    result: result,
+                    style: .grouped,
+                    isLoading: false,
+                    isInMyBooks: libraryStore.cachedOwnedBook(for: result) != nil,
+                    usesThreeSizeTypography: true
+                )
+            }
         case .readByAI(let book):
-            HStack(spacing: 12) {
-                CoverPlate(
+            if LayoutMetrics.isPad {
+                LargeBookCard(
                     title: book.title,
                     author: book.authorLine,
+                    description: book.subjects.isEmpty ? nil : book.subjects.prefix(3).joined(separator: ", "),
                     coverURL: book.coverURL,
-                    size: 48,
-                    shape: .portrait
+                    metadata: "READ WITH AI · PROJECT GUTENBERG",
+                    accessory: .navigation,
+                    style: .grouped
                 )
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
-                    Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
-                    Text("READ WITH AI · PROJECT GUTENBERG")
-                        .voxFont(LibraryScreenTypography.card, weight: .bold)
-                        .foregroundStyle(Palette.brass)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(
+                        title: book.title,
+                        author: book.authorLine,
+                        coverURL: book.coverURL,
+                        size: 48,
+                        shape: .portrait
+                    )
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text("READ WITH AI · PROJECT GUTENBERG")
+                            .voxFont(LibraryScreenTypography.card, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                .padding(14)
             }
-            .padding(14)
         }
     }
 
@@ -1022,22 +1062,34 @@ struct BrowseView: View {
             LazyVStack(spacing: 0) {
                 ForEach(gutenbergResults) { book in
                     Button { selectedGutenbergBook = book } label: {
-                        HStack(spacing: 12) {
-                            CoverPlate(
+                        if LayoutMetrics.isPad {
+                            LargeBookCard(
                                 title: book.title,
                                 author: book.authorLine,
+                                description: book.subjects.isEmpty ? nil : book.subjects.prefix(3).joined(separator: ", "),
                                 coverURL: book.coverURL,
-                                size: 48,
-                                shape: .portrait
+                                metadata: "READ WITH AI · PROJECT GUTENBERG",
+                                accessory: .navigation,
+                                style: .grouped
                             )
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
-                                Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
-                                Text("READ WITH AI · PROJECT GUTENBERG").voxFont(LibraryScreenTypography.card, weight: .bold).foregroundStyle(Palette.brass)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
-                        }.padding(14)
+                        } else {
+                            HStack(spacing: 12) {
+                                CoverPlate(
+                                    title: book.title,
+                                    author: book.authorLine,
+                                    coverURL: book.coverURL,
+                                    size: 48,
+                                    shape: .portrait
+                                )
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                                    Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                                    Text("READ WITH AI · PROJECT GUTENBERG").voxFont(LibraryScreenTypography.card, weight: .bold).foregroundStyle(Palette.brass)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                            }.padding(14)
+                        }
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("discover.gutenberg.\(book.id)")

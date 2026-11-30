@@ -28,8 +28,11 @@ import Testing
             #expect(text.contains("playback.selectAndPlay("))
         }
         let page = try source("Voxglass/Features/Player/BookPageView.swift")
-        #expect(page.contains("playback.selectAndPlay(resolved, chapter: chapter)"))
-        #expect(page.contains("await playback.seek(to: 0)"))
+        // Explicit chapter picks live in the Chapters sheet now; the inline
+        // preview was removed.
+        let chapters = try source("Voxglass/Features/Library/BookRelatedViews.swift")
+        #expect(chapters.contains("playback.selectAndPlay(currentBook, chapter: chapter)"))
+        #expect(page.contains("ChaptersView(book: resolved, showingNowPlaying: $showingNowPlaying)"))
     }
 
     @Test func bookPageKeepsAccessibilityIdentifiers() throws {
@@ -85,10 +88,12 @@ import Testing
         let page = try source("Voxglass/Features/Player/BookPageView.swift")
 
         #expect(page.contains("resolved.book.isPending ? String(localized: \"Preview\")"))
-        // Preview must expose the transport, scrubber, and chapter list; it
-        // previously hid all of them and left a metadata-only dead end.
+        // Preview must expose the transport, scrubber, and the Chapters toolbar
+        // sheet; it previously hid all of them and left a metadata-only dead end.
         #expect(!page.contains("if !resolved.book.isPending {"))
-        #expect(page.contains("chapterList(resolved)"))
+        #expect(page.contains("showingChapters = true"))
+        #expect(page.contains("ChaptersView(book: resolved"))
+        #expect(!page.contains("chapterList(resolved)"))
         #expect(page.contains("addToMyBooksButton"))
         #expect(page.contains("bookpage.addToLibrary"))
         #expect(page.contains("bookpage.toast"))
@@ -197,7 +202,9 @@ import Testing
     @Test func overflowSheetOwnsTheSingleBookQuickAction() throws {
         let overflow = try read("Voxglass/Features/Player/BookPageOverflowSheet.swift")
         #expect(overflow.contains("transferBookToWatch("))
-        #expect(overflow.contains("removeBookFromWatch("))
+        // Installed books show a status row; removal lives on On My Watch.
+        #expect(!overflow.contains("removeBookFromWatch("))
+        #expect(overflow.contains("Book on Apple Watch"))
         #expect(overflow.contains("nowplaying.watchDownload"))
         // The old removed helper name must not return.
         #expect(!overflow.contains("requestWatchDownload()"))
@@ -246,9 +253,12 @@ import Testing
         #expect(guardRange.lowerBound < download.lowerBound)
     }
 
-    @Test func bookQuickActionRendersPreparationForTheMatchingBook() throws {
+    @Test func bookQuickActionAvoidsPerBookPreparationText() throws {
         let overflow = try read("Voxglass/Features/Player/BookPageOverflowSheet.swift")
-        #expect(overflow.contains("watchBookStatus(for: book.book.id)"))
+        // The quick action is a clean Download/installed row now; live
+        // transfer states live on My Books → On My Watch.
+        #expect(!overflow.contains("watchBookStatus(for: book.book.id)"))
+        #expect(overflow.contains("title: \"Book on Apple Watch\""))
         let settings = try read("Voxglass/Features/Settings/SettingsView.swift")
         #expect(settings.contains("watchPreparationByBook[id]"))
         #expect(settings.contains("case .downloadingOnPhone(let fraction):"))
