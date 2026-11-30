@@ -1,0 +1,82 @@
+name: iPad Screenshots
+
+on:
+  push:
+    branches:
+      - experiment/ipad-screenshots
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipad-screenshots:
+    name: iPad App Store screenshots
+    # XLarge is the largest GitHub-hosted macOS runner (arm64 M2, GPU
+    # acceleration). The standard 3-core runner cannot reliably boot an
+    # iOS 26 simulator for screenshot capture.
+    runs-on: macos-15-xlarge
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode 26.3
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcodebuild -version
+
+      - name: Boot 13-inch iPad simulator
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available
+          device=$(xcrun simctl list devices available \
+            | grep -E 'iPad Pro 13-inch' \
+            | head -1 \
+            | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')
+          test -n "$device"
+          echo "SIMULATOR_UDID=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b
+
+      - name: Build Voxglass for the simulator
+        run: |
+          xcodebuild build \
+            -project Voxglass.xcodeproj \
+            -scheme Voxglass \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Install and capture
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/Voxglass.app"
+          test -d "$app"
+          xcrun simctl install "$SIMULATOR_UDID" "$app"
+          mkdir -p "$RUNNER_TEMP/screenshots"
+          xcrun simctl status_bar "$SIMULATOR_UDID" override \
+            --time "9:41" \
+            --batteryState charged \
+            --batteryLevel 100 \
+            --wifiBars 3 \
+            --cellularBars 4 || true
+
+          for tab in listen library find; do
+            xcrun simctl terminate "$SIMULATOR_UDID" guru.parso.voxglass || true
+            xcrun simctl launch "$SIMULATOR_UDID" guru.parso.voxglass \
+              -VoxglassInitialTab "$tab"
+            sleep 10
+            xcrun simctl io "$SIMULATOR_UDID" screenshot \
+              "$RUNNER_TEMP/screenshots/ipad-$tab.png"
+          done
+
+          sips -g pixelWidth -g pixelHeight "$RUNNER_TEMP"/screenshots/*.png
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipad-screenshots
+          path: ${{ runner.temp }}/screenshots/*.png
+          if-no-files-found: error
