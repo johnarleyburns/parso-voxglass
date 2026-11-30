@@ -50,9 +50,9 @@ jobs:
     needs: prepare
     # One simulator per job. Running iPhone, iPad, Watch, and CarPlay
     # simulators on the same runner can crash the simulator service.
-    # Standard macOS runners are enough because each job boots exactly one
-    # simulator; larger xlarge runners require a paid spending limit.
-    runs-on: macos-15
+    # The xcode-27 image ships iOS/watchOS simulator runtimes preinstalled;
+    # standard macos-15 images do not, and xlarge runners are billing-blocked.
+    runs-on: xcode-27
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -63,9 +63,13 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Select Xcode 26.3
+      - name: Select Xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app
+          if [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
           xcodebuild -version
 
       - name: Generate ${{ matrix.mode }} screenshots
