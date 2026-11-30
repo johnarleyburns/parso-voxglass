@@ -22,6 +22,9 @@ struct LibraryView: View {
     // Discovery preferences must not silently hide saved books.
     @State private var soloOnly = false
     @State private var onMyWatchOnly = false
+    @State private var pendingWatchRemoval: WatchBookDTO?
+    @State private var watchToast: String?
+    @State private var watchToastTask: Task<Void, Never>?
 
     var body: some View {
         VoxglassScreen(
@@ -115,32 +118,149 @@ struct LibraryView: View {
 
     private var watchMirror: some View {
         VStack(alignment: .leading, spacing: 12) {
+            Text("For faster Apple Watch transfers, turn off Bluetooth in Control Center while your iPhone is on Wi-Fi. The watch reconnects automatically.")
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("library.watchBluetoothTip")
+
             watchSyncStatusCard
+
             if phoneAudioRelay.watchCatalogBooks.isEmpty {
                 EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
             } else {
-                ForEach(orderedWatchBooks, id: \.id) { book in
-                    let id = UUID(uuidString: book.id.rawValue)
-                    let storage = id.flatMap { phoneAudioRelay.watchStorageInfo(for: $0) }
-                    let desired = phoneAudioRelay.watchDesiredStates[book.id]
-                    let resolved = WatchDisplayStateResolver.resolve(desiredState: desired, storageState: storage?.state)
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(book.title).voxFont(LibraryScreenTypography.card, weight: .medium)
-                                if let author = book.author { Text(author).voxFont(LibraryScreenTypography.card).foregroundStyle(.secondary) }
-                            }
-                            Spacer()
-                            if resolved == .available {
-                                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                                    .accessibilityLabel("Installed on Apple Watch")
-                            }
+                VStack(spacing: 10) {
+                    ForEach(orderedWatchBooks, id: \.id) { book in
+                        SwipeToRemoveRow(
+                            isEditing: false,
+                            allowsSwipe: true,
+                            remove: { pendingWatchRemoval = book }
+                        ) {
+                            watchRow(book)
                         }
-                        Text(resolved == .available ? String(localized: "On My Watch") : String(localized: "Open Sync to manage this book"))
-                            .voxFont(LibraryScreenTypography.card).foregroundStyle(.secondary)
-                    }.voxFont(LibraryScreenTypography.card).padding(14).raisedSurface()
+                        .accessibilityIdentifier("library.watch.row.\(book.id.rawValue)")
+                    }
                 }
             }
+        }
+        .overlay(alignment: .bottom) { watchToastOverlay }
+        .confirmationDialog(
+            "Remove from Apple Watch?",
+            isPresented: Binding(
+                get: { pendingWatchRemoval != nil },
+                set: { if !$0 { pendingWatchRemoval = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Remove from Apple Watch", role: .destructive) {
+                guard let book = pendingWatchRemoval,
+                      let id = UUID(uuidString: book.id.rawValue) else { return }
+                pendingWatchRemoval = nil
+                Task {
+                    await phoneAudioRelay.removeBookFromWatch(bookID: id)
+                    showWatchToast(String(localized: "Removal sent to Apple Watch."))
+                }
+            }
+            Button("Cancel", role: .cancel) { pendingWatchRemoval = nil }
+        } message: {
+            Text("The iPhone original stays in My Books.")
+        }
+        .onChange(of: phoneAudioRelay.connectionToast) { _, message in
+            guard let message else { return }
+            showWatchToast(message)
+            phoneAudioRelay.connectionToast = nil
+        }
+        .onDisappear { watchToastTask?.cancel() }
+    }
+
+    @ViewBuilder
+    private func watchRow(_ book: WatchBookDTO) -> some View {
+        let id = UUID(uuidString: book.id.rawValue)
+        let libraryBook = id.flatMap { libraryStore.book(withID: $0) }
+        let displayBook = libraryBook ?? watchPlaceholderBook(book)
+        let state = id.map { phoneAudioRelay.watchState(for: $0) } ?? .notAvailable
+        let status = id.map { phoneAudioRelay.watchBookStatus(for: $0) } ?? String(localized: "On My Watch")
+
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                guard let libraryBook else { return }
+                playback.selectAndPlay(libraryBook)
+                showingNowPlaying = true
+            } label: {
+                CompactBookRowView(
+                    book: displayBook,
+                    sourceTitle: libraryStore.source(for: displayBook.book)?.title,
+                    metadata: status,
+                    accessory: libraryBook == nil ? .none : .play,
+                    style: .grouped,
+                    progress: state.progressFraction,
+                    usesThreeSizeTypography: true
+                )
+            }
+            .buttonStyle(.plain)
+            .disabled(libraryBook == nil)
+
+            if watchShowsRetry(state), let libraryBook {
+                HStack {
+                    Spacer()
+                    Button("Try Again") {
+                        showWatchToast(String(localized: "Sending to Apple Watch"))
+                        Task { await phoneAudioRelay.retryStalledBookTransferToWatch(libraryBook) }
+                    }
+                    .voxFont(LibraryScreenTypography.card, weight: .semibold)
+                    .foregroundStyle(Palette.brass)
+                    .accessibilityIdentifier("library.watch.retry.\(book.id.rawValue)")
+                }
+            }
+        }
+        .padding(14)
+        .raisedSurface()
+    }
+
+    private func watchPlaceholderBook(_ book: WatchBookDTO) -> BookWithChapters {
+        BookWithChapters(
+            book: Book(
+                title: book.title,
+                authors: book.author.map { [$0] } ?? [],
+                sourceID: UUID()
+            ),
+            chapters: []
+        )
+    }
+
+    private func watchShowsRetry(_ state: WatchTransferState) -> Bool {
+        switch state {
+        case .failed, .stalled, .paused: return true
+        default: return false
+        }
+    }
+
+    @ViewBuilder
+    private var watchToastOverlay: some View {
+        if let watchToast {
+            Text(watchToast)
+                .voxFont(.subheadline, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.regularMaterial, in: Capsule())
+                .overlay(Capsule().stroke(Palette.hairline, lineWidth: 1))
+                .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 110)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .accessibilityIdentifier("library.watchToast")
+        }
+    }
+
+    private func showWatchToast(_ message: String) {
+        watchToastTask?.cancel()
+        withAnimation(Motion.standard) { watchToast = message }
+        watchToastTask = Task {
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            withAnimation(Motion.standard) { watchToast = nil }
         }
     }
 

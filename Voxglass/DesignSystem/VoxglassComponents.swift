@@ -115,13 +115,21 @@ struct BookScopeBar<Selection: Hashable>: View {
 /// inside a `ScrollView` rather than a system `List`.
 struct SwipeToRemoveRow<Content: View>: View {
     let isEditing: Bool
+    /// Some shelves (for example On My Watch) use swipe-to-remove directly,
+    /// without entering a whole-list edit mode.
+    var allowsSwipe = false
     let remove: () -> Void
     @ViewBuilder let content: Content
     @State private var offset: CGFloat = 0
 
+    private var canSwipe: Bool { isEditing || allowsSwipe }
+
     var body: some View {
         ZStack(alignment: .trailing) {
-            Button(role: .destructive, action: remove) {
+            Button(role: .destructive) {
+                withAnimation { offset = 0 }
+                remove()
+            } label: {
                 Label("Remove", systemImage: "trash")
                     .labelStyle(.iconOnly)
                     .frame(width: 72)
@@ -133,22 +141,25 @@ struct SwipeToRemoveRow<Content: View>: View {
 
             content
                 .offset(x: offset)
-                .gesture(
+                .simultaneousGesture(
                     DragGesture(minimumDistance: 12)
                         .onChanged { value in
-                            guard isEditing else { return }
+                            guard canSwipe,
+                                  abs(value.translation.width) > abs(value.translation.height) else { return }
                             offset = min(0, max(-72, value.translation.width))
                         }
                         .onEnded { value in
+                            guard canSwipe,
+                                  abs(value.translation.width) > abs(value.translation.height) else { return }
                             withAnimation(.easeOut(duration: 0.18)) {
-                                offset = isEditing && value.translation.width < -28 ? -72 : 0
+                                offset = value.translation.width < -28 ? -72 : 0
                             }
                         }
                 )
         }
         .clipped()
         .onChange(of: isEditing) { _, editing in
-            if !editing { withAnimation { offset = 0 } }
+            if !editing && !allowsSwipe { withAnimation { offset = 0 } }
         }
     }
 }

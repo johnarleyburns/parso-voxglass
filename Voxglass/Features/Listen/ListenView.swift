@@ -31,6 +31,7 @@ struct ListenView: View {
     @AppStorage(AppPreferencesStore.Keys.selectedCollectionIDs) private var selectedCollectionIDsRaw = ""
     @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
     @AppStorage(AppPreferencesStore.Keys.isSupporter) private var isSupporter = false
+    @AppStorage(AppPreferencesStore.Keys.showSupporterBadge) private var showSupporterBadge = true
 
     var body: some View {
         content
@@ -45,7 +46,7 @@ struct ListenView: View {
     private var content: some View {
         VoxglassScreen(
             title: "Listen",
-            headerLeadingContent: isSupporter ? AnyView(supporterBadge) : nil,
+            headerLeadingContent: isSupporter && showSupporterBadge ? AnyView(supporterBadge) : nil,
             headerTrailingContent: AnyView(settingsButton)
         ) {
             VStack(alignment: .leading, spacing: 22) {
