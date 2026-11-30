@@ -333,6 +333,8 @@ struct ListenView: View {
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .layoutPriority(1)
 
                         Image(systemName: "play.fill")
                             .voxFont(LibraryScreenTypography.controls, weight: .bold)
