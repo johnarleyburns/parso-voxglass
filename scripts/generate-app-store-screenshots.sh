@@ -198,6 +198,8 @@ case "$base_mode" in
       capture_ios "$udid" "$prefix" "listen" 6 -VoxglassInitialTab listen
       capture_ios "$udid" "$prefix" "now-playing" 8 \
         -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+      capture_ios "$udid" "$prefix" "settings" 5 \
+        -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
     fi
 
     xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true

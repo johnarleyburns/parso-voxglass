@@ -96,6 +96,11 @@ struct ListenView: View {
         }
         .task {
             scheduleHomeRefresh()
+            #if DEBUG
+            if ScreenshotAutomation.settingsRequested {
+                showSettings = true
+            }
+            #endif
         }
         .onChange(of: selectedCollectionIDsRaw) { _, _ in
             scheduleHomeRefresh()
