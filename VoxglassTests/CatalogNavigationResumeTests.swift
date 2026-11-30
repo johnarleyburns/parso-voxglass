@@ -673,7 +673,10 @@ import Foundation
         }
         let page = try String(
             contentsOf: root.appendingPathComponent("Voxglass/Features/Player/BookPageView.swift"), encoding: .utf8)
-        #expect(page.contains("bookpage.inMyBooks"))
+        // Preview is the same page as an owned book; only the Add action and
+        // title differ, and adding shows a toast.
         #expect(page.contains("bookpage.addToLibrary"))
+        #expect(page.contains("bookpage.toast"))
+        #expect(!page.contains("bookpage.inMyBooks"))
     }
 }
