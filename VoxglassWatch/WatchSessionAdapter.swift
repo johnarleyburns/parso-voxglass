@@ -32,6 +32,7 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
     nonisolated private static let files = WatchDownloadedFiles()
     private var lastReceivedBookID: WatchBookID?
     private let smoke = ProcessInfo.processInfo.arguments.contains("-uiTestSeed")
+        || ProcessInfo.processInfo.arguments.contains("-VoxglassWatchScreenshotSeed")
         || ProcessInfo.processInfo.environment["VOXGLASS_WATCH_SMOKE_ALICE"] == "1"
     private static let snapshotKey = "watch.librarySnapshot"
     static let resetKey = "watch.listeningResetPending"
@@ -335,12 +336,78 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
     }
 
     private func seedSmoke() {
+        if ProcessInfo.processInfo.arguments.contains("-VoxglassWatchScreenshotSeed") {
+            seedScreenshotLibrary()
+            return
+        }
         let id = WatchBookID("alice")
         snapshot = WatchLibrarySnapshot(pairedLibraryID: "smoke", revision: 1, books: [
             WatchBookDTO(id: id, title: "Alice's Adventures in Wonderland", author: "Lewis Carroll",
                 chapters: (1...3).map { WatchChapterDTO(id: WatchChapterID("alice-\($0)"),
                     index: $0 - 1, title: "Chapter \($0)", duration: 640) })])
         bookReports[id] = WatchManifestAcknowledgement(bookID: id, revision: 1, complete: true, installedBytes: 3)
+    }
+
+    /// Debug-only App Store screenshot corpus. Keeps actual watch UI and
+    /// progress rendering, without requiring a paired phone transfer.
+    private func seedScreenshotLibrary() {
+        let specs: [(title: String, author: String)] = [
+            ("The Art of War", "Sun Tzu"),
+            ("Alice's Adventures in Wonderland", "Lewis Carroll"),
+            ("Pride and Prejudice", "Jane Austen"),
+            ("Moby Dick, or the Whale", "Herman Melville"),
+            ("The Adventures of Sherlock Holmes", "Arthur Conan Doyle"),
+            ("Dracula", "Bram Stoker"),
+            ("Frankenstein", "Mary Shelley"),
+            ("The Time Machine", "H. G. Wells")
+        ]
+        let books = specs.enumerated().map { index, spec in
+            let id = WatchBookID("watch-screenshot-\(index + 1)")
+            let chapters = (1...8).map { chapter in
+                WatchChapterDTO(
+                    id: WatchChapterID("watch-screenshot-\(index + 1)-\(chapter)"),
+                    index: chapter - 1,
+                    title: "Chapter \(chapter)",
+                    duration: 540 + Double(chapter * 30)
+                )
+            }
+            return WatchBookDTO(
+                id: id,
+                title: spec.title,
+                author: spec.author,
+                duration: chapters.reduce(0) { $0 + $1.duration },
+                chapters: chapters
+            )
+        }
+        snapshot = WatchLibrarySnapshot(pairedLibraryID: "screenshots", revision: 1, books: books)
+        for book in books {
+            bookReports[book.id] = WatchManifestAcknowledgement(
+                bookID: book.id,
+                revision: 1,
+                complete: true,
+                installedBytes: Int64(book.chapters.count) * 1_000_000
+            )
+        }
+        var listened: [String: WatchListenedRecord] = [:]
+        let progress: [(book: Int, chapter: Int, position: TimeInterval, minutesAgo: Int)] = [
+            (1, 0, 240, 15),
+            (2, 1, 520, 60),
+            (3, 2, 380, 120),
+            (4, 3, 640, 180)
+        ]
+        for item in progress {
+            let book = books[item.book]
+            listened[book.id.rawValue] = WatchListenedRecord(
+                chapterIndex: item.chapter,
+                position: item.position,
+                date: Date().addingTimeInterval(-Double(item.minutesAgo) * 60)
+            )
+        }
+        if let data = try? JSONEncoder().encode(listened) {
+            UserDefaults.standard.set(data, forKey: "watch.listened")
+        }
+        isReachable = true
+        connectionError = nil
     }
 }
 

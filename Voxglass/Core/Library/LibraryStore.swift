@@ -104,6 +104,11 @@ public final class LibraryStore: ObservableObject {
                 guard let p = progressByBook[$0.book.id] else { return true }
                 return !p.isFinished
             }
+        case .justAdded:
+            result = result.filter {
+                guard let p = progressByBook[$0.book.id] else { return true }
+                return p.lastPosition <= 0 && !p.isFinished
+            }
         }
 
         if favoriteOnly {

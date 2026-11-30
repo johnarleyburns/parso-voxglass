@@ -13,7 +13,6 @@ struct PlaylistsView: View {
             VoxglassBackground()
             if playlistStore.playlists.isEmpty {
                 ContentUnavailableView("No Playlists", systemImage: "music.note.list")
-                    .foregroundStyle(.white)
             } else {
                 List {
                     ForEach(playlistStore.playlists) { playlist in
@@ -73,7 +72,6 @@ struct PlaylistDetailView: View {
             VoxglassBackground()
             if books.isEmpty {
                 ContentUnavailableView("No Books Yet", systemImage: "text.badge.plus")
-                    .foregroundStyle(.white)
             } else {
                 List {
                     ForEach(books) { book in

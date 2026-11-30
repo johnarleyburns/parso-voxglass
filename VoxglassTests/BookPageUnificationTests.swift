@@ -91,6 +91,62 @@ import Testing
         #expect(page.contains("chapterList(resolved)"))
         #expect(page.contains("addToMyBooksButton"))
         #expect(page.contains("bookpage.addToLibrary"))
+        #expect(page.contains("bookpage.toast"))
+        #expect(page.contains("Added to My Books as"))
+        #expect(page.contains("await libraryStore.confirmAddToLibrary(bookID)"))
+        // No separate Previewing/In My Books label: the preview is the same
+        // page as the owned book, only the title and Add action differ.
+        #expect(!page.contains("previewStateLabel"))
+    }
+
+    @Test func playerOverflowIsTheActionsMenu() throws {
+        let sheet = try source("Voxglass/Features/Player/BookPageOverflowSheet.swift")
+
+        #expect(sheet.contains("audioOnly ? String(localized: \"Actions\")"))
+        let audioStart = try #require(sheet.range(of: "if audioOnly {"))
+        let elseRange = try #require(sheet.range(of: "} else {", range: audioStart.upperBound..<sheet.endIndex))
+        let audioBody = sheet[audioStart.upperBound..<elseRange.lowerBound]
+        #expect(audioBody.contains("audioSection"))
+        #expect(audioBody.contains("thisBookSection"))
+        #expect(audioBody.contains("manageSection"))
+        #expect(!audioBody.contains("detailsSection"))
+        #expect(!audioBody.contains("discoverSection"))
+        #expect(sheet.contains("Section(\"This book\")"))
+        #expect(sheet.contains("Section(\"Manage\")"))
+    }
+
+    @Test func equalizerStatusUsesPersistedPreference() throws {
+        let coordinator = try source("Voxglass/Core/Playback/PlaybackCoordinator.swift")
+        let start = try #require(coordinator.range(of: "public var isEQEngaged: Bool {"))
+        let end = try #require(coordinator.range(
+            of: "public var eqGains: [Float] {",
+            range: start.upperBound..<coordinator.endIndex
+        ))
+        let body = coordinator[start.lowerBound..<end.lowerBound]
+        #expect(body.contains("eqSettings.isEngaged"))
+        #expect(!body.contains("engine.isEQEngaged"))
+    }
+
+    @Test func libraryShelfOrderIsInProgressJustAddedWatchFinished() throws {
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        let inProgress = try #require(library.range(of: "shelfOption(\"In Progress\""))
+        let justAdded = try #require(library.range(of: "shelfOption(\"Just Added\""))
+        let onWatch = try #require(library.range(of: "shelfOption(\"On My Watch\""))
+        let finished = try #require(library.range(of: "shelfOption(\"Finished\""))
+
+        #expect(inProgress.lowerBound < justAdded.lowerBound)
+        #expect(justAdded.lowerBound < onWatch.lowerBound)
+        #expect(onWatch.lowerBound < finished.lowerBound)
+    }
+
+    @Test func readByAIWatchInfoIsAnAlertingRow() throws {
+        let actionRow = try source("Voxglass/Features/Player/BookPageActionRow.swift")
+        let sheet = try source("Voxglass/Features/Player/BookPageOverflowSheet.swift")
+
+        #expect(actionRow.contains("ReadByAIWatchInfoButton(showsRow: true, action: onReadByAIWatchInfo)"))
+        #expect(sheet.contains("showingReadByAIWatchInfo = true"))
+        #expect(sheet.contains("Read by AI isn't supported on Apple Watch yet."))
+        #expect(sheet.contains("It will be supported in a future release."))
     }
 
     private var repoRoot: URL {

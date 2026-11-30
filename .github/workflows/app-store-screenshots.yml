@@ -1,0 +1,62 @@
+name: App Store Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: ${{ matrix.mode }} screenshots
+    # One simulator per job. Running iPhone, iPad, Watch, and CarPlay
+    # simulators on the same macOS runner can crash the simulator service.
+    runs-on: macos-15-xlarge
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [iphone, iphone-dark, ipad, ipad-dark, watch, carplay]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode 26.3
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcodebuild -version
+
+      - name: Generate ${{ matrix.mode }} screenshots
+        run: |
+          bash scripts/generate-app-store-screenshots.sh \
+            --mode "${{ matrix.mode }}" \
+            --output "$RUNNER_TEMP/screenshots-${{ matrix.mode }}"
+
+      - name: Upload ${{ matrix.mode }} screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.mode }}
+          path: ${{ runner.temp }}/screenshots-${{ matrix.mode }}
+          if-no-files-found: error
+
+  bundle:
+    name: Bundle all screenshots
+    needs: screenshots
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all screenshot artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: screenshots-*
+          path: screenshots
+          merge-multiple: true
+
+      - name: Upload combined screenshot bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: screenshots
+          if-no-files-found: error

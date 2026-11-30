@@ -129,7 +129,7 @@ import Testing
         #expect(!retiredRenderer.contains("AVSpeechSynthesizer"))
         #expect(retiredRenderer.contains("@available(*, unavailable"))
         let row = try source("Voxglass/Features/Player/BookPageActionRow.swift")
-        #expect(row.contains("ReadByAIWatchInfoButton()"))
+        #expect(row.contains("ReadByAIWatchInfoButton(showsRow: true, action: onReadByAIWatchInfo)"))
         let sync = try source("Voxglass/Features/Settings/SettingsView.swift")
         #expect(!sync.contains("ForEach(libraryBooks)"))
         #expect(sync.contains("struct ReadByAIWatchInfoButton: View"))

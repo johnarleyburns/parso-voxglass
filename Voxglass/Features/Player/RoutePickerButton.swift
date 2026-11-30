@@ -5,7 +5,7 @@ struct RoutePickerButton: UIViewRepresentable {
     func makeUIView(context: Context) -> AVRoutePickerView {
         let view = AVRoutePickerView()
         view.activeTintColor = UIColor(Palette.brass)
-        view.tintColor = UIColor.white.withAlphaComponent(0.6)
+        view.tintColor = UIColor(Palette.ink).withAlphaComponent(0.6)
         view.prioritizesVideoDevices = false
         return view
     }

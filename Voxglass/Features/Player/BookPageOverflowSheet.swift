@@ -14,6 +14,7 @@ struct BookPageOverflowSheet: View {
     @State private var showingBookmarks = false
     @State private var showingEQ = false
     @State private var showWatchCellularPrompt = false
+    @State private var showingReadByAIWatchInfo = false
     @State private var watchTransferError: String?
     @Binding var showRemoveConfirm: Bool
     @Binding var showReconnectAudio: Bool
@@ -50,17 +51,17 @@ struct BookPageOverflowSheet: View {
                     List {
                         if audioOnly {
                             audioSection
+                            thisBookSection
+                            manageSection
                         } else {
                             detailsSection
                             discoverSection
-                            thisBookSection
-                            manageSection
                         }
                     }
                     .scrollContentBackground(.hidden)
                 }
             }
-            .navigationTitle(audioOnly ? String(localized: "Playback") : String(localized: "Book Details"))
+            .navigationTitle(audioOnly ? String(localized: "Actions") : String(localized: "Book Details"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -107,6 +108,11 @@ struct BookPageOverflowSheet: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(watchTransferError ?? "")
+        }
+        .alert("Apple Watch", isPresented: $showingReadByAIWatchInfo) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Read by AI isn't supported on Apple Watch yet. It will be supported in a future release.")
         }
     }
 
@@ -187,8 +193,6 @@ struct BookPageOverflowSheet: View {
                     .accessibilityIdentifier("nowplaying.watchDownload")
                     .disabled(phoneAudioRelay.isTransferringToWatch)
                 }
-            } else {
-                LabeledContent("Apple Watch") { ReadByAIWatchInfoButton() }
             }
         }
     }
@@ -202,7 +206,8 @@ struct BookPageOverflowSheet: View {
                 showingBookmarks: $showingBookmarks,
                 showingOverflow: .constant(false),
                 showCellularPrompt: $showCellularPrompt,
-                showRemoveOfflineConfirm: $showRemoveOfflineConfirm
+                showRemoveOfflineConfirm: $showRemoveOfflineConfirm,
+                onReadByAIWatchInfo: { showingReadByAIWatchInfo = true }
             )
             if libraryStore.source(for: book.book)?.kind == .readWithAI {
                 NavigationLink {

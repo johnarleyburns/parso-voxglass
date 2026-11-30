@@ -38,6 +38,8 @@ struct BookPageView: View {
     /// scroll-driven body update.
     @State private var displayTitles: [UUID: ChapterDisplayTitle] = [:]
     @State private var readWithAIVoiceLabel = ""
+    @State private var toastMessage: String?
+    @State private var toastTask: Task<Void, Never>?
     @State private var showingReselect = false
     @State private var showingReconnect = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -137,7 +139,7 @@ struct BookPageView: View {
                             Button { showingOverflow = true } label: {
                                 Image(systemName: "ellipsis")
                             }
-                            .accessibilityLabel("Playback controls")
+                            .accessibilityLabel("Actions")
                             .accessibilityIdentifier("nowplaying.more")
                         }
                     }
@@ -184,6 +186,12 @@ struct BookPageView: View {
                 .foregroundStyle(.white)
             }
         }
+        .overlay(alignment: .bottom) { toastOverlay }
+        .animation(Motion.standard, value: toastMessage)
+        // The Book page is an artwork-immersive surface. Its metadata and
+        // chapter list are designed for a dark backdrop; light mode left the
+        // title and chapter rows unreadable on dark cover palettes.
+        .preferredColorScheme(.dark)
         .navigationBarBackButtonHidden(presentationContext == .nowPlayingSheet)
         .sheet(isPresented: $showingEQ) {
             NavigationStack {
@@ -332,21 +340,14 @@ struct BookPageView: View {
     @ViewBuilder
     private func libraryAction(_ resolved: BookWithChapters) -> some View {
         if resolved.book.isPending {
-            VStack(alignment: .leading, spacing: 8) {
-                previewStateLabel(isPending: true)
-                addToMyBooksButton
-            }
-            .padding(.top, 15)
-        } else {
-            previewStateLabel(isPending: false)
+            addToMyBooksButton
                 .padding(.top, 15)
         }
     }
 
     private var addToMyBooksButton: some View {
         Button {
-            guard let bookID = resolved?.book.id else { return }
-            Task { await libraryStore.confirmAddToLibrary(bookID) }
+            addToMyBooks()
         } label: {
             Label("Add to My Books", systemImage: "plus")
                 .voxFont(.subheadline, weight: .semibold)
@@ -359,14 +360,62 @@ struct BookPageView: View {
         .accessibilityIdentifier("bookpage.addToLibrary")
     }
 
-    private func previewStateLabel(isPending: Bool) -> some View {
-        Label(
-            isPending ? String(localized: "Previewing") : String(localized: "In My Books"),
-            systemImage: isPending ? "eye" : "checkmark.circle.fill"
-        )
-            .voxFont(.caption, weight: .semibold)
-            .foregroundStyle(Palette.brass)
-            .accessibilityIdentifier(isPending ? "bookpage.previewing" : "bookpage.inMyBooks")
+    /// Converts the pending preview into the owned Book page in place. The
+    /// playback coordinator owns the session, so an active preview keeps
+    /// playing at the same chapter/time while the title and Add button update.
+    /// If a refresh ever tears the session down, restore the captured point.
+    private func addToMyBooks() {
+        guard let resolved else { return }
+        let bookID = resolved.book.id
+        let title = resolved.book.title
+        let session = playback.currentSession
+        let sameBookSession = session?.book.id == bookID
+        let chapter = sameBookSession ? session?.chapter : nil
+        let position = sameBookSession ? playback.playhead : nil
+        let wasPlaying = sameBookSession
+            && (session?.isPlaying == true || playback.playbackPhase == .playing)
+
+        Task {
+            await libraryStore.confirmAddToLibrary(bookID)
+            if sameBookSession,
+               playback.currentSession?.book.id != bookID,
+               let fresh = libraryStore.book(withID: bookID),
+               let chapter {
+                await playback.present(fresh, chapter: chapter)
+                if let position { await playback.seek(to: position) }
+                if wasPlaying { playback.togglePlayPause() }
+            }
+            showToast(String(localized: "Added to My Books as \"\(title)\"."))
+        }
+    }
+
+    private func showToast(_ message: String) {
+        toastTask?.cancel()
+        withAnimation(Motion.standard) { toastMessage = message }
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            withAnimation(Motion.standard) { toastMessage = nil }
+        }
+    }
+
+    @ViewBuilder
+    private var toastOverlay: some View {
+        if let toastMessage {
+            Text(toastMessage)
+                .voxFont(.subheadline, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.regularMaterial, in: Capsule())
+                .overlay(Capsule().stroke(Palette.hairline, lineWidth: 1))
+                .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 28)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .accessibilityIdentifier("bookpage.toast")
+        }
     }
 
     private func coverSection(_ resolved: BookWithChapters) -> some View {
@@ -669,7 +718,7 @@ struct BookPageView: View {
                     ? UserDefaults.standard.integer(forKey: AppPreferencesStore.Keys.skipBackInterval) : 15
                 Image(systemName: SkipSymbol.back(configured))
                     .voxFont(.title3)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Palette.ink)
                     .frame(width: 52, height: 52)
                     .raisedSurface()
                     .symbolEffect(.bounce.byLayer, value: skipBackCount)
@@ -749,7 +798,7 @@ struct BookPageView: View {
                         ? UserDefaults.standard.integer(forKey: AppPreferencesStore.Keys.skipForwardInterval) : 30)
                 )
                     .voxFont(.title3)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Palette.ink)
                     .frame(width: 52, height: 52)
                     .raisedSurface()
                     .symbolEffect(.bounce.byLayer, value: skipForwardCount)
