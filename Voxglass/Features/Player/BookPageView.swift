@@ -714,7 +714,7 @@ struct BookPageView: View {
                     ? UserDefaults.standard.integer(forKey: AppPreferencesStore.Keys.skipBackInterval) : 15
                 Image(systemName: SkipSymbol.back(configured))
                     .voxFont(.title3)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Palette.ink)
                     .frame(width: 52, height: 52)
                     .raisedSurface()
                     .symbolEffect(.bounce.byLayer, value: skipBackCount)
@@ -794,7 +794,7 @@ struct BookPageView: View {
                         ? UserDefaults.standard.integer(forKey: AppPreferencesStore.Keys.skipForwardInterval) : 30)
                 )
                     .voxFont(.title3)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Palette.ink)
                     .frame(width: 52, height: 52)
                     .raisedSurface()
                     .symbolEffect(.bounce.byLayer, value: skipForwardCount)

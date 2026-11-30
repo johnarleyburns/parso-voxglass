@@ -239,7 +239,7 @@ struct CarPlayScreenshotView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let scale = min(proxy.size.width / 1920, proxy.size.height / 1080)
+            let scale = min(proxy.size.width / 1920, proxy.size.height / 1080, 0.5)
             ZStack {
                 Color.black.ignoresSafeArea()
                 HStack(spacing: 0) {

@@ -24,7 +24,7 @@ cd "$ROOT"
 mode="ipad"
 output_dir=""
 search_query="Alice in Wonderland"
-now_playing_title="Alice"
+now_playing_title="Frankenstein"
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
 
 usage() {
