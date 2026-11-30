@@ -44,20 +44,23 @@ rm -f "$output_dir"/*.png
 
 echo "Selecting an iPad simulator matching: $device_name"
 destinations="$(mktemp)"
-xcodebuild \
+if ! xcodebuild \
   -project Voxglass.xcodeproj \
   -scheme Voxglass \
-  -showdestinations > "$destinations"
+  -showdestinations > "$destinations" 2> "$destinations.err"; then
+  cat "$destinations.err" >&2
+  exit 1
+fi
 
 simulator_id="$(grep 'platform:iOS Simulator' "$destinations" \
   | grep "name:$device_name" \
   | head -1 \
-  | sed -E 's/.*id:([0-9A-F-]+).*/\1/')"
+  | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
 if [ -z "$simulator_id" ]; then
   simulator_id="$(grep 'platform:iOS Simulator' "$destinations" \
     | grep 'iPad Pro 13-inch' \
     | head -1 \
-    | sed -E 's/.*id:([0-9A-F-]+).*/\1/')"
+    | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
 fi
 if [ -z "$simulator_id" ]; then
   echo "No matching iPad simulator found. Available destinations:" >&2
