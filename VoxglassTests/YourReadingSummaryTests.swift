@@ -72,6 +72,11 @@ import Testing
         #expect(cleaned.hasSuffix("…"))
     }
 
+    @Test func archiveAuthorSuffixIsRemovedFromSpokenTitles() {
+        #expect(YourReadingSummaryComposer.displayTitle("Alice's Adventures in Wonderland, by Lewis Carroll") == "Alice's Adventures in Wonderland")
+        #expect(YourReadingSummaryComposer.displayTitle("Moby-Dick") == "Moby-Dick")
+    }
+
     @Test func promptDescribesTheWeeklyRules() {
         let context = YourReadingContext(
             recentBooks: [YourReadingBook(title: "Frankenstein", progress: 0.72)],

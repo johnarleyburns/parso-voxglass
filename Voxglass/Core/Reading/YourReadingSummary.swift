@@ -47,7 +47,7 @@ public enum YourReadingSummaryComposer {
     public static func fallback(for context: YourReadingContext) -> String {
         if context.recentBooks.isEmpty {
             if let recommendation = context.recommendationTitles.first, !recommendation.isEmpty {
-                return sanitized("A new week is a good time to start. Try “\(recommendation)” or another recommended book.")
+                return sanitized("A new week is a good time to start. Try “\(displayTitle(recommendation))” or another recommended book.")
             }
             if context.hasLibrary {
                 return sanitized("Pick a book from My Books and your weekly reading summary will appear here.")
@@ -59,23 +59,33 @@ public enum YourReadingSummaryComposer {
             .filter({ !$0.isFinished && $0.progress >= 0.6 })
             .max(by: { $0.progress < $1.progress }) {
             let percent = Int((min(max(nearlyDone.progress, 0), 1) * 100).rounded())
-            return sanitized("You're \(percent)% through “\(nearlyDone.title)”. A few more chapters will finish it.")
+            return sanitized("You're \(percent)% through “\(displayTitle(nearlyDone.title))”. A few more chapters will finish it.")
         }
 
         if let finished = context.recentBooks.first(where: \.isFinished) {
-            return sanitized("You finished “\(finished.title)” this week. Ready for the next one?")
+            return sanitized("You finished “\(displayTitle(finished.title))” this week. Ready for the next one?")
         }
 
         if context.isBeginningOfWeek {
-            let title = context.recentBooks[0].title
+            let title = displayTitle(context.recentBooks[0].title)
             return sanitized("You've started “\(title)”. Keep the momentum going this week.")
         }
 
-        let titles = context.recentBooks.prefix(2).map { "“\($0.title)”" }
+        let titles = context.recentBooks.prefix(2).map { "“\(displayTitle($0.title))”" }
         if titles.count == 2 {
             return sanitized("This week you listened to \(titles[0]) and \(titles[1]). Pick up where you left off.")
         }
         return sanitized("This week you listened to \(titles[0]). Pick up where you left off.")
+    }
+
+    /// Archive titles often arrive as "Title, by Author". Keep the summary
+    /// conversational instead of repeating the author credit inside the title.
+    public static func displayTitle(_ title: String) -> String {
+        guard let range = title.range(of: ", by ", options: .backwards) else {
+            return title
+        }
+        let trimmed = String(title[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? title : trimmed
     }
 
     public static func prompt(for context: YourReadingContext) -> String {
@@ -103,7 +113,7 @@ public enum YourReadingSummaryComposer {
                 let percent = Int((min(max(book.progress, 0), 1) * 100).rounded())
                 let author = book.author.map { " by \($0)" } ?? ""
                 let finished = book.isFinished ? " (finished)" : ""
-                lines.append("- “\(book.title)”\(author): \(percent)% complete\(finished).")
+                lines.append("- “\(displayTitle(book.title))”\(author): \(percent)% complete\(finished).")
             }
             if !context.recommendationTitles.isEmpty {
                 lines.append("Also recommended: \(context.recommendationTitles.prefix(3).joined(separator: "; ")).")
