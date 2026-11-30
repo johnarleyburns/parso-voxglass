@@ -28,8 +28,11 @@ import Testing
             #expect(text.contains("playback.selectAndPlay("))
         }
         let page = try source("Voxglass/Features/Player/BookPageView.swift")
-        #expect(page.contains("playback.selectAndPlay(resolved, chapter: chapter)"))
-        #expect(page.contains("await playback.seek(to: 0)"))
+        // Explicit chapter picks live in the Chapters sheet now; the inline
+        // preview was removed.
+        let chapters = try source("Voxglass/Features/Library/BookRelatedViews.swift")
+        #expect(chapters.contains("playback.selectAndPlay(currentBook, chapter: chapter)"))
+        #expect(page.contains("ChaptersView(book: resolved, showingNowPlaying: $showingNowPlaying)"))
     }
 
     @Test func bookPageKeepsAccessibilityIdentifiers() throws {

@@ -70,7 +70,7 @@ import Testing
         #expect(generator.contains("import FoundationModels"))
         #expect(generator.contains("SystemLanguageModel.default.availability"))
         #expect(generator.contains("LanguageModelSession("))
-        #expect(generator.contains("#available(iOS 27.0, *)"))
+        #expect(generator.contains("@available(iOS 27.0, *)"))
         #expect(workflow.contains("runs-on: xcode-27"))
         #expect(workflow.contains("Xcode_27"))
     }
