@@ -24,14 +24,13 @@ struct BookmarksView: View {
             VStack(spacing: 0) {
                 // Grabber
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(Color.white.opacity(0.35))
+                    .fill(Palette.ink3.opacity(0.35))
                     .frame(width: 36, height: 5)
                     .padding(.top, 6)
 
                 if bookmarks.isEmpty {
                     Spacer()
                     ContentUnavailableView("No Bookmarks", systemImage: "bookmark.slash")
-                        .foregroundStyle(.white)
                     Spacer()
                 } else {
                     ScrollView {

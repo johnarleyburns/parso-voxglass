@@ -13,7 +13,8 @@
 # standard runner can crash the simulator service.
 #
 # Usage:
-#   scripts/generate-app-store-screenshots.sh --mode ipad|iphone|watch|carplay \
+#   scripts/generate-app-store-screenshots.sh \
+#       --mode ipad|ipad-dark|iphone|iphone-dark|watch|carplay \
 #       --output DIR [--search QUERY] [--now-playing TITLE]
 #
 set -euo pipefail
@@ -43,8 +44,13 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$mode" in
-  ipad|iphone|watch|carplay) ;;
-  *) echo "--mode must be ipad, iphone, watch, or carplay" >&2; exit 2 ;;
+  ipad) base_mode="ipad"; appearance="light"; prefix="ipad" ;;
+  ipad-dark) base_mode="ipad"; appearance="dark"; prefix="ipad-dark" ;;
+  iphone) base_mode="iphone"; appearance="light"; prefix="iphone" ;;
+  iphone-dark) base_mode="iphone"; appearance="dark"; prefix="iphone-dark" ;;
+  watch) base_mode="watch"; appearance="dark"; prefix="watch" ;;
+  carplay) base_mode="carplay"; appearance="light"; prefix="ipad" ;;
+  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, watch, or carplay" >&2; exit 2 ;;
 esac
 test -n "$output_dir"
 mkdir -p "$output_dir"
@@ -161,26 +167,25 @@ build_and_install_ios() {
   xcrun simctl install "$udid" "$app"
 }
 
-case "$mode" in
+case "$base_mode" in
   ipad|iphone|carplay)
-    if [ "$mode" = "iphone" ]; then
+    if [ "$base_mode" = "iphone" ]; then
       pref_device="iPhone 17 Pro Max"
       fallback_device="iPhone 17"
-      prefix="iphone"
     else
       pref_device="iPad Pro 13-inch (M4)"
       fallback_device="iPad Pro 13-inch"
-      prefix="ipad"
     fi
     udid="$(select_simulator Voxglass "iOS Simulator" "$pref_device" "$fallback_device")"
-    echo "Using simulator $udid"
+    echo "Using simulator $udid ($appearance appearance)"
     boot "$udid"
+    xcrun simctl ui "$udid" appearance "$appearance" 2>/dev/null || true
     set_status_bar "$udid"
     build_and_install_ios "$udid" "$prefix"
     echo "Seeding library and listening history"
     seed_ios "$udid"
 
-    if [ "$mode" = "carplay" ]; then
+    if [ "$base_mode" = "carplay" ]; then
       capture_ios "$udid" "$prefix" "carplay-full" 6 \
         -VoxglassInitialTab listen -VoxglassCarPlayScreenshot 1
       sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
@@ -233,6 +238,7 @@ esac
 
 cat > "$output_dir/manifest.txt" <<EOF
 mode=$mode
+appearance=$appearance
 search=$search_query
 nowPlaying=$now_playing_title
 generatedAt=$(date -u +"%Y-%m-%dT%H:%M:%SZ")

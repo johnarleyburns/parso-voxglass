@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [iphone, ipad, watch, carplay]
+        mode: [iphone, iphone-dark, ipad, ipad-dark, watch, carplay]
 
     steps:
       - name: Check out repository
