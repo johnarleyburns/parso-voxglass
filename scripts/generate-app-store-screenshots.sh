@@ -15,7 +15,10 @@
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
 #       --mode ipad|ipad-dark|iphone|iphone-dark|watch|carplay \
-#       --output DIR [--search QUERY] [--now-playing TITLE]
+#       [--output DIR] [--search QUERY] [--now-playing TITLE]
+#
+# The default output is the sibling `voxglass-screenshots` directory next to
+# the repository, so generated images never land in the working tree.
 #
 set -euo pipefail
 
@@ -23,13 +26,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 mode="ipad"
-output_dir=""
+output_dir="$(cd "$ROOT/.." && pwd)/voxglass-screenshots"
 search_query="Alice in Wonderland"
 now_playing_title="Frankenstein"
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
 
 usage() {
-  sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
@@ -54,7 +57,12 @@ case "$mode" in
 esac
 test -n "$output_dir"
 mkdir -p "$output_dir"
-find "$output_dir" -maxdepth 1 -name '*.png' -delete
+# Keep screenshots from the other modes in the shared sibling directory.
+if [ "$base_mode" = "carplay" ]; then
+  rm -f "$output_dir/ipad-carplay-full.png" "$output_dir/carplay-preview.png"
+else
+  find "$output_dir" -maxdepth 1 -name "$prefix-*.png" -delete
+fi
 
 destinations="$(mktemp)"
 select_simulator() {

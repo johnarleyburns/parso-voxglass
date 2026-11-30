@@ -282,12 +282,13 @@ check_narration_tactile_guards() {
 
   # The single-narrator toggle must exist on every applicable surface. The
   # product copy was renamed from "Solo Narration" by the iOS 26 redesign.
-  # ListenView intentionally omits the filter chip — solo titles get 2x scoring boost instead.
+  # ListenView intentionally omits the filter chip — solo titles get 2x scoring
+  # boost instead. LibraryView's overflow menu (which owned this filter) was
+  # removed, so My Books no longer exposes it.
   local solo_toggle_surfaces=(
     "Voxglass/Features/Search/SearchView.swift"
     "Voxglass/Features/Discover/DiscoverView.swift"
     "Voxglass/Features/Player/CatalogDiscoveryView.swift"
-    "Voxglass/Features/Library/LibraryView.swift"
   )
   for file in "${solo_toggle_surfaces[@]}"; do
     if [ -f "$file" ]; then

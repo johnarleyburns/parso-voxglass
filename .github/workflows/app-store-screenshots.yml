@@ -74,15 +74,16 @@ jobs:
 
       - name: Generate ${{ matrix.mode }} screenshots
         run: |
+          output="$(cd "$GITHUB_WORKSPACE/.." && pwd)/voxglass-screenshots"
           bash scripts/generate-app-store-screenshots.sh \
             --mode "${{ matrix.mode }}" \
-            --output "$RUNNER_TEMP/screenshots-${{ matrix.mode }}"
+            --output "$output"
 
       - name: Upload ${{ matrix.mode }} screenshots
         uses: actions/upload-artifact@v4
         with:
           name: screenshots-${{ matrix.mode }}
-          path: ${{ runner.temp }}/screenshots-${{ matrix.mode }}
+          path: ${{ github.workspace }}/../voxglass-screenshots
           if-no-files-found: error
 
   bundle:
@@ -96,12 +97,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: screenshots-*
-          path: screenshots
+          path: ${{ runner.temp }}/voxglass-screenshots
           merge-multiple: true
 
       - name: Upload combined screenshot bundle
         uses: actions/upload-artifact@v4
         with:
           name: app-store-screenshots
-          path: screenshots
+          path: ${{ runner.temp }}/voxglass-screenshots
           if-no-files-found: error

@@ -67,7 +67,7 @@ struct RootView: View {
 
     private var tabsWithPresentation: some View {
         tabShell
-            .modifier(MiniPlayerBottomAccessory())
+            .modifier(MiniPlayerBottomAccessory(isSuppressed: selectedTab == .listen))
         .sheet(isPresented: miniPlayerRouter.bindNowPlaying()) {
             BookPageView(book: nil, showingNowPlaying: miniPlayerRouter.bindNowPlaying(), presentationContext: .nowPlayingSheet)
                 .environment(playback)
@@ -198,10 +198,12 @@ private struct DeepLinkedBook: Identifiable {
 
 private struct MiniPlayerBottomAccessory: ViewModifier {
     @Environment(PlaybackCoordinator.self) private var playback
+    let isSuppressed: Bool
+
     @ViewBuilder
     func body(content: Content) -> some View {
         content.tabViewBottomAccessory {
-            MiniPlayerAccessory().environment(playback)
+            MiniPlayerAccessory(isSuppressed: isSuppressed).environment(playback)
         }
     }
 }

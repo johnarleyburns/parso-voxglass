@@ -42,7 +42,7 @@ public struct YourReadingContext: Equatable, Sendable {
 /// Models session lives in the app target; this type stays deterministic and
 /// host-testable.
 public enum YourReadingSummaryComposer {
-    public static let maximumLength = 180
+    public static let maximumLength = 320
 
     public static func fallback(for context: YourReadingContext) -> String {
         if context.recentBooks.isEmpty {
@@ -92,7 +92,7 @@ public enum YourReadingSummaryComposer {
         var lines: [String] = [
             "Write a warm, concise reading nudge for an audiobook app.",
             "Return plain text only. No markdown, bullets, emoji, or surrounding quotation marks.",
-            "Write at most two short sentences and \(maximumLength) characters.",
+            "Write at most four short sentences and \(maximumLength) characters.",
             "Mention book titles exactly as written.",
             context.isBeginningOfWeek
                 ? "It is the beginning of the week, so focus on books the listener has already started."
