@@ -88,6 +88,6 @@ import Testing
         #expect(prompt.contains("Frankenstein"))
         #expect(prompt.contains("72%"))
         #expect(prompt.contains("60%"))
-        #expect(prompt.contains("two short sentences"))
+        #expect(prompt.contains("four short sentences"))
     }
 }

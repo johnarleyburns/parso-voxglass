@@ -27,11 +27,13 @@ import Testing
             #expect(!text.contains("retryStalledBookTransferToWatch("), "\(path)")
             #expect(!text.contains("Download to Apple Watch?"), "\(path)")
         }
-        // On My Watch may retry a stalled transfer, but it still must not start
-        // a new transfer or own the old download confirmation.
+        // On My Watch owns stalled-transfer retry, and its + button offers the
+        // eligible-book download picker. The ordinary library rows still must
+        // not start a transfer on their own.
         let library = try source("Voxglass/Features/Library/LibraryView.swift")
         #expect(library.contains("retryStalledBookTransferToWatch("))
-        #expect(!library.contains("transferBookToWatch("))
+        #expect(library.contains("private struct WatchBookPickerSheet: View"))
+        #expect(library.contains("transferBookToWatch(book, allowCellularOverride: false)"))
         #expect(!library.contains("Download to Apple Watch?"))
         // The overflow sheet owns the restored single-book quick action
         // (alongside Settings' batch flow) — see

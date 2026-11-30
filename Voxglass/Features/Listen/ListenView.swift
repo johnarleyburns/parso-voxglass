@@ -35,6 +35,7 @@ struct ListenView: View {
     @AppStorage(AppPreferencesStore.Keys.showYourReading) private var showYourReading = true
     @State private var yourReadingText: String?
     @State private var lastYourReadingSignature: String?
+    @State private var showingYourReading = false
 
     var body: some View {
         content
@@ -82,6 +83,27 @@ struct ListenView: View {
                         }
                     }
             }
+            .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showingYourReading) {
+            NavigationStack {
+                ScrollView {
+                    Text(yourReadingText ?? "")
+                        .voxFont(LibraryScreenTypography.controls)
+                        .foregroundStyle(Palette.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(Spacing.gutter)
+                }
+                .background(VoxglassBackground())
+                .navigationTitle("Your reading")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { showingYourReading = false }
+                    }
+                }
+            }
+            .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
         .alert(errorTitle, isPresented: errorBinding) {
@@ -270,42 +292,59 @@ struct ListenView: View {
             Button {
                 resumeFromListen(book)
             } label: {
-                HStack(spacing: 14) {
-                    CoverPlate(
-                        title: book.book.title,
-                        author: book.book.displayAuthorLine,
-                        coverURL: book.book.coverURL,
-                        size: LayoutMetrics.shelfCoverSize,
-                        shape: .portrait
-                    )
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .top, spacing: 14) {
+                        CoverPlate(
+                            title: book.book.title,
+                            author: book.book.displayAuthorLine,
+                            coverURL: book.book.coverURL,
+                            size: LayoutMetrics.shelfCoverSize,
+                            shape: .portrait
+                        )
 
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(book.book.title)
-                            .voxFont(LibraryScreenTypography.card, weight: .medium)
-                            .foregroundStyle(Palette.ink)
-                            .lineLimit(3)
-                            .multilineTextAlignment(.leading)
-                        Text(book.book.displayAuthorLine ?? String(localized: "Imported"))
-                            .voxFont(LibraryScreenTypography.card)
-                            .foregroundStyle(Palette.ink2)
-                            .lineLimit(1)
-                        if let narrator = continueNarrator(for: book) {
-                            Text(narrator)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(book.book.title)
+                                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                                .foregroundStyle(Palette.ink)
+                                .lineLimit(4)
+                                .multilineTextAlignment(.leading)
+                            Text(book.book.displayAuthorLine ?? String(localized: "Imported"))
                                 .voxFont(LibraryScreenTypography.card)
                                 .foregroundStyle(Palette.ink2)
-                                .lineLimit(1)
-                                .accessibilityIdentifier("listen.continueListening.narrator")
+                                .lineLimit(2)
+                            if let narrator = continueNarrator(for: book) {
+                                Text(narrator)
+                                    .voxFont(LibraryScreenTypography.card)
+                                    .foregroundStyle(Palette.ink2)
+                                    .lineLimit(2)
+                                    .accessibilityIdentifier("listen.continueListening.narrator")
+                            }
+                            if let progress = continueProgress(for: book) {
+                                Text(verbatim: "\(progress.percent)% listened")
+                                    .voxFont(LibraryScreenTypography.card, weight: .semibold)
+                                    .foregroundStyle(Palette.brass)
+                                    .monospacedDigit()
+                                    .lineLimit(1) // lineLimit-exempt: short percentage
+                            }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        Image(systemName: "play.fill")
+                            .voxFont(LibraryScreenTypography.controls, weight: .bold)
+                            .foregroundStyle(Palette.onBrass)
+                            .frame(width: 44, height: 44)
+                            .background(Palette.brass, in: Circle())
+                            .padding(.trailing, 14)
+                            .accessibilityHidden(true)
                     }
 
-                    Spacer(minLength: 8)
-                    Image(systemName: "chevron.right")
-                        .voxFont(LibraryScreenTypography.controls, weight: .semibold)
-                        .foregroundStyle(Palette.brass)
-                        .frame(width: 44, height: 44)
-                        // Aligns with the chevron inside the padded "This week" card.
-                        .padding(.trailing, 14)
+                    if let progress = continueProgress(for: book) {
+                        ProgressView(value: progress.fraction)
+                            .tint(Palette.brass)
+                            .accessibilityHidden(true)
+                    }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -314,6 +353,14 @@ struct ListenView: View {
             .accessibilityLabel("\(resumeLabel) \(book.book.title)")
             .accessibilityHint("Resumes playback and opens Now Playing")
         }
+    }
+
+    private func continueProgress(for book: BookWithChapters) -> (fraction: Double, percent: Int)? {
+        guard let progress = libraryStore.progressByBook[book.book.id] else { return nil }
+        if progress.isFinished { return (1, 100) }
+        guard let total = book.totalDuration, total > 0, progress.lastPosition > 0 else { return nil }
+        let fraction = min(max(progress.lastPosition / total, 0), 1)
+        return (fraction, Int((fraction * 100).rounded()))
     }
 
     private func continueNarrator(for book: BookWithChapters) -> String? {
@@ -335,17 +382,27 @@ struct ListenView: View {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(title: "Your reading", usesThreeSizeTypography: true)
                 if let yourReadingText {
-                    TypewriterText(text: yourReadingText)
-                        .voxFont(LibraryScreenTypography.controls)
-                        .foregroundStyle(Palette.ink2)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("listen.yourReading")
+                    Button {
+                        showingYourReading = true
+                    } label: {
+                        TypewriterText(text: yourReadingText)
+                            .voxFont(LibraryScreenTypography.controls)
+                            .foregroundStyle(Palette.ink2)
+                            .lineLimit(4)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("listen.yourReading")
+                    .accessibilityLabel(Text(yourReadingText))
+                    .accessibilityHint("Shows the full reading summary")
                 } else {
                     Text("Reading your week…")
                         .voxFont(LibraryScreenTypography.controls)
                         .foregroundStyle(Palette.ink3)
-                        .lineLimit(1)
+                        .lineLimit(1) // lineLimit-exempt: loading placeholder
                         .accessibilityIdentifier("listen.yourReading.loading")
                 }
             }

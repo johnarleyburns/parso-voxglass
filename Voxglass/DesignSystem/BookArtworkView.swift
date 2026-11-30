@@ -119,7 +119,7 @@ struct HorizontalBookCard: View {
     var cardWidth: CGFloat = 132
     @ScaledMetric(relativeTo: .footnote) private var uniformTitleHeight: CGFloat = 54
     @ScaledMetric(relativeTo: .headline) private var titleHeight: CGFloat = 63
-    @ScaledMetric(relativeTo: .footnote) private var authorHeight: CGFloat = 32
+    @ScaledMetric(relativeTo: .footnote) private var authorHeight: CGFloat = 48
 
     private var resolvedTitleHeight: CGFloat { usesThreeSizeTypography ? uniformTitleHeight : titleHeight }
 

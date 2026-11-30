@@ -5,12 +5,16 @@ struct MiniPlayerAccessory: View {
     @Environment(PlaybackCoordinator.self) private var playback
     @Environment(MiniPlayerPresentationRouter.self) private var router
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+    /// Listen already shows its own Continue Listening surface; the system
+    /// bottom accessory would present a second resume control there.
+    var isSuppressed = false
     @State private var userToggleCount = 0
     @State private var skipBackCount = 0
     @State private var skipForwardCount = 0
 
     var body: some View {
-        if let session = playback.currentSession,
+        if !isSuppressed,
+           let session = playback.currentSession,
            router.shouldShowMiniPlayer(currentBookID: session.book.id) {
             HStack(spacing: 10) {
                 Button {

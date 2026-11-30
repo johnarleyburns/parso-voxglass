@@ -14,13 +14,12 @@ struct LibraryView: View {
     @State private var pendingDeletion: BookWithChapters?
     @State private var showSearch = false
     @State private var searchText = ""
-    @State private var isEditing = false
     @ScaledMetric(relativeTo: .footnote) private var libraryRowMinimumHeight = BookListRow.libraryRowMinimumHeight
     @State private var showingAddArchiveURL = false
+    @State private var showingWatchBookPicker = false
     @State private var lastPlayedAt: [UUID: Date] = [:]
     @State private var selectedBookID: UUID?
     // Discovery preferences must not silently hide saved books.
-    @State private var soloOnly = false
     @State private var onMyWatchOnly = false
     @State private var pendingWatchRemoval: WatchBookDTO?
     @State private var watchToast: String?
@@ -29,7 +28,8 @@ struct LibraryView: View {
     var body: some View {
         VoxglassScreen(
             title: "My Books",
-            headerTrailingContent: AnyView(libraryHeaderActions)
+            headerLeadingContent: AnyView(libraryAddButton),
+            headerTrailingContent: onMyWatchOnly ? nil : AnyView(librarySearchButton)
         ) {
             VStack(alignment: .leading, spacing: 18) {
                 shelfPicker
@@ -68,6 +68,11 @@ struct LibraryView: View {
                 .environment(catalogStore)
                 .environment(playback)
         }
+        .sheet(isPresented: $showingWatchBookPicker) {
+            WatchBookPickerSheet()
+                .environmentObject(libraryStore)
+                .environmentObject(phoneAudioRelay)
+        }
         .confirmationDialog(
             pendingDeletion.map { "Remove \"\($0.book.title)\" from your books?" } ?? "",
             isPresented: deletionBinding,
@@ -95,6 +100,10 @@ struct LibraryView: View {
         .task {
             if libraryStore.progressFilter == .all { libraryStore.progressFilter = .inProgress }
             libraryStore.sort = .recent
+            // The old overflow menu owned these filters; clear any persisted
+            // state so removed controls cannot silently hide books.
+            libraryStore.favoriteOnly = false
+            libraryStore.downloadedOnly = false
             await libraryStore.refresh()
         }
         .task(id: libraryStore.recentlyPlayed.map(\.id)) {
@@ -383,7 +392,6 @@ struct LibraryView: View {
                     }
                     .listStyle(.plain)
                     .scrollDisabled(true)
-                    .environment(\.editMode, .constant(isEditing ? .active : .inactive))
                     // Use a minimum rather than an exact height: grouped
                     // rows grow when narrator, watch, or progress metadata is
                     // present. An exact row-count frame clipped the final
@@ -400,30 +408,6 @@ struct LibraryView: View {
     private var filteredEmptyState: some View {
         if onMyWatchOnly {
             EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
-        } else if libraryStore.downloadedOnly {
-            EmptyStatePanel(
-                title: "No Downloads Yet",
-                message: "Books you cache for offline listening will appear here.",
-                systemImage: "arrow.down.circle",
-                usesThreeSizeTypography: true
-            )
-            .accessibilityIdentifier("library.downloadedEmptyState")
-        } else if libraryStore.favoriteOnly {
-            EmptyStatePanel(
-                title: "No Favorite Books",
-                message: "Favorite a book to keep it in this view.",
-                systemImage: "heart",
-                usesThreeSizeTypography: true
-            )
-            .accessibilityIdentifier("library.favoritesEmptyState")
-        } else if soloOnly {
-            EmptyStatePanel(
-                title: "No Single-narrator Books",
-                message: "Turn off Single narrator to see the rest of this view.",
-                systemImage: "mic",
-                usesThreeSizeTypography: true
-            )
-            .accessibilityIdentifier("library.soloEmptyState")
         } else if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             EmptyStatePanel(
                 title: "No Matching Books",
@@ -536,58 +520,41 @@ struct LibraryView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private var libraryHeaderActions: some View {
-        HStack(spacing: 2) {
-            Button {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    showSearch.toggle()
-                    if !showSearch {
-                        searchText = ""
-                    }
-                }
-            } label: {
-                Image(systemName: showSearch ? "magnifyingglass.circle.fill" : "magnifyingglass")
-                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
-                    .foregroundStyle(Palette.brass)
-                    .frame(width: 36, height: 36)
-            }
-            .contentShape(Rectangle())
-            .accessibilityLabel(showSearch ? "Close search" : "Search my books") // l10n-exempt: state-dependent accessibility or status copy
-            .accessibilityIdentifier("library.searchButton")
-
-            Button {
+    private var libraryAddButton: some View {
+        Button {
+            if onMyWatchOnly {
+                showingWatchBookPicker = true
+            } else {
                 showingAddArchiveURL = true
-            } label: {
-                Text("+")
-                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
-                    .foregroundStyle(Palette.brass)
-                    .frame(width: 36, height: 36)
             }
-            .contentShape(Rectangle())
-            .accessibilityLabel("Add audiobook from archive.org URL")
-            .accessibilityIdentifier("library.addButton")
-
-            Menu {
-                Section("Show") {
-                    Toggle("Favorites", isOn: $libraryStore.favoriteOnly)
-                        .accessibilityIdentifier("library.favoritesFilter")
-                    Toggle("Downloaded", isOn: $libraryStore.downloadedOnly)
-                        .accessibilityIdentifier("library.downloadedFilter")
-                    Toggle("Single narrator", isOn: $soloOnly)
-                }
-                Divider()
-                Button(isEditing ? "Done editing" : "Edit books") { // l10n-exempt: state-dependent accessibility or status copy
-                    withAnimation { isEditing.toggle() }
-                }
-            } label: {
-                Image(systemName: "ellipsis.circle")
-                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
-                    .foregroundStyle(Palette.brass)
-                    .frame(width: 36, height: 36)
-            }
-            .accessibilityLabel("More My Books options")
-            .accessibilityIdentifier("library.moreMenu")
+        } label: {
+            Text("+")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.brass)
+                .frame(width: 36, height: 36)
         }
+        .contentShape(Rectangle())
+        .accessibilityLabel(onMyWatchOnly ? "Choose a book to download to Apple Watch" : "Add audiobook from archive.org URL")
+        .accessibilityIdentifier("library.addButton")
+    }
+
+    private var librarySearchButton: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                showSearch.toggle()
+                if !showSearch {
+                    searchText = ""
+                }
+            }
+        } label: {
+            Image(systemName: showSearch ? "magnifyingglass.circle.fill" : "magnifyingglass")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.brass)
+                .frame(width: 36, height: 36)
+        }
+        .contentShape(Rectangle())
+        .accessibilityLabel(showSearch ? "Close search" : "Search my books")
+        .accessibilityIdentifier("library.searchButton")
     }
 
     private var searchBar: some View {
@@ -666,10 +633,6 @@ struct LibraryView: View {
             }
         }
 
-        if soloOnly {
-            books = books.filter { $0.narrationKind == .solo }
-        }
-
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return books }
 
@@ -708,6 +671,124 @@ struct LibraryView: View {
             if !isPresented {
                 libraryStore.importError = nil
             }
+        }
+    }
+}
+
+private struct WatchBookPickerSheet: View {
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @EnvironmentObject private var phoneAudioRelay: PhoneAudioRelay
+    @Environment(\.dismiss) private var dismiss
+    @State private var errorMessage: String?
+    @State private var pendingCellularBook: BookWithChapters?
+    @State private var showingCellularPrompt = false
+
+    private var candidates: [BookWithChapters] {
+        libraryStore.visibleBooks
+            .filter { book in
+                guard phoneAudioRelay.watchState(for: book.book.id) != .available else { return false }
+                return WatchDownloadEligibility.allowsTransfer(
+                    isReadByAI: libraryStore.source(for: book.book)?.kind == .readWithAI,
+                    chapterExtensions: book.chapters.flatMap {
+                        [$0.localURL?.pathExtension, $0.remoteURL?.pathExtension].compactMap { $0 }
+                    }
+                )
+            }
+            .sorted { $0.book.title.localizedStandardCompare($1.book.title) == .orderedAscending }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                VoxglassBackground()
+                if candidates.isEmpty {
+                    EmptyStatePanel(
+                        title: "Everything Is on Apple Watch",
+                        message: "All eligible books in My Books are already on your watch.",
+                        systemImage: "applewatch",
+                        usesThreeSizeTypography: true
+                    )
+                    .padding(Spacing.gutter)
+                } else {
+                    List(candidates) { book in
+                        Button {
+                            Task { await download(book) }
+                        } label: {
+                            CompactBookRowView(
+                                book: book,
+                                sourceTitle: libraryStore.source(for: book.book)?.title,
+                                metadata: nil,
+                                accessory: .download(.notCached, showsNavigation: false),
+                                style: .grouped,
+                                usesThreeSizeTypography: true
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .listRowBackground(Color.clear)
+                    }
+                    .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
+                }
+            }
+            .navigationTitle("Download to Apple Watch")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .alert(
+                "Couldn't Download to Apple Watch",
+                isPresented: Binding(
+                    get: { errorMessage != nil },
+                    set: { if !$0 { errorMessage = nil } }
+                )
+            ) {
+                Button("OK", role: .cancel) { errorMessage = nil }
+            } message: {
+                Text(errorMessage ?? "")
+            }
+            .confirmationDialog(
+                "Download to Apple Watch on cellular data?",
+                isPresented: $showingCellularPrompt,
+                titleVisibility: .visible
+            ) {
+                Button("Download now on cellular") {
+                    guard let book = pendingCellularBook else { return }
+                    pendingCellularBook = nil
+                    Task { await start(book, allowCellular: true) }
+                }
+                Button("Wait for Wi-Fi", role: .cancel) {
+                    pendingCellularBook = nil
+                }
+            } message: {
+                Text("Downloading a book to the watch can use significant cellular data.")
+            }
+        }
+    }
+
+    private func download(_ book: BookWithChapters) async {
+        let result = await phoneAudioRelay.transferBookToWatch(book, allowCellularOverride: false)
+        switch result {
+        case .started:
+            dismiss()
+        case .needsCellularConfirmation:
+            pendingCellularBook = book
+            showingCellularPrompt = true
+        case .failed(let message):
+            errorMessage = message
+        }
+    }
+
+    private func start(_ book: BookWithChapters, allowCellular: Bool) async {
+        let result = await phoneAudioRelay.transferBookToWatch(book, allowCellularOverride: allowCellular)
+        switch result {
+        case .started:
+            dismiss()
+        case .needsCellularConfirmation:
+            break
+        case .failed(let message):
+            errorMessage = message
         }
     }
 }
