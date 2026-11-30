@@ -46,7 +46,7 @@ import Testing
 
         #expect(theme.contains("var headerLeadingContent: AnyView?"))
         #expect(theme.contains("ToolbarItemGroup(placement: .topBarLeading)"))
-        #expect(listen.contains("headerLeadingContent: isSupporter ? AnyView(supporterBadge) : nil"))
+        #expect(listen.contains("headerLeadingContent: isSupporter && showSupporterBadge ? AnyView(supporterBadge) : nil"))
         #expect(listen.contains("headerTrailingContent: AnyView(settingsButton)"))
         #expect(!listen.contains("if isSupporter { supporterBadge }"))
     }

@@ -71,7 +71,7 @@ struct MiniPlayerAccessory: View {
 
     private func titleText(_ session: PlaybackSession) -> some View {
         Text(session.book.title)
-            .voxType(.subheadline)
+            .voxType(.meta)
             .lineLimit(2)
             .minimumScaleFactor(0.75)
             .allowsTightening(true)

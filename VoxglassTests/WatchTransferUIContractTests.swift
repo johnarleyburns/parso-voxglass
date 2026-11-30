@@ -21,13 +21,18 @@ import Testing
 
     @Test func playerAndLibraryDoNotOwnWatchTransport() throws {
         for path in ["Voxglass/Features/Player/BookPageView.swift",
-                     "Voxglass/Features/Player/BookPageActionRow.swift",
-                     "Voxglass/Features/Library/LibraryView.swift"] {
+                     "Voxglass/Features/Player/BookPageActionRow.swift"] {
             let text = try source(path)
             #expect(!text.contains("transferBookToWatch("), "\(path)")
             #expect(!text.contains("retryStalledBookTransferToWatch("), "\(path)")
             #expect(!text.contains("Download to Apple Watch?"), "\(path)")
         }
+        // On My Watch may retry a stalled transfer, but it still must not start
+        // a new transfer or own the old download confirmation.
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        #expect(library.contains("retryStalledBookTransferToWatch("))
+        #expect(!library.contains("transferBookToWatch("))
+        #expect(!library.contains("Download to Apple Watch?"))
         // The overflow sheet owns the restored single-book quick action
         // (alongside Settings' batch flow) — see
         // BookPageWatchDownloadContractTests.overflowSheetOwnsTheSingleBookQuickAction.

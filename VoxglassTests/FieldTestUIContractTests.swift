@@ -46,7 +46,7 @@ import Testing
         #expect(!mini.contains("chrome.miniPlayer.skipBackward"))
         #expect(!mini.contains("chrome.miniPlayer.skipForward"))
         #expect(!mini.contains("expandedControls"))
-        #expect(mini.contains(".voxType(.subheadline)"))
+        #expect(mini.contains(".voxType(.meta)"))
         #expect(mini.contains(".lineLimit(2)"))
         #expect(mini.contains(".padding(.vertical, placement == .inline ? 14 : 18)"))
     }
