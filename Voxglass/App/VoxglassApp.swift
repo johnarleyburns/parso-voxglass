@@ -184,6 +184,10 @@ enum ScreenshotAutomation {
         value(for: "-VoxglassScreenshotSettings") != nil
     }
 
+    static var purchaseRequested: Bool {
+        value(for: "-VoxglassScreenshotPurchase") != nil
+    }
+
     static var seedMarkerURL: URL {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return documents.appendingPathComponent("VoxglassScreenshotsSeeded")

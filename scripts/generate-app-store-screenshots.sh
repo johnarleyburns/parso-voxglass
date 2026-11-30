@@ -215,6 +215,8 @@ case "$base_mode" in
         -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
       capture_ios "$udid" "$prefix" "settings" 5 \
         -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
+      capture_ios "$udid" "$prefix" "purchase" 8 \
+        -VoxglassInitialTab listen -VoxglassScreenshotSettings 1 -VoxglassScreenshotPurchase 1
     fi
 
     xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
