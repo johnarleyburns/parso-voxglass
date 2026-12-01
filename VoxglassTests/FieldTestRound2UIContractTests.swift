@@ -121,7 +121,6 @@ import Testing
     @Test func onMyWatchRowsOnlyShowNonInstalledStatuses() throws {
         let library = try source("Voxglass/Features/Library/LibraryView.swift")
         let row = try block(in: library, from: "private func watchRow(", to: "private func watchPlaceholderBook(")
-        let components = try source("Voxglass/DesignSystem/VoxglassComponents.swift")
 
         #expect(row.contains("metadata: watchStatusLine(state)"))
         #expect(!row.contains("String(localized: \"On My Watch\")"))
@@ -132,7 +131,8 @@ import Testing
         #expect(row.contains("case .failed:"))
         #expect(row.contains("Download failed"))
         #expect(row.contains("Waiting to send to Apple Watch"))
-        #expect(components.contains("if offset < 0"))
+        #expect(library.contains(".swipeActions(edge: .trailing"))
+        #expect(library.contains("allowsFullSwipe: false"))
     }
 
     @Test func ipadUsesLargerCardsAndOneShelfRow() throws {
