@@ -14,8 +14,10 @@ on:
           - iphone-dark
           - ipad
           - ipad-dark
-          - watch
-          - carplay
+          - watch-light
+          - watch-dark
+          - carplay-light
+          - carplay-dark
 
 permissions:
   contents: read
@@ -34,9 +36,9 @@ jobs:
         run: |
           case "$MODE" in
             all)
-              echo 'modes=["iphone","iphone-dark","ipad","ipad-dark","watch","carplay"]' >> "$GITHUB_OUTPUT"
+              echo 'modes=["iphone","iphone-dark","ipad","ipad-dark","watch-light","watch-dark","carplay-light","carplay-dark"]' >> "$GITHUB_OUTPUT"
               ;;
-            iphone|iphone-dark|ipad|ipad-dark|watch|carplay)
+            iphone|iphone-dark|ipad|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|watch|carplay)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
               ;;
             *)

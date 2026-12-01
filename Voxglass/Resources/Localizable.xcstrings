@@ -1,6 +1,208 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Book added to My Books" : {
+      "comment" : "Toast after adding a catalog book to the library; deliberately omits the long title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Book added to My Books"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Book added to My Books"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buch zu „Meine Bücher“ hinzugefügt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livre ajouté à Mes livres"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libro añadido a Mis libros"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libro aggiunto a I miei libri"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livro adicionado a Meus livros"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boek toegevoegd aan Mijn boeken"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイブックに追加しました"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加到“我的图书”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已加入「我的書籍」"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Книга добавлена в «Мои книги»"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodano książkę do „Moich książek”"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הספר נוסף ל״הספרים שלי״"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirja lisätty Omiin kirjoihin"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το βιβλίο προστέθηκε στα «Βιβλία μου»"
+          }
+        }
+      }
+    },
+    "Keep the Voxglass app open on your watch to speed up the transfer." : {
+      "comment" : "Second line of the On My Watch transfer tip.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the Voxglass app open on your watch to speed up the transfer."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the Voxglass app open on your watch to speed up the transfer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte die Voxglass-App auf deiner Watch geöffnet, um die Übertragung zu beschleunigen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez l’app Voxglass ouverte sur votre montre pour accélérer le transfert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén la app Voxglass abierta en tu reloj para acelerar la transferencia."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni aperta l’app Voxglass sul tuo orologio per velocizzare il trasferimento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenha o app Voxglass aberto no seu relógio para acelerar a transferência."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd de Voxglass-app open op je watch om de overdracht te versnellen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WatchでVoxglassアプリを開いたままにすると、転送が速くなります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在手表上保持 Voxglass 应用打开可加快传输速度。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在手錶上保持 Voxglass 應用程式開啟可加快傳輸速度。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите приложение Voxglass открытым на часах, чтобы ускорить передачу."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozostaw aplikację Voxglass otwartą na zegarku, aby przyspieszyć przesyłanie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השאר את אפליקציית Voxglass פתוחה בשעון כדי להאיץ את ההעברה."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä Voxglass-sovellus auki kellossa, niin siirto nopeutuu."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κρατήστε την εφαρμογή Voxglass ανοιχτή στο ρολόι για ταχύτερη μεταφορά."
+          }
+        }
+      }
+    },
     "Choose a book to download to Apple Watch" : {
       "comment" : "Accessibility label for the My Books + button while On My Watch is selected.",
       "localizations" : {

@@ -19,6 +19,8 @@ public final class LibraryStore: ObservableObject {
     /// Raw `book_recording_identities` LibriVox rows, reloaded with the snapshot.
     private var libriVoxIdentityRows: [(value: String, bookID: UUID)] = []
     private var ownedBookIDByLibriVoxRecordingID: [String: UUID] = [:]
+    /// O(1) source lookup for the dense watch/list surfaces.
+    private var sourceByID: [UUID: Source] = [:]
     @Published public private(set) var recentlyPlayed: [BookWithChapters] = []
     @Published public private(set) var isImporting = false
     @Published public var importError: String?
@@ -424,7 +426,7 @@ public final class LibraryStore: ObservableObject {
     }
 
     public func book(withID bookID: UUID) -> BookWithChapters? {
-        books.first { $0.book.id == bookID }
+        ownedBookByID[bookID] ?? books.first { $0.book.id == bookID }
     }
 
     /// Synchronous display hint for result rows: a non-pending owned book in the
@@ -452,6 +454,7 @@ public final class LibraryStore: ObservableObject {
 
     private func rebuildOwnedIdentifierIndex() {
         let sourcesByID = Dictionary(sources.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        sourceByID = sourcesByID
         ownedBookByID = Dictionary(
             books.compactMap { $0.book.isPending ? nil : ($0.book.id, $0) },
             uniquingKeysWith: { first, _ in first })
@@ -566,7 +569,7 @@ public final class LibraryStore: ObservableObject {
     }
 
     public func source(for book: Book) -> Source? {
-        sources.first { $0.id == book.sourceID }
+        sourceByID[book.sourceID] ?? sources.first { $0.id == book.sourceID }
     }
 
     public var favoriteBooks: [BookWithChapters] {

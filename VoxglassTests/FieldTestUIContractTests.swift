@@ -33,7 +33,8 @@ import Testing
         #expect(library.contains("progressFraction"))
         #expect(library.contains("Try Again"))
         #expect(library.contains("retryStalledBookTransferToWatch"))
-        #expect(library.contains("SwipeToRemoveRow"))
+        #expect(library.contains(".swipeActions(edge: .trailing"))
+        #expect(library.contains("allowsFullSwipe: false"))
         #expect(library.contains("pendingWatchRemoval"))
         #expect(library.contains("Remove from Apple Watch?"))
         #expect(library.contains("Removal sent to Apple Watch."))
@@ -49,12 +50,5 @@ import Testing
         #expect(mini.contains(".voxType(.meta)"))
         #expect(mini.contains(".lineLimit(2)"))
         #expect(mini.contains(".padding(.vertical, placement == .inline ? 14 : 18)"))
-    }
-
-    @Test func swipeToRemoveCanBeUsedWithoutWholeListEditMode() throws {
-        let components = try source("Voxglass/DesignSystem/VoxglassComponents.swift")
-
-        #expect(components.contains("var allowsSwipe"))
-        #expect(components.contains("isEditing || allowsSwipe"))
     }
 }

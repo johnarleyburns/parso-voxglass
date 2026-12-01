@@ -356,7 +356,6 @@ struct BookPageView: View {
     private func addToMyBooks() {
         guard let resolved else { return }
         let bookID = resolved.book.id
-        let title = resolved.book.title
         let session = playback.currentSession
         let sameBookSession = session?.book.id == bookID
         let chapter = sameBookSession ? session?.chapter : nil
@@ -374,7 +373,7 @@ struct BookPageView: View {
                 if let position { await playback.seek(to: position) }
                 if wasPlaying { playback.togglePlayPause() }
             }
-            showToast(String(localized: "Added to My Books as \"\(title)\"."))
+            showToast(String(localized: "Book added to My Books"))
         }
     }
 
