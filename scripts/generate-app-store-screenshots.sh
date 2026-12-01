@@ -14,7 +14,7 @@
 #
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
-#       --mode ipad|ipad-dark|iphone|iphone-dark|watch|carplay \
+#       --mode ipad|ipad-dark|iphone|iphone-dark|watch-light|watch-dark|carplay-light|carplay-dark \
 #       [--output DIR] [--search QUERY] [--now-playing TITLE]
 #
 # The default output is the sibling `voxglass-screenshots` directory next to
@@ -51,15 +51,19 @@ case "$mode" in
   ipad-dark) base_mode="ipad"; appearance="dark"; prefix="ipad-dark" ;;
   iphone) base_mode="iphone"; appearance="light"; prefix="iphone" ;;
   iphone-dark) base_mode="iphone"; appearance="dark"; prefix="iphone-dark" ;;
+  watch-light) base_mode="watch"; appearance="light"; prefix="watch-light" ;;
+  watch-dark) base_mode="watch"; appearance="dark"; prefix="watch-dark" ;;
   watch) base_mode="watch"; appearance="dark"; prefix="watch" ;;
+  carplay-light) base_mode="carplay"; appearance="light"; prefix="carplay-light" ;;
+  carplay-dark) base_mode="carplay"; appearance="dark"; prefix="carplay-dark" ;;
   carplay) base_mode="carplay"; appearance="light"; prefix="ipad" ;;
-  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, watch, or carplay" >&2; exit 2 ;;
+  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
 esac
 test -n "$output_dir"
 mkdir -p "$output_dir"
 # Keep screenshots from the other modes in the shared sibling directory.
 if [ "$base_mode" = "carplay" ]; then
-  rm -f "$output_dir/ipad-carplay-full.png" "$output_dir/carplay-preview.png"
+  rm -f "$output_dir/$prefix-carplay-full.png" "$output_dir/$prefix-preview.png"
 else
   find "$output_dir" -maxdepth 1 -name "$prefix-*.png" -delete
 fi
@@ -204,8 +208,8 @@ case "$base_mode" in
       capture_ios "$udid" "$prefix" "carplay-full" 6 \
         -VoxglassInitialTab listen -VoxglassCarPlayScreenshot 1
       sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
-        --out "$output_dir/carplay-preview.png" >/dev/null
-      echo "Captured $output_dir/carplay-preview.png (1920x1080)"
+        --out "$output_dir/$prefix-preview.png" >/dev/null
+      echo "Captured $output_dir/$prefix-preview.png (1920x1080)"
     else
       capture_ios "$udid" "$prefix" "my-books" 5 -VoxglassInitialTab library
       capture_ios "$udid" "$prefix" "find" 25 \
@@ -226,6 +230,7 @@ case "$base_mode" in
     watch_udid="$(select_simulator VoxglassWatch "watchOS Simulator" $'Apple Watch Series 12 (46mm)\nApple Watch Series 11 (46mm)\nApple Watch Series 10 (46mm)' "Apple Watch")"
     echo "Using watch simulator $watch_udid"
     boot "$watch_udid"
+    xcrun simctl ui "$watch_udid" appearance "$appearance" 2>/dev/null || true
     echo "Building VoxglassWatch"
     xcodebuild build \
       -project Voxglass.xcodeproj \
@@ -242,15 +247,15 @@ case "$base_mode" in
     xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
       -VoxglassWatchScreenshotSeed 1 >/dev/null
     sleep 5
-    xcrun simctl io "$watch_udid" screenshot "$output_dir/watch-home.png" >/dev/null
-    echo "Captured $output_dir/watch-home.png"
+    xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-home.png" >/dev/null
+    echo "Captured $output_dir/$prefix-home.png"
 
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
       -VoxglassWatchScreenshotSeed 1 -VoxglassWatchScreenshotPlayer 1 >/dev/null
     sleep 6
-    xcrun simctl io "$watch_udid" screenshot "$output_dir/watch-player.png" >/dev/null
-    echo "Captured $output_dir/watch-player.png"
+    xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-player.png" >/dev/null
+    echo "Captured $output_dir/$prefix-player.png"
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     ;;
 esac

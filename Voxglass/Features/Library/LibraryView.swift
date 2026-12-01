@@ -24,6 +24,7 @@ struct LibraryView: View {
     @State private var pendingWatchRemoval: WatchBookDTO?
     @State private var watchToast: String?
     @State private var watchToastTask: Task<Void, Never>?
+    @State private var sortedWatchBooks: [WatchBookDTO] = []
 
     var body: some View {
         VoxglassScreen(
@@ -116,8 +117,8 @@ struct LibraryView: View {
         }
     }
 
-    private var orderedWatchBooks: [WatchBookDTO] {
-        phoneAudioRelay.watchCatalogBooks.sorted { lhs, rhs in
+    private func refreshWatchSort() {
+        sortedWatchBooks = phoneAudioRelay.watchCatalogBooks.sorted { lhs, rhs in
             let left = UUID(uuidString: lhs.id.rawValue).flatMap { lastPlayedAt[$0] } ?? .distantPast
             let right = UUID(uuidString: rhs.id.rawValue).flatMap { lastPlayedAt[$0] } ?? .distantPast
             if left != right { return left > right }
@@ -133,27 +134,39 @@ struct LibraryView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("library.watchBluetoothTip")
 
+            Text("Keep the Voxglass app open on your watch to speed up the transfer.")
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("library.watchAppOpenTip")
+
             watchSyncStatusCard
 
-            if phoneAudioRelay.watchCatalogBooks.isEmpty {
+            let watchBooks = sortedWatchBooks.isEmpty ? phoneAudioRelay.watchCatalogBooks : sortedWatchBooks
+            if watchBooks.isEmpty {
                 EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
             } else {
-                VStack(spacing: 0) {
-                    ForEach(Array(orderedWatchBooks.enumerated()), id: \.element.id) { index, book in
-                        SwipeToRemoveRow(
-                            isEditing: false,
-                            allowsSwipe: true,
-                            remove: { pendingWatchRemoval = book }
-                        ) {
-                            watchRow(book)
-                        }
+                List(watchBooks, id: \.id) { book in
+                    watchRow(book)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                        .listRowBackground(Color.clear)
                         .accessibilityIdentifier("library.watch.row.\(book.id.rawValue)")
-                        if index < orderedWatchBooks.count - 1 {
-                            VoxglassListDivider()
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) {
+                                pendingWatchRemoval = book
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                            .accessibilityIdentifier("library.watch.remove.\(book.id.rawValue)")
                         }
-                    }
+                        .accessibilityAction(named: Text("Remove from Apple Watch")) {
+                            pendingWatchRemoval = book
+                        }
                 }
-                .raisedSurface()
+                .listStyle(.plain)
+                .scrollDisabled(true)
+                .scrollContentBackground(.hidden)
+                .frame(minHeight: CGFloat(max(1, watchBooks.count)) * 140)
             }
         }
         .overlay(alignment: .bottom) { watchToastOverlay }
@@ -182,6 +195,13 @@ struct LibraryView: View {
             guard let message else { return }
             showWatchToast(message)
             phoneAudioRelay.connectionToast = nil
+        }
+        .task { refreshWatchSort() }
+        .onChange(of: phoneAudioRelay.watchCatalogBooks.map(\.id)) { _, _ in
+            refreshWatchSort()
+        }
+        .onChange(of: lastPlayedAt) { _, _ in
+            refreshWatchSort()
         }
         .onDisappear { watchToastTask?.cancel() }
     }

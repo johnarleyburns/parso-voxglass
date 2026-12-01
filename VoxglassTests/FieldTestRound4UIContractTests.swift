@@ -148,6 +148,44 @@ import Testing
         #expect(!badge.contains("LibraryScreenTypography.card"))
     }
 
+    @Test func yourReadingReservesFourLinesFromTheFirstFrame() throws {
+        let listen = try source("Voxglass/Features/Listen/ListenView.swift")
+        #expect(listen.contains("@ScaledMetric(relativeTo: .subheadline) private var yourReadingLineHeight"))
+        #expect(listen.contains("yourReadingLineHeight * 4"))
+        #expect(listen.contains(".frame(height: yourReadingLineHeight * 4 + 4"))
+    }
+
+    @Test func onMyWatchUsesNativeGlassSwipeAndTheOpenAppTip() throws {
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        #expect(library.contains(".swipeActions(edge: .trailing"))
+        #expect(library.contains("allowsFullSwipe: false"))
+        #expect(library.contains("Label(\"Delete\", systemImage: \"trash\")"))
+        #expect(library.contains("Keep the Voxglass app open on your watch to speed up the transfer."))
+        #expect(library.contains("library.watchAppOpenTip"))
+        #expect(!library.contains("SwipeToRemoveRow"))
+    }
+
+    @Test func addToLibraryToastOmitsTheLongTitle() throws {
+        let page = try source("Voxglass/Features/Player/BookPageView.swift")
+        #expect(page.contains("Book added to My Books"))
+        #expect(!page.contains("Added to My Books as"))
+    }
+
+    @Test func libraryLookupsAreIndexedForDenseSurfaces() throws {
+        let store = try source("Voxglass/Core/Library/LibraryStore.swift")
+        #expect(store.contains("sourceByID[book.sourceID]"))
+        #expect(store.contains("ownedBookByID[bookID]"))
+    }
+
+    @Test func screenshotMatrixIncludesLightAndDarkWatchAndCarPlay() throws {
+        let script = try source("scripts/generate-app-store-screenshots.sh")
+        let workflow = try source(".github/workflows/app-store-screenshots.yml")
+        for mode in ["watch-light", "watch-dark", "carplay-light", "carplay-dark"] {
+            #expect(script.contains(mode))
+            #expect(workflow.contains(mode))
+        }
+    }
+
     @Test func defaultReadingCopyIsDelayedUntilAIUnavailableOrTimesOut() throws {
         let listen = try source("Voxglass/Features/Listen/ListenView.swift")
         let composer = try source("Voxglass/Core/Reading/YourReadingSummary.swift")

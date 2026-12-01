@@ -36,6 +36,7 @@ struct ListenView: View {
     @State private var yourReadingText: String?
     @State private var lastYourReadingSignature: String?
     @State private var showingYourReading = false
+    @ScaledMetric(relativeTo: .subheadline) private var yourReadingLineHeight: CGFloat = 21
 
     var body: some View {
         content
@@ -388,34 +389,41 @@ struct ListenView: View {
         if #available(iOS 27.0, *), showYourReading {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(title: "Your reading", usesThreeSizeTypography: true)
-                if let yourReadingText {
-                    Button {
-                        showingYourReading = true
-                    } label: {
-                        TypewriterText(text: yourReadingText)
-                            .voxFont(LibraryScreenTypography.controls)
-                            .foregroundStyle(Palette.ink2)
-                            .lineLimit(4)
-                            .multilineTextAlignment(.leading)
-                            .frame(maxWidth: LayoutMetrics.isPad ? 520 : .infinity, alignment: .leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .contentShape(Rectangle())
+                Group {
+                    if let yourReadingText {
+                        Button {
+                            showingYourReading = true
+                        } label: {
+                            TypewriterText(text: yourReadingText)
+                                .voxFont(LibraryScreenTypography.controls)
+                                .foregroundStyle(Palette.ink2)
+                                .lineLimit(4)
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: LayoutMetrics.isPad ? 520 : .infinity, alignment: .leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("listen.yourReading")
+                        .accessibilityLabel(Text(yourReadingText))
+                        .accessibilityHint("Shows the full reading summary")
+                    } else {
+                        HStack(spacing: 8) {
+                            ProgressView()
+                                .controlSize(.small)
+                            Text("Reading your week…")
+                                .voxFont(LibraryScreenTypography.controls)
+                                .foregroundStyle(Palette.ink3)
+                                .lineLimit(1) // lineLimit-exempt: loading placeholder
+                        }
+                        .accessibilityIdentifier("listen.yourReading.loading")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("listen.yourReading")
-                    .accessibilityLabel(Text(yourReadingText))
-                    .accessibilityHint("Shows the full reading summary")
-                } else {
-                    HStack(spacing: 8) {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text("Reading your week…")
-                            .voxFont(LibraryScreenTypography.controls)
-                            .foregroundStyle(Palette.ink3)
-                            .lineLimit(1) // lineLimit-exempt: loading placeholder
-                    }
-                    .accessibilityIdentifier("listen.yourReading.loading")
                 }
+                // Reserve the four-line reading height from the first frame so
+                // the loading state and the arriving summary never reflow the
+                // rest of Listen.
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+                .frame(height: yourReadingLineHeight * 4 + 4, alignment: .topLeading)
             }
         }
     }

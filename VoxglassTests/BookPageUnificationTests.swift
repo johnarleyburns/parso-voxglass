@@ -97,7 +97,7 @@ import Testing
         #expect(page.contains("addToMyBooksButton"))
         #expect(page.contains("bookpage.addToLibrary"))
         #expect(page.contains("bookpage.toast"))
-        #expect(page.contains("Added to My Books as"))
+        #expect(page.contains("Book added to My Books"))
         #expect(page.contains("await libraryStore.confirmAddToLibrary(bookID)"))
         // No separate Previewing/In My Books label: the preview is the same
         // page as the owned book, only the title and Add action differ.
