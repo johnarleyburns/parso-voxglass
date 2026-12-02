@@ -158,13 +158,63 @@ def inspect_listing(api)
   end
 end
 
+EDITABLE_STATES = %w[
+  PREPARE_FOR_SUBMISSION
+  INVALID_BINARY
+  REJECTED
+  METADATA_REJECTED
+  DEVELOPER_REJECTED
+].freeze
+
 def editable_version(api, app, requested_version)
   candidates = versions(api, app).select do |version|
-    state = version.dig("attributes", "appStoreState")
-    state == "PREPARE_FOR_SUBMISSION" || state == "REJECTED" || state == "DEVELOPER_REJECTED"
+    EDITABLE_STATES.include?(version.dig("attributes", "appStoreState"))
   end
   candidates = candidates.select { |v| v.dig("attributes", "versionString") == requested_version } if requested_version
   candidates.first
+end
+
+def create_version(api, app, version_string)
+  source = versions(api, app).find { |version| version.dig("attributes", "appStoreState") == "READY_FOR_SALE" }
+  attributes = {
+    platform: "IOS",
+    versionString: version_string,
+    releaseType: source&.dig("attributes", "releaseType") || "MANUAL"
+  }
+  copyright = source&.dig("attributes", "copyright")
+  attributes[:copyright] = copyright if copyright
+  version = api.post("/appStoreVersions", {
+    data: {
+      type: "appStoreVersions",
+      attributes: attributes,
+      relationships: {
+        app: { data: { type: "apps", id: app.fetch("id") } }
+      }
+    }
+  }).fetch("data")
+  puts "Created App Store version #{version_string} (#{version['id']})"
+  sleep 3
+  version
+end
+
+def ensure_localization(api, version, source_version, locale)
+  existing = localization(api, version, locale)
+  return existing if existing
+
+  source = source_version ? localization(api, source_version, locale) : nil
+  attributes = (source&.dig("attributes") || {}).slice(
+    "description", "keywords", "promotionalText", "supportUrl", "marketingUrl", "whatsNew"
+  )
+  attributes[:locale] = locale
+  api.post("/appStoreVersionLocalizations", {
+    data: {
+      type: "appStoreVersionLocalizations",
+      attributes: attributes,
+      relationships: {
+        appStoreVersion: { data: { type: "appStoreVersions", id: version.fetch("id") } }
+      }
+    }
+  }).fetch("data")
 end
 
 def ensure_set(api, localization, display_type)
@@ -248,16 +298,20 @@ def upload_screenshot(api, set_id, path)
   end
 end
 
-def apply_listing(api, screenshots_dir, locale, requested_version)
+def apply_listing(api, screenshots_dir, locale, requested_version, create_version_string)
   required = SCREENSHOT_FILES.values.flatten
   missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }
   abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
 
   app = app_record(api)
+  source_version = versions(api, app).find { |version| version.dig("attributes", "appStoreState") == "READY_FOR_SALE" }
   version = editable_version(api, app, requested_version)
-  abort "No editable App Store version found for #{BUNDLE_ID}" unless version
+  if version.nil?
+    abort "No editable App Store version found for #{BUNDLE_ID}; pass --create-version VERSION" unless create_version_string
+    version = create_version(api, app, create_version_string)
+  end
   puts "Updating version #{version.dig('attributes', 'versionString')} (#{version['id']})"
-  localization = localization(api, version, locale)
+  localization = ensure_localization(api, version, source_version, locale)
   abort "No #{locale} localization found" unless localization
 
   description = localization.dig("attributes", "description").to_s
@@ -289,12 +343,13 @@ def apply_listing(api, screenshots_dir, locale, requested_version)
   puts "App Store screenshots updated"
 end
 
-options = { locale: "en-US", version: nil, screenshots: nil }
+options = { locale: "en-US", version: nil, screenshots: nil, create_version: nil }
 command = ARGV.shift
 OptionParser.new do |parser|
   parser.on("--screenshots DIR") { |value| options[:screenshots] = value }
   parser.on("--locale LOCALE") { |value| options[:locale] = value }
   parser.on("--version VERSION") { |value| options[:version] = value }
+  parser.on("--create-version VERSION") { |value| options[:create_version] = value }
 end.parse!
 
 api = Api.new
@@ -304,7 +359,13 @@ when "inspect"
   inspect_listing(api)
 when "apply"
   abort "--screenshots is required for apply" unless options[:screenshots]
-  apply_listing(api, options[:screenshots], options[:locale], options[:version])
+  apply_listing(
+    api,
+    options[:screenshots],
+    options[:locale],
+    options[:version],
+    options[:create_version]
+  )
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply --screenshots DIR [--locale en-US] [--version 1.1]"
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply --screenshots DIR [--locale en-US] [--version 1.1] [--create-version 1.1.1]"
 end

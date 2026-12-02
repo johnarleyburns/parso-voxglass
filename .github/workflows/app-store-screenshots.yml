@@ -37,6 +37,9 @@ on:
         description: App Store locale to update
         required: false
         default: en-US
+      publish_create_version:
+        description: Create this App Store version if none is editable (for example 1.1.1)
+        required: false
 
 permissions:
   contents: read
@@ -181,9 +184,10 @@ jobs:
         env:
           CONFIRM: ${{ inputs.publish_confirm }}
           LOCALE: ${{ inputs.publish_locale }}
+          CREATE_VERSION: ${{ inputs.publish_create_version }}
         run: |
           set -Eeuo pipefail
           test "$CONFIRM" = "UPDATE" || { echo "Type UPDATE in publish_confirm to apply" >&2; exit 2; }
-          ruby scripts/app_store_listing.rb apply \
-            --screenshots "$RUNNER_TEMP/app-store-screenshots" \
-            --locale "$LOCALE"
+          args=(apply --screenshots "$RUNNER_TEMP/app-store-screenshots" --locale "$LOCALE")
+          if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
+          ruby scripts/app_store_listing.rb "${args[@]}"
