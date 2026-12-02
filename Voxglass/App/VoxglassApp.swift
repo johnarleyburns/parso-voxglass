@@ -193,6 +193,18 @@ enum ScreenshotAutomation {
         return documents.appendingPathComponent("VoxglassScreenshotsSeeded")
     }
 
+    /// Written by the presented Now Playing sheet so the capture script can
+    /// wait for the screen it is supposed to record instead of racing a fixed
+    /// sleep and saving the Listen screen twice.
+    static var nowPlayingReadyMarkerURL: URL {
+        seedMarkerURL.deletingLastPathComponent()
+            .appendingPathComponent("VoxglassScreenshotNowPlayingReady")
+    }
+
+    static func writeNowPlayingReadyMarker() {
+        try? Data("ready".utf8).write(to: nowPlayingReadyMarkerURL)
+    }
+
     private static func value(for flag: String) -> String? {
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: flag),

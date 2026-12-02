@@ -151,6 +151,31 @@ capture_ios() {
   echo "Captured $output_dir/$prefix-$name.png"
 }
 
+# Wait for the app to write the debug-only readiness marker before taking the
+# screenshot. A fixed delay can capture the underlying tab instead when the
+# simulator is slow, producing two "Listen" images in the App Store set.
+capture_ios_when_ready() {
+  local udid="$1" prefix="$2" name="$3" marker="$4" timeout="$5"; shift 5
+  local container marker_path waited=0
+  container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
+  marker_path="$container/Documents/$marker"
+  rm -f "$marker_path"
+  xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.voxglass "$@" >/dev/null
+  while [ ! -f "$marker_path" ]; do
+    if [ "$waited" -ge "$timeout" ]; then
+      echo "Timed out after ${timeout}s waiting for $name marker: $marker_path" >&2
+      exit 1
+    fi
+    sleep 1
+    waited=$((waited + 1))
+  done
+  # Let the sheet settle after it reports itself on screen.
+  sleep 2
+  xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
+  echo "Captured $output_dir/$prefix-$name.png"
+}
+
 seed_ios() {
   local udid="$1"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
@@ -215,7 +240,8 @@ case "$base_mode" in
       capture_ios "$udid" "$prefix" "find" 25 \
         -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
       capture_ios "$udid" "$prefix" "listen" 16 -VoxglassInitialTab listen
-      capture_ios "$udid" "$prefix" "now-playing" 8 \
+      capture_ios_when_ready "$udid" "$prefix" "now-playing" \
+        VoxglassScreenshotNowPlayingReady 45 \
         -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
       capture_ios "$udid" "$prefix" "settings" 5 \
         -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
