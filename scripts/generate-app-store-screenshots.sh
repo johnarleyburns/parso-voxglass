@@ -239,7 +239,10 @@ case "$base_mode" in
       capture_ios "$udid" "$prefix" "my-books" 5 -VoxglassInitialTab library
       capture_ios "$udid" "$prefix" "find" 25 \
         -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-      capture_ios "$udid" "$prefix" "listen" 16 -VoxglassInitialTab listen
+      # The Listen shelf includes the generated "Your reading" summary; give
+      # the on-device model enough time to replace its loading state before
+      # the screenshot is taken.
+      capture_ios "$udid" "$prefix" "listen" 30 -VoxglassInitialTab listen
       capture_ios_when_ready "$udid" "$prefix" "now-playing" \
         VoxglassScreenshotNowPlayingReady 45 \
         -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
