@@ -150,9 +150,10 @@ set_simulator_language() {
     -array "$language" >/dev/null 2>&1 || true
   xcrun simctl spawn "$udid" defaults write .GlobalPreferences AppleLocale \
     "$locale" >/dev/null 2>&1 || true
-  xcrun simctl spawn "$udid" launchctl stop com.apple.SpringBoard \
-    >/dev/null 2>&1 || true
-  sleep 5
+  # The launch arguments below also force the app process's language. Do not
+  # restart SpringBoard here: some simulator runtimes shut down instead of
+  # respringing, which makes every later simctl command fail.
+  sleep 2
 }
 
 destinations="$(mktemp)"
