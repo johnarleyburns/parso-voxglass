@@ -5,7 +5,7 @@
 # The app accepts DEBUG-only launch arguments used here:
 #   -VoxglassScreenshotSeed 1
 #   -VoxglassScreenshotSearch "Alice in Wonderland"
-#   -VoxglassScreenshotNowPlaying "Alice"
+#   -VoxglassScreenshotNowPlaying "Art of War"
 #   -VoxglassCarPlayScreenshot 1
 #
 # Each invocation runs ONE simulator only. Use separate macOS runners for
@@ -28,7 +28,7 @@ cd "$ROOT"
 mode="ipad"
 output_dir="$(cd "$ROOT/.." && pwd)/voxglass-screenshots"
 search_query="Alice in Wonderland"
-now_playing_title="Frankenstein"
+now_playing_title="Art of War"
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
 
 usage() {

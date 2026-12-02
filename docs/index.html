@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voxglass — Public-domain audiobooks, beautifully played</title>
-<meta name="description" content="Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.">
+<meta name="description" content="Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.">
 <meta name="theme-color" content="#f5efe6">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Voxglass — Public-domain audiobooks, beautifully played">
-<meta property="og:description" content="70,000+ LibriVox audiobooks, a quiet player, and no account or tracking. Free on the App Store.">
+<meta property="og:description" content="70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.">
 <meta property="og:url" content="https://johnarleyburns.github.io/parso-voxglass/">
 <meta property="og:image" content="https://johnarleyburns.github.io/parso-voxglass/assets/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -116,9 +116,13 @@
   .tablet img { display: block; width: 100%; height: auto; border-radius: 23px; background: #000; }
 
   .section-head.row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: none; }
-  .switch { display: inline-flex; flex: none; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 250, 242, 0.8); }
-  .switch button { border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
-  .switch button.active { background: var(--ink); color: #fff; }
+  .appearance-pill { display: inline-flex; flex: none; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); padding: 9px 14px; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .appearance-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px rgba(23, 19, 16, 0.08); }
+  .appearance-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .appearance-badges span { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; background: rgba(154, 100, 46, 0.1); color: var(--accent); padding: 8px 13px; font-size: 12px; font-weight: 750; }
+  .appearance-badges span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .light-wrap { border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 250, 242, 0.2), rgba(255, 250, 242, 0.82)); }
+  .light-rail { padding-bottom: 8px; }
   .shot-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 286px); gap: 26px; overflow-x: auto; padding: 10px 4px 30px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
   .shot { margin: 0; scroll-snap-align: center; }
   .shot .phone { width: 100%; }
@@ -213,7 +217,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Voxglass home"><img src="assets/icon-32.png" alt="" width="30" height="30"><span>Voxglass</span></a>
-    <nav aria-label="Primary"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#privacy">Privacy</a></nav>
+    <nav aria-label="Primary"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="#privacy">Privacy</a></nav>
     <span class="pill">Free on the App Store</span>
   </div>
 </header>
@@ -224,7 +228,7 @@
       <div>
         <p class="eyebrow">Public-domain audiobooks, beautifully played</p>
         <h1>Seventy thousand books.<br><span class="shine">One quiet player.</span></h1>
-        <p class="lede">Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. No account. No ads. No tracking. Just the books.</p>
+        <p class="lede">Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.</p>
         <div class="hero-actions">
           <a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"/></svg>
@@ -232,13 +236,13 @@
           </a>
           <a class="ghost" href="#screens">See the screenshots <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="meta" aria-label="At a glance"><li>Free</li><li>iPhone · iPad · Watch · CarPlay</li><li>No tracking</li></ul>
+        <ul class="meta" aria-label="At a glance"><li>Free</li><li>iPhone · iPad · Watch · CarPlay</li><li>Dark + light mode</li><li>No tracking</li></ul>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="glow"></div>
-        <div class="phone side left"><img src="assets/iphone-listen.webp" alt="" width="900" height="1955"></div>
-        <div class="phone main"><img src="assets/iphone-now-playing.webp" alt="" width="900" height="1955"></div>
-        <div class="phone side right"><img src="assets/iphone-my-books.webp" alt="" width="900" height="1955"></div>
+        <div class="phone side left"><img src="assets/iphone-dark-listen.webp" alt="" width="900" height="1955"></div>
+        <div class="phone main"><img src="assets/iphone-dark-now-playing.webp" alt="" width="900" height="1955"></div>
+        <div class="phone side right"><img src="assets/iphone-dark-my-books.webp" alt="" width="900" height="1955"></div>
       </div>
     </div>
   </section>
@@ -279,25 +283,43 @@
           <li>Apple Watch and CarPlay companion surfaces</li>
         </ul>
       </div>
-      <div class="tablet-stage"><div class="tablet"><img src="assets/ipad-listen.webp" alt="Voxglass on iPad showing Continue Listening, reading stats and recommendations" width="1200" height="1600" loading="lazy"></div></div>
+      <div class="tablet-stage"><div class="tablet"><img src="assets/ipad-dark-listen.webp" alt="Voxglass on iPad in dark mode showing Continue Listening, reading stats and recommendations" width="1200" height="1600" loading="lazy"></div></div>
     </div>
   </section>
 
   <section class="section wrap" id="screens">
     <div class="section-head row">
-      <div><p class="kicker">Screenshots</p><h2>Take a look around.</h2></div>
-      <div class="switch" role="group" aria-label="Screenshot appearance">
-        <button type="button" class="active" data-theme="light" aria-pressed="true">Light</button>
-        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+      <div>
+        <p class="kicker">Screenshots · Dark mode</p>
+        <h2>Made for the dark.</h2>
+        <p class="section-sub">Voxglass is designed dark-first. The player, library and reading surfaces are tuned for low light and long listening, with <cite>The Art of War</cite> from LibriVox on the Now Playing screen.</p>
       </div>
+      <span class="appearance-pill">Dark mode is the primary appearance</span>
     </div>
-    <div class="shot-rail" aria-label="Voxglass app screenshots" tabindex="0">
-      <figure class="shot"><div class="phone"><img class="shot-img" src="assets/iphone-listen.webp" data-light="assets/iphone-listen.webp" data-dark="assets/iphone-dark-listen.webp" alt="Voxglass Listen tab with Continue Listening and recommended books" width="900" height="1955" loading="lazy"></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img class="shot-img" src="assets/iphone-now-playing.webp" data-light="assets/iphone-now-playing.webp" data-dark="assets/iphone-dark-now-playing.webp" alt="Voxglass Now Playing with cover, chapter and transport" width="900" height="1955" loading="lazy"></div><figcaption><strong>Now Playing</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img class="shot-img" src="assets/iphone-my-books.webp" data-light="assets/iphone-my-books.webp" data-dark="assets/iphone-dark-my-books.webp" alt="Voxglass My Books library with progress" width="900" height="1955" loading="lazy"></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img class="shot-img" src="assets/iphone-find.webp" data-light="assets/iphone-find.webp" data-dark="assets/iphone-dark-find.webp" alt="Voxglass Find search across LibriVox and Project Gutenberg" width="900" height="1955" loading="lazy"></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img class="shot-img" src="assets/iphone-settings.webp" data-light="assets/iphone-settings.webp" data-dark="assets/iphone-dark-settings.webp" alt="Voxglass settings for playback, library and languages" width="900" height="1955" loading="lazy"></div><figcaption><strong>Settings</strong><span>Playback, library, languages and privacy.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img class="shot-img" src="assets/iphone-purchase.webp" data-light="assets/iphone-purchase.webp" data-dark="assets/iphone-dark-purchase.webp" alt="Voxglass optional contribution screen" width="900" height="1955" loading="lazy"></div><figcaption><strong>Support</strong><span>Optional one-time support; every feature is free.</span></figcaption></figure>
+    <div class="shot-rail" aria-label="Voxglass dark mode screenshots" tabindex="0">
+      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-listen.webp" alt="Voxglass Listen tab in dark mode with Continue Listening and recommended books" width="900" height="1955" loading="lazy"></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-now-playing.webp" alt="Voxglass Now Playing in dark mode showing The Art of War by Sun Tzu" width="900" height="1955" loading="lazy"></div><figcaption><strong>Now Playing · The Art of War</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-my-books.webp" alt="Voxglass My Books library in dark mode with progress" width="900" height="1955" loading="lazy"></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-find.webp" alt="Voxglass Find search in dark mode across LibriVox and Project Gutenberg" width="900" height="1955" loading="lazy"></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-settings.webp" alt="Voxglass settings in dark mode for playback, library and languages" width="900" height="1955" loading="lazy"></div><figcaption><strong>Settings</strong><span>Playback, library, languages and privacy.</span></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-purchase.webp" alt="Voxglass optional contribution screen in dark mode" width="900" height="1955" loading="lazy"></div><figcaption><strong>Support</strong><span>Optional one-time support; every feature is free.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="light-wrap" id="light-mode">
+    <div class="section wrap">
+      <div class="section-head">
+        <p class="kicker">Light and dark mode</p>
+        <h2>Same app. Lighter room.</h2>
+        <p class="section-sub">Voxglass supports both light and dark mode. It follows your iPhone or iPad&rsquo;s system appearance automatically, so the player, library, search and settings all switch with your device.</p>
+        <div class="appearance-badges"><span>Dark mode first</span><span>Full light mode support</span></div>
+      </div>
+      <div class="shot-rail light-rail" aria-label="Voxglass light mode screenshots" tabindex="0">
+        <figure class="shot"><div class="phone"><img src="assets/iphone-listen.webp" alt="Voxglass Listen tab in light mode with Continue Listening and recommended books" width="900" height="1955" loading="lazy"></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="assets/iphone-now-playing.webp" alt="Voxglass Now Playing in light mode showing The Art of War by Sun Tzu" width="900" height="1955" loading="lazy"></div><figcaption><strong>Now Playing · The Art of War</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="assets/iphone-my-books.webp" alt="Voxglass My Books library in light mode with progress" width="900" height="1955" loading="lazy"></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="assets/iphone-find.webp" alt="Voxglass Find search in light mode across LibriVox and Project Gutenberg" width="900" height="1955" loading="lazy"></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -339,29 +361,9 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-brand"><img src="assets/icon-180.png" alt="" width="42" height="42"><div><strong>Voxglass</strong><span>Public-domain audiobooks, beautifully played.</span></div></div>
-    <nav aria-label="Footer"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a></nav>
+    <nav aria-label="Footer"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a></nav>
   </div>
   <div class="wrap footer-bottom"><span>© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.</span><span>Made for iPhone, iPad, Apple Watch and CarPlay.</span></div>
 </footer>
-<script>
-  (function () {
-    var buttons = document.querySelectorAll('.switch button');
-    var shots = document.querySelectorAll('.shot-img');
-    function setTheme(theme) {
-      buttons.forEach(function (button) {
-        var active = button.getAttribute('data-theme') === theme;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      shots.forEach(function (image) {
-        var next = image.getAttribute('data-' + theme);
-        if (next && image.getAttribute('src') !== next) image.setAttribute('src', next);
-      });
-    }
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () { setTheme(button.getAttribute('data-theme')); });
-    });
-  }());
-</script>
 </body>
 </html>
