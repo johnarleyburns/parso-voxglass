@@ -150,7 +150,7 @@ import Testing
         #expect(app.contains("writeNowPlayingReadyMarker()"))
         #expect(page.contains("ScreenshotAutomation.writeNowPlayingReadyMarker()"))
         #expect(page.contains("presentationContext == .nowPlayingSheet"))
-        #expect(capture.contains("VoxglassScreenshotNowPlayingReady"))
+        #expect(script.contains("VoxglassScreenshotNowPlayingReady"))
         #expect(capture.contains("while [ ! -f \"$marker_path\" ]"))
         #expect(script.contains("capture_ios_when_ready \"$udid\" \"$prefix\" \"now-playing\""))
     }
