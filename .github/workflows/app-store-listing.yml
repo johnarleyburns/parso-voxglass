@@ -1,0 +1,83 @@
+name: App Store Listing
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Inspect the listing or apply the dark-first update
+        required: true
+        type: choice
+        default: inspect
+        options:
+          - inspect
+          - apply
+      screenshots_run_ids:
+        description: Comma-separated App Store Screenshots run IDs (apply only)
+        required: false
+      locale:
+        description: App Store locale to update
+        required: false
+        default: en-US
+      confirm:
+        description: Type UPDATE to apply changes
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      ASC_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Write App Store Connect API key
+        run: |
+          key="$RUNNER_TEMP/appstore-key.p8"
+          printf '%s\n' "$ASC_KEY" > "$key"
+          chmod 600 "$key"
+          echo "ASC_KEY_PATH=$key" >> "$GITHUB_ENV"
+
+      - name: Inspect listing
+        if: inputs.mode == 'inspect'
+        run: ruby scripts/app_store_listing.rb inspect
+
+      - name: Download screenshots
+        if: inputs.mode == 'apply'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.screenshots_run_ids }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$RUN_IDS" || { echo "screenshots_run_ids is required for apply" >&2; exit 2; }
+          output="$RUNNER_TEMP/app-store-screenshots"
+          mkdir -p "$output"
+          IFS=',' read -ra ids <<< "$RUN_IDS"
+          for id in "${ids[@]}"; do
+            id="$(printf '%s' "$id" | xargs)"
+            [ -n "$id" ] || continue
+            destination="$RUNNER_TEMP/run-$id"
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'screenshots-*' --dir "$destination"
+            find "$destination" -type f -name '*.png' -exec cp -f {} "$output/" \;
+          done
+          find "$output" -maxdepth 1 -type f -name '*.png' -printf '%f\n' | sort
+
+      - name: Apply listing update
+        if: inputs.mode == 'apply'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          LOCALE: ${{ inputs.locale }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "UPDATE" || { echo "Type UPDATE in the confirm input to apply" >&2; exit 2; }
+          ruby scripts/app_store_listing.rb apply \
+            --screenshots "$RUNNER_TEMP/app-store-screenshots" \
+            --locale "$LOCALE"
