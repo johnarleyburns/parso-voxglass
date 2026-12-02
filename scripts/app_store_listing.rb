@@ -148,12 +148,15 @@ def inspect_listing(api)
     localizations = api.get("/appStoreVersions/#{version.fetch('id')}/appStoreVersionLocalizations", { "limit" => 50 })
     localizations.fetch("data", []).each do |localization|
       locale = localization.dig("attributes", "locale")
+      description = localization.dig("attributes", "description").to_s
+      puts "    #{locale}: light-mode-note=#{description.include?('light mode support')}"
       sets = screenshot_sets(api, localization)
-      summary = sets.fetch("data", []).map do |set|
-        count = set.dig("relationships", "appScreenshots", "data")&.length || 0
-        "#{set.dig('attributes', 'screenshotDisplayType')}=#{count}"
+      included = sets.fetch("included", []).to_h { |item| [item.fetch("id"), item.dig("attributes", "fileName")] }
+      sets.fetch("data", []).each do |set|
+        screenshots = set.dig("relationships", "appScreenshots", "data") || []
+        names = screenshots.map { |screenshot| included[screenshot.fetch("id")] || screenshot.fetch("id") }
+        puts "      #{set.dig('attributes', 'screenshotDisplayType')} (#{names.length}): #{names.join(' | ')}"
       end
-      puts "    #{locale}: #{summary.join(', ')}"
     end
   end
 end
