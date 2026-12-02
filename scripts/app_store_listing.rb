@@ -47,6 +47,12 @@ SCREENSHOT_FILES = {
     ipad-my-books.png
     ipad-find.png
     ipad-settings.png
+  ],
+  "APP_WATCH_SERIES_10" => %w[
+    watch-dark-home.png
+    watch-dark-player.png
+    watch-light-home.png
+    watch-light-player.png
   ]
 }.freeze
 
