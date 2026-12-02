@@ -335,6 +335,13 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
         }
     }
 
+    private var screenshotLanguage: String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-VoxglassWatchScreenshotLanguage"),
+              arguments.indices.contains(index + 1) else { return nil }
+        return arguments[index + 1]
+    }
+
     private func seedSmoke() {
         if ProcessInfo.processInfo.arguments.contains("-VoxglassWatchScreenshotSeed") {
             seedScreenshotLibrary()
@@ -351,23 +358,42 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
     /// Debug-only App Store screenshot corpus. Keeps actual watch UI and
     /// progress rendering, without requiring a paired phone transfer.
     private func seedScreenshotLibrary() {
-        let specs: [(title: String, author: String)] = [
-            ("The Art of War", "Sun Tzu"),
-            ("Alice's Adventures in Wonderland", "Lewis Carroll"),
-            ("Pride and Prejudice", "Jane Austen"),
-            ("Moby Dick, or the Whale", "Herman Melville"),
-            ("The Adventures of Sherlock Holmes", "Arthur Conan Doyle"),
-            ("Dracula", "Bram Stoker"),
-            ("Frankenstein", "Mary Shelley"),
-            ("The Time Machine", "H. G. Wells")
-        ]
+        let language = screenshotLanguage
+        let specs: [(title: String, author: String)]
+        let chapterPrefix: String
+        switch language {
+        case "de":
+            chapterPrefix = "Kapitel"
+            specs = [
+                ("Die Leiden des jungen Werther", "Johann Wolfgang von Goethe"),
+                ("Märchen", "Jacob und Wilhelm Grimm"),
+                ("Winnetou I", "Karl May"),
+                ("Alice's Abenteuer im Wunderland", "Lewis Carroll"),
+                ("Tausend und eine Nacht, Band 1", "Unbekannt"),
+                ("Klein Zaches, genannt Zinnober", "E. T. A. Hoffmann"),
+                ("Die Abenteuer Tom Sawyers", "Mark Twain"),
+                ("Das Grüne Gesicht", "Gustav Meyrink")
+            ]
+        default:
+            chapterPrefix = "Chapter"
+            specs = [
+                ("The Art of War", "Sun Tzu"),
+                ("Alice's Adventures in Wonderland", "Lewis Carroll"),
+                ("Pride and Prejudice", "Jane Austen"),
+                ("Moby Dick, or the Whale", "Herman Melville"),
+                ("The Adventures of Sherlock Holmes", "Arthur Conan Doyle"),
+                ("Dracula", "Bram Stoker"),
+                ("Frankenstein", "Mary Shelley"),
+                ("The Time Machine", "H. G. Wells")
+            ]
+        }
         let books = specs.enumerated().map { index, spec in
             let id = WatchBookID("watch-screenshot-\(index + 1)")
             let chapters = (1...8).map { chapter in
                 WatchChapterDTO(
                     id: WatchChapterID("watch-screenshot-\(index + 1)-\(chapter)"),
                     index: chapter - 1,
-                    title: "Chapter \(chapter)",
+                    title: "\(chapterPrefix) \(chapter)",
                     duration: 540 + Double(chapter * 30)
                 )
             }

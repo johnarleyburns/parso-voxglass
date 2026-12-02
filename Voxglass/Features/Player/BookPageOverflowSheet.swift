@@ -34,6 +34,77 @@ struct BookPageOverflowSheet: View {
         )
     }
 
+    private var watchDisplayState: WatchTransferState {
+        phoneAudioRelay.watchDisplayState(for: book.book.id)
+    }
+
+    @ViewBuilder
+    private var watchTransferRow: some View {
+        switch watchDisplayState {
+        case .available:
+            overflowRow(icon: "applewatch", title: "Book on Apple Watch")
+                .accessibilityIdentifier("nowplaying.watchInstalled")
+        case .transferring(let progress):
+            HStack(spacing: 12) {
+                ProgressView()
+                    .controlSize(.small)
+                Text("Downloading to Apple Watch…")
+                    .voxFont(.subheadline, weight: .medium)
+                    .foregroundStyle(Palette.ink)
+                Spacer(minLength: 8)
+                Text("\(Int((progress * 100).rounded()))%")
+                    .voxFont(.caption2, weight: .semibold, design: .monospaced)
+                    .foregroundStyle(Palette.ink3)
+            }
+            .padding(.vertical, 4)
+            .accessibilityIdentifier("nowplaying.watchDownloading")
+        case .queued, .waitingForPhone:
+            overflowRow(icon: "applewatch", title: "Waiting to send to Apple Watch")
+                .accessibilityIdentifier("nowplaying.watchQueued")
+        case .stalled(let progress):
+            Button {
+                Task { await startWatchTransfer(allowCellular: false) }
+            } label: {
+                overflowRow(
+                    icon: "applewatch",
+                    title: "Download failed",
+                    detail: "\(Int((progress * 100).rounded()))% · \(String(localized: "Try Again"))"
+                )
+            }
+            .accessibilityIdentifier("nowplaying.watchRetry")
+        case .paused:
+            Button {
+                Task { await startWatchTransfer(allowCellular: false) }
+            } label: {
+                overflowRow(
+                    icon: "applewatch",
+                    title: "Paused",
+                    detail: String(localized: "Try Again")
+                )
+            }
+            .accessibilityIdentifier("nowplaying.watchRetry")
+        case .failed:
+            Button {
+                Task { await startWatchTransfer(allowCellular: false) }
+            } label: {
+                overflowRow(
+                    icon: "applewatch",
+                    title: "Download failed",
+                    detail: String(localized: "Try Again")
+                )
+            }
+            .accessibilityIdentifier("nowplaying.watchRetry")
+        case .notAvailable:
+            Button {
+                Task { await startWatchTransfer(allowCellular: false) }
+            } label: {
+                overflowRow(icon: "applewatch", title: "Download to Apple Watch")
+            }
+            .accessibilityIdentifier("nowplaying.watchDownload")
+            .disabled(phoneAudioRelay.isTransferringToWatch)
+        }
+    }
+
     private func startWatchTransfer(allowCellular: Bool) async {
         let result = await phoneAudioRelay.transferBookToWatch(book, allowCellularOverride: allowCellular)
         switch result {
@@ -173,18 +244,7 @@ struct BookPageOverflowSheet: View {
                 .accessibilityIdentifier("nowplaying.download")
             }
             if watchTransferEligible {
-                if phoneAudioRelay.watchState(for: book.book.id) == .available {
-                    overflowRow(icon: "applewatch", title: "Book on Apple Watch")
-                        .accessibilityIdentifier("nowplaying.watchInstalled")
-                } else {
-                    Button {
-                        Task { await startWatchTransfer(allowCellular: false) }
-                    } label: {
-                        overflowRow(icon: "applewatch", title: "Download to Apple Watch")
-                    }
-                    .accessibilityIdentifier("nowplaying.watchDownload")
-                    .disabled(phoneAudioRelay.isTransferringToWatch)
-                }
+                watchTransferRow
             }
         }
     }

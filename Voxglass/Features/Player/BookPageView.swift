@@ -73,7 +73,10 @@ struct BookPageView: View {
                             ScrollView(showsIndicators: false) {
                                 VStack(spacing: 0) {
                                     Spacer().frame(height: 16)
-                                    coverSection(resolved)
+                                    coverSection(
+                                        resolved,
+                                        availableWidth: max(0, viewport.size.width - 48)
+                                    )
                                     Spacer().frame(height: 22)
                                     metadataSection(resolved)
                                     if presentationContext != .nowPlayingSheet {
@@ -414,8 +417,13 @@ struct BookPageView: View {
         }
     }
 
-    private func coverSection(_ resolved: BookWithChapters) -> some View {
-        let size: CGFloat = dynamicTypeSize >= .accessibility2 ? 160 : (isActiveSession ? 236 : 210)
+    private func coverSection(_ resolved: BookWithChapters, availableWidth: CGFloat) -> some View {
+        // The Now Playing cover was too small to read on both phone and iPad.
+        // Aim for twice the old plate size, capped by the actual sheet width so
+        // the cover still fits without horizontal scrolling.
+        let base: CGFloat = isActiveSession ? 236 : 210
+        let target = min(max(availableWidth, 160), base * 2)
+        let size: CGFloat = dynamicTypeSize >= .accessibility2 ? min(target, 240) : target
         return ZStack(alignment: .bottomLeading) {
             coverArtwork(resolved, size: size)
                 .shadow(color: .black.opacity(0.55), radius: 24, y: 0)

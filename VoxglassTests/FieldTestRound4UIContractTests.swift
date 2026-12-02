@@ -205,6 +205,21 @@ import Testing
         }
     }
 
+    @Test func overflowWatchDownloadShowsImmediateProgress() throws {
+        let sheet = try source("Voxglass/Features/Player/BookPageOverflowSheet.swift")
+        #expect(sheet.contains("watchDisplayState(for: book.book.id)"))
+        #expect(sheet.contains("Downloading to Apple Watch…"))
+        #expect(sheet.contains("nowplaying.watchDownloading"))
+        #expect(sheet.contains("ProgressView()"))
+    }
+
+    @Test func nowPlayingCoverUsesAvailableWidthAndUpscales() throws {
+        let page = try source("Voxglass/Features/Player/BookPageView.swift")
+        #expect(page.contains("availableWidth: max(0, viewport.size.width - 48)"))
+        #expect(page.contains("base * 2"))
+        #expect(page.contains("min(target, 240)"))
+    }
+
     @Test func defaultReadingCopyIsDelayedUntilAIUnavailableOrTimesOut() throws {
         let listen = try source("Voxglass/Features/Listen/ListenView.swift")
         let composer = try source("Voxglass/Core/Reading/YourReadingSummary.swift")

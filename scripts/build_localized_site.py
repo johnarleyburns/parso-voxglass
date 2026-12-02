@@ -1,0 +1,570 @@
+#!/usr/bin/env python3
+"""Build the localized Voxglass marketing pages.
+
+The English pages remain the canonical source. This script adds the language
+switcher and hreflang metadata, then renders the German homepage, privacy and
+terms pages from the same structure. Add more locales by extending the maps
+below; the German page is the pilot for the full 16-locale rollout.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from pathlib import Path
+
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+BASE_URL = "https://johnarleyburns.github.io/parso-voxglass"
+LANGUAGES = {
+    "en": "/",
+    "en-GB": "/en-gb/",
+    "de": "/de/",
+    "fr": "/fr/",
+    "es": "/es/",
+    "it": "/it/",
+    "pt-BR": "/pt-br/",
+    "nl": "/nl/",
+    "ja": "/ja/",
+    "zh-Hans": "/zh-hans/",
+    "zh-Hant": "/zh-hant/",
+    "ru": "/ru/",
+    "pl": "/pl/",
+    "he": "/he/",
+    "fi": "/fi/",
+    "el": "/el/",
+}
+AVAILABLE = {"en", "de"}
+
+DE_HOME = {
+    "Voxglass — Public-domain audiobooks, beautifully played": "Voxglass — Gemeinfreie Hörbücher, wunderschön gespielt",
+    "Skip to content": "Zum Inhalt springen",
+    "Voxglass": "Voxglass",
+    "Features": "Funktionen",
+    "Screenshots": "Screenshots",
+    "Light mode": "Hellmodus",
+    "Privacy": "Datenschutz",
+    "Free on the App Store": "Kostenlos im App Store",
+    "Public-domain audiobooks, beautifully played": "Gemeinfreie Hörbücher, wunderschön gespielt",
+    "Seventy thousand books.": "Siebzigtausend Bücher.",
+    "One quiet player.": "Ein leiser Player.",
+    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "Streame und lade 70.000+ LibriVox-Hörbücher über das Internet Archive herunter. Dunkelmodus zuerst, mit vollständiger Unterstützung für den Hellmodus. Kein Konto. Keine Werbung. Kein Tracking. Nur die Bücher.",
+    "Download on the": "Laden im",
+    "See the screenshots": "Screenshots ansehen",
+    "Free": "Kostenlos",
+    "Dark + light mode": "Dunkel- + Hellmodus",
+    "No tracking": "Kein Tracking",
+    "LibriVox audiobooks": "LibriVox-Hörbücher",
+    "languages": "Sprachen",
+    "accounts or trackers": "Konten oder Tracker",
+    "no ads, no subscription": "keine Werbung, kein Abo",
+    "The public-domain library": "Die gemeinfreie Bibliothek",
+    "Everything LibriVox,": "Alles von LibriVox,",
+    "none of the noise.": "nichts vom Lärm.",
+    "Voxglass turns the LibriVox catalog into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.": "Voxglass macht aus dem LibriVox-Katalog einen richtigen Hörbuch-Player: überall fortsetzen, die Stelle behalten, offline hören und mit ins Auto nehmen.",
+    "70,000+ books": "70.000+ Bücher",
+    "Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.": "Streame oder lade den gesamten LibriVox-Katalog gemeinfreier Hörbücher über das Internet Archive herunter.",
+    "Never lose your place": "Nie die Stelle verlieren",
+    "Resume at the exact chapter and offset across restart, force-quit, upgrade, and even delete-and-reinstall.": "Setze an exakt derselben Kapitel- und Wiedergabeposition fort – nach Neustart, Force-Quit, Update und sogar Neuinstallation.",
+    "Speed, sleep, bookmarks": "Tempo, Einschlaftimer, Lesezeichen",
+    "0.5×–3.5× speed with per-book memory, a sleep timer, bookmarks with notes, and customizable skip intervals.": "0,5×–3,5× Geschwindigkeit mit Erinnerung pro Buch, Einschlaftimer, Lesezeichen mit Notizen und anpassbaren Sprungintervallen.",
+    "Offline, Watch and CarPlay": "Offline, Watch und CarPlay",
+    "Download books for flights, keep listening on Apple Watch, and browse your library from the dashboard.": "Lade Bücher für Flüge herunter, höre auf der Apple Watch weiter und durchstöbere deine Bibliothek im Auto.",
+    "Read with AI": "Mit KI lesen",
+    "Project Gutenberg books can be read alongside or aloud with AI voice, with the same library and player controls.": "Project-Gutenberg-Bücher können mit KI-Stimme mitgelesen oder vorgelesen werden – mit denselben Bibliotheks- und Player-Steuerungen.",
+    "Private by design": "Privat by Design",
+    "No account, no ads, no analytics, no Voxglass server. Your library, history and playback position stay on your device.": "Kein Konto, keine Werbung, keine Analyse, kein Voxglass-Server. Deine Bibliothek, dein Verlauf und deine Wiedergabeposition bleiben auf deinem Gerät.",
+    "Made for long listening": "Gemacht für langes Hören",
+    "One library. Every screen.": "Eine Bibliothek. Jeder Bildschirm.",
+    "A real audiobook player for people who listen for hours, not minutes. The interface gets out of the way and the position stays honest.": "Ein echter Hörbuch-Player für Menschen, die stundenlang hören, nicht nur minutenlang. Die Oberfläche tritt zurück und die Position bleibt ehrlich.",
+    "Exact chapter and offset resume across launches": "Exakte Kapitel- und Positionswiederaufnahme bei jedem Start",
+    "Sleep timer, bookmarks, speed and skip controls": "Einschlaftimer, Lesezeichen, Tempo- und Sprungsteuerung",
+    "Offline downloads and a local library": "Offline-Downloads und eine lokale Bibliothek",
+    "Apple Watch and CarPlay companion surfaces": "Apple Watch und CarPlay als Begleiter",
+    "Screenshots · Dark mode": "Screenshots · Dunkelmodus",
+    "Made for the dark.": "Für das Dunkel gemacht.",
+    "Voxglass is designed dark-first. The player, library and reading surfaces are tuned for low light and long listening, with": "Voxglass ist dunkel-first gestaltet. Player, Bibliothek und Leseoberflächen sind für schwaches Licht und langes Hören optimiert, mit",
+    "The Art of War": "Die Leiden des jungen Werther",
+    "from LibriVox on the Now Playing screen.": "von LibriVox auf dem Jetzt-läuft-Bildschirm.",
+    "Dark mode is the primary appearance": "Dunkelmodus ist die Hauptdarstellung",
+    "Listen": "Hören",
+    "Continue listening, your reading and recommendations.": "Weiterhören, deine Lektüre und Empfehlungen.",
+    "Now Playing · The Art of War": "Jetzt läuft · Die Leiden des jungen Werther",
+    "Cover, chapter, scrubber and transport.": "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
+    "My Books": "Meine Bücher",
+    "Your library, progress and offline copies.": "Deine Bibliothek, Fortschritt und Offline-Kopien.",
+    "Find": "Finden",
+    "Search LibriVox and Project Gutenberg.": "Durchsuche LibriVox und Project Gutenberg.",
+    "Settings": "Einstellungen",
+    "Playback, library, languages and privacy.": "Wiedergabe, Bibliothek, Sprachen und Datenschutz.",
+    "Support": "Unterstützen",
+    "Optional one-time support; every feature is free.": "Optionale einmalige Unterstützung; jede Funktion ist kostenlos.",
+    "Light and dark mode": "Hell- und Dunkelmodus",
+    "Same app. Lighter room.": "Dieselbe App. Hellerer Raum.",
+    "Voxglass supports both light and dark mode. It follows your iPhone or iPad’s system appearance automatically, so the player, library, search and settings all switch with your device.": "Voxglass unterstützt Hell- und Dunkelmodus. Die App folgt automatisch der Systemdarstellung deines iPhone oder iPad, sodass Player, Bibliothek, Suche und Einstellungen mit deinem Gerät wechseln.",
+    "Dark mode first": "Dunkelmodus zuerst",
+    "Full light mode support": "Vollständige Hellmodus-Unterstützung",
+    "Built for the whole book": "Für das ganze Buch gemacht",
+    "Long listening, handled.": "Langes Hören, gemeistert.",
+    "Resume, sleep timer, bookmarks, speed, offline downloads, EQ, volume normalization and skip silence.": "Fortsetzen, Einschlaftimer, Lesezeichen, Tempo, Offline-Downloads, EQ, Lautstärkenormalisierung und Stille überspringen.",
+    "Sleep timer": "Einschlaftimer",
+    "Bookmarks": "Lesezeichen",
+    "Offline": "Offline",
+    "Apple Watch": "Apple Watch",
+    "16 languages": "16 Sprachen",
+    "Beyond the phone": "Über das Telefon hinaus",
+    "Your books follow you.": "Deine Bücher folgen dir.",
+    "Download books and keep listening from your wrist, with playback controls and position sync.": "Lade Bücher herunter und höre auf deinem Handgelenk weiter – mit Wiedergabesteuerung und Positionssynchronisierung.",
+    "Browse, resume and play from the dashboard — no phone handling required.": "Durchstöbere, setze fort und spiele direkt vom Dashboard ab – ohne das Telefon in die Hand zu nehmen.",
+    "The interface follows your iPhone, and the library filter covers every language in the LibriVox collection.": "Die Oberfläche folgt deinem iPhone, und der Bibliotheksfilter deckt jede Sprache der LibriVox-Sammlung ab.",
+    "Privacy by architecture": "Datenschutz durch Architektur",
+    "Nothing you listen to leaves your device.": "Nichts, was du hörst, verlässt dein Gerät.",
+    "No account. No ads. No analytics. No Voxglass server. Your library, bookmarks, favorites, playback position and history stay on your device.": "Kein Konto. Keine Werbung. Keine Analyse. Kein Voxglass-Server. Deine Bibliothek, Lesezeichen, Favoriten, Wiedergabeposition und dein Verlauf bleiben auf deinem Gerät.",
+    "Voxglass contacts LibriVox, Project Gutenberg and the Internet Archive only when you search or choose something to play or download.": "Voxglass kontaktiert LibriVox, Project Gutenberg und das Internet Archive nur, wenn du suchst oder Inhalte zum Abspielen oder Herunterladen auswählst.",
+    "Privacy Policy": "Datenschutzerklärung",
+    "Terms of Service": "Nutzungsbedingungen",
+    "accounts": "Konten",
+    "trackers": "Tracker",
+    "Voxglass servers": "Voxglass-Server",
+    "no ads or subscription": "keine Werbung oder Abos",
+    "Public-domain audiobooks, beautifully played.": "Gemeinfreie Hörbücher, wunderschön gespielt.",
+    "Terms": "Bedingungen",
+    "© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.": "© 2026 Parso Consulting. Voxglass ist Open Source unter GPLv3 mit einer App-Store-Ausnahme.",
+    "Made for iPhone, iPad, Apple Watch and CarPlay.": "Gemacht für iPhone, iPad, Apple Watch und CarPlay.",
+    # Meta and accessibility strings
+    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "Streame und lade 70.000+ LibriVox-Hörbücher über das Internet Archive herunter. Dunkelmodus zuerst mit vollständiger Hellmodus-Unterstützung. Kein Konto, keine Werbung, kein Tracking. Auf iPhone, iPad, Apple Watch und CarPlay.",
+    "70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "70.000+ LibriVox-Hörbücher, ein leiser Player, Dunkelmodus zuerst mit vollständiger Hellmodus-Unterstützung und kein Konto oder Tracking. Kostenlos im App Store.",
+    "Voxglass home": "Voxglass-Startseite",
+    "Primary": "Hauptnavigation",
+    "At a glance": "Auf einen Blick",
+    "Voxglass at a glance": "Voxglass auf einen Blick",
+    "Voxglass on iPad in dark mode showing Continue Listening, reading stats and recommendations": "Voxglass auf dem iPad im Dunkelmodus mit Weiterhören, Lesestatistik und Empfehlungen",
+    "Voxglass dark mode screenshots": "Voxglass-Screenshots im Dunkelmodus",
+    "Voxglass Listen tab in dark mode with Continue Listening and recommended books": "Voxglass-Tab „Hören“ im Dunkelmodus mit Weiterhören und empfohlenen Büchern",
+    "Voxglass Now Playing in dark mode showing The Art of War by Sun Tzu": "Voxglass „Jetzt läuft“ im Dunkelmodus mit Die Leiden des jungen Werther von Johann Wolfgang von Goethe",
+    "Voxglass My Books library in dark mode with progress": "Voxglass „Meine Bücher“ im Dunkelmodus mit Fortschritt",
+    "Voxglass Find search in dark mode across LibriVox and Project Gutenberg": "Voxglass „Finden“ im Dunkelmodus mit Suche über LibriVox und Project Gutenberg",
+    "Voxglass settings in dark mode for playback, library and languages": "Voxglass-Einstellungen im Dunkelmodus für Wiedergabe, Bibliothek und Sprachen",
+    "Voxglass optional contribution screen in dark mode": "Voxglass-Unterstützungsbildschirm im Dunkelmodus",
+    "Voxglass light mode screenshots": "Voxglass-Screenshots im Hellmodus",
+    "Voxglass Listen tab in light mode with Continue Listening and recommended books": "Voxglass-Tab „Hören“ im Hellmodus mit Weiterhören und empfohlenen Büchern",
+    "Voxglass Now Playing in light mode showing The Art of War by Sun Tzu": "Voxglass „Jetzt läuft“ im Hellmodus mit Die Leiden des jungen Werther von Johann Wolfgang von Goethe",
+    "Voxglass My Books library in light mode with progress": "Voxglass „Meine Bücher“ im Hellmodus mit Fortschritt",
+    "Voxglass Find search in light mode across LibriVox and Project Gutenberg": "Voxglass „Finden“ im Hellmodus mit Suche über LibriVox und Project Gutenberg",
+    "Playback features": "Wiedergabefunktionen",
+    "Voxglass playing an audiobook on Apple Watch": "Voxglass spielt ein Hörbuch auf der Apple Watch ab",
+    "Voxglass on CarPlay with Continue and Library": "Voxglass auf CarPlay mit Weiterhören und Bibliothek",
+    "Privacy at a glance": "Datenschutz auf einen Blick",
+    "Footer": "Fußzeile",
+}
+
+DE_PRIVACY = {
+    "Privacy Policy — Voxglass": "Datenschutzerklärung — Voxglass",
+    "Voxglass's privacy policy: no account, no ads, no analytics, no tracking, and no Voxglass server.": "Die Datenschutzerklärung von Voxglass: kein Konto, keine Werbung, keine Analyse, kein Tracking und kein Voxglass-Server.",
+    "Site": "Website",
+    "Home": "Start",
+    "Privacy": "Datenschutz",
+    "Terms": "Bedingungen",
+    "Privacy Policy": "Datenschutzerklärung",
+    "Voxglass (bundle id": "Voxglass (Bundle-ID",
+    ")": ")",
+    "Voxglass has no app accounts, advertising, analytics, or tracking. We do not sell or share your personal data.": "Voxglass hat keine App-Konten, keine Werbung, keine Analyse und kein Tracking. Wir verkaufen oder teilen deine persönlichen Daten nicht.",
+    "Your library": "Deine Bibliothek",
+    "Your library, listening history, bookmarks, favorites, playback position, imported files, and cache are stored locally on your device. Voxglass does not operate an account service, and your library is not uploaded to Voxglass or any third party.": "Deine Bibliothek, dein Hörverlauf, Lesezeichen, Favoriten, Wiedergabeposition, importierte Dateien und der Cache werden lokal auf deinem Gerät gespeichert. Voxglass betreibt keinen Kontodienst und deine Bibliothek wird nicht zu Voxglass oder Dritten hochgeladen.",
+    "Network access": "Netzwerkzugriff",
+    "Voxglass contacts LibriVox, Project Gutenberg, and Internet Archive only when you search their catalogs or choose content to download or play. Internet Archive serves the LibriVox audio and associated artwork. These providers receive the ordinary network information necessary to answer your request, such as your IP address and request details, under their own privacy policies.": "Voxglass kontaktiert LibriVox, Project Gutenberg und das Internet Archive nur, wenn du deren Kataloge durchsuchst oder Inhalte zum Herunterladen oder Abspielen auswählst. Das Internet Archive liefert die LibriVox-Audiodateien und zugehörige Cover. Diese Anbieter erhalten die üblichen Netzwerkinformationen, die zur Beantwortung deiner Anfrage nötig sind, etwa deine IP-Adresse und Anfragedetails, gemäß ihren eigenen Datenschutzrichtlinien.",
+    "Voxglass also uses Apple-provided services such as StoreKit and the App Store. Apple's own terms and privacy policy govern those services.": "Voxglass nutzt außerdem von Apple bereitgestellte Dienste wie StoreKit und den App Store. Für diese Dienste gelten Apples eigene Bedingungen und Datenschutzrichtlinie.",
+    "Retention and your choices": "Aufbewahrung und deine Wahlmöglichkeiten",
+    "Local data remains on your device until you delete it, remove the app, or clear the relevant content. To remove your data, delete the relevant library items or remove the app from your device.": "Lokale Daten bleiben auf deinem Gerät, bis du sie löschst, die App entfernst oder die entsprechenden Inhalte bereinigst. Um deine Daten zu entfernen, lösche die entsprechenden Bibliothekseinträge oder entferne die App von deinem Gerät.",
+    "No ads, no analytics, no tracking": "Keine Werbung, keine Analyse, kein Tracking",
+    "Voxglass contains no advertising SDKs, no analytics SDKs, and no tracking of any kind. It uses only Apple-provided frameworks for the features that need them.": "Voxglass enthält keine Werbe-SDKs, keine Analyse-SDKs und kein Tracking jeglicher Art. Es nutzt nur von Apple bereitgestellte Frameworks für die Funktionen, die sie benötigen.",
+    "Beta testing (TestFlight)": "Beta-Tests (TestFlight)",
+    "If you test Voxglass through Apple's TestFlight and choose to share crash reports with developers (an iOS setting you control), Apple may pass us a sanitized crash log so we can fix the bug. This is Apple's own standard TestFlight feature — Voxglass includes no separate analytics or crash-reporting code of its own, and this only applies during beta testing, never to the released App Store app.": "Wenn du Voxglass über Apples TestFlight testest und dich entscheidest, Absturzberichte mit Entwicklern zu teilen (eine iOS-Einstellung, die du kontrollierst), kann Apple uns einen bereinigten Absturzbericht weiterleiten, damit wir den Fehler beheben können. Dies ist Apples eigene Standard-TestFlight-Funktion – Voxglass enthält keinen eigenen Analyse- oder Absturzberichtscode, und dies gilt nur während Beta-Tests, niemals für die veröffentlichte App im App Store.",
+    "Children's privacy": "Datenschutz von Kindern",
+    "Voxglass does not knowingly collect personal information from anyone, including children under 13, because it does not collect personal information from anyone.": "Voxglass sammelt wissentlich keine personenbezogenen Daten von irgendjemandem, auch nicht von Kindern unter 13 Jahren, da es von niemandem personenbezogene Daten sammelt.",
+    "Open source": "Open Source",
+    "Voxglass's complete source code is public, under the GNU General Public License v3.0 or later with its own App Store distribution exception (see the LICENSE file), at": "Der vollständige Quellcode von Voxglass ist öffentlich, unter der GNU General Public License v3.0 oder später mit einer eigenen App-Store-Vertriebsausnahme (siehe LICENSE-Datei), unter",
+    "Changes to this policy": "Änderungen dieser Richtlinie",
+    "If this policy changes, the \"Last updated\" date above will change and the new version will be posted both here and in the app.": "Wenn sich diese Richtlinie ändert, ändert sich das oben genannte Datum „Zuletzt aktualisiert“ und die neue Version wird sowohl hier als auch in der App veröffentlicht.",
+    "Questions about this policy:": "Fragen zu dieser Richtlinie:",
+    "Support": "Support",
+    ") · Parso Consulting · Last updated December 2, 2026": ") · Parso Consulting · Zuletzt aktualisiert am 2. Dezember 2026",
+}
+
+DE_TERMS = {
+    "Terms of Service — Voxglass": "Nutzungsbedingungen — Voxglass",
+    "Terms of Service for Voxglass, a privacy-first audiobook player for the public-domain LibriVox catalog.": "Nutzungsbedingungen für Voxglass, einen datenschutzfreundlichen Hörbuch-Player für den gemeinfreien LibriVox-Katalog.",
+    "Site": "Website",
+    "Home": "Start",
+    "Privacy": "Datenschutz",
+    "Terms": "Bedingungen",
+    "Terms of Service": "Nutzungsbedingungen",
+    "Voxglass (bundle id": "Voxglass (Bundle-ID",
+    "These terms govern your use of Voxglass and this website. By using the app, you agree to them.": "Diese Bedingungen regeln deine Nutzung von Voxglass und dieser Website. Durch die Nutzung der App stimmst du ihnen zu.",
+    "What Voxglass is": "Was Voxglass ist",
+    "Voxglass is a free audiobook player for iPhone, iPad, Apple Watch and CarPlay. It helps you find, stream and download public-domain audiobooks from the LibriVox catalog, sourced through the Internet Archive, and read-along books from Project Gutenberg.": "Voxglass ist ein kostenloser Hörbuch-Player für iPhone, iPad, Apple Watch und CarPlay. Er hilft dir, gemeinfreie Hörbücher aus dem LibriVox-Katalog über das Internet Archive zu finden, zu streamen und herunterzuladen sowie Bücher von Project Gutenberg mitzulesen.",
+    "Open-source license": "Open-Source-Lizenz",
+    "Voxglass is free, open-source software licensed under the GNU General Public License v3.0 or later with its own App Store distribution exception. That license governs copying, modification, and distribution of the software. Nothing in these terms limits rights you have under that license.": "Voxglass ist kostenlose Open-Source-Software, lizenziert unter der GNU General Public License v3.0 oder später mit einer eigenen App-Store-Vertriebsausnahme. Diese Lizenz regelt das Kopieren, Ändern und Verteilen der Software. Nichts in diesen Bedingungen beschränkt deine Rechte aus dieser Lizenz.",
+    "Public-domain content": "Gemeinfreie Inhalte",
+    "Voxglass provides access to audiobooks and text from public-domain sources, including LibriVox, Internet Archive, and Project Gutenberg. Those works are not owned by Voxglass. Their availability and metadata are controlled by the underlying catalogs. Voxglass does not claim ownership of the recordings, books, or artwork.": "Voxglass bietet Zugang zu Hörbüchern und Texten aus gemeinfreien Quellen, darunter LibriVox, Internet Archive und Project Gutenberg. Diese Werke sind nicht Eigentum von Voxglass. Ihre Verfügbarkeit und Metadaten werden von den zugrunde liegenden Katalogen kontrolliert. Voxglass beansprucht kein Eigentum an den Aufnahmen, Büchern oder Coverbildern.",
+    "Your library": "Deine Bibliothek",
+    "Your library, listening history, bookmarks, favorites, playback position, imported files, and cache are stored locally on your device. Voxglass does not operate an account service or a server that stores your library. You are responsible for managing your own downloads and backups.": "Deine Bibliothek, dein Hörverlauf, Lesezeichen, Favoriten, Wiedergabeposition, importierte Dateien und der Cache werden lokal auf deinem Gerät gespeichert. Voxglass betreibt keinen Kontodienst und keinen Server, der deine Bibliothek speichert. Du bist für die Verwaltung deiner Downloads und Backups selbst verantwortlich.",
+    "Apple services and purchases": "Apple-Dienste und Käufe",
+    "Voxglass uses Apple-provided frameworks and the App Store. Apple's own terms and privacy policy govern those services. If you choose the optional one-time contribution, Apple processes the transaction and its terms apply. The contribution unlocks nothing; every feature is already free.": "Voxglass nutzt von Apple bereitgestellte Frameworks und den App Store. Für diese Dienste gelten Apples eigene Bedingungen und Datenschutzrichtlinie. Wenn du die optionale einmalige Unterstützung wählst, verarbeitet Apple die Transaktion und es gelten Apples Bedingungen. Die Unterstützung schaltet nichts frei; jede Funktion ist bereits kostenlos.",
+    "Acceptable use": "Zulässige Nutzung",
+    "Do not use Voxglass to violate the law or the rights of others, or to access content you are not authorized to access. Respect the public-domain status and attribution requirements of the underlying catalogs.": "Nutze Voxglass nicht, um gegen Gesetze oder Rechte anderer zu verstoßen oder auf Inhalte zuzugreifen, für die du nicht autorisiert bist. Respektiere den Gemeinfreiheitsstatus und die Namensnennungsanforderungen der zugrunde liegenden Kataloge.",
+    "No warranty": "Keine Gewährleistung",
+    "Voxglass is provided \"as is\" and \"as available\", without warranties of any kind, express or implied, to the maximum extent permitted by law. The authors are not liable for any loss or damage arising from your use of the app or this website.": "Voxglass wird „wie besehen“ und „wie verfügbar“ bereitgestellt, ohne Gewährleistungen jeglicher Art, ausdrücklich oder stillschweigend, soweit gesetzlich zulässig. Die Autoren haften nicht für Verluste oder Schäden, die aus deiner Nutzung der App oder dieser Website entstehen.",
+    "Privacy": "Datenschutz",
+    "See the": "Siehe die",
+    "Privacy Policy": "Datenschutzerklärung",
+    "for a plain-language explanation of what stays on your device and which catalog providers Voxglass contacts.": "für eine verständliche Erklärung, was auf deinem Gerät bleibt und welche Katalog-Anbieter Voxglass kontaktiert.",
+    "Changes to these terms": "Änderungen dieser Bedingungen",
+    "We may update these terms. The current version will always be posted at this URL, with a new \"Last updated\" date.": "Wir können diese Bedingungen aktualisieren. Die aktuelle Version wird immer unter dieser URL mit einem neuen Datum „Zuletzt aktualisiert“ veröffentlicht.",
+    "Questions about these terms:": "Fragen zu diesen Bedingungen:",
+    "Support": "Support",
+    ") · Parso Consulting · Last updated December 2, 2026": ") · Parso Consulting · Zuletzt aktualisiert am 2. Dezember 2026",
+}
+
+LANG_JS = """(function () {
+  var BASE = '/parso-voxglass';
+  var PATHS = {
+    'en': '/', 'en-GB': '/en-gb/', 'de': '/de/', 'fr': '/fr/', 'es': '/es/',
+    'it': '/it/', 'pt-BR': '/pt-br/', 'nl': '/nl/', 'ja': '/ja/',
+    'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/', 'ru': '/ru/', 'pl': '/pl/',
+    'he': '/he/', 'fi': '/fi/', 'el': '/el/'
+  };
+  var AVAILABLE = { 'en': true, 'de': true };
+
+  function normalize(tag) {
+    if (!tag) return null;
+    var value = String(tag).replace('_', '-').toLowerCase();
+    if (value === 'en-gb') return 'en-GB';
+    if (value.indexOf('zh-hant') === 0 || value === 'zh-tw' || value === 'zh-hk') return 'zh-Hant';
+    if (value.indexOf('zh') === 0) return 'zh-Hans';
+    if (value.indexOf('pt') === 0) return 'pt-BR';
+    if (value.indexOf('de') === 0) return 'de';
+    if (value.indexOf('fr') === 0) return 'fr';
+    if (value.indexOf('es') === 0) return 'es';
+    if (value.indexOf('it') === 0) return 'it';
+    if (value.indexOf('nl') === 0) return 'nl';
+    if (value.indexOf('ja') === 0) return 'ja';
+    if (value.indexOf('ru') === 0) return 'ru';
+    if (value.indexOf('pl') === 0) return 'pl';
+    if (value.indexOf('he') === 0 || value.indexOf('iw') === 0) return 'he';
+    if (value.indexOf('fi') === 0) return 'fi';
+    if (value.indexOf('el') === 0) return 'el';
+    if (value.indexOf('en') === 0) return 'en';
+    return null;
+  }
+
+  function storedLanguage() {
+    try { return localStorage.getItem('voxglass.lang'); } catch (error) { return null; }
+  }
+
+  var path = location.pathname.replace(/\\/index\\.html$/, '').replace(/\\/+$/, '');
+  var isRoot = path === BASE || path === BASE + '/index.html';
+  var stored = storedLanguage();
+  if (isRoot && !stored) {
+    var candidates = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < candidates.length; i++) {
+      var match = normalize(candidates[i]);
+      if (match && AVAILABLE[match] && match !== 'en') {
+        try { localStorage.setItem('voxglass.lang', match); } catch (error) {}
+        location.replace(BASE + PATHS[match]);
+        return;
+      }
+    }
+    try { localStorage.setItem('voxglass.lang', 'en'); } catch (error) {}
+  }
+
+  document.querySelectorAll('[data-lang]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      try { localStorage.setItem('voxglass.lang', link.getAttribute('data-lang')); } catch (error) {}
+    });
+  });
+})();
+"""
+
+
+def text_with_whitespace(original: str, translated: str) -> str:
+    leading = original[: len(original) - len(original.lstrip())]
+    trailing = original[len(original.rstrip()) :]
+    return f"{leading}{translated}{trailing}"
+
+
+def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
+    for node in list(soup.find_all(string=True)):
+        if isinstance(node, NavigableString) and node.parent and node.parent.name in {"style", "script"}:
+            continue
+        raw = str(node)
+        key = raw.strip()
+        if key in strings:
+            node.replace_with(text_with_whitespace(raw, strings[key]))
+    for tag in soup.find_all():
+        for attribute in ("alt", "aria-label", "title", "content"):
+            value = tag.get(attribute)
+            if isinstance(value, str) and value in strings:
+                tag[attribute] = strings[value]
+
+
+def add_head_metadata(soup: BeautifulSoup, locale: str, path: str) -> None:
+    head = soup.head
+    for existing in head.find_all("link", rel=["canonical", "alternate"]):
+        existing.decompose()
+    canonical = soup.new_tag("link", rel="canonical", href=BASE_URL + path)
+    head.append(canonical)
+    for language, language_path in LANGUAGES.items():
+        if language not in AVAILABLE:
+            continue
+        link = soup.new_tag(
+            "link",
+            rel="alternate",
+            hreflang=language,
+            href=BASE_URL + language_path,
+        )
+        head.append(link)
+    head.append(soup.new_tag(
+        "link",
+        rel="alternate",
+        hreflang="x-default",
+        href=BASE_URL + "/",
+    ))
+    og_url = head.find("meta", property="og:url")
+    if og_url:
+        og_url["content"] = BASE_URL + path
+    html_tag = soup.find("html")
+    if html_tag:
+        html_tag["lang"] = "en" if locale == "en" else locale
+        html_tag["dir"] = "rtl" if locale == "he" else "ltr"
+
+
+def make_language_switcher(soup: BeautifulSoup, current: str) -> Tag:
+    switcher = soup.new_tag("div", attrs={"class": "lang-switch", "aria-label": "Language"})
+    for language, label in (("en", "EN"), ("de", "DE")):
+        attrs = {
+            "href": "/parso-voxglass" + LANGUAGES[language],
+            "hreflang": language,
+            "data-lang": language,
+        }
+        if language == current:
+            attrs["aria-current"] = "true"
+        link = soup.new_tag("a", attrs=attrs)
+        link.string = label
+        switcher.append(link)
+    return switcher
+
+
+def add_language_switcher(soup: BeautifulSoup, current: str) -> None:
+    for existing in soup.select(".lang-switch"):
+        existing.decompose()
+    nav_inner = soup.select_one(".nav-inner") or soup.select_one(".site-nav-inner")
+    if nav_inner:
+        pill = nav_inner.select_one(".pill")
+        if pill:
+            pill.insert_before(make_language_switcher(soup, current))
+        else:
+            nav_inner.append(make_language_switcher(soup, current))
+    footer_nav = soup.select_one(".footer nav")
+    if footer_nav:
+        footer_nav.append(make_language_switcher(soup, current))
+    else:
+        footer = soup.find("footer")
+        if footer:
+            footer.append(make_language_switcher(soup, current))
+
+
+def add_script(soup: BeautifulSoup, path: str) -> None:
+    for existing in soup.find_all("script", src=True):
+        if existing["src"].endswith("lang.js"):
+            existing.decompose()
+    script = soup.new_tag("script", src=path, defer="defer")
+    soup.body.append(script)
+
+
+def rebase_assets(soup: BeautifulSoup) -> None:
+    for tag in soup.find_all(["img", "link"]):
+        for attribute in ("src", "href"):
+            value = tag.get(attribute)
+            if isinstance(value, str) and value.startswith("assets/"):
+                tag[attribute] = "../" + value
+
+
+def add_language_css(soup: BeautifulSoup) -> None:
+    style = soup.find("style")
+    if not style:
+        return
+    if ".lang-switch" in (style.string or ""):
+        return
+    css = """
+  .lang-switch { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
+  .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
+  .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+  @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
+"""
+    style.string = (style.string or "") + css
+
+
+def make_shot(soup: BeautifulSoup, image: str, alt: str, title: str, subtitle: str) -> Tag:
+    figure = soup.new_tag("figure", attrs={"class": "shot"})
+    phone = soup.new_tag("div", attrs={"class": "phone"})
+    img = soup.new_tag(
+        "img",
+        src=image,
+        alt=alt,
+        width="900",
+        height="1955",
+        loading="lazy",
+    )
+    phone.append(img)
+    figure.append(phone)
+    caption = soup.new_tag("figcaption")
+    strong = soup.new_tag("strong")
+    strong.string = title
+    span = soup.new_tag("span")
+    span.string = subtitle
+    caption.append(strong)
+    caption.append(span)
+    figure.append(caption)
+    return figure
+
+
+def build_home_de(english: str) -> str:
+    soup = BeautifulSoup(english, "html.parser")
+    translate(soup, DE_HOME)
+    add_language_css(soup)
+    add_head_metadata(soup, "de", "/de/")
+    add_language_switcher(soup, "de")
+    add_script(soup, "../lang.js")
+
+    hero = soup.select_one(".hero-art")
+    if hero:
+        left = hero.select_one(".side.left img")
+        main = hero.select_one(".main img")
+        right = hero.select_one(".side.right img")
+        if left:
+            left["src"] = "../assets/de/iphone-dark-my-books.webp"
+        if main:
+            main["src"] = "../assets/de/iphone-dark-now-playing.webp"
+        if right:
+            right["src"] = "../assets/de/iphone-dark-find.webp"
+
+    tablet = soup.select_one(".tablet img")
+    if tablet:
+        tablet["src"] = "../assets/de/ipad-dark-my-books.webp"
+    watch = soup.select_one(".watch-frame img")
+    if watch:
+        watch["src"] = "../assets/de/watch-dark-player.webp"
+
+    rebase_assets(soup)
+
+    dark_rail = soup.select_one("#screens .shot-rail")
+    if dark_rail:
+        dark_rail.clear()
+        for image, alt, title, subtitle in [
+            (
+                "../assets/de/iphone-dark-now-playing.webp",
+                "Voxglass „Jetzt läuft“ im Dunkelmodus mit Die Leiden des jungen Werther von Johann Wolfgang von Goethe",
+                "Jetzt läuft · Die Leiden des jungen Werther",
+                "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
+            ),
+            (
+                "../assets/de/iphone-dark-my-books.webp",
+                "Voxglass „Meine Bücher“ im Dunkelmodus mit Fortschritt",
+                "Meine Bücher",
+                "Deine Bibliothek, Fortschritt und Offline-Kopien.",
+            ),
+            (
+                "../assets/de/iphone-dark-find.webp",
+                "Voxglass „Finden“ im Dunkelmodus mit Suche über LibriVox und Project Gutenberg",
+                "Finden",
+                "Durchsuche LibriVox und Project Gutenberg.",
+            ),
+            (
+                "../assets/de/iphone-dark-settings.webp",
+                "Voxglass-Einstellungen im Dunkelmodus für Wiedergabe, Bibliothek und Sprachen",
+                "Einstellungen",
+                "Wiedergabe, Bibliothek, Sprachen und Datenschutz.",
+            ),
+        ]:
+            dark_rail.append(make_shot(soup, image, alt, title, subtitle))
+
+    light_rail = soup.select_one("#light-mode .shot-rail")
+    if light_rail:
+        light_rail.clear()
+        for image, alt, title, subtitle in [
+            (
+                "../assets/de/iphone-now-playing.webp",
+                "Voxglass „Jetzt läuft“ im Hellmodus mit Die Leiden des jungen Werther von Johann Wolfgang von Goethe",
+                "Jetzt läuft · Die Leiden des jungen Werther",
+                "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
+            ),
+            (
+                "../assets/de/iphone-my-books.webp",
+                "Voxglass „Meine Bücher“ im Hellmodus mit Fortschritt",
+                "Meine Bücher",
+                "Deine Bibliothek, Fortschritt und Offline-Kopien.",
+            ),
+            (
+                "../assets/de/iphone-find.webp",
+                "Voxglass „Finden“ im Hellmodus mit Suche über LibriVox und Project Gutenberg",
+                "Finden",
+                "Durchsuche LibriVox und Project Gutenberg.",
+            ),
+            (
+                "../assets/de/iphone-settings.webp",
+                "Voxglass-Einstellungen im Hellmodus für Wiedergabe, Bibliothek und Sprachen",
+                "Einstellungen",
+                "Wiedergabe, Bibliothek, Sprachen und Datenschutz.",
+            ),
+        ]:
+            light_rail.append(make_shot(soup, image, alt, title, subtitle))
+
+    return str(soup)
+
+
+def build_legal_de(source: str, strings: dict[str, str], path: str) -> str:
+    soup = BeautifulSoup(source, "html.parser")
+    translate(soup, strings)
+    add_language_css(soup)
+    add_head_metadata(soup, "de", path)
+    add_language_switcher(soup, "de")
+    add_script(soup, "../lang.js")
+    rebase_assets(soup)
+    return str(soup)
+
+
+def build_english() -> None:
+    source = (DOCS / "index.html").read_text(encoding="utf-8")
+    if 'class="lang-switch"' in source and 'hreflang="de"' in source and 'src="lang.js"' in source:
+        return
+    soup = BeautifulSoup(source, "html.parser")
+    add_language_css(soup)
+    add_head_metadata(soup, "en", "/")
+    add_language_switcher(soup, "en")
+    add_script(soup, "lang.js")
+    (DOCS / "index.html").write_text(str(soup), encoding="utf-8")
+
+
+def main() -> None:
+    (DOCS / "lang.js").write_text(LANG_JS, encoding="utf-8")
+    build_english()
+    english = (DOCS / "index.html").read_text(encoding="utf-8")
+    german_dir = DOCS / "de"
+    german_dir.mkdir(exist_ok=True)
+    (german_dir / "index.html").write_text(build_home_de(english), encoding="utf-8")
+    privacy = (DOCS / "privacy.html").read_text(encoding="utf-8")
+    terms = (DOCS / "terms.html").read_text(encoding="utf-8")
+    (german_dir / "privacy.html").write_text(
+        build_legal_de(privacy, DE_PRIVACY, "/de/privacy.html"), encoding="utf-8"
+    )
+    (german_dir / "terms.html").write_text(
+        build_legal_de(terms, DE_TERMS, "/de/terms.html"), encoding="utf-8"
+    )
+    print("Built English switcher, German homepage, privacy and terms")
+
+
+if __name__ == "__main__":
+    main()

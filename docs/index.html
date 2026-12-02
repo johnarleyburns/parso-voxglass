@@ -1,19 +1,20 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Voxglass — Public-domain audiobooks, beautifully played</title>
-<meta name="description" content="Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.">
-<meta name="theme-color" content="#f5efe6">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Voxglass — Public-domain audiobooks, beautifully played">
-<meta property="og:description" content="70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.">
-<meta property="og:url" content="https://johnarleyburns.github.io/parso-voxglass/">
-<meta property="og:image" content="https://johnarleyburns.github.io/parso-voxglass/assets/icon-512.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta content="Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay." name="description"/>
+<meta content="#f5efe6" name="theme-color"/>
+<link href="assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icon-180.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="Voxglass — Public-domain audiobooks, beautifully played" property="og:title"/>
+<meta content="70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store." property="og:description"/>
+<meta content="https://johnarleyburns.github.io/parso-voxglass/" property="og:url"/>
+<meta content="https://johnarleyburns.github.io/parso-voxglass/assets/icon-512.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <style>
   :root {
     --bg: #f5efe6;
@@ -210,160 +211,155 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
+
+  .lang-switch { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
+  .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
+  .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+  @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
 </style>
-</head>
+<link href="https://johnarleyburns.github.io/parso-voxglass/" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Voxglass home"><img src="assets/icon-32.png" alt="" width="30" height="30"><span>Voxglass</span></a>
-    <nav aria-label="Primary"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="#privacy">Privacy</a></nav>
-    <span class="pill">Free on the App Store</span>
-  </div>
+<div class="wrap nav-inner">
+<a aria-label="Voxglass home" class="brand" href="#top"><img alt="" height="30" src="assets/icon-32.png" width="30"/><span>Voxglass</span></a>
+<nav aria-label="Primary"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="#privacy">Privacy</a></nav>
+<div aria-label="Language" class="lang-switch"><a aria-current="true" data-lang="en" href="/parso-voxglass/" hreflang="en">EN</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">DE</a></div><span class="pill">Free on the App Store</span>
+</div>
 </header>
-
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Public-domain audiobooks, beautifully played</p>
-        <h1>Seventy thousand books.<br><span class="shine">One quiet player.</span></h1>
-        <p class="lede">Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.</p>
-        <div class="hero-actions">
-          <a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"/></svg>
-            <span><small>Download on the</small><strong>App Store</strong></span>
-          </a>
-          <a class="ghost" href="#screens">See the screenshots <span aria-hidden="true">→</span></a>
-        </div>
-        <ul class="meta" aria-label="At a glance"><li>Free</li><li>iPhone · iPad · Watch · CarPlay</li><li>Dark + light mode</li><li>No tracking</li></ul>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="glow"></div>
-        <div class="phone side left"><img src="assets/iphone-dark-listen.webp" alt="" width="900" height="1955"></div>
-        <div class="phone main"><img src="assets/iphone-dark-now-playing.webp" alt="" width="900" height="1955"></div>
-        <div class="phone side right"><img src="assets/iphone-dark-my-books.webp" alt="" width="900" height="1955"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap stats" aria-label="Voxglass at a glance">
-    <div><strong>70,000+</strong><span>LibriVox audiobooks</span></div>
-    <div><strong>16</strong><span>languages</span></div>
-    <div><strong>0</strong><span>accounts or trackers</span></div>
-    <div><strong>Free</strong><span>no ads, no subscription</span></div>
-  </section>
-
-  <section class="section wrap" id="features">
-    <div class="section-head">
-      <p class="kicker">The public-domain library</p>
-      <h2>Everything LibriVox,<br>none of the noise.</h2>
-      <p class="section-sub">Voxglass turns the LibriVox catalog into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.</p>
-    </div>
-    <div class="cards">
-      <article class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h8M8 11h6"/></svg></span><h3>70,000+ books</h3><p>Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.</p></article>
-      <article class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 8v5l3 2"/></svg></span><h3>Never lose your place</h3><p>Resume at the exact chapter and offset across restart, force-quit, upgrade, and even delete-and-reinstall.</p></article>
-      <article class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><h3>Speed, sleep, bookmarks</h3><p>0.5×–3.5× speed with per-book memory, a sleep timer, bookmarks with notes, and customizable skip intervals.</p></article>
-      <article class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Offline, Watch and CarPlay</h3><p>Download books for flights, keep listening on Apple Watch, and browse your library from the dashboard.</p></article>
-      <article class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 15l3 3-3 3"/></svg></span><h3>Read with AI</h3><p>Project Gutenberg books can be read alongside or aloud with AI voice, with the same library and player controls.</p></article>
-      <article class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span><h3>Private by design</h3><p>No account, no ads, no analytics, no Voxglass server. Your library, history and playback position stay on your device.</p></article>
-    </div>
-  </section>
-
-  <section class="split-wrap">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">Made for long listening</p>
-        <h2>One library. Every screen.</h2>
-        <p class="section-sub">A real audiobook player for people who listen for hours, not minutes. The interface gets out of the way and the position stays honest.</p>
-        <ul class="checks">
-          <li>Exact chapter and offset resume across launches</li>
-          <li>Sleep timer, bookmarks, speed and skip controls</li>
-          <li>Offline downloads and a local library</li>
-          <li>Apple Watch and CarPlay companion surfaces</li>
-        </ul>
-      </div>
-      <div class="tablet-stage"><div class="tablet"><img src="assets/ipad-dark-listen.webp" alt="Voxglass on iPad in dark mode showing Continue Listening, reading stats and recommendations" width="1200" height="1600" loading="lazy"></div></div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="screens">
-    <div class="section-head row">
-      <div>
-        <p class="kicker">Screenshots · Dark mode</p>
-        <h2>Made for the dark.</h2>
-        <p class="section-sub">Voxglass is designed dark-first. The player, library and reading surfaces are tuned for low light and long listening, with <cite>The Art of War</cite> from LibriVox on the Now Playing screen.</p>
-      </div>
-      <span class="appearance-pill">Dark mode is the primary appearance</span>
-    </div>
-    <div class="shot-rail" aria-label="Voxglass dark mode screenshots" tabindex="0">
-      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-listen.webp" alt="Voxglass Listen tab in dark mode with Continue Listening and recommended books" width="900" height="1955" loading="lazy"></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-now-playing.webp" alt="Voxglass Now Playing in dark mode showing The Art of War by Sun Tzu" width="900" height="1955" loading="lazy"></div><figcaption><strong>Now Playing · The Art of War</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-my-books.webp" alt="Voxglass My Books library in dark mode with progress" width="900" height="1955" loading="lazy"></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-find.webp" alt="Voxglass Find search in dark mode across LibriVox and Project Gutenberg" width="900" height="1955" loading="lazy"></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-settings.webp" alt="Voxglass settings in dark mode for playback, library and languages" width="900" height="1955" loading="lazy"></div><figcaption><strong>Settings</strong><span>Playback, library, languages and privacy.</span></figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/iphone-dark-purchase.webp" alt="Voxglass optional contribution screen in dark mode" width="900" height="1955" loading="lazy"></div><figcaption><strong>Support</strong><span>Optional one-time support; every feature is free.</span></figcaption></figure>
-    </div>
-  </section>
-
-  <section class="light-wrap" id="light-mode">
-    <div class="section wrap">
-      <div class="section-head">
-        <p class="kicker">Light and dark mode</p>
-        <h2>Same app. Lighter room.</h2>
-        <p class="section-sub">Voxglass supports both light and dark mode. It follows your iPhone or iPad&rsquo;s system appearance automatically, so the player, library, search and settings all switch with your device.</p>
-        <div class="appearance-badges"><span>Dark mode first</span><span>Full light mode support</span></div>
-      </div>
-      <div class="shot-rail light-rail" aria-label="Voxglass light mode screenshots" tabindex="0">
-        <figure class="shot"><div class="phone"><img src="assets/iphone-listen.webp" alt="Voxglass Listen tab in light mode with Continue Listening and recommended books" width="900" height="1955" loading="lazy"></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
-        <figure class="shot"><div class="phone"><img src="assets/iphone-now-playing.webp" alt="Voxglass Now Playing in light mode showing The Art of War by Sun Tzu" width="900" height="1955" loading="lazy"></div><figcaption><strong>Now Playing · The Art of War</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
-        <figure class="shot"><div class="phone"><img src="assets/iphone-my-books.webp" alt="Voxglass My Books library in light mode with progress" width="900" height="1955" loading="lazy"></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
-        <figure class="shot"><div class="phone"><img src="assets/iphone-find.webp" alt="Voxglass Find search in light mode across LibriVox and Project Gutenberg" width="900" height="1955" loading="lazy"></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="formats">
-    <div class="wrap formats-inner">
-      <div><p class="kicker">Built for the whole book</p><h2>Long listening, handled.</h2><p>Resume, sleep timer, bookmarks, speed, offline downloads, EQ, volume normalization and skip silence.</p></div>
-      <div class="chips" aria-label="Playback features"><span>0.5×–3.5×</span><span>Sleep timer</span><span>Bookmarks</span><span>Offline</span><span>CarPlay</span><span>Apple Watch</span><span>16 languages</span></div>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <div class="section-head"><p class="kicker">Beyond the phone</p><h2>Your books follow you.</h2></div>
-    <div class="devices">
-      <article class="device-card"><div class="watch-frame"><img src="assets/watch-dark-player.webp" alt="Voxglass playing an audiobook on Apple Watch" width="416" height="496" loading="lazy"></div><h3>Apple Watch</h3><p>Download books and keep listening from your wrist, with playback controls and position sync.</p></article>
-      <article class="device-card"><div class="carplay-frame"><img src="assets/carplay-dark.webp" alt="Voxglass on CarPlay with Continue and Library" width="1280" height="720" loading="lazy"></div><h3>CarPlay</h3><p>Browse, resume and play from the dashboard — no phone handling required.</p></article>
-      <article class="device-card"><div class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><path d="M18 16v6M15 19h6"/></svg></div><h3>16 languages</h3><p>The interface follows your iPhone, and the library filter covers every language in the LibriVox collection.</p></article>
-    </div>
-  </section>
-
-  <section class="privacy-wrap" id="privacy">
-    <div class="wrap privacy">
-      <div>
-        <p class="kicker">Privacy by architecture</p>
-        <h2>Nothing you listen to leaves your device.</h2>
-        <p>No account. No ads. No analytics. No Voxglass server. Your library, bookmarks, favorites, playback position and history stay on your device.</p>
-        <p>Voxglass contacts LibriVox, Project Gutenberg and the Internet Archive only when you search or choose something to play or download.</p>
-        <div class="privacy-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
-      </div>
-      <div class="privacy-grid" aria-label="Privacy at a glance">
-        <div><strong>0</strong><span>accounts</span></div>
-        <div><strong>0</strong><span>trackers</span></div>
-        <div><strong>0</strong><span>Voxglass servers</span></div>
-        <div><strong>Free</strong><span>no ads or subscription</span></div>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Public-domain audiobooks, beautifully played</p>
+<h1>Seventy thousand books.<br/><span class="shine">One quiet player.</span></h1>
+<p class="lede">Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.</p>
+<div class="hero-actions">
+<a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
+<span><small>Download on the</small><strong>App Store</strong></span>
+</a>
+<a class="ghost" href="#screens">See the screenshots <span aria-hidden="true">→</span></a>
+</div>
+<ul aria-label="At a glance" class="meta"><li>Free</li><li>iPhone · iPad · Watch · CarPlay</li><li>Dark + light mode</li><li>No tracking</li></ul>
+</div>
+<div aria-hidden="true" class="hero-art">
+<div class="glow"></div>
+<div class="phone side left"><img alt="" height="1955" src="assets/iphone-dark-listen.webp" width="900"/></div>
+<div class="phone main"><img alt="" height="1955" src="assets/iphone-dark-now-playing.webp" width="900"/></div>
+<div class="phone side right"><img alt="" height="1955" src="assets/iphone-dark-my-books.webp" width="900"/></div>
+</div>
+</div>
+</section>
+<section aria-label="Voxglass at a glance" class="wrap stats">
+<div><strong>70,000+</strong><span>LibriVox audiobooks</span></div>
+<div><strong>16</strong><span>languages</span></div>
+<div><strong>0</strong><span>accounts or trackers</span></div>
+<div><strong>Free</strong><span>no ads, no subscription</span></div>
+</section>
+<section class="section wrap" id="features">
+<div class="section-head">
+<p class="kicker">The public-domain library</p>
+<h2>Everything LibriVox,<br/>none of the noise.</h2>
+<p class="section-sub">Voxglass turns the LibriVox catalog into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.</p>
+</div>
+<div class="cards">
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>70,000+ books</h3><p>Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path><path d="M12 8v5l3 2"></path></svg></span><h3>Never lose your place</h3><p>Resume at the exact chapter and offset across restart, force-quit, upgrade, and even delete-and-reinstall.</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg></span><h3>Speed, sleep, bookmarks</h3><p>0.5×–3.5× speed with per-book memory, a sleep timer, bookmarks with notes, and customizable skip intervals.</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h3>Offline, Watch and CarPlay</h3><p>Download books for flights, keep listening on Apple Watch, and browse your library from the dashboard.</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path><path d="M17 15l3 3-3 3"></path></svg></span><h3>Read with AI</h3><p>Project Gutenberg books can be read alongside or aloud with AI voice, with the same library and player controls.</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span><h3>Private by design</h3><p>No account, no ads, no analytics, no Voxglass server. Your library, history and playback position stay on your device.</p></article>
+</div>
+</section>
+<section class="split-wrap">
+<div class="wrap split">
+<div>
+<p class="kicker">Made for long listening</p>
+<h2>One library. Every screen.</h2>
+<p class="section-sub">A real audiobook player for people who listen for hours, not minutes. The interface gets out of the way and the position stays honest.</p>
+<ul class="checks">
+<li>Exact chapter and offset resume across launches</li>
+<li>Sleep timer, bookmarks, speed and skip controls</li>
+<li>Offline downloads and a local library</li>
+<li>Apple Watch and CarPlay companion surfaces</li>
+</ul>
+</div>
+<div class="tablet-stage"><div class="tablet"><img alt="Voxglass on iPad in dark mode showing Continue Listening, reading stats and recommendations" height="1600" loading="lazy" src="assets/ipad-dark-listen.webp" width="1200"/></div></div>
+</div>
+</section>
+<section class="section wrap" id="screens">
+<div class="section-head row">
+<div>
+<p class="kicker">Screenshots · Dark mode</p>
+<h2>Made for the dark.</h2>
+<p class="section-sub">Voxglass is designed dark-first. The player, library and reading surfaces are tuned for low light and long listening, with <cite>The Art of War</cite> from LibriVox on the Now Playing screen.</p>
+</div>
+<span class="appearance-pill">Dark mode is the primary appearance</span>
+</div>
+<div aria-label="Voxglass dark mode screenshots" class="shot-rail" tabindex="0">
+<figure class="shot"><div class="phone"><img alt="Voxglass Listen tab in dark mode with Continue Listening and recommended books" height="1955" loading="lazy" src="assets/iphone-dark-listen.webp" width="900"/></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass Now Playing in dark mode showing The Art of War by Sun Tzu" height="1955" loading="lazy" src="assets/iphone-dark-now-playing.webp" width="900"/></div><figcaption><strong>Now Playing · The Art of War</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass My Books library in dark mode with progress" height="1955" loading="lazy" src="assets/iphone-dark-my-books.webp" width="900"/></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass Find search in dark mode across LibriVox and Project Gutenberg" height="1955" loading="lazy" src="assets/iphone-dark-find.webp" width="900"/></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass settings in dark mode for playback, library and languages" height="1955" loading="lazy" src="assets/iphone-dark-settings.webp" width="900"/></div><figcaption><strong>Settings</strong><span>Playback, library, languages and privacy.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass optional contribution screen in dark mode" height="1955" loading="lazy" src="assets/iphone-dark-purchase.webp" width="900"/></div><figcaption><strong>Support</strong><span>Optional one-time support; every feature is free.</span></figcaption></figure>
+</div>
+</section>
+<section class="light-wrap" id="light-mode">
+<div class="section wrap">
+<div class="section-head">
+<p class="kicker">Light and dark mode</p>
+<h2>Same app. Lighter room.</h2>
+<p class="section-sub">Voxglass supports both light and dark mode. It follows your iPhone or iPad’s system appearance automatically, so the player, library, search and settings all switch with your device.</p>
+<div class="appearance-badges"><span>Dark mode first</span><span>Full light mode support</span></div>
+</div>
+<div aria-label="Voxglass light mode screenshots" class="shot-rail light-rail" tabindex="0">
+<figure class="shot"><div class="phone"><img alt="Voxglass Listen tab in light mode with Continue Listening and recommended books" height="1955" loading="lazy" src="assets/iphone-listen.webp" width="900"/></div><figcaption><strong>Listen</strong><span>Continue listening, your reading and recommendations.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass Now Playing in light mode showing The Art of War by Sun Tzu" height="1955" loading="lazy" src="assets/iphone-now-playing.webp" width="900"/></div><figcaption><strong>Now Playing · The Art of War</strong><span>Cover, chapter, scrubber and transport.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass My Books library in light mode with progress" height="1955" loading="lazy" src="assets/iphone-my-books.webp" width="900"/></div><figcaption><strong>My Books</strong><span>Your library, progress and offline copies.</span></figcaption></figure>
+<figure class="shot"><div class="phone"><img alt="Voxglass Find search in light mode across LibriVox and Project Gutenberg" height="1955" loading="lazy" src="assets/iphone-find.webp" width="900"/></div><figcaption><strong>Find</strong><span>Search LibriVox and Project Gutenberg.</span></figcaption></figure>
+</div>
+</div>
+</section>
+<section class="formats">
+<div class="wrap formats-inner">
+<div><p class="kicker">Built for the whole book</p><h2>Long listening, handled.</h2><p>Resume, sleep timer, bookmarks, speed, offline downloads, EQ, volume normalization and skip silence.</p></div>
+<div aria-label="Playback features" class="chips"><span>0.5×–3.5×</span><span>Sleep timer</span><span>Bookmarks</span><span>Offline</span><span>CarPlay</span><span>Apple Watch</span><span>16 languages</span></div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head"><p class="kicker">Beyond the phone</p><h2>Your books follow you.</h2></div>
+<div class="devices">
+<article class="device-card"><div class="watch-frame"><img alt="Voxglass playing an audiobook on Apple Watch" height="496" loading="lazy" src="assets/watch-dark-player.webp" width="416"/></div><h3>Apple Watch</h3><p>Download books and keep listening from your wrist, with playback controls and position sync.</p></article>
+<article class="device-card"><div class="carplay-frame"><img alt="Voxglass on CarPlay with Continue and Library" height="720" loading="lazy" src="assets/carplay-dark.webp" width="1280"/></div><h3>CarPlay</h3><p>Browse, resume and play from the dashboard — no phone handling required.</p></article>
+<article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>16 languages</h3><p>The interface follows your iPhone, and the library filter covers every language in the LibriVox collection.</p></article>
+</div>
+</section>
+<section class="privacy-wrap" id="privacy">
+<div class="wrap privacy">
+<div>
+<p class="kicker">Privacy by architecture</p>
+<h2>Nothing you listen to leaves your device.</h2>
+<p>No account. No ads. No analytics. No Voxglass server. Your library, bookmarks, favorites, playback position and history stay on your device.</p>
+<p>Voxglass contacts LibriVox, Project Gutenberg and the Internet Archive only when you search or choose something to play or download.</p>
+<div class="privacy-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+</div>
+<div aria-label="Privacy at a glance" class="privacy-grid">
+<div><strong>0</strong><span>accounts</span></div>
+<div><strong>0</strong><span>trackers</span></div>
+<div><strong>0</strong><span>Voxglass servers</span></div>
+<div><strong>Free</strong><span>no ads or subscription</span></div>
+</div>
+</div>
+</section>
 </main>
-
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand"><img src="assets/icon-180.png" alt="" width="42" height="42"><div><strong>Voxglass</strong><span>Public-domain audiobooks, beautifully played.</span></div></div>
-    <nav aria-label="Footer"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a></nav>
-  </div>
-  <div class="wrap footer-bottom"><span>© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.</span><span>Made for iPhone, iPad, Apple Watch and CarPlay.</span></div>
+<div class="wrap footer-inner">
+<div class="footer-brand"><img alt="" height="42" src="assets/icon-180.png" width="42"/><div><strong>Voxglass</strong><span>Public-domain audiobooks, beautifully played.</span></div></div>
+<nav aria-label="Footer"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a><div aria-label="Language" class="lang-switch"><a aria-current="true" data-lang="en" href="/parso-voxglass/" hreflang="en">EN</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">DE</a></div></nav>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.</span><span>Made for iPhone, iPad, Apple Watch and CarPlay.</span></div>
 </footer>
-</body>
+<script defer="defer" src="lang.js"></script></body>
 </html>
