@@ -310,7 +310,12 @@ def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
                 tag[attribute] = strings[value]
 
 
-def add_head_metadata(soup: BeautifulSoup, locale: str, path: str) -> None:
+def add_head_metadata(
+    soup: BeautifulSoup,
+    locale: str,
+    path: str,
+    legal_suffix: str = "",
+) -> None:
     head = soup.head
     for existing in head.find_all("link", rel=["canonical", "alternate"]):
         existing.decompose()
@@ -323,14 +328,14 @@ def add_head_metadata(soup: BeautifulSoup, locale: str, path: str) -> None:
             "link",
             rel="alternate",
             hreflang=language,
-            href=BASE_URL + language_path,
+            href=BASE_URL + language_path + legal_suffix,
         )
         head.append(link)
     head.append(soup.new_tag(
         "link",
         rel="alternate",
         hreflang="x-default",
-        href=BASE_URL + "/",
+        href=BASE_URL + "/" + legal_suffix,
     ))
     og_url = head.find("meta", property="og:url")
     if og_url:
@@ -341,11 +346,11 @@ def add_head_metadata(soup: BeautifulSoup, locale: str, path: str) -> None:
         html_tag["dir"] = "rtl" if locale == "he" else "ltr"
 
 
-def make_language_switcher(soup: BeautifulSoup, current: str) -> Tag:
+def make_language_switcher(soup: BeautifulSoup, current: str, suffix: str = "") -> Tag:
     switcher = soup.new_tag("div", attrs={"class": "lang-switch", "aria-label": "Language"})
     for language, label in (("en", "EN"), ("de", "DE")):
         attrs = {
-            "href": "/parso-voxglass" + LANGUAGES[language],
+            "href": "/parso-voxglass" + LANGUAGES[language] + suffix,
             "hreflang": language,
             "data-lang": language,
         }
@@ -357,23 +362,23 @@ def make_language_switcher(soup: BeautifulSoup, current: str) -> Tag:
     return switcher
 
 
-def add_language_switcher(soup: BeautifulSoup, current: str) -> None:
+def add_language_switcher(soup: BeautifulSoup, current: str, suffix: str = "") -> None:
     for existing in soup.select(".lang-switch"):
         existing.decompose()
     nav_inner = soup.select_one(".nav-inner") or soup.select_one(".site-nav-inner")
     if nav_inner:
         pill = nav_inner.select_one(".pill")
         if pill:
-            pill.insert_before(make_language_switcher(soup, current))
+            pill.insert_before(make_language_switcher(soup, current, suffix))
         else:
-            nav_inner.append(make_language_switcher(soup, current))
+            nav_inner.append(make_language_switcher(soup, current, suffix))
     footer_nav = soup.select_one(".footer nav")
     if footer_nav:
-        footer_nav.append(make_language_switcher(soup, current))
+        footer_nav.append(make_language_switcher(soup, current, suffix))
     else:
         footer = soup.find("footer")
         if footer:
-            footer.append(make_language_switcher(soup, current))
+            footer.append(make_language_switcher(soup, current, suffix))
 
 
 def add_script(soup: BeautifulSoup, path: str) -> None:
@@ -456,7 +461,7 @@ def build_home_de(english: str) -> str:
         tablet["src"] = "../assets/de/ipad-dark-my-books.webp"
     watch = soup.select_one(".watch-frame img")
     if watch:
-        watch["src"] = "../assets/de/watch-dark-player.webp"
+        watch["src"] = "../assets/de/watch-dark-home.webp"
 
     rebase_assets(soup)
 
@@ -525,27 +530,36 @@ def build_home_de(english: str) -> str:
     return str(soup)
 
 
-def build_legal_de(source: str, strings: dict[str, str], path: str) -> str:
+def build_legal_de(
+    source: str,
+    strings: dict[str, str],
+    path: str,
+    suffix: str,
+) -> str:
     soup = BeautifulSoup(source, "html.parser")
     translate(soup, strings)
     add_language_css(soup)
-    add_head_metadata(soup, "de", path)
-    add_language_switcher(soup, "de")
+    add_head_metadata(soup, "de", path, suffix)
+    add_language_switcher(soup, "de", suffix)
     add_script(soup, "../lang.js")
     rebase_assets(soup)
     return str(soup)
 
 
 def build_english() -> None:
-    source = (DOCS / "index.html").read_text(encoding="utf-8")
-    if 'class="lang-switch"' in source and 'hreflang="de"' in source and 'src="lang.js"' in source:
-        return
-    soup = BeautifulSoup(source, "html.parser")
-    add_language_css(soup)
-    add_head_metadata(soup, "en", "/")
-    add_language_switcher(soup, "en")
-    add_script(soup, "lang.js")
-    (DOCS / "index.html").write_text(str(soup), encoding="utf-8")
+    pages = [
+        ("index.html", "/", "", "lang.js"),
+        ("privacy.html", "/privacy.html", "privacy.html", "lang.js"),
+        ("terms.html", "/terms.html", "terms.html", "lang.js"),
+    ]
+    for filename, path, suffix, script in pages:
+        source = (DOCS / filename).read_text(encoding="utf-8")
+        soup = BeautifulSoup(source, "html.parser")
+        add_language_css(soup)
+        add_head_metadata(soup, "en", path, suffix)
+        add_language_switcher(soup, "en", suffix)
+        add_script(soup, script)
+        (DOCS / filename).write_text(str(soup), encoding="utf-8")
 
 
 def main() -> None:
@@ -558,10 +572,12 @@ def main() -> None:
     privacy = (DOCS / "privacy.html").read_text(encoding="utf-8")
     terms = (DOCS / "terms.html").read_text(encoding="utf-8")
     (german_dir / "privacy.html").write_text(
-        build_legal_de(privacy, DE_PRIVACY, "/de/privacy.html"), encoding="utf-8"
+        build_legal_de(privacy, DE_PRIVACY, "/de/privacy.html", "privacy.html"),
+        encoding="utf-8",
     )
     (german_dir / "terms.html").write_text(
-        build_legal_de(terms, DE_TERMS, "/de/terms.html"), encoding="utf-8"
+        build_legal_de(terms, DE_TERMS, "/de/terms.html", "terms.html"),
+        encoding="utf-8",
     )
     print("Built English switcher, German homepage, privacy and terms")
 
