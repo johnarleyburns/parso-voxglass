@@ -141,7 +141,7 @@ set_language_args() {
 set_simulator_language() {
   local udid="$1" language="$2"
   if [ "$language" = "__default__" ]; then
-    return
+    language="en"
   fi
   local locale
   locale="$(apple_locale_for_language "$language")"
