@@ -342,17 +342,20 @@ case "$base_mode" in
     else
       capture_prefix="$(capture_prefix_for "$selected_language")"
       if [ "$localized_only" = 1 ]; then
-        capture_ios "$udid" "$capture_prefix" "my-books" 5 -VoxglassInitialTab library
-        capture_ios "$udid" "$capture_prefix" "find" 25 \
+        # A localized seed imports many catalog items. The library and
+        # settings surfaces need longer than the old five-second delay to
+        # finish their first paint after that import.
+        capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
+        capture_ios "$udid" "$capture_prefix" "find" 30 \
           -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
         capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
           VoxglassScreenshotNowPlayingReady 45 \
           -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
-        capture_ios "$udid" "$capture_prefix" "settings" 5 \
+        capture_ios "$udid" "$capture_prefix" "settings" 15 \
           -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
       else
-        capture_ios "$udid" "$capture_prefix" "my-books" 5 -VoxglassInitialTab library
-        capture_ios "$udid" "$capture_prefix" "find" 25 \
+        capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
+        capture_ios "$udid" "$capture_prefix" "find" 30 \
           -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
         # The Listen shelf includes the generated "Your reading" summary; give
         # the on-device model enough time to replace its loading state before
@@ -361,9 +364,9 @@ case "$base_mode" in
         capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
           VoxglassScreenshotNowPlayingReady 45 \
           -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
-        capture_ios "$udid" "$capture_prefix" "settings" 5 \
+        capture_ios "$udid" "$capture_prefix" "settings" 15 \
           -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
-        capture_ios "$udid" "$capture_prefix" "purchase" 8 \
+        capture_ios "$udid" "$capture_prefix" "purchase" 12 \
           -VoxglassInitialTab listen -VoxglassScreenshotSettings 1 -VoxglassScreenshotPurchase 1
       fi
     fi
