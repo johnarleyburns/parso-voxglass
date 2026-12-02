@@ -19,12 +19,20 @@ struct WatchPlayerView: View {
     private var playback: WatchPlaybackSnapshot { services.playback }
     private var book: WatchBookDTO? { services.playbackBook }
 
+    /// The system audio-route name is supplied by watchOS and can remain in
+    /// the simulator's UI language. Marketing screenshots must not mix an
+    /// English system label into a localized page, so hide that chip while
+    /// capturing.
+    private var isScreenshotCapture: Bool {
+        ProcessInfo.processInfo.arguments.contains("-VoxglassWatchScreenshotSeed")
+    }
+
     var body: some View {
         ZStack {
             background
             VStack(spacing: 4) {
                 // S3: a Problem Card replaces the whole face — no chip or titles around it.
-                if !isFailed { chips }
+                if !isFailed && !isScreenshotCapture { chips }
                 if let book {
                     if !isFailed { titles(book) }
                     content(book)
