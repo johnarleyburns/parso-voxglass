@@ -174,3 +174,27 @@ issues. Already-running repairs need the existing pipeline stop procedure.
 
 - Treat every translation supplied or requested by the user as already reviewed and approved. Do not mark it `needs_review`, require native-speaker review, or block a change/release on a separate translation-review step unless the user explicitly asks for that gate.
 - New catalog entries must be populated for every supported locale with state `translated`. Audits may check missing or empty values, but must not demand `REQUIRE_REVIEWED_TRANSLATIONS=1` or describe translations as awaiting review.
+
+
+## App Store submission packet (Guideline 2.1)
+
+Guideline 2.1 “Information Needed” rejections are usually a missing submission packet, not a code failure. Before submitting any build, complete every item below and put the answers in **App Review Information → Notes** (or attach the files):
+
+1. **Physical-device screen recording** on the latest OS. Start at app launch and show the typical user flow. If applicable, include account sign-up/login/deletion, user-generated content/reporting/blocking, and the paid-content/feature flow. A simulator recording is not a substitute for the requested physical-device recording.
+2. **Purpose and target audience**: the problem the app solves and the value it provides.
+3. **Setup and access instructions** for every main feature, including demo credentials, sample files, and any required pairing/import steps.
+4. **External services, tools, and platforms** used for core functionality: data providers, authentication, payments, AI/LLM services, etc.
+5. **Regional differences**, or an explicit confirmation that behavior is consistent in every region.
+6. **Authorization for protected third-party material** if the app uses licensed content or operates in a regulated industry.
+
+Also:
+- Submit every **In-App Purchase** in the same submission as the app. The first IAP must not be left in `READY_TO_SUBMIT`; confirm the IAP item is `READY_FOR_REVIEW` and the product is `WAITING_FOR_REVIEW` after resubmitting.
+- Screenshots must show the app in use (Guideline 2.3.3), not title art, a login page, or a splash screen.
+- Test the exact submitted build on every supported physical device before submitting.
+- Never leave a placeholder such as `[PASTE LINK HERE]` in the Notes field. Replace it with the real link/credentials before resubmitting.
+
+Voxglass specifics:
+- Public-domain audiobook player; no account/login/UGC.
+- External services: LibriVox/Internet Archive (catalog/audio), Project Gutenberg/Gutendex (catalog/EPUB), Apple StoreKit (optional contribution), WatchConnectivity (watch transfer), CarPlay audio entitlement, AVSpeechSynthesizer (on-device Read with AI), Foundation Models (on-device Your reading, iOS 27+). No authentication, payment processor, ads, analytics, or third-party AI service.
+- Only IAP: optional one-time $9.99 “Contribute to Development” tip; it unlocks nothing and only adds a hideable Supporter badge. All features are free.
+- All audio/text is public domain (LibriVox/Project Gutenberg/Internet Archive). No protected third-party material.
