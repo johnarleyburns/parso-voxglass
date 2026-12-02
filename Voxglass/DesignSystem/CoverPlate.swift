@@ -46,7 +46,10 @@ struct CoverPlate: View {
         } else {
             ZStack {
                 LinearGradient(colors: [pair.background, pair.background.opacity(0.62)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Image(uiImage: image).resizable().scaledToFit().frame(maxWidth: min(width * 0.78, pixels / max(displayScale, 1) * 1.5)).shadow(radius: 10)
+                // Marketing and Now Playing screenshots need the actual cover
+                // to read at a glance. Fill the plate even when the source is
+                // smaller than the target pixel budget.
+                Image(uiImage: image).resizable().scaledToFit().frame(maxWidth: width).shadow(radius: 10)
             }
         }
     }
