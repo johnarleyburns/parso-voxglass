@@ -18,13 +18,37 @@ on:
           - watch-dark
           - carplay-light
           - carplay-dark
+      publish:
+        description: Inspect or publish the listing instead of generating screenshots
+        required: false
+        default: none
+        type: choice
+        options:
+          - none
+          - inspect
+          - apply
+      publish_run_ids:
+        description: Comma-separated screenshot run IDs to publish (apply only)
+        required: false
+      publish_confirm:
+        description: Type UPDATE to publish changes
+        required: false
+      publish_locale:
+        description: App Store locale to update
+        required: false
+        default: en-US
+      publish_create_version:
+        description: Create this App Store version if none is editable (for example 1.1.1)
+        required: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   prepare:
     name: Select screenshot modes
+    if: inputs.publish == 'none'
     runs-on: ubuntu-latest
     outputs:
       modes: ${{ steps.modes.outputs.modes }}
@@ -50,6 +74,7 @@ jobs:
   screenshots:
     name: ${{ matrix.mode }} screenshots
     needs: prepare
+    if: inputs.publish == 'none'
     # One simulator per job. Running iPhone, iPad, Watch, and CarPlay
     # simulators on the same runner can crash the simulator service.
     # The xcode-27 image ships iOS/watchOS simulator runtimes preinstalled;
@@ -91,7 +116,7 @@ jobs:
   bundle:
     name: Bundle all screenshots
     needs: screenshots
-    if: always()
+    if: always() && inputs.publish == 'none'
     runs-on: ubuntu-latest
 
     steps:
@@ -108,3 +133,61 @@ jobs:
           name: app-store-screenshots
           path: ${{ runner.temp }}/voxglass-screenshots
           if-no-files-found: error
+
+  listing:
+    name: ${{ inputs.publish }} App Store listing
+    if: inputs.publish != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      ASC_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Write App Store Connect API key
+        run: |
+          key="$RUNNER_TEMP/appstore-key.p8"
+          printf '%s\n' "$ASC_KEY" > "$key"
+          chmod 600 "$key"
+          echo "ASC_KEY_PATH=$key" >> "$GITHUB_ENV"
+
+      - name: Inspect App Store listing
+        if: inputs.publish == 'inspect'
+        run: ruby scripts/app_store_listing.rb inspect
+
+      - name: Download screenshots
+        if: inputs.publish == 'apply'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.publish_run_ids }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$RUN_IDS" || { echo "publish_run_ids is required for apply" >&2; exit 2; }
+          output="$RUNNER_TEMP/app-store-screenshots"
+          mkdir -p "$output"
+          IFS=',' read -ra ids <<< "$RUN_IDS"
+          for id in "${ids[@]}"; do
+            id="$(printf '%s' "$id" | xargs)"
+            [ -n "$id" ] || continue
+            destination="$RUNNER_TEMP/run-$id"
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'screenshots-*' --dir "$destination"
+            find "$destination" -type f -name '*.png' -exec cp -f {} "$output/" \;
+          done
+          find "$output" -maxdepth 1 -type f -name '*.png' -printf '%f\n' | sort
+
+      - name: Apply App Store listing update
+        if: inputs.publish == 'apply'
+        env:
+          CONFIRM: ${{ inputs.publish_confirm }}
+          LOCALE: ${{ inputs.publish_locale }}
+          CREATE_VERSION: ${{ inputs.publish_create_version }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "UPDATE" || { echo "Type UPDATE in publish_confirm to apply" >&2; exit 2; }
+          args=(apply --screenshots "$RUNNER_TEMP/app-store-screenshots" --locale "$LOCALE")
+          if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
+          ruby scripts/app_store_listing.rb "${args[@]}"

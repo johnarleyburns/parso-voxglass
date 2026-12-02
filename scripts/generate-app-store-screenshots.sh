@@ -5,7 +5,7 @@
 # The app accepts DEBUG-only launch arguments used here:
 #   -VoxglassScreenshotSeed 1
 #   -VoxglassScreenshotSearch "Alice in Wonderland"
-#   -VoxglassScreenshotNowPlaying "Alice"
+#   -VoxglassScreenshotNowPlaying "Art of War"
 #   -VoxglassCarPlayScreenshot 1
 #
 # Each invocation runs ONE simulator only. Use separate macOS runners for
@@ -28,7 +28,7 @@ cd "$ROOT"
 mode="ipad"
 output_dir="$(cd "$ROOT/.." && pwd)/voxglass-screenshots"
 search_query="Alice in Wonderland"
-now_playing_title="Frankenstein"
+now_playing_title="Art of War"
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
 
 usage() {
@@ -239,7 +239,10 @@ case "$base_mode" in
       capture_ios "$udid" "$prefix" "my-books" 5 -VoxglassInitialTab library
       capture_ios "$udid" "$prefix" "find" 25 \
         -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-      capture_ios "$udid" "$prefix" "listen" 16 -VoxglassInitialTab listen
+      # The Listen shelf includes the generated "Your reading" summary; give
+      # the on-device model enough time to replace its loading state before
+      # the screenshot is taken.
+      capture_ios "$udid" "$prefix" "listen" 30 -VoxglassInitialTab listen
       capture_ios_when_ready "$udid" "$prefix" "now-playing" \
         VoxglassScreenshotNowPlayingReady 45 \
         -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"

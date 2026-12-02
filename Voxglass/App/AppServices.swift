@@ -293,6 +293,10 @@ extension AppServices {
     private func seedScreenshotProgress() async {
         let positionStore = SQLitePositionStore(database: database)
         let seeds: [(title: String, chapterIndex: Int, position: TimeInterval, minutesAgo: Int)] = [
+            // The App Store and homepage Now Playing screenshots feature the
+            // LibriVox Art of War recording, so keep it at the top of the
+            // Continue Listening shelf with a real in-progress position.
+            ("Art of War", 0, 300, 5),
             ("Alice", 0, 720, 15),
             ("Pride and Prejudice", 1, 540, 60),
             ("Moby Dick", 2, 600, 120),
