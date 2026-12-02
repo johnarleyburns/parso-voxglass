@@ -225,6 +225,14 @@ extension AppServices {
                 languageID,
                 forKey: AppPreferencesStore.Keys.selectedLanguages
             )
+            // The generated "Your reading" blurb is a long English fallback
+            // when the on-device model is unavailable. Localized marketing
+            // screenshots omit that section so an English paragraph cannot
+            // leak into the background of the Now Playing sheet.
+            UserDefaults.standard.set(
+                false,
+                forKey: AppPreferencesStore.Keys.showYourReading
+            )
         }
         let marker = ScreenshotAutomation.seedMarkerURL
         try? FileManager.default.removeItem(at: marker)
