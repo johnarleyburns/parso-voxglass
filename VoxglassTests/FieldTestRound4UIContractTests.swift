@@ -136,6 +136,25 @@ import Testing
         #expect(script.contains("\"purchase\""))
     }
 
+    @Test func nowPlayingScreenshotWaitsForPresentedSheet() throws {
+        let app = try source("Voxglass/App/VoxglassApp.swift")
+        let page = try source("Voxglass/Features/Player/BookPageView.swift")
+        let script = try source("scripts/generate-app-store-screenshots.sh")
+        let capture = try block(
+            in: script,
+            from: "capture_ios_when_ready() {",
+            to: "seed_ios() {"
+        )
+
+        #expect(app.contains("VoxglassScreenshotNowPlayingReady"))
+        #expect(app.contains("writeNowPlayingReadyMarker()"))
+        #expect(page.contains("ScreenshotAutomation.writeNowPlayingReadyMarker()"))
+        #expect(page.contains("presentationContext == .nowPlayingSheet"))
+        #expect(capture.contains("VoxglassScreenshotNowPlayingReady"))
+        #expect(capture.contains("while [ ! -f \"$marker_path\" ]"))
+        #expect(script.contains("capture_ios_when_ready \"$udid\" \"$prefix\" \"now-playing\""))
+    }
+
     @Test func supporterBadgeUsesSmallerCaptionText() throws {
         let listen = try source("Voxglass/Features/Listen/ListenView.swift")
         let badge = try block(

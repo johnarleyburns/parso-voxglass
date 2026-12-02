@@ -179,6 +179,14 @@ struct BookPageView: View {
         }
         .overlay(alignment: .bottom) { toastOverlay }
         .animation(Motion.standard, value: toastMessage)
+        .onAppear {
+            #if DEBUG
+            if presentationContext == .nowPlayingSheet,
+               ScreenshotAutomation.nowPlayingTitle != nil {
+                ScreenshotAutomation.writeNowPlayingReadyMarker()
+            }
+            #endif
+        }
         // The artwork-immersive background now follows the system appearance;
         // text and controls use the dynamic palette instead of forced white.
         .navigationBarBackButtonHidden(presentationContext == .nowPlayingSheet)
