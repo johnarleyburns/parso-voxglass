@@ -326,7 +326,7 @@ struct ListenView: View {
                                     .padding(.top, 2)
                             }
                             if let progress = continueProgress(for: book) {
-                                Text(verbatim: "\(progress.percent)% listened")
+                                Text(String(localized: "\(progress.percent)%% listened"))
                                     .voxFont(LibraryScreenTypography.card, weight: .semibold)
                                     .foregroundStyle(Palette.brass)
                                     .monospacedDigit()

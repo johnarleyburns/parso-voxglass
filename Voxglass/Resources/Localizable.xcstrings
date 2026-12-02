@@ -126785,6 +126785,309 @@
           }
         }
       }
+    },
+    "Read by %@" : {
+      "comment" : "Narrator credit on library rows and Now Playing.", 
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Read by %@"
+          }
+        }, 
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Read by %@"
+          }
+        }, 
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Gelesen von %@"
+          }
+        }, 
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Lu par %@"
+          }
+        }, 
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Leído por %@"
+          }
+        }, 
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Letto da %@"
+          }
+        }, 
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Lido por %@"
+          }
+        }, 
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Voorgelezen door %@"
+          }
+        }, 
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%@ 朗読"
+          }
+        }, 
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "由 %@ 朗读"
+          }
+        }, 
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "由 %@ 朗讀"
+          }
+        }, 
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Читает %@"
+          }
+        }, 
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Czyta %@"
+          }
+        }, 
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "בהקראת %@"
+          }
+        }, 
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Lukija: %@"
+          }
+        }, 
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Ανάγνωση: %@"
+          }
+        }
+      }
+    },
+    "Also available" : {
+      "comment" : "Find results label for alternate editions.", 
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Also available"
+          }
+        }, 
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Also available"
+          }
+        }, 
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Auch verfügbar"
+          }
+        }, 
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Également disponible"
+          }
+        }, 
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "También disponible"
+          }
+        }, 
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Disponibile anche"
+          }
+        }, 
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Também disponível"
+          }
+        }, 
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Ook beschikbaar"
+          }
+        }, 
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "別版あり"
+          }
+        }, 
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "另有版本"
+          }
+        }, 
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "另有版本"
+          }
+        }, 
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Также доступно"
+          }
+        }, 
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Dostępne również"
+          }
+        }, 
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "זמין גם"
+          }
+        }, 
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Saatavilla myös"
+          }
+        }, 
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Διαθέσιμο επίσης"
+          }
+        }
+      }
+    },
+    "%lld%% listened" : {
+      "comment" : "Library progress percentage.", 
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld%% listened"
+          }
+        }, 
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld%% listened"
+          }
+        }, 
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld %% gehört"
+          }
+        }, 
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld %% écoutés"
+          }
+        }, 
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld %% escuchado"
+          }
+        }, 
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld %% ascoltato"
+          }
+        }, 
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld %% ouvido"
+          }
+        }, 
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld %% beluisterd"
+          }
+        }, 
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "%lld%% 再生済み"
+          }
+        }, 
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "已收听 %lld%%"
+          }
+        }, 
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "已收聽 %lld%%"
+          }
+        }, 
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Прослушано %lld%%"
+          }
+        }, 
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Odsłuchano %lld%%"
+          }
+        }, 
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "הושמע %lld%%"
+          }
+        }, 
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Kuunneltu %lld%%"
+          }
+        }, 
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated", 
+            "value" : "Ακούστηκε %lld%%"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

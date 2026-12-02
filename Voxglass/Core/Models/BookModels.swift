@@ -55,7 +55,12 @@ public struct Book: Identifiable, Codable, Equatable, Sendable {
     }
 
     public var narratorLine: String? {
-        narrators.isEmpty ? nil : "Read by \(narrators.joined(separator: ", "))"
+        narrators.isEmpty
+            ? nil
+            : String(
+                localized: "Read by \(narrators.joined(separator: ", "))",
+                bundle: .module
+            )
     }
 
     public var narrationKind: NarrationKind {

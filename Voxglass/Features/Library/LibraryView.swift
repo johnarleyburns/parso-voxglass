@@ -663,7 +663,7 @@ struct LibraryView: View {
             return String(localized: "In progress")
         }
         let percent = Int((min(max(progress.lastPosition / totalDuration, 0), 1) * 100).rounded())
-        return "\(percent)% listened"
+        return String(localized: "\(percent)%% listened")
     }
 
     private func progressFraction(for book: BookWithChapters) -> Double? {
