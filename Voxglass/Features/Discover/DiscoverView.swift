@@ -19,7 +19,12 @@ struct BrowseView: View {
     // narrow another catalog surface later.
     @State private var soloOnly = false
     @State private var searchScope: DiscoverSearchScope = .all
-    @State private var sourceFilter: FindSourceFilter = .all
+    @State private var sourceFilter: FindSourceFilter = {
+        #if DEBUG
+        if ScreenshotAutomation.findLibriVoxOnly { return .librivox }
+        #endif
+        return .all
+    }()
     @State private var gutenbergResults: [GutenbergBook] = []
     @State private var combinedResults: [MergedSearchResult] = []
     @State private var isSearchingGutenberg = false
