@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Voxglass — 公有领域有声读物，演绎精彩</title>
+<meta content="通过Internet Archive在线收听和下载超过70,000本LibriVox有声读物。优先使用深色模式，同时完全支持浅色模式。无需账号，无广告，无跟踪。适用于iPhone、iPad、Apple Watch和CarPlay。" name="description"/>
+<meta content="#f5efe6" name="theme-color"/>
+<link href="../assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<meta content="网站" property="og:type"/>
+<meta content="Voxglass — 公有领域有声读物，演绎精彩" property="og:title"/>
+<meta content="70,000 多本LibriVox有声读物，安静的播放器，默认深色模式，同时完全支持浅色模式，无需账号，无跟踪。在App Store上免费。" property="og:description"/>
+<meta content="https://johnarleyburns.github.io/parso-voxglass/zh-hans/" property="og:url"/>
+<meta content="https://johnarleyburns.github.io/parso-voxglass/assets/icon-512.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+  :root {
+    --bg: #f5efe6;
+    --surface: #fffaf2;
+    --surface-2: #fbf5ec;
+    --ink: #171310;
+    --muted: #6f6255;
+    --line: rgba(23, 19, 16, 0.12);
+    --accent: #9a642e;
+    --accent-2: #d2a05f;
+    --dark: #15110e;
+    --shadow: 0 30px 70px rgba(35, 25, 16, 0.22);
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  ::selection { background: rgba(154, 100, 46, 0.22); }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; }
+  .skip:focus { left: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(245, 239, 230, 0.82); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25); }
+  .nav-inner { height: 64px; display: flex; align-items: center; gap: 26px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; letter-spacing: -0.03em; }
+  .brand img { border-radius: 8px; display: block; }
+  .nav nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+  .nav nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .nav nav a:hover { color: var(--ink); }
+  .pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: rgba(255, 250, 242, 0.75); border-radius: 999px; padding: 7px 12px; color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(154, 100, 46, 0.12); }
+
+  .hero { position: relative; overflow: hidden; padding: clamp(58px, 8vw, 104px) 0 clamp(42px, 6vw, 70px); }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 820px; background: radial-gradient(56% 58% at 78% 18%, rgba(210, 160, 95, 0.28), transparent 68%), radial-gradient(46% 46% at 10% 30%, rgba(117, 135, 123, 0.12), transparent 70%); pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: clamp(30px, 5vw, 72px); }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 0.13em; text-transform: uppercase; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.7; }
+  h1 { margin: 18px 0 22px; font-size: clamp(2.85rem, 6vw, 5.25rem); line-height: 0.98; letter-spacing: -0.058em; font-weight: 820; }
+  h1 .shine { background: linear-gradient(105deg, #754316 0%, #9a642e 42%, #d2a05f 64%, #75614f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { max-width: 36rem; margin: 0; color: var(--muted); font-size: clamp(1.02rem, 1.35vw, 1.22rem); line-height: 1.6; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
+  .store { display: inline-flex; align-items: center; gap: 11px; border-radius: 16px; background: var(--ink); color: #fff; padding: 10px 17px; box-shadow: 0 14px 30px rgba(23, 19, 16, 0.18); text-decoration: none; }
+  .store svg { width: 25px; height: 25px; fill: currentColor; flex: none; }
+  .store small { display: block; font-size: 9px; line-height: 1.2; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.62; }
+  .store strong { display: block; font-size: 16px; line-height: 1.2; letter-spacing: -0.02em; }
+  .ghost { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 650; padding: 12px 4px; border-bottom: 1px solid rgba(23, 19, 16, 0.28); }
+  .ghost:hover { border-color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 7px 20px; list-style: none; margin: 28px 0 0; padding: 0; color: var(--muted); font-size: 13px; }
+  .meta li { display: flex; align-items: center; gap: 8px; }
+  .meta li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  .hero-art { position: relative; min-height: 620px; display: flex; align-items: center; justify-content: center; }
+  .hero-art .glow { position: absolute; width: 76%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(210, 160, 95, 0.3), transparent 66%); filter: blur(18px); }
+  .phone { position: relative; padding: 7px; border-radius: 41px; background: linear-gradient(148deg, #4c463f 0%, #0d0c0b 52%, #2b2621 100%); box-shadow: 0 36px 72px rgba(20, 16, 12, 0.32), 0 9px 22px rgba(20, 16, 12, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 34px; background: #000; }
+  .hero-art .main { width: min(315px, 60%); z-index: 3; }
+  .hero-art .side { position: absolute; width: 222px; opacity: 0.97; }
+  .hero-art .left { left: 0; top: 70px; transform: rotate(-8deg); z-index: 1; }
+  .hero-art .right { right: 0; top: 104px; transform: rotate(8deg); z-index: 2; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; margin-top: 8px; }
+  .stats > div { padding: 0 26px; border-left: 1px solid var(--line); }
+  .stats > div:first-child { border-left: 0; padding-left: 0; }
+  .stats strong { display: block; font-size: clamp(2rem, 3.4vw, 2.85rem); line-height: 1; letter-spacing: -0.055em; font-weight: 800; }
+  .stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+  .section { padding: clamp(70px, 9vw, 116px) 0; }
+  .section-head { max-width: 760px; margin-bottom: 42px; }
+  .kicker { margin: 0 0 12px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
+  h2 { margin: 0 0 16px; font-size: clamp(2.1rem, 4vw, 3.45rem); line-height: 1.04; letter-spacing: -0.048em; font-weight: 810; }
+  .section-sub { max-width: 640px; margin: 0; color: var(--muted); font-size: 1.04rem; line-height: 1.6; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 250, 242, 0.78); padding: 26px; box-shadow: 0 12px 34px rgba(35, 25, 16, 0.04); }
+  .card .icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 13px; background: rgba(154, 100, 46, 0.11); color: var(--accent); }
+  .card .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -0.022em; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.58; }
+
+  .split-wrap { border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 250, 242, 0.2), rgba(255, 250, 242, 0.78)); }
+  .split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(34px, 6vw, 82px); padding: clamp(68px, 8vw, 108px) 0; }
+  .checks { display: grid; gap: 13px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .checks li { position: relative; padding-left: 31px; color: var(--ink); font-size: 0.98rem; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 19px; height: 19px; border-radius: 50%; background: rgba(154, 100, 46, 0.13); }
+  .checks li::after { content: ""; position: absolute; left: 6px; top: 8px; width: 7px; height: 4px; border-left: 1.8px solid var(--accent); border-bottom: 1.8px solid var(--accent); transform: rotate(-45deg); }
+  .tablet-stage { display: flex; justify-content: center; }
+  .tablet { width: min(100%, 540px); padding: 13px; border-radius: 34px; background: linear-gradient(148deg, #4c463f 0%, #0d0c0b 54%, #2b2621 100%); box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.12); transform: perspective(1400px) rotateY(-5deg) rotateX(2deg); }
+  .tablet img { display: block; width: 100%; height: auto; border-radius: 23px; background: #000; }
+
+  .section-head.row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: none; }
+  .appearance-pill { display: inline-flex; flex: none; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); padding: 9px 14px; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .appearance-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px rgba(23, 19, 16, 0.08); }
+  .appearance-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .appearance-badges span { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; background: rgba(154, 100, 46, 0.1); color: var(--accent); padding: 8px 13px; font-size: 12px; font-weight: 750; }
+  .appearance-badges span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .light-wrap { border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 250, 242, 0.2), rgba(255, 250, 242, 0.82)); }
+  .light-rail { padding-bottom: 8px; }
+  .shot-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 286px); gap: 26px; overflow-x: auto; padding: 10px 4px 30px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+  .shot { margin: 0; scroll-snap-align: center; }
+  .shot .phone { width: 100%; }
+  .shot figcaption { display: grid; gap: 4px; padding: 16px 4px 0; }
+  .shot figcaption strong { font-size: 0.98rem; letter-spacing: -0.015em; }
+  .shot figcaption span { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+  .formats { background: radial-gradient(60% 80% at 90% 20%, rgba(154, 100, 46, 0.24), transparent 70%), var(--dark); color: #f8f2e8; padding: clamp(60px, 8vw, 92px) 0; }
+  .formats-inner { display: flex; align-items: center; justify-content: space-between; gap: 42px; }
+  .formats .kicker { color: var(--accent-2); }
+  .formats h2 { color: #fff; }
+  .formats p { margin: 0; color: rgba(248, 242, 232, 0.68); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; max-width: 570px; }
+  .chips span { border: 1px solid rgba(248, 242, 232, 0.18); background: rgba(248, 242, 232, 0.055); border-radius: 999px; padding: 10px 16px; font-size: 12px; font-weight: 750; letter-spacing: 0.025em; }
+
+  .devices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .device-card { display: flex; flex-direction: column; min-height: 340px; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: rgba(255, 250, 242, 0.8); padding: 24px; }
+  .device-card h3 { margin: 20px 0 7px; font-size: 1.08rem; letter-spacing: -0.02em; }
+  .device-card p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
+  .watch-frame { width: 140px; margin: 4px auto 0; padding: 7px; border-radius: 36px; background: linear-gradient(148deg, #4c463f 0%, #0d0c0b 54%, #2b2621 100%); box-shadow: 0 18px 34px rgba(20, 16, 12, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+  .watch-frame img { display: block; width: 100%; height: auto; border-radius: 29px; background: #000; }
+  .carplay-frame { width: 100%; margin: 4px 0 0; padding: 8px; border-radius: 18px; background: #0d0c0b; box-shadow: 0 18px 34px rgba(20, 16, 12, 0.23), inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+  .carplay-frame img { display: block; width: 100%; height: auto; border-radius: 11px; }
+  .device-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 4px 0 0; border-radius: 23px; background: linear-gradient(145deg, rgba(210, 160, 95, 0.2), rgba(154, 100, 46, 0.08)); color: var(--accent); border: 1px solid rgba(154, 100, 46, 0.16); }
+  .device-icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .privacy-wrap { position: relative; overflow: hidden; margin-top: clamp(40px, 6vw, 80px); background: var(--dark); color: #f8f2e8; padding: clamp(72px, 9vw, 118px) 0; }
+  .privacy-wrap::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(154, 100, 46, 0.28), transparent 65%); pointer-events: none; }
+  .privacy { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: clamp(36px, 6vw, 72px); }
+  .privacy .kicker { color: var(--accent-2); }
+  .privacy h2 { color: #fff; font-size: clamp(2.6rem, 5vw, 4.2rem); }
+  .privacy p { max-width: 38rem; margin: 0 0 16px; color: rgba(248, 242, 232, 0.7); }
+  .privacy-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; }
+  .privacy-links a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom: 3px; }
+  .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .privacy-grid div { border: 1px solid rgba(248, 242, 232, 0.14); border-radius: 18px; background: rgba(248, 242, 232, 0.055); padding: 22px; }
+  .privacy-grid strong { display: block; font-size: 2.2rem; line-height: 1; letter-spacing: -0.055em; }
+  .privacy-grid span { display: block; margin-top: 8px; color: rgba(248, 242, 232, 0.6); font-size: 0.82rem; }
+
+  .footer { padding: 44px 0 28px; border-top: 1px solid var(--line); background: var(--bg); }
+  .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-brand img { border-radius: 11px; }
+  .footer-brand strong { display: block; font-size: 15px; letter-spacing: -0.02em; }
+  .footer-brand span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .footer nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+  .footer nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .footer nav a:hover { color: var(--ink); }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { min-height: 550px; margin-top: 12px; }
+    .hero-art .main { width: min(300px, 58vw); }
+    .hero-art .side { width: min(188px, 32vw); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split { grid-template-columns: 1fr; }
+    .tablet { transform: none; width: min(100%, 560px); }
+    .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .privacy { grid-template-columns: 1fr; gap: 42px; }
+    .formats-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: min(var(--max), calc(100% - 32px)); }
+    .nav nav { display: none; }
+    .nav-inner { justify-content: space-between; }
+    .hero { padding-top: 48px; }
+    .hero-art { min-height: 0; padding: 18px 0 6px; }
+    .hero-art .side { display: none; }
+    .hero-art .main { width: min(280px, 76vw); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
+    .stats > div { padding: 0 18px; }
+    .stats > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .cards { grid-template-columns: 1fr; }
+    .section-head.row { flex-direction: column; align-items: flex-start; }
+    .devices { grid-template-columns: 1fr; }
+    .footer-inner, .footer-bottom { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 2.6rem; }
+    .shot-rail { grid-auto-columns: minmax(214px, 82vw); }
+    .privacy-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  .lang-switch { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
+  .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
+  .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+  @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  @media (max-width: 720px) { .nav .lang-select { display: none; } }
+</style>
+<link href="https://johnarleyburns.github.io/parso-voxglass/zh-hans/" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/en-gb/" hreflang="en-GB" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/it/" hreflang="it" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pt-br/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/nl/" hreflang="nl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fi/" hreflang="fi" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hans/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hant/" hreflang="zh-Hant" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">跳至内容</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a aria-label="Voxglass主页" class="brand" href="#top"><img alt="" height="30" src="../assets/icon-32.png" width="30"/><span>Voxglass</span></a>
+<nav aria-label="首先"><a href="#features">功能</a><a href="#screens">屏幕截图</a><a href="#light-mode">浅色模式</a><a href="#privacy">隐私</a></nav>
+<select aria-label="Language" class="lang-select" data-lang="zh-Hans"><option data-lang="en" value="/parso-voxglass/">English (US)</option><option data-lang="en-GB" value="/parso-voxglass/en-gb/">English (UK)</option><option data-lang="de" value="/parso-voxglass/de/">Deutsch</option><option data-lang="fr" value="/parso-voxglass/fr/">Français</option><option data-lang="es" value="/parso-voxglass/es/">Español</option><option data-lang="it" value="/parso-voxglass/it/">Italiano</option><option data-lang="pt-BR" value="/parso-voxglass/pt-br/">Português (Brasil)</option><option data-lang="nl" value="/parso-voxglass/nl/">Nederlands</option><option data-lang="fi" value="/parso-voxglass/fi/">Suomi</option><option data-lang="zh-Hans" selected="selected" value="/parso-voxglass/zh-hans/">简体中文</option><option data-lang="zh-Hant" value="/parso-voxglass/zh-hant/">繁體中文</option></select><span class="pill">在App Store上免费</span>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow">精彩演绎的公有领域有声读物</p>
+<h1>七万册书籍。<br/><span class="shine">静心聆听。</span></h1>
+<p class="lede">通过Internet Archive在线收听和下载70,000多本LibriVox有声读物。优先使用深色模式，同时完全支持浅色模式。无需账号。无广告。无跟踪。只有书籍。</p>
+<div class="hero-actions">
+<a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
+<span><small>从</small><strong>App Store</strong></span>
+</a>
+<a class="ghost" href="#screens">查看屏幕截图 <span aria-hidden="true">→</span></a>
+</div>
+<ul aria-label="快速概览" class="meta"><li>免费</li><li>iPhone · iPad · Apple Watch · CarPlay</li><li>暗/亮模式</li><li>无追溯设置</li></ul>
+</div>
+<div aria-hidden="true" class="hero-art">
+<div class="glow"></div>
+<div class="phone side left"><img alt="" height="1955" src="../assets/zh-hans/iphone-dark-my-books.webp" width="900"/></div>
+<div class="phone main"><img alt="" height="1955" src="../assets/zh-hans/iphone-dark-now-playing.webp" width="900"/></div>
+<div class="phone side right"><img alt="" height="1955" src="../assets/zh-hans/iphone-dark-find.webp" width="900"/></div>
+</div>
+</div>
+</section>
+<section aria-label="Voxglass概览" class="wrap stats">
+<div><strong>70,000+</strong><span>LibriVox有声读物</span><small class="catalog-claim" title="LibriVox + Project Gutenberg (Read with AI)">(469 本中文有声书)</small></div>
+<div><strong>16</strong><span>语言数量</span></div>
+<div><strong>0</strong><span>账户或跟踪器</span></div>
+<div><strong>免费</strong><span>无广告，无需订阅</span></div>
+</section>
+<section class="section wrap" id="features">
+<div class="section-head">
+<p class="kicker">公共领域图书馆</p>
+<h2>所有LibriVox，<br/>没有噪音。</h2>
+<p class="section-sub">Voxglass 将 LibriVox 目录转变为正规的有声读物播放器：随时随地继续收听、记住收听位置、离线收听，并带到车上。</p>
+</div>
+<div class="cards">
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>70,000 多册图书</h3><p>通过Internet Archive流式播放或下载完整的公共领域有声读物LibriVox目录。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path><path d="M12 8v5l3 2"></path></svg></span><h3>不丢失收听进度</h3><p>在重启、强制退出、升级，甚至卸载并重新安装后，从确切的章节和偏移位置继续。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg></span><h3>速度、睡眠、书签</h3><p>0.5×–3.5× 倍速，提供单本书籍记忆功能、睡眠定时器、带笔记的书签以及可自定义的跳过间隔。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h3>离线收听、Apple Watch 和 CarPlay</h3><p>下载书籍以供在航班上阅读，在Apple Watch上继续收听，并通过仪表板浏览您的图书馆。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path><path d="M17 15l3 3-3 3"></path></svg></span><h3>AI朗读</h3><p>Project Gutenberg书籍可以与AI语音一起阅读或朗读，使用相同的图书馆和播放器控件。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span><h3>设计之初即注重隐私</h3><p>无账号、无广告、无分析、无Voxglass服务器。您的媒体库、历史记录和播放位置都保存在您的设备上。</p></article>
+</div>
+</section>
+<section class="split-wrap">
+<div class="wrap split">
+<div>
+<p class="kicker">专为长时间聆听而打造</p>
+<h2>一个书库。所有屏幕。</h2>
+<p class="section-sub">一款真正的有声读物播放器，适合听上几个小时而不是几分钟的人。界面不会碍事，位置始终如实显示。</p>
+<ul class="checks">
+<li>跨次启动保持准确的章节和偏移量</li>
+<li>睡眠定时器、书签、速度和跳过控件</li>
+<li>离线下载和本地库</li>
+<li>Apple Watch和CarPlay伴生表面</li>
+</ul>
+</div>
+<div class="tablet-stage"><div class="tablet"><img alt="Voxglass在iPad上以深色模式显示“继续收听”、阅读统计数据和推荐内容" height="1600" loading="lazy" src="../assets/zh-hans/ipad-dark-my-books.webp" width="1200"/></div></div>
+</div>
+</section>
+<section class="section wrap" id="screens">
+<div class="section-head row">
+<div>
+<p class="kicker">屏幕截图 · 深色模式</p>
+<h2>专为黑暗环境打造。</h2>
+<p class="section-sub">Voxglass的设计以深色为主。播放器、曲库和阅读界面均针对低光和长时间聆听进行了优化，并配备 <cite>《孙子兵法》</cite> 来自“正在播放”屏幕上的LibriVox。</p>
+</div>
+<span class="appearance-pill">深色模式是主要外观</span>
+</div>
+<div aria-label="Voxglass 深色模式屏幕截图" class="shot-rail" tabindex="0"><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 正在播放" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-now-playing.webp" width="900"/></div><figcaption><strong>正在播放 · 《孙子兵法》</strong><span>盖板、分瓣器、除渣器和输送机。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 我的书籍" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-my-books.webp" width="900"/></div><figcaption><strong>我的书籍</strong><span>您的图书馆、进度和离线副本。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 寻找" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-find.webp" width="900"/></div><figcaption><strong>寻找</strong><span>搜索LibriVox和Project Gutenberg。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 设置" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-settings.webp" width="900"/></div><figcaption><strong>设置</strong><span>播放、媒体库、语言和隐私。</span></figcaption></figure></div>
+</section>
+<section class="light-wrap" id="light-mode">
+<div class="section wrap">
+<div class="section-head">
+<p class="kicker">光明与黑暗</p>
+<h2>同一款应用程序。更轻便的房间。</h2>
+<p class="section-sub">Voxglass同时支持浅色和深色模式。它会自动跟随您的iPhone或iPad的系统外观，因此播放器、媒体库、搜索和设置都会随您的设备切换。</p>
+<div class="appearance-badges"><span>先使用深色模式</span><span>全面支持浅色模式</span></div>
+</div>
+<div aria-label="Voxglass浅色模式屏幕截图" class="shot-rail light-rail" tabindex="0"><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 正在播放" height="1955" loading="lazy" src="../assets/zh-hans/iphone-now-playing.webp" width="900"/></div><figcaption><strong>正在播放 · 《孙子兵法》</strong><span>盖板、分瓣器、除渣器和输送机。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 我的书籍" height="1955" loading="lazy" src="../assets/zh-hans/iphone-my-books.webp" width="900"/></div><figcaption><strong>我的书籍</strong><span>您的图书馆、进度和离线副本。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 寻找" height="1955" loading="lazy" src="../assets/zh-hans/iphone-find.webp" width="900"/></div><figcaption><strong>寻找</strong><span>搜索LibriVox和Project Gutenberg。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 设置" height="1955" loading="lazy" src="../assets/zh-hans/iphone-settings.webp" width="900"/></div><figcaption><strong>设置</strong><span>播放、媒体库、语言和隐私。</span></figcaption></figure></div>
+</div>
+</section>
+<section class="formats">
+<div class="wrap formats-inner">
+<div><p class="kicker">专为整本书打造</p><h2>长时间聆听，轻松搞定。</h2><p>恢复、睡眠定时器、书签、速度、离线下载、均衡器、音量归一化和跳过静音。</p></div>
+<div aria-label="回放功能" class="chips"><span>0.5×–3.5×</span><span>睡眠定时器</span><span>书签</span><span>线下</span><span>CarPlay</span><span>Apple Watch</span><span>16 种语言</span></div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head"><p class="kicker">超越手机</p><h2>您的书籍将随身相伴。</h2></div>
+<div class="devices">
+<article class="device-card"><div class="watch-frame"><img alt="Voxglass正在Apple Watch上播放有声读物" height="496" loading="lazy" src="../assets/zh-hans/watch-dark-home.webp" width="416"/></div><h3>Apple Watch</h3><p>下载书籍，通过腕表继续收听，并使用播放控件和位置同步功能。</p></article>
+<article class="device-card"><div class="carplay-frame"><img alt="Voxglass，CarPlay，带“继续”和“库”" height="720" loading="lazy" src="../assets/carplay-dark.webp" width="1280"/></div><h3>CarPlay</h3><p>从仪表板浏览、恢复和播放——无需操作手机。</p></article>
+<article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>16 种语言</h3><p>界面会跟随您的iPhone，库筛选条件涵盖LibriVox合集中的每种语言。</p></article>
+</div>
+</section>
+<section class="privacy-wrap" id="privacy">
+<div class="wrap privacy">
+<div>
+<p class="kicker">通过架构实现隐私保护</p>
+<h2>您收听的内容不会离开您的设备。</h2>
+<p>无需账号。无广告。无分析。无Voxglass服务器。您的媒体库、书签、收藏夹、播放位置和历史记录都保存在您的设备上。</p>
+<p>Voxglass仅当您搜索或选择要播放或下载的内容时，才会联系LibriVox、Project Gutenberg和Internet Archive。</p>
+<div class="privacy-links"><a href="privacy.html">隐私条款</a><a href="terms.html">服务条款</a></div>
+</div>
+<div aria-label="隐私概览" class="privacy-grid">
+<div><strong>0</strong><span>账户</span></div>
+<div><strong>0</strong><span>追踪器</span></div>
+<div><strong>0</strong><span>Voxglass 台服务器</span></div>
+<div><strong>免费</strong><span>无广告或订阅</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand"><img alt="" height="42" src="../assets/icon-180.png" width="42"/><div><strong>Voxglass</strong><span>精彩演绎的公共领域有声读物。</span></div></div>
+<nav aria-label="页脚"><a href="#features">功能</a><a href="#screens">屏幕截图</a><a href="#light-mode">浅色模式</a><a href="privacy.html">隐私</a><a href="terms.html">服务条款</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">支持 / 支持</a></nav>
+</div>
+<div aria-label="Languages" class="lang-links"><a data-lang="en" href="/parso-voxglass/" hreflang="en">English (US)</a><a data-lang="en-GB" href="/parso-voxglass/en-gb/" hreflang="en-GB">English (UK)</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">Deutsch</a><a data-lang="fr" href="/parso-voxglass/fr/" hreflang="fr">Français</a><a data-lang="es" href="/parso-voxglass/es/" hreflang="es">Español</a><a data-lang="it" href="/parso-voxglass/it/" hreflang="it">Italiano</a><a data-lang="pt-BR" href="/parso-voxglass/pt-br/" hreflang="pt-BR">Português (Brasil)</a><a data-lang="nl" href="/parso-voxglass/nl/" hreflang="nl">Nederlands</a><a data-lang="fi" href="/parso-voxglass/fi/" hreflang="fi">Suomi</a><a aria-current="true" data-lang="zh-Hans" href="/parso-voxglass/zh-hans/" hreflang="zh-Hans">简体中文</a><a data-lang="zh-Hant" href="/parso-voxglass/zh-hant/" hreflang="zh-Hant">繁體中文</a></div><div class="wrap footer-bottom"><span>© 2026 Parso Consulting。Voxglass是开源软件，采用GPLv3许可，并附有App Store例外条款。</span><span>专为iPhone、iPad、Apple Watch和CarPlay打造。</span></div>
+</footer>
+<script defer="defer" src="../lang.js"></script></body>
+</html>

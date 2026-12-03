@@ -15,7 +15,7 @@ import re
 import shutil
 from pathlib import Path
 
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, Doctype, NavigableString, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -396,7 +396,7 @@ LOCALE_TRANSLATIONS = {
 }
 def available_locales() -> tuple[str, ...]:
     locales = ["en"]
-    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi"):
+    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "zh-Hans", "zh-Hant"):
         slug = LANGUAGE_PATHS[locale].strip("/")
         if (DOCS / "assets" / slug / "iphone-dark-now-playing.webp").exists():
             locales.append(locale)
@@ -423,6 +423,8 @@ def text_with_whitespace(original: str, translated: str) -> str:
 
 def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
     for node in list(soup.find_all(string=True)):
+        if isinstance(node, Doctype):
+            continue
         if isinstance(node, NavigableString) and node.parent and node.parent.name in {"style", "script"}:
             continue
         raw = str(node)
@@ -430,6 +432,8 @@ def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
         if key in strings:
             node.replace_with(text_with_whitespace(raw, strings[key]))
     for tag in soup.find_all():
+        if tag.name == "meta" and tag.get("name") == "viewport":
+            continue
         for attribute in ("alt", "aria-label", "title", "content"):
             value = tag.get(attribute)
             if isinstance(value, str) and value in strings:
@@ -575,6 +579,7 @@ def add_language_css(soup: BeautifulSoup) -> None:
   .lang-links a[aria-current="true"] { color: var(--ink); }
   .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
   .catalog-claim { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.35; }
+  html[lang="zh-Hans"] .hero h1, html[lang="zh-Hant"] .hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
   @media (max-width: 720px) { .nav .lang-select { display: none; } }
 """
     style.string = (style.string or "") + css
@@ -582,6 +587,8 @@ def add_language_css(soup: BeautifulSoup) -> None:
 
 def apply_text_transform(soup: BeautifulSoup, transform) -> None:
     for node in list(soup.find_all(string=True)):
+        if isinstance(node, Doctype):
+            continue
         if isinstance(node, NavigableString) and node.parent and node.parent.name in {"style", "script"}:
             continue
         raw = str(node)
