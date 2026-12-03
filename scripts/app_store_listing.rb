@@ -384,6 +384,14 @@ def apply_listing(
     version = create_version(api, app, create_version_string)
   end
   puts "Updating version #{version.dig('attributes', 'versionString')} (#{version['id']})"
+  # App Information owns the localized app name. Create it before adding the
+  # version localization: otherwise App Store Connect auto-creates the
+  # version localization with the primary name and rejects the request with a
+  # duplicate-name conflict (seen for en-GB "Voxglass").
+  if metadata && (metadata["name"] || metadata["subtitle"] || metadata["privacyPolicyUrl"])
+    ensure_app_info_localization(api, app, locale, metadata)
+    puts "Updated #{locale} App Information"
+  end
   localization = ensure_localization(api, version, source_version, locale)
   abort "No #{locale} localization found" unless localization
 
@@ -400,10 +408,6 @@ def apply_listing(
         }
       })
       puts "Updated #{locale} version metadata"
-    end
-    if metadata["name"] || metadata["subtitle"] || metadata["privacyPolicyUrl"]
-      ensure_app_info_localization(api, app, locale, metadata)
-      puts "Updated #{locale} App Information"
     end
   else
     description = localization.dig("attributes", "description").to_s
