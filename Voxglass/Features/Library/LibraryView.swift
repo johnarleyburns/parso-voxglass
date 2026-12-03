@@ -26,6 +26,16 @@ struct LibraryView: View {
     @State private var watchToastTask: Task<Void, Never>?
     @State private var sortedWatchBooks: [WatchBookDTO] = []
 
+    /// Localized store screenshots must not show English catalog summaries
+    /// under the iPad library cards.
+    private var isLocalizedScreenshotCapture: Bool {
+        #if DEBUG
+        ScreenshotAutomation.language != nil
+        #else
+        false
+        #endif
+    }
+
     var body: some View {
         VoxglassScreen(
             title: "My Books",
@@ -485,7 +495,7 @@ struct LibraryView: View {
                 LargeBookCard(
                     title: book.book.title,
                     author: book.book.displayAuthorLine,
-                    description: book.book.summary,
+                    description: isLocalizedScreenshotCapture ? nil : book.book.summary,
                     coverURL: book.book.coverURL,
                     metadata: progressText(for: book),
                     accessory: .play,

@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -238,10 +239,7 @@ LANG_JS = """(function () {
     'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/', 'ru': '/ru/', 'pl': '/pl/',
     'he': '/he/', 'fi': '/fi/', 'el': '/el/'
   };
-  var AVAILABLE = {
-    'en': true, 'en-GB': true, 'de': true, 'fr': true, 'es': true,
-    'it': true, 'pt-BR': true, 'nl': true, 'pl': true, 'fi': true
-  };
+  var AVAILABLE = __AVAILABLE__;
 
   function normalize(tag) {
     if (!tag) return null;
@@ -390,7 +388,16 @@ LOCALE_TRANSLATIONS = {
     locale: load_translations(locale)
     for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi")
 }
-AVAILABLE = tuple(LANGUAGE_PATHS.keys())[:10]
+def available_locales() -> tuple[str, ...]:
+    locales = ["en"]
+    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi"):
+        slug = LANGUAGE_PATHS[locale].strip("/")
+        if (DOCS / "assets" / slug / "iphone-dark-now-playing.webp").exists():
+            locales.append(locale)
+    return tuple(locales)
+
+
+AVAILABLE = available_locales()
 
 
 def uk_spelling(text: str) -> str:
@@ -744,17 +751,26 @@ def locale_path(locale: str) -> str:
 
 
 def main() -> None:
-    (DOCS / "lang.js").write_text(LANG_JS, encoding="utf-8")
+    available_js = "{ " + ", ".join(f"'{locale}': true" for locale in AVAILABLE) + " }"
+    (DOCS / "lang.js").write_text(
+        LANG_JS.replace("__AVAILABLE__", available_js),
+        encoding="utf-8",
+    )
     (DOCS / "index.html").write_text(build_home("en"), encoding="utf-8")
     (DOCS / "privacy.html").write_text(build_legal("en", "privacy"), encoding="utf-8")
     (DOCS / "terms.html").write_text(build_legal("en", "terms"), encoding="utf-8")
-    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi"):
+    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi")
+    for locale in all_locales:
         directory = DOCS / locale_path(locale)
+        if locale not in AVAILABLE:
+            shutil.rmtree(directory, ignore_errors=True)
+            continue
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "index.html").write_text(build_home(locale), encoding="utf-8")
         (directory / "privacy.html").write_text(build_legal(locale, "privacy"), encoding="utf-8")
         (directory / "terms.html").write_text(build_legal(locale, "terms"), encoding="utf-8")
         print("built", locale)
+    print("available:", ", ".join(AVAILABLE))
 
 
 if __name__ == "__main__":
