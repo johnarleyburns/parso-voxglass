@@ -1,0 +1,45 @@
+name: Localization Sync Temp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync string catalogs
+    runs-on: xcode-27
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode 27
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          elif [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          elif [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+
+      - name: Sync string catalogs
+        run: bash scripts/sync_localization_catalogs.sh
+
+      - name: Upload synced catalogs
+        uses: actions/upload-artifact@v4
+        with:
+          name: synced-catalogs
+          path: |
+            Voxglass/Resources/Localizable.xcstrings
+            Voxglass/Resources/AppShortcuts.xcstrings
+            Voxglass/Core/Resources/Localizable.xcstrings
+            VoxglassWatch/Resources/Localizable.xcstrings
+            VoxglassWidgets/Localizable.xcstrings
+            VoxglassWatchWidgets/Localizable.xcstrings
