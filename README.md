@@ -127,6 +127,104 @@ The opening is: *the same catalog in a player that respects you*.
 - **Narrator-centric discovery, Project Gutenberg read-along** — longer-term differentiators unique to
   public-domain content.
 
+## Future directions
+
+Beyond LibriVox and Project Gutenberg, the next integrations should come from **direct public-domain
+libraries**, not aggregator indexes. This plan focuses on **native human-read audiobooks** and
+**EPUB/text sources that the app can narrate**. English and German are out of scope because existing
+LibriVox and Gutenberg coverage is already strong. Wikisource is deferred: its `Index:` pages are
+proofreading workspaces, not finished books, and need a separate extraction and dedupe pipeline.
+
+Counts below are source records, not deduplicated unique titles. They are planning numbers, not claim
+updates; do not add them to the live per-language claims until a dedupe and quality pass exists.
+
+### Priority order
+
+| Priority | Language | Direct library | Native audio | EPUB / text | Why it matters |
+|---:|---|---|---:|---|---|
+| 1 | French | Litteratureaudio | 9,906 audio posts | — | Takes French native audio from 316 LibriVox titles to roughly 10,200 |
+| 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | API-backed; takes Polish native audio from 31 to roughly 1,600 |
+| 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Free licences; native audio from 88 to roughly 200; text from 1,113 to roughly 6,200 |
+| 4 | Hebrew | Project Ben-Yehuda | — | 10,078 public-domain works | Public-domain dump; fills Hebrew AI narration |
+| 5 | Japanese | Aozora Bunko | — | 17,352 public-domain works (of 17,840) | Fills Japanese AI narration; convert XHTML to EPUB |
+| 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Fills Chinese AI narration; classical Chinese; API/permission needed |
+
+### 1. French — Litteratureaudio
+
+- 9,906 French audio posts. 749 carry explicit CC licences; the rest are presented as public-domain
+  readings.
+- Includes poems and short works, so not all 9,906 are full-length books.
+- Integration: stream or download MP3, preserve narrator and recording metadata, and check the licence
+  per recording because some CC variants are non-commercial or no-derivatives.
+- Impact: French native audio grows from 316 LibriVox titles to roughly 10,222 raw records.
+
+### 2. Polish — Wolne Lektury
+
+- 1,565 audiobook records / 1,526 unique titles, plus 7,693 books with EPUB downloads.
+- Integration: use the public API at `https://wolnelektury.pl/api/` for catalogue metadata, EPUBs, and
+  audio files.
+- Licences: CC BY-SA or Free Art License 1.3. Attribution and share-alike are required. Narrator voice
+  rights also restrict AI training and voice cloning, so do not use the recordings as TTS training data.
+- Impact: Polish native audio grows from 31 LibriVox titles to roughly 1,596; Polish text grows from
+  31 Gutenberg EPUBs to roughly 7,724 before dedupe.
+
+### 3. Italian — Liber Liber
+
+- 106 audiolibri and 5,093 e-books, of which 2,785 are already EPUB; the rest can be converted.
+- Integration: import EPUBs directly and stream/download the Libro parlato audio with attribution.
+- Licences: public domain or free licences. Check each work's licence and narrator credits.
+- Impact: Italian native audio grows from 88 LibriVox titles to roughly 194; Italian text grows from
+  1,113 Gutenberg EPUBs to roughly 6,206 before dedupe.
+
+### 4. Hebrew — Project Ben-Yehuda
+
+- 10,078 public-domain works in the project's public-domain dump (MIT/public domain). The site's
+  67,504 total includes permission-only works and must not be imported wholesale.
+- Integration: use the GitHub/Hugging Face dump, convert the plaintext or HTML to EPUB, and preserve
+  RTL layout and niqqud. Keep the dump's attribution notice.
+- Impact: Hebrew AI narration grows from 6 Gutenberg EPUBs to roughly 10,084 works before dedupe. No
+  native audio is added.
+
+### 5. Japanese — Aozora Bunko
+
+- 17,352 public-domain works out of 17,840 total. The official CSV and XHTML files are available in
+  bulk.
+- Integration: convert XHTML to EPUB and handle ruby text, vertical writing, and older orthography.
+  Verify Japanese public-domain status for worldwide distribution.
+- Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 17,373 works before dedupe.
+  No native audio is added.
+
+### 6. Chinese — Chinese Text Project
+
+- 46,000+ premodern texts and editions. This is classical/literary Chinese, not modern Chinese.
+- Integration: use an API or a permission arrangement; the site's terms restrict scraping. Convert
+  transcriptions to EPUB and preserve the source edition metadata.
+- Impact: Chinese AI narration grows from 443 Gutenberg EPUBs to roughly 46,443 texts before dedupe.
+  No native audio is added.
+
+### Secondary EPUB-only candidates
+
+- **Faded Page (non-English only):** French 266, Polish 10, Spanish 10, Italian 6, Portuguese 6,
+  Greek 1, Hebrew 1. Direct EPUBs, Canadian public domain; check jurisdiction before distribution.
+- **Project Runeberg:** Finnish 70 and Russian 12 relevant titles. HTML/text, so conversion to EPUB is
+  required; Nordic public domain, with the same jurisdiction caveat.
+- **Biblioteca Virtual Miguel de Cervantes:** large Spanish catalogue, but mixed rights and no exact
+  public-domain count. Defer until a rights filter exists.
+
+### Deliberately deferred
+
+- **Wikisource** — Index pages are not finished books; revisit after the EPUB extraction and dedupe
+  pipeline exists.
+- **English and German** — already well covered by LibriVox and Gutenberg.
+- **Projekt Gutenberg-DE** — 12,500+ German works, but the terms allow private use only.
+- **HathiTrust** — 7,048,962 public-domain volumes, but no exact per-language public-domain count and
+  bulk text access requires a research agreement.
+- **Internet Archive non-LibriVox audio** — large raw counts, but only 84 English, 20 French, and 1
+  Russian item are explicitly public domain; most are CC or unmarked.
+- **Lit2Go** — 5,000+ English audio passages, but classroom-use terms.
+- **Leer Escuchando** — historically about 500 Spanish titles, but the site is not currently
+  accessible or verifiable.
+
 ## Current focus
 
 Release and QA expectations are defined by the CI workflows and the TestFlight label contract in
