@@ -1000,7 +1000,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "继续播放并打开正在播放页面"
+            "value" : "继续播放并打开“正在播放”"
           }
         },
         "zh-Hant" : {
@@ -1717,7 +1717,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ exceeds %2$lld minutes; consider splitting it."
           }
         },
@@ -1818,7 +1818,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ has %2$@ s of head silence; expected %3$@–%4$@ s."
           }
         },
@@ -1919,7 +1919,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ has %2$@ s of tail silence; expected %3$@–%4$@ s."
           }
         },
@@ -2210,7 +2210,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ is %2$lld s; this destination caps files at %3$lld s."
           }
         },
@@ -2324,7 +2324,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ restantes"
+            "value" : "%@ restant"
           }
         },
         "he" : {
@@ -2336,7 +2336,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ rimanenti"
+            "value" : "%@ rimasti"
           }
         },
         "ja" : {
@@ -2412,7 +2412,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ measures %2$@ dBFS RMS; expected %3$lld to %4$lld dBFS."
           }
         },
@@ -2691,10 +2691,6 @@
           }
         }
       }
-    },
-    "%lld" : {
-      "comment" : "UI text shown in: Validation Rule Engine (Voxglass/Core/Production/Validation/ValidationRuleEngine.swift)",
-      "shouldTranslate" : false
     },
     "%lld B" : {
       "comment" : "UI text shown in: Watch Models (Voxglass/Core/Models/WatchModels.swift)",
@@ -3202,7 +3198,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$lld flagged · %2$lld%% recorded"
           }
         },
@@ -3303,7 +3299,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$lld of %2$lld paragraphs recorded"
           }
         },
@@ -3709,7 +3705,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$lld paragraphs · %2$@"
           }
         },
@@ -4725,7 +4721,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$lld to %2$lld dBFS"
           }
         },
@@ -4921,7 +4917,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$lld/%2$lld chapters on Watch"
           }
         },
@@ -5307,7 +5303,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "A %1$lld–%2$lld second retail sample is required."
           }
         },
@@ -8068,7 +8064,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Ch %1$lld of %2$lld"
           }
         },
@@ -8169,7 +8165,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Ch %1$lld of %2$lld · %3$@ left"
           }
         },
@@ -8270,7 +8266,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Ch %1$lld of %2$lld · %3$@ left in chapter"
           }
         },
@@ -10081,7 +10077,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Cover is %1$lld×%2$lld; this destination needs at least %3$lld px on the short side."
           }
         },
@@ -10467,7 +10463,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Database migration %1$lld failed: %2$@"
           }
         },
@@ -11898,7 +11894,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Estimated perceived volume is %1$lld dB (LibriVox prefers %2$lld–%3$lld dB). %4$@ This is an estimate; the LibriVox checker is authoritative."
           }
         },
@@ -12189,7 +12185,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Export needs %1$@ but only %2$@ is free."
           }
         },
@@ -20935,7 +20931,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld contains %2$lld clipped runs."
           }
         },
@@ -21036,7 +21032,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld has %2$@ s of leading silence."
           }
         },
@@ -21137,7 +21133,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld has %2$lld channels while the rest of the project has %3$lld."
           }
         },
@@ -21238,7 +21234,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld has a %2$@ dBFS noise floor; the ceiling is %3$@ dBFS."
           }
         },
@@ -21339,7 +21335,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld has a DC offset of %2$@."
           }
         },
@@ -21820,7 +21816,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld is %2$@ s against an estimated %3$lld s of text."
           }
         },
@@ -21921,7 +21917,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld is %2$lld Hz while the rest of the project is %3$lld Hz."
           }
         },
@@ -22117,7 +22113,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld of %2$@ changed after it was recorded."
           }
         },
@@ -22218,7 +22214,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld of %2$@ has no selected audio."
           }
         },
@@ -22319,7 +22315,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld of %2$@ must be re-recorded."
           }
         },
@@ -22420,7 +22416,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld of %2$@ was recorded against older text and must be re-recorded."
           }
         },
@@ -22521,7 +22517,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld peaks at %2$@ dBFS."
           }
         },
@@ -22622,7 +22618,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paragraph %1$lld peaks at %2$@ dBFS; the ceiling is %3$@ dBFS."
           }
         },
@@ -33973,7 +33969,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "The retail sample is %1$lld s; the maximum is %2$lld s."
           }
         },
@@ -34074,7 +34070,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "The retail sample is %1$lld s; the minimum is %2$lld s."
           }
         },
@@ -38067,6 +38063,406 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此有聲書需要在此裝置上重新連接其音訊檔案。"
+          }
+        }
+      }
+    },
+    "This audiobook's file is unavailable. Reselect its folder or file to restore playback." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This audiobook's file is unavailable. Reselect its folder or file to restore playback."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This audiobook's file is unavailable. Reselect its folder or file to restore playback."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei dieses Hörbuchs ist nicht verfügbar. Wählen Sie den Ordner oder die Datei erneut aus, um die Wiedergabe wiederherzustellen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de ce livre audio n'est pas disponible. Resélectionnez son dossier ou son fichier pour restaurer la lecture."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de este audiolibro no está disponible. Vuelva a seleccionar su carpeta o archivo para restaurar la reproducción."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file di questo audiolibro non è disponibile. Riselezionare la cartella o il file per ripristinare la riproduzione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo deste audiolivro não está disponível. Selecione novamente sua pasta ou arquivo para restaurar a reprodução."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand van dit audioboek is niet beschikbaar. Selecteer de map of het bestand opnieuw om het afspelen te herstellen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik tej książki audio jest niedostępny. Wybierz ponownie folder lub plik, aby przywrócić odtwarzanie."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämän äänikirjan tiedosto ei ole saatavilla. Palauta toisto valitsemalla sen kansio tai tiedosto uudelleen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл этой аудиокниги недоступен. Повторно выберите папку или файл, чтобы восстановить воспроизведение."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקובץ של ספר האודיו הזה אינו זמין. בחר מחדש את התיקיה או הקובץ שלו כדי לשחזר את ההשמעה."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το αρχείο αυτού του ηχητικού βιβλίου δεν είναι διαθέσιμο. Επιλέξτε ξανά το φάκελο ή το αρχείο του για να επαναφέρετε την αναπαραγωγή."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该有声读物的文件不可用。重新选择其文件夹或文件即可恢复播放。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該有聲書的檔案不可用。重新選擇其資料夾或檔案即可恢復播放。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このオーディオブックのファイルは利用できません。再生を復元するには、フォルダーまたはファイルを再選択します。"
+          }
+        }
+      }
+    },
+    "This audiobook's online source is unavailable right now." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This audiobook's online source is unavailable right now."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This audiobook's online source is unavailable right now."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Online-Quelle dieses Hörbuchs ist derzeit nicht verfügbar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La source en ligne de ce livre audio n'est pas disponible pour le moment."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fuente en línea de este audiolibro no está disponible en este momento."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fonte online di questo audiolibro non è al momento disponibile."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fonte online deste audiolivro não está disponível no momento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De online bron van dit audioboek is momenteel niet beschikbaar."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Źródło online tego audiobooka jest obecnie niedostępne."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämän äänikirjan online-lähde ei ole tällä hetkellä saatavilla."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Интернет-источник этой аудиокниги сейчас недоступен."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המקור המקוון של ספר האודיו הזה אינו זמין כעת."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η διαδικτυακή πηγή αυτού του ηχητικού βιβλίου δεν είναι διαθέσιμη αυτήν τη στιγμή."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该有声读物的在线资源目前不可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該有聲讀物的線上資源目前不可用。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このオーディオブックのオンライン ソースは現在利用できません。"
+          }
+        }
+      }
+    },
+    "Watch download paused" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch download paused"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch download paused"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Download der Apple Watch wurde angehalten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement de l'Apple Watch interrompu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarga del Apple Watch pausada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download di Apple Watch in pausa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download do Apple Watch pausado"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch-download onderbroken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobieranie Apple Watch zostało wstrzymane"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchin lataus keskeytetty"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка Apple Watch приостановлена"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת Apple Watch הושהתה"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η λήψη του Apple Watch διακόπηκε"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 下载已暂停"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 下載已暫停"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchのダウンロードが一時停止されました"
+          }
+        }
+      }
+    },
+    "Watch download stalled" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch download stalled"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch download stalled"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Download der Apple Watch ist ins Stocken geraten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le téléchargement de l'Apple Watch est bloqué"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descarga del Apple Watch se detuvo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download di Apple Watch bloccato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download do Apple Watch travado"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch-download is vastgelopen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobieranie Apple Watch zostało zatrzymane"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchin lataus pysähtyi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка Apple Watch остановлена"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת Apple Watch נעצרה"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η λήψη του Apple Watch έχει σταματήσει"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 下载停止"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 下載停止"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchのダウンロードが停止する"
           }
         }
       }

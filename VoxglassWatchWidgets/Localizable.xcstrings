@@ -7,73 +7,73 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kap. %1$lld · noch %2$@"
+            "value" : "Kap. %lld · noch %@"
           }
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Ch %1$lld · %2$@ left"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cap. %1$lld · quedan %2$@"
+            "value" : "Cap. %lld · quedan %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ch. %1$lld · %2$@ restant"
+            "value" : "Chap. %lld · %@ restant"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פרק %1$lld · נותרו %2$@"
+            "value" : "פרק %lld · נותרו %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cap. %1$lld · %2$@ rimanenti"
+            "value" : "Cap. %lld · %@ rimasti"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第%1$lld章 · 残り%2$@"
+            "value" : "第%lld章 · 残り%@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hfst. %1$lld · nog %2$@"
+            "value" : "Hfdst. %lld · nog %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozdz. %1$lld · zostało %2$@"
+            "value" : "Rozdz. %lld · pozostało %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cap. %1$lld · faltam %2$@"
+            "value" : "Cap. %lld · faltam %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гл. %1$lld · осталось %2$@"
+            "value" : "Гл. %lld · осталось %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %1$lld 章 · 剩余 %2$@"
+            "value" : "第 %lld 章 · 剩余 %@"
           }
         },
         "fi" : {
@@ -91,7 +91,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %1$lld 章 · 剩餘 %2$@"
+            "value" : "第 %lld 章 · 剩餘 %@"
           }
         },
         "en-GB" : {
@@ -868,13 +868,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Hörbuch, das du gerade hörst – mit Restzeit und Fortsetzen."
+            "value" : "Das Hörbuch, das Sie gerade hören, mit Restzeit und Fortsetzen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El audiolibro que estás escuchando, con el tiempo restante y reanudar."
+            "value" : "El audiolibro en el que estás, con tiempo restante y reanudación."
           }
         },
         "fr" : {
@@ -886,37 +886,37 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ספר השמע שאתה מאזין לו, עם הזמן שנותר והמשך."
+            "value" : "ספר האודיו שאתה מאזין לו, עם הזמן שנותר והמשך."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’audiolibro che stai ascoltando, con il tempo rimanente e la ripresa."
+            "value" : "L'audiolibro che stai ascoltando, con tempo rimasto e ripresa."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "聴いているオーディオブックと残り時間、再開ボタン。"
+            "value" : "再生中のオーディオブック。残り時間と再開を含みます。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het luisterboek waar je in zit, met resterende tijd en hervatten."
+            "value" : "Het audioboek waar je in bezig bent, met resterende tijd en hervatten."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Audiobook, którego słuchasz, z pozostałym czasem i wznawianiem."
+            "value" : "Audiobook, którego słuchasz, z pozostałym czasem i wznowieniem."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O audiolivro que você está ouvindo, com o tempo restante e retomar."
+            "value" : "O audiolivro que você está ouvindo, com tempo restante e retomada."
           }
         },
         "ru" : {
@@ -928,25 +928,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你正在听的有声书，显示剩余时间并可继续播放。"
+            "value" : "您正在收听的有声书，包含剩余时间和继续播放。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuuntelemasi äänikirja, jäljellä oleva aika ja jatkaminen."
+            "value" : "Parhaillaan kuuntelemasi äänikirja, jäljellä oleva aika ja jatkaminen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το ηχοβιβλίο που ακούτε, με τον χρόνο που απομένει και συνέχιση."
+            "value" : "Το ηχητικό βιβλίο που ακούτε, με τον χρόνο που απομένει και τη συνέχιση."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你正在聽的有聲書，顯示剩餘時間並可繼續播放。"
+            "value" : "您正在收聽的有聲書，包含剩餘時間和繼續播放。"
           }
         },
         "en-GB" : {

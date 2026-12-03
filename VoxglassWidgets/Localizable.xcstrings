@@ -12,7 +12,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ restantes dans le livre"
+            "value" : "%@ restants dans le livre"
           }
         },
         "es" : {
@@ -24,7 +24,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ rimanenti nel libro"
+            "value" : "%@ rimasti nel libro"
           }
         },
         "pt-BR" : {
@@ -100,7 +100,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ · %2$@"
           }
         }
@@ -112,7 +112,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ · %2$lld min left"
           }
         },
@@ -137,7 +137,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · %lld min rimanenti"
+            "value" : "%@ · %lld min rimasti"
           }
         },
         "pt-BR" : {
@@ -149,7 +149,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · nog %lld min"
+            "value" : "%@ · nog %lld min."
           }
         },
         "ja" : {
@@ -173,13 +173,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · zostało %lld min"
+            "value" : "%@ · pozostało %lld min"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · נותרו %lld דק׳"
+            "value" : "%@ · נותרו %lld דקות"
           }
         },
         "fi" : {
@@ -191,7 +191,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · απομένουν %lld λεπ."
+            "value" : "%@ · απομένουν %lld λεπτά"
           }
         },
         "zh-Hant" : {
@@ -209,16 +209,12 @@
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
     },
-    "%@×" : {
-      "shouldTranslate" : false,
-      "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift)"
-    },
     "%lld min left" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch %lld Min."
+            "value" : "Noch %lld Min. übrig"
           }
         },
         "fr" : {
@@ -230,25 +226,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quedan %lld min"
+            "value" : "Faltan %lld minutos"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld min rimanenti"
+            "value" : "%lld minuti rimasti"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faltam %lld min"
+            "value" : "%lld minutos restantes"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog %lld min"
+            "value" : "%lld min. resterend"
           }
         },
         "ja" : {
@@ -260,25 +256,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "剩余 %lld 分钟"
+            "value" : "还剩 %lld 分钟"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Осталось %lld мин"
+            "value" : "Осталось %lld минут"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zostało %lld min"
+            "value" : "Pozostało %lld min"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נותרו %lld דק׳"
+            "value" : "נותרו %lld דקות"
           }
         },
         "fi" : {
@@ -290,13 +286,13 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Απομένουν %lld λεπ."
+            "value" : "Απομένουν %lld λεπτά"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "剩餘 %lld 分鐘"
+            "value" : "還剩 %lld 分鐘"
           }
         },
         "en-GB" : {
@@ -331,7 +327,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld min rimanenti nel capitolo"
+            "value" : "%lld min rimasti nel capitolo"
           }
         },
         "pt-BR" : {
@@ -343,55 +339,55 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog %lld min in hoofdstuk"
+            "value" : "Nog %lld min. in hoofdstuk"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "チャプターの残り %lld 分"
+            "value" : "チャプター残り %lld 分"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本章剩余 %lld 分钟"
+            "value" : "本章还剩 %lld 分钟"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "До конца главы %lld мин"
+            "value" : "До конца главы осталось %lld минут"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do końca rozdziału %lld min"
+            "value" : "Pozostało %lld min w rozdziale"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נותרו %lld דק׳ בפרק"
+            "value" : "נותרו %lld דקות בפרק"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luvussa %lld min jäljellä"
+            "value" : "%lld min jäljellä luvussa"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Απομένουν %lld λεπ. στο κεφάλαιο"
+            "value" : "Απομένουν %lld λεπτά στο κεφάλαιο"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本章剩餘 %lld 分鐘"
+            "value" : "本章還剩 %lld 分鐘"
           }
         },
         "en-GB" : {
@@ -692,7 +688,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Chapter %1$lld of %2$lld"
           }
         },
@@ -2071,7 +2067,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "继续播放你上次收听的有声书。"
+            "value" : "继续播放您最近收听的有声书。"
           }
         },
         "ru" : {
@@ -2166,7 +2162,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Voxglass 中继续播放上一本有声书。"
+            "value" : "继续播放 Voxglass 中最近的有声书。"
           }
         },
         "ru" : {
@@ -2844,12 +2840,6 @@
         "ru" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Назад на %lld секунду"
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -2860,6 +2850,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Назад на %lld секунд"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Назад на %lld секунду"
                 }
               },
               "other" : {
@@ -2874,12 +2870,6 @@
         "pl" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Cofnij o %lld sekundę"
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -2890,6 +2880,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Cofnij o %lld sekund"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cofnij o %lld sekundę"
                 }
               },
               "other" : {
@@ -2910,16 +2906,16 @@
                   "value" : "דילוג אחורה של שנייה אחת"
                 }
               },
-              "two" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "דילוג אחורה של שתי שניות"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "דילוג אחורה של %lld שניות"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "דילוג אחורה של שתי שניות"
                 }
               }
             }
@@ -3339,12 +3335,6 @@
         "ru" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Вперёд на %lld секунду"
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -3355,6 +3345,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Вперёд на %lld секунд"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Вперёд на %lld секунду"
                 }
               },
               "other" : {
@@ -3369,12 +3365,6 @@
         "pl" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Do przodu o %lld sekundę"
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -3385,6 +3375,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Do przodu o %lld sekund"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Do przodu o %lld sekundę"
                 }
               },
               "other" : {
@@ -3405,16 +3401,16 @@
                   "value" : "דילוג קדימה של שנייה אחת"
                 }
               },
-              "two" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "דילוג קדימה של שתי שניות"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "דילוג קדימה של %lld שניות"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "דילוג קדימה של שתי שניות"
                 }
               }
             }
@@ -3778,7 +3774,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Voxglass · Chapter %1$lld of %2$lld"
           }
         },

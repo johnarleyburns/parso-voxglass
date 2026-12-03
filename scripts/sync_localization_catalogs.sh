@@ -30,14 +30,18 @@ stringsdata() {
 
 # shellcheck disable=SC2046 # one argument per .stringsdata file is intended
 xcrun xcstringstool sync Voxglass/Resources/Localizable.xcstrings Voxglass/Resources/AppShortcuts.xcstrings \
-  --stringsdata $(stringsdata Voxglass)
+  --skip-marking-strings-stale --stringsdata $(stringsdata Voxglass)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync Voxglass/Core/Resources/Localizable.xcstrings --stringsdata $(stringsdata VoxglassCore)
+xcrun xcstringstool sync Voxglass/Core/Resources/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassCore)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync VoxglassWatch/Resources/Localizable.xcstrings --stringsdata $(stringsdata VoxglassWatch)
+xcrun xcstringstool sync VoxglassWatch/Resources/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassWatch)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync VoxglassWidgets/Localizable.xcstrings --stringsdata $(stringsdata VoxglassWidgets)
+xcrun xcstringstool sync VoxglassWidgets/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassWidgets)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync VoxglassWatchWidgets/Localizable.xcstrings --stringsdata $(stringsdata VoxglassWatchWidgets)
+xcrun xcstringstool sync VoxglassWatchWidgets/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassWatchWidgets)
 
-echo "Catalogs synced. Stale keys are marked extractionState=stale; remove them once confirmed unused."
+echo "Catalogs synced. Existing keys are preserved; stale keys are not marked by this script."

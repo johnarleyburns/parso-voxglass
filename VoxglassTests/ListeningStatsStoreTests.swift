@@ -58,6 +58,24 @@ import Foundation
         #expect(abs((authors.first?.seconds ?? 0) - (300)) <= 0.001)
     }
 
+    @Test func canonicalGenresDropCatalogNoiseAndCombineSeconds() {
+        let terms: [(term: String, seconds: TimeInterval)] = [
+            ("librivox", 500),
+            ("audiobooks", 400),
+            ("science fiction", 300),
+            ("Science Fiction", 100),
+            ("poetry", 200),
+            ("fiction", 150)
+        ]
+        let genres = ListeningStatsStore.canonicalGenres(from: terms, limit: 10)
+        #expect(!genres.contains { $0.term.lowercased().contains("librivox") })
+        #expect(!genres.contains { $0.term.lowercased().contains("audiobook") })
+        let science = genres.first { $0.term == LibriVoxBrowseCategory.scienceFiction.title }
+        #expect(science != nil)
+        #expect(abs((science?.seconds ?? 0) - 400) <= 0.001)
+        #expect(genres.contains { $0.term == LibriVoxBrowseCategory.poetry.title })
+    }
+
     // MARK: - Pure streak helper
 
     @Test func streakEmptyIsZero() {

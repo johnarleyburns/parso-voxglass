@@ -16,7 +16,7 @@ struct ArtworkAmbientBackground: View {
             } else if colorScheme == .light {
                 ZStack {
                     VoxglassTheme.paper
-                    mesh.opacity(0.18)
+                    mesh.opacity(0.55)
                 }
             } else {
                 mesh
@@ -72,6 +72,18 @@ struct ArtworkAmbientBackground: View {
     }
 
     private func color(for rgb: PlateRGB) -> Color {
-        Color(.sRGB, red: rgb.red, green: rgb.green, blue: rgb.blue)
+        // Keep the artwork mood, but clamp it away from the text. Dark mode
+        // needs a much darker canvas for white type; light mode needs a much
+        // lighter one for the ink palette. Without this, bright cover art can
+        // wash out the Now Playing and Preview screens.
+        let isLight = colorScheme == .light
+        let mix = isLight ? 0.82 : 0.66
+        let target = isLight ? 1.0 : 0.0
+        return Color(
+            .sRGB,
+            red: rgb.red * (1 - mix) + target * mix,
+            green: rgb.green * (1 - mix) + target * mix,
+            blue: rgb.blue * (1 - mix) + target * mix
+        )
     }
 }

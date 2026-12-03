@@ -581,7 +581,7 @@ struct BookPageView: View {
                     Text(narratorLine)
                         .voxFont(.footnote)
                         .foregroundStyle(Palette.brass)
-                        .lineLimit(3)
+                        .lineLimit(2)
                         .multilineTextAlignment(.center)
                 }
                 .buttonStyle(.plain)
@@ -589,7 +589,7 @@ struct BookPageView: View {
                 Text(narratorLine)
                     .voxFont(.footnote)
                     .foregroundStyle(Palette.ink3)
-                    .lineLimit(3)
+                    .lineLimit(2)
                     .multilineTextAlignment(.center)
             }
         }

@@ -102,14 +102,15 @@ import Testing
         #expect(settings.contains("func watchDisplayState(for id: UUID)"))
     }
 
-    @Test func readersAreLimitedToThreeRows() throws {
+    @Test func readersAreLimitedToTwoRows() throws {
         let page = try source("Voxglass/Features/Player/BookPageView.swift")
         let narrators = try block(
             in: page,
             from: "private func narratorsLink(",
             to: "@ViewBuilder\n    private func chapterLine("
         )
-        #expect(narrators.contains(".lineLimit(3)"))
+        #expect(narrators.contains(".lineLimit(2)"))
+        #expect(!narrators.contains(".lineLimit(3)"))
         #expect(narrators.contains(".multilineTextAlignment(.center)"))
     }
 
@@ -120,7 +121,21 @@ import Testing
         #expect(!page.contains(".preferredColorScheme(.dark)"))
         #expect(!page.contains("Color.white"))
         #expect(background.contains("@Environment(\\.colorScheme)"))
-        #expect(background.contains("mesh.opacity(0.18)"))
+        #expect(background.contains("mesh.opacity(0.55)"))
+        #expect(background.contains("mix = isLight ? 0.82 : 0.66"))
+    }
+
+    @Test func listeningStatsShowsTenAuthorsAndCanonicalGenres() throws {
+        let view = try source("Voxglass/Features/Stats/ListeningStatsView.swift")
+        let store = try source("Voxglass/Core/Services/Stats/ListeningStatsStore.swift")
+
+        #expect(view.contains("topAuthors(limit: 10)"))
+        #expect(view.contains("topGenres(limit: 10)"))
+        #expect(view.contains("if !topGenres.isEmpty"))
+        #expect(store.contains("canonicalGenres"))
+        #expect(store.contains("topGenres(limit: Int = 10)"))
+        #expect(store.contains("term.contains(\"librivox\")"))
+        #expect(store.contains("term.contains(\"audiobook\")"))
     }
 
     @Test func purchaseScreenshotHookIsWired() throws {
