@@ -234,7 +234,7 @@ capture_ios() {
   local udid="$1" prefix="$2" name="$3" delay="$4"; shift 4
   mkdir -p "$(dirname "$output_dir/$prefix-$name.png")"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.voxglass "${LAUNCH_LANGUAGE_ARGS[@]}" "$@" >/dev/null
+  xcrun simctl launch "$udid" guru.parso.voxglass ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} "$@" >/dev/null
   sleep "$delay"
   xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
   echo "Captured $output_dir/$prefix-$name.png"
@@ -251,7 +251,7 @@ capture_ios_when_ready() {
   rm -f "$marker_path"
   mkdir -p "$(dirname "$output_dir/$prefix-$name.png")"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.voxglass "${LAUNCH_LANGUAGE_ARGS[@]}" "$@" >/dev/null
+  xcrun simctl launch "$udid" guru.parso.voxglass ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} "$@" >/dev/null
   while [ ! -f "$marker_path" ]; do
     if [ "$waited" -ge "$timeout" ]; then
       echo "Timed out after ${timeout}s waiting for $name marker: $marker_path" >&2
@@ -270,7 +270,7 @@ seed_ios() {
   local udid="$1"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
   xcrun simctl launch "$udid" guru.parso.voxglass \
-    "${LAUNCH_LANGUAGE_ARGS[@]}" -VoxglassScreenshotSeed 1 >/dev/null
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} -VoxglassScreenshotSeed 1 >/dev/null
   local container marker
   container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
   marker="$container/Documents/VoxglassScreenshotsSeeded"
@@ -403,14 +403,14 @@ case "$base_mode" in
     mkdir -p "$(dirname "$output_dir/$watch_prefix-home.png")"
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
-      "${LAUNCH_LANGUAGE_ARGS[@]}" -VoxglassWatchScreenshotSeed 1 >/dev/null
+      ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} -VoxglassWatchScreenshotSeed 1 >/dev/null
     sleep 5
     xcrun simctl io "$watch_udid" screenshot "$output_dir/$watch_prefix-home.png" >/dev/null
     echo "Captured $output_dir/$watch_prefix-home.png"
 
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
-      "${LAUNCH_LANGUAGE_ARGS[@]}" -VoxglassWatchScreenshotSeed 1 -VoxglassWatchScreenshotPlayer 1 >/dev/null
+      ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} -VoxglassWatchScreenshotSeed 1 -VoxglassWatchScreenshotPlayer 1 >/dev/null
     sleep 6
     xcrun simctl io "$watch_udid" screenshot "$output_dir/$watch_prefix-player.png" >/dev/null
     echo "Captured $output_dir/$watch_prefix-player.png"
