@@ -374,6 +374,102 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
                 ("Die Abenteuer Tom Sawyers", "Mark Twain"),
                 ("Das Grüne Gesicht", "Gustav Meyrink")
             ]
+        case "fr":
+            chapterPrefix = "Chapitre"
+            specs = [
+                ("Fables de La Fontaine, livre 01", "Jean de La Fontaine"),
+                ("Le Comte de Monte Cristo", "Alexandre Dumas"),
+                ("Le tour du monde en quatre-vingts jours", "Jules Verne"),
+                ("Les Trois mousquetaires", "Alexandre Dumas"),
+                ("Histoires ou Contes du temps passé", "Charles Perrault"),
+                ("Livre de Ruth", "Louis Segond"),
+                ("Le rouge et le noir", "Stendhal"),
+                ("Notre-Dame de Paris", "Victor Hugo")
+            ]
+        case "es":
+            chapterPrefix = "Capítulo"
+            specs = [
+                ("Don Quijote, Volume 1", "Miguel de Cervantes Saavedra"),
+                ("Las Fábulas de Esopo, vol. 01", "Esopo"),
+                ("Novelas Cortas", "Pedro Antonio de Alarcón"),
+                ("El Evangelio Segun San Juan", "Reina Valera"),
+                ("La Regenta", "Leopoldo Alas"),
+                ("Fortunata y Jacinta", "Benito Pérez Galdós"),
+                ("Cantares de gesta", "Anónimo"),
+                ("Poesías", "Gustavo Adolfo Bécquer")
+            ]
+        case "it":
+            chapterPrefix = "Capitolo"
+            specs = [
+                ("Le avventure di Pinocchio", "C. Collodi"),
+                ("La Vita Nuova", "Dante Alighieri"),
+                ("La Divina Commedia", "Dante Alighieri"),
+                ("Il Fu Mattia Pascal", "Luigi Pirandello"),
+                ("Vita dei campi", "Giovanni Verga"),
+                ("La Contessa di Karolystria", "Antonio Ghislanzoni"),
+                ("I Promessi Sposi", "Alessandro Manzoni"),
+                ("Le Novelle", "Grazia Deledda")
+            ]
+        case "pt-BR":
+            chapterPrefix = "Capítulo"
+            specs = [
+                ("Amor de Perdição", "Camilo Castelo Branco"),
+                ("Os Lusíadas", "Luís Vaz de Camões"),
+                ("A Mão e a Luva", "Joaquim Maria Machado de Assis"),
+                ("Casa Velha", "Joaquim Maria Machado de Assis"),
+                ("Contos Brasileiros 001", "Vários"),
+                ("Dom Casmurro", "Joaquim Maria Machado de Assis"),
+                ("Memórias Póstumas de Brás Cubas", "Joaquim Maria Machado de Assis"),
+                ("O Cortiço", "Aluísio Azevedo")
+            ]
+        case "nl":
+            chapterPrefix = "Hoofdstuk"
+            specs = [
+                ("Groote Verwachtingen", "Charles Dickens"),
+                ("Anna Karenina", "Leo Tolstoy"),
+                ("Aboe Bakar", "Paul Adriaan Daum"),
+                ("Sprookjes van de Gebroeders Grimm", "Jacob en Wilhelm Grimm"),
+                ("20.000 Mijlen onder Zee", "Jules Verne"),
+                ("Eline Vere", "Louis Couperus"),
+                ("De Kleine Johannes", "Frederik van Eeden"),
+                ("Camera Obscura", "Nicolaas Beets")
+            ]
+        case "pl":
+            chapterPrefix = "Rozdział"
+            specs = [
+                ("Antymonachomachia", "Ignacy Krasicki"),
+                ("Na wzgórzu róż", "Stefan Grabiński"),
+                ("Wampir", "Władysław Reymont"),
+                ("Tajemnica Baskerville'ów", "Arthur Conan Doyle"),
+                ("Rękopis znaleziony w Saragossie", "Jan Potocki"),
+                ("Sklepy cynamonowe", "Bruno Schulz"),
+                ("Lalka", "Bolesław Prus"),
+                ("Quo Vadis", "Henryk Sienkiewicz")
+            ]
+        case "fi":
+            chapterPrefix = "Luku"
+            specs = [
+                ("Helsinkiin", "Juhani Aho"),
+                ("Ruhtinas", "Niccolò Machiavelli"),
+                ("Liian Paha Sappi", "Aaro Hellaakoski"),
+                ("Satuja ja tarinoita I", "Hans Christian Andersen"),
+                ("Seitsemän veljestä", "Aleksis Kivi"),
+                ("Rautatie", "Juhani Aho"),
+                ("Kalevala", "Elias Lönnrot"),
+                ("Tuntematon sotilas", "Väinö Linna")
+            ]
+        case "en-GB":
+            chapterPrefix = "Chapter"
+            specs = [
+                ("The Art of War", "Sun Tzu"),
+                ("Alice's Adventures in Wonderland", "Lewis Carroll"),
+                ("The Adventures of Tom Sawyer", "Mark Twain"),
+                ("The Adventures of Sherlock Holmes", "Arthur Conan Doyle"),
+                ("Moby Dick, or the Whale", "Herman Melville"),
+                ("Adventures of Huckleberry Finn", "Mark Twain"),
+                ("Pride and Prejudice", "Jane Austen"),
+                ("Frankenstein", "Mary Shelley")
+            ]
         default:
             chapterPrefix = "Chapter"
             specs = [
