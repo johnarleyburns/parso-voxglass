@@ -15,7 +15,14 @@
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
 #       --mode ipad|ipad-dark|iphone|iphone-dark|watch-light|watch-dark|carplay-light|carplay-dark \
-#       [--output DIR] [--search QUERY] [--now-playing TITLE]
+#       [--output DIR] [--search QUERY] [--now-playing TITLE] \
+#       [--language LANG] [--languages LANG,LANG,...] [--localized-only]
+#
+# `--language` captures one app language into an output subdirectory. The
+# `--languages` form builds once and loops the capture sequence over every
+# comma-separated app language. `--localized-only` captures the four screens
+# used by localized App Store listings (Now Playing, My Books, Find, Settings)
+# and skips the Language-dependent "Your reading" summary.
 #
 # The default output is the sibling `voxglass-screenshots` directory next to
 # the repository, so generated images never land in the working tree.
@@ -29,10 +36,13 @@ mode="ipad"
 output_dir="$(cd "$ROOT/.." && pwd)/voxglass-screenshots"
 search_query="Alice in Wonderland"
 now_playing_title="Art of War"
+language_list=""
+localized_only=0
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
+LAUNCH_LANGUAGE_ARGS=()
 
 usage() {
-  sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
@@ -41,10 +51,40 @@ while [ "$#" -gt 0 ]; do
     --output) output_dir="$2"; shift 2 ;;
     --search) search_query="$2"; shift 2 ;;
     --now-playing) now_playing_title="$2"; shift 2 ;;
+    --language) language_list="$2"; shift 2 ;;
+    --languages) language_list="$2"; shift 2 ;;
+    --localized-only) localized_only=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+apple_locale_for_language() {
+  case "$1" in
+    en) echo en_US ;;
+    en-GB) echo en_GB ;;
+    de) echo de_DE ;;
+    fr) echo fr_FR ;;
+    es) echo es_ES ;;
+    it) echo it_IT ;;
+    pt-BR) echo pt_BR ;;
+    nl) echo nl_NL ;;
+    ja) echo ja_JP ;;
+    zh-Hans) echo zh_CN ;;
+    zh-Hant) echo zh_TW ;;
+    ru) echo ru_RU ;;
+    pl) echo pl_PL ;;
+    he) echo he_IL ;;
+    fi) echo fi_FI ;;
+    el) echo el_GR ;;
+    *) echo "" ;;
+  esac
+}
+
+if [ -z "$language_list" ]; then
+  language_list="__default__"
+fi
+IFS=',' read -r -a language_codes <<< "$language_list"
 
 case "$mode" in
   ipad) base_mode="ipad"; appearance="light"; prefix="ipad" ;;
@@ -66,7 +106,55 @@ if [ "$base_mode" = "carplay" ]; then
   rm -f "$output_dir/$prefix-carplay-full.png" "$output_dir/$prefix-preview.png"
 else
   find "$output_dir" -maxdepth 1 -name "$prefix-*.png" -delete
+  find "$output_dir" -mindepth 2 -maxdepth 2 -name "$prefix-*.png" -delete
 fi
+
+capture_prefix_for() {
+  local language="$1"
+  if [ "$language" = "__default__" ]; then
+    printf '%s' "$prefix"
+  else
+    printf '%s/%s' "$language" "$prefix"
+  fi
+}
+
+set_language_args() {
+  local language="$1"
+  LAUNCH_LANGUAGE_ARGS=()
+  if [ "$language" = "__default__" ]; then
+    return
+  fi
+  local locale
+  locale="$(apple_locale_for_language "$language")"
+  if [ -z "$locale" ]; then
+    echo "Unknown app language: $language" >&2
+    exit 2
+  fi
+  LAUNCH_LANGUAGE_ARGS=(
+    -VoxglassScreenshotLanguage "$language"
+    -VoxglassWatchScreenshotLanguage "$language"
+    -AppleLanguages "($language)"
+    -AppleLocale "$locale"
+  )
+}
+
+set_simulator_language() {
+  local udid="$1" language="$2"
+  if [ "$language" = "__default__" ]; then
+    language="en"
+  fi
+  local locale
+  locale="$(apple_locale_for_language "$language")"
+  echo "Setting simulator language to $language ($locale)"
+  xcrun simctl spawn "$udid" defaults write .GlobalPreferences AppleLanguages \
+    -array "$language" >/dev/null 2>&1 || true
+  xcrun simctl spawn "$udid" defaults write .GlobalPreferences AppleLocale \
+    "$locale" >/dev/null 2>&1 || true
+  # The launch arguments below also force the app process's language. Do not
+  # restart SpringBoard here: some simulator runtimes shut down instead of
+  # respringing, which makes every later simctl command fail.
+  sleep 2
+}
 
 destinations="$(mktemp)"
 select_simulator() {
@@ -144,8 +232,9 @@ boot() {
 
 capture_ios() {
   local udid="$1" prefix="$2" name="$3" delay="$4"; shift 4
+  mkdir -p "$(dirname "$output_dir/$prefix-$name.png")"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.voxglass "$@" >/dev/null
+  xcrun simctl launch "$udid" guru.parso.voxglass ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} "$@" >/dev/null
   sleep "$delay"
   xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
   echo "Captured $output_dir/$prefix-$name.png"
@@ -160,8 +249,9 @@ capture_ios_when_ready() {
   container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
   marker_path="$container/Documents/$marker"
   rm -f "$marker_path"
+  mkdir -p "$(dirname "$output_dir/$prefix-$name.png")"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.voxglass "$@" >/dev/null
+  xcrun simctl launch "$udid" guru.parso.voxglass ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} "$@" >/dev/null
   while [ ! -f "$marker_path" ]; do
     if [ "$waited" -ge "$timeout" ]; then
       echo "Timed out after ${timeout}s waiting for $name marker: $marker_path" >&2
@@ -179,7 +269,8 @@ capture_ios_when_ready() {
 seed_ios() {
   local udid="$1"
   xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.voxglass -VoxglassScreenshotSeed 1 >/dev/null
+  xcrun simctl launch "$udid" guru.parso.voxglass \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} -VoxglassScreenshotSeed 1 >/dev/null
   local container marker
   container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
   marker="$container/Documents/VoxglassScreenshotsSeeded"
@@ -225,6 +316,20 @@ case "$base_mode" in
     boot "$udid"
     xcrun simctl ui "$udid" appearance "$appearance" 2>/dev/null || true
     set_status_bar "$udid"
+
+    # Language isolation: a localized seed imports only that language, so a
+    # single simulator run must not mix languages. The workflow fans out one
+    # run per language instead.
+    if [ "${#language_codes[@]}" -gt 1 ]; then
+      echo "Localized screenshots require one language per run for language isolation." >&2
+      exit 2
+    fi
+    selected_language="${language_codes[0]}"
+    set_language_args "$selected_language"
+    if [ "$base_mode" != "carplay" ]; then
+      set_simulator_language "$udid" "$selected_language"
+    fi
+
     build_and_install_ios "$udid" "$prefix"
     echo "Seeding library and listening history"
     seed_ios "$udid"
@@ -236,20 +341,35 @@ case "$base_mode" in
         --out "$output_dir/$prefix-preview.png" >/dev/null
       echo "Captured $output_dir/$prefix-preview.png (1920x1080)"
     else
-      capture_ios "$udid" "$prefix" "my-books" 5 -VoxglassInitialTab library
-      capture_ios "$udid" "$prefix" "find" 25 \
-        -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-      # The Listen shelf includes the generated "Your reading" summary; give
-      # the on-device model enough time to replace its loading state before
-      # the screenshot is taken.
-      capture_ios "$udid" "$prefix" "listen" 30 -VoxglassInitialTab listen
-      capture_ios_when_ready "$udid" "$prefix" "now-playing" \
-        VoxglassScreenshotNowPlayingReady 45 \
-        -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
-      capture_ios "$udid" "$prefix" "settings" 5 \
-        -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
-      capture_ios "$udid" "$prefix" "purchase" 8 \
-        -VoxglassInitialTab listen -VoxglassScreenshotSettings 1 -VoxglassScreenshotPurchase 1
+      capture_prefix="$(capture_prefix_for "$selected_language")"
+      if [ "$localized_only" = 1 ]; then
+        # A localized seed imports many catalog items. The library and
+        # settings surfaces need longer than the old five-second delay to
+        # finish their first paint after that import.
+        capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
+        capture_ios "$udid" "$capture_prefix" "find" 30 \
+          -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
+        capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
+          VoxglassScreenshotNowPlayingReady 45 \
+          -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+        capture_ios "$udid" "$capture_prefix" "settings" 15 \
+          -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
+      else
+        capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
+        capture_ios "$udid" "$capture_prefix" "find" 30 \
+          -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
+        # The Listen shelf includes the generated "Your reading" summary; give
+        # the on-device model enough time to replace its loading state before
+        # the screenshot is taken.
+        capture_ios "$udid" "$capture_prefix" "listen" 30 -VoxglassInitialTab listen
+        capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
+          VoxglassScreenshotNowPlayingReady 45 \
+          -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+        capture_ios "$udid" "$capture_prefix" "settings" 15 \
+          -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
+        capture_ios "$udid" "$capture_prefix" "purchase" 12 \
+          -VoxglassInitialTab listen -VoxglassScreenshotSettings 1 -VoxglassScreenshotPurchase 1
+      fi
     fi
 
     xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
@@ -260,6 +380,13 @@ case "$base_mode" in
     echo "Using watch simulator $watch_udid"
     boot "$watch_udid"
     xcrun simctl ui "$watch_udid" appearance "$appearance" 2>/dev/null || true
+    if [ "${#language_codes[@]}" -gt 1 ]; then
+      echo "Localized screenshots require one language per run for language isolation." >&2
+      exit 2
+    fi
+    selected_language="${language_codes[0]}"
+    set_language_args "$selected_language"
+    set_simulator_language "$watch_udid" "$selected_language"
     echo "Building VoxglassWatch"
     xcodebuild build \
       -project Voxglass.xcodeproj \
@@ -272,19 +399,21 @@ case "$base_mode" in
     xcrun simctl uninstall "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     xcrun simctl install "$watch_udid" "$watch_app"
 
+    watch_prefix="$(capture_prefix_for "$selected_language")"
+    mkdir -p "$(dirname "$output_dir/$watch_prefix-home.png")"
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
-      -VoxglassWatchScreenshotSeed 1 >/dev/null
+      ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} -VoxglassWatchScreenshotSeed 1 >/dev/null
     sleep 5
-    xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-home.png" >/dev/null
-    echo "Captured $output_dir/$prefix-home.png"
+    xcrun simctl io "$watch_udid" screenshot "$output_dir/$watch_prefix-home.png" >/dev/null
+    echo "Captured $output_dir/$watch_prefix-home.png"
 
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     xcrun simctl launch "$watch_udid" guru.parso.voxglass.watchkitapp \
-      -VoxglassWatchScreenshotSeed 1 -VoxglassWatchScreenshotPlayer 1 >/dev/null
+      ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} -VoxglassWatchScreenshotSeed 1 -VoxglassWatchScreenshotPlayer 1 >/dev/null
     sleep 6
-    xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-player.png" >/dev/null
-    echo "Captured $output_dir/$prefix-player.png"
+    xcrun simctl io "$watch_udid" screenshot "$output_dir/$watch_prefix-player.png" >/dev/null
+    echo "Captured $output_dir/$watch_prefix-player.png"
     xcrun simctl terminate "$watch_udid" guru.parso.voxglass.watchkitapp >/dev/null 2>&1 || true
     ;;
 esac
@@ -292,11 +421,12 @@ esac
 cat > "$output_dir/manifest.txt" <<EOF
 mode=$mode
 appearance=$appearance
+language=${language_codes[0]}
 search=$search_query
 nowPlaying=$now_playing_title
 generatedAt=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 EOF
 
 echo
-sips -g pixelWidth -g pixelHeight "$output_dir"/*.png
+find "$output_dir" -name '*.png' -exec sips -g pixelWidth -g pixelHeight {} +
 echo "Screenshots written to $output_dir"

@@ -220,6 +220,20 @@ extension AppServices {
     /// `-VoxglassScreenshotSeed` by `scripts/generate-app-store-screenshots.sh`.
     func prepareScreenshotsIfRequested() async {
         guard ScreenshotAutomation.seedLibraryRequested else { return }
+        if let languageID = ScreenshotAutomation.libraryLanguageID {
+            UserDefaults.standard.set(
+                languageID,
+                forKey: AppPreferencesStore.Keys.selectedLanguages
+            )
+            // The generated "Your reading" blurb is a long English fallback
+            // when the on-device model is unavailable. Localized marketing
+            // screenshots omit that section so an English paragraph cannot
+            // leak into the background of the Now Playing sheet.
+            UserDefaults.standard.set(
+                false,
+                forKey: AppPreferencesStore.Keys.showYourReading
+            )
+        }
         let marker = ScreenshotAutomation.seedMarkerURL
         try? FileManager.default.removeItem(at: marker)
         await seedScreenshotLibrary()
@@ -238,6 +252,21 @@ extension AppServices {
     }
 
     private func seedScreenshotLibrary() async {
+        let client = InternetArchiveClient()
+        if let languageID = ScreenshotAutomation.libraryLanguageID,
+           let language = LibriVoxLanguage.all.first(where: { $0.id == languageID }) {
+            await seedLocalizedScreenshotLibrary(client: client, language: language)
+        } else {
+            await seedEnglishScreenshotLibrary(client: client)
+        }
+
+        await libraryStore.refresh()
+        await seedScreenshotProgress()
+        await libraryStore.refresh()
+        print("Screenshot seed: \(libraryStore.books.count) books ready")
+    }
+
+    private func seedEnglishScreenshotLibrary(client: InternetArchiveClient) async {
         let libriVoxIdentifiers = [
             "art_of_war_librivox",
             "alice_in_wonderland_librivox",
@@ -246,7 +275,6 @@ extension AppServices {
             "adventures_holmes",
             "dracula_librivox"
         ]
-        let client = InternetArchiveClient()
         for identifier in libriVoxIdentifiers {
             do {
                 let metadata = try await client.metadata(for: identifier)
@@ -283,28 +311,68 @@ extension AppServices {
                 print("Screenshot seed: Gutenberg \(book.id) failed: \(error)")
             }
         }
+    }
 
-        await libraryStore.refresh()
-        await seedScreenshotProgress()
-        await libraryStore.refresh()
-        print("Screenshot seed: \(libraryStore.books.count) books ready")
+    /// Localized marketing screenshots must not contain English catalog
+    /// pollution. Search LibriVox for the language, import only those results,
+    /// and let the app's own language filter stay on that language.
+    private func seedLocalizedScreenshotLibrary(
+        client: InternetArchiveClient,
+        language: LibriVoxLanguage
+    ) async {
+        let query = "collection:librivoxaudio AND (\(language.clause)) AND mediatype:audio"
+        do {
+            let results = try await client.searchAdvanced(
+                query: query,
+                rows: 24,
+                sort: .popularity
+            )
+            for result in results {
+                do {
+                    let metadata = try await client.metadata(for: result.identifier)
+                    _ = await libraryStore.importInternetArchiveItem(
+                        metadata,
+                        sourceKind: .librivox
+                    )
+                } catch {
+                    print("Screenshot seed: localized LibriVox \(result.identifier) failed: \(error)")
+                }
+            }
+        } catch {
+            print("Screenshot seed: localized search for \(language.id) failed: \(error)")
+        }
     }
 
     private func seedScreenshotProgress() async {
         let positionStore = SQLitePositionStore(database: database)
-        let seeds: [(title: String, chapterIndex: Int, position: TimeInterval, minutesAgo: Int)] = [
-            // The App Store and homepage Now Playing screenshots feature the
-            // LibriVox Art of War recording, so keep it at the top of the
-            // Continue Listening shelf with a real in-progress position.
-            ("Art of War", 0, 300, 5),
-            ("Alice", 0, 720, 15),
-            ("Pride and Prejudice", 1, 540, 60),
-            ("Moby Dick", 2, 600, 120),
-            ("Frankenstein", 3, 120, 180),
-            ("Sherlock", 3, 900, 240),
-            ("Time Machine", 1, 180, 300),
-            ("Dracula", 0, 420, 360)
-        ]
+        let seeds: [(title: String, chapterIndex: Int, position: TimeInterval, minutesAgo: Int)]
+        if ScreenshotAutomation.libraryLanguageID == nil {
+            seeds = [
+                // The App Store and homepage Now Playing screenshots feature the
+                // LibriVox Art of War recording, so keep it at the top of the
+                // Continue Listening shelf with a real in-progress position.
+                ("Art of War", 0, 300, 5),
+                ("Alice", 0, 720, 15),
+                ("Pride and Prejudice", 1, 540, 60),
+                ("Moby Dick", 2, 600, 120),
+                ("Frankenstein", 3, 120, 180),
+                ("Sherlock", 3, 900, 240),
+                ("Time Machine", 1, 180, 300),
+                ("Dracula", 0, 420, 360)
+            ]
+        } else {
+            // Seed the localized marketing title first, then enough other
+            // localized books to populate Continue Listening and My Books.
+            let nowPlaying = ScreenshotAutomation.nowPlayingTitle ?? ""
+            let seeded = libraryStore.books
+                .filter { !$0.book.isPending }
+                .prefix(8)
+                .map(\.book.title)
+            seeds = Array(Set([nowPlaying] + seeded)).map { title in
+                (title, 0, 300, title == nowPlaying ? 5 : 20)
+            }
+        }
+
         for seed in seeds {
             guard let book = screenshotBook(matching: seed.title) else { continue }
             let chapters = book.chapters.naturallySorted()

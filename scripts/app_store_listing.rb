@@ -56,6 +56,34 @@ SCREENSHOT_FILES = {
   ]
 }.freeze
 
+LOCALIZED_SCREENSHOT_FILES = {
+  "APP_IPHONE_67" => %w[
+    iphone-dark-now-playing.png
+    iphone-dark-my-books.png
+    iphone-dark-find.png
+    iphone-dark-settings.png
+    iphone-now-playing.png
+    iphone-my-books.png
+    iphone-find.png
+    iphone-settings.png
+  ],
+  "APP_IPAD_PRO_3GEN_129" => %w[
+    ipad-dark-now-playing.png
+    ipad-dark-my-books.png
+    ipad-dark-find.png
+    ipad-dark-settings.png
+    ipad-my-books.png
+    ipad-find.png
+    ipad-settings.png
+  ],
+  "APP_WATCH_SERIES_10" => %w[
+    watch-dark-home.png
+    watch-dark-player.png
+    watch-light-home.png
+    watch-light-player.png
+  ]
+}.freeze
+
 LIGHT_MODE_SENTENCE = "Dark mode first, with full light mode support."
 
 class Api
@@ -226,6 +254,33 @@ def ensure_localization(api, version, source_version, locale)
   }).fetch("data")
 end
 
+def ensure_app_info_localization(api, app, locale, metadata)
+  infos = api.get("/apps/#{app.fetch('id')}/appInfos", { "limit" => 50 }).fetch("data", [])
+  abort "No App Info record found for #{BUNDLE_ID}" if infos.empty?
+  info = infos.find { |item| item.dig("attributes", "state") == "PREPARE_FOR_SUBMISSION" } || infos.first
+  localizations = api.get("/appInfos/#{info.fetch('id')}/appInfoLocalizations", {
+    "limit" => 50
+  }).fetch("data", [])
+  existing = localizations.find { |item| item.dig("attributes", "locale") == locale }
+  return existing if existing
+
+  attributes = {
+    locale: locale,
+    name: metadata["name"] || "Voxglass"
+  }
+  attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"]
+  attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"]
+  api.post("/appInfoLocalizations", {
+    data: {
+      type: "appInfoLocalizations",
+      attributes: attributes,
+      relationships: {
+        appInfo: { data: { type: "appInfos", id: info.fetch("id") } }
+      }
+    }
+  }).fetch("data")
+end
+
 def ensure_set(api, localization, display_type)
   response = api.get("/appStoreVersionLocalizations/#{localization.fetch('id')}/appScreenshotSets", {
     "filter[screenshotDisplayType]" => display_type,
@@ -307,8 +362,17 @@ def upload_screenshot(api, set_id, path)
   end
 end
 
-def apply_listing(api, screenshots_dir, locale, requested_version, create_version_string)
-  required = SCREENSHOT_FILES.values.flatten
+def apply_listing(
+  api,
+  screenshots_dir,
+  locale,
+  requested_version,
+  create_version_string,
+  metadata,
+  localized
+)
+  file_list = localized ? LOCALIZED_SCREENSHOT_FILES : SCREENSHOT_FILES
+  required = file_list.values.flatten
   missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }
   abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
 
@@ -323,25 +387,45 @@ def apply_listing(api, screenshots_dir, locale, requested_version, create_versio
   localization = ensure_localization(api, version, source_version, locale)
   abort "No #{locale} localization found" unless localization
 
-  description = localization.dig("attributes", "description").to_s
-  unless description.include?("light mode support")
-    insertion = "No ads, no account, no tracking."
-    description = if description.include?(insertion)
-                    description.sub(insertion, "#{LIGHT_MODE_SENTENCE} #{insertion}")
-                  else
-                    "#{LIGHT_MODE_SENTENCE}\n\n#{description}"
-                  end
-    api.patch("/appStoreVersionLocalizations/#{localization.fetch('id')}", {
-      data: {
-        type: "appStoreVersionLocalizations",
-        id: localization.fetch("id"),
-        attributes: { description: description }
-      }
-    })
-    puts "Updated #{locale} description with light-mode note"
+  if metadata
+    attributes = metadata.slice(
+      "description", "keywords", "promotionalText", "supportUrl", "marketingUrl", "whatsNew"
+    ).compact
+    unless attributes.empty?
+      api.patch("/appStoreVersionLocalizations/#{localization.fetch('id')}", {
+        data: {
+          type: "appStoreVersionLocalizations",
+          id: localization.fetch("id"),
+          attributes: attributes
+        }
+      })
+      puts "Updated #{locale} version metadata"
+    end
+    if metadata["name"] || metadata["subtitle"] || metadata["privacyPolicyUrl"]
+      ensure_app_info_localization(api, app, locale, metadata)
+      puts "Updated #{locale} App Information"
+    end
+  else
+    description = localization.dig("attributes", "description").to_s
+    unless description.include?("light mode support")
+      insertion = "No ads, no account, no tracking."
+      description = if description.include?(insertion)
+                      description.sub(insertion, "#{LIGHT_MODE_SENTENCE} #{insertion}")
+                    else
+                      "#{LIGHT_MODE_SENTENCE}\n\n#{description}"
+                    end
+      api.patch("/appStoreVersionLocalizations/#{localization.fetch('id')}", {
+        data: {
+          type: "appStoreVersionLocalizations",
+          id: localization.fetch("id"),
+          attributes: { description: description }
+        }
+      })
+      puts "Updated #{locale} description with light-mode note"
+    end
   end
 
-  SCREENSHOT_FILES.each do |display_type, files|
+  file_list.each do |display_type, files|
     set = ensure_set(api, localization, display_type)
     delete_set_screenshots(api, set.fetch("id"))
     files.each do |name|
@@ -352,13 +436,22 @@ def apply_listing(api, screenshots_dir, locale, requested_version, create_versio
   puts "App Store screenshots updated"
 end
 
-options = { locale: "en-US", version: nil, screenshots: nil, create_version: nil }
+options = {
+  locale: "en-US",
+  version: nil,
+  screenshots: nil,
+  create_version: nil,
+  metadata: nil,
+  localized: false
+}
 command = ARGV.shift
 OptionParser.new do |parser|
   parser.on("--screenshots DIR") { |value| options[:screenshots] = value }
   parser.on("--locale LOCALE") { |value| options[:locale] = value }
   parser.on("--version VERSION") { |value| options[:version] = value }
   parser.on("--create-version VERSION") { |value| options[:create_version] = value }
+  parser.on("--metadata FILE") { |value| options[:metadata] = value }
+  parser.on("--localized") { options[:localized] = true }
 end.parse!
 
 api = Api.new
@@ -368,13 +461,16 @@ when "inspect"
   inspect_listing(api)
 when "apply"
   abort "--screenshots is required for apply" unless options[:screenshots]
+  metadata = options[:metadata] ? JSON.parse(File.read(options[:metadata])) : nil
   apply_listing(
     api,
     options[:screenshots],
     options[:locale],
     options[:version],
-    options[:create_version]
+    options[:create_version],
+    metadata,
+    options[:localized]
   )
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply --screenshots DIR [--locale en-US] [--version 1.1] [--create-version 1.1.1]"
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply --screenshots DIR [--locale en-US] [--version 1.1] [--create-version 1.1.1] [--metadata FILE] [--localized]"
 end

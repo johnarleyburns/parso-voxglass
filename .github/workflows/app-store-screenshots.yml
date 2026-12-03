@@ -10,6 +10,7 @@ on:
         type: choice
         options:
           - all
+          - localized
           - iphone
           - iphone-dark
           - ipad
@@ -18,6 +19,24 @@ on:
           - watch-dark
           - carplay-light
           - carplay-dark
+      language:
+        description: App language for localized screenshots (for example de)
+        required: false
+      search:
+        description: Search query for the Find screenshot (use the target language)
+        required: false
+      now_playing:
+        description: Book title for the Now Playing screenshot (use the target language)
+        required: false
+      localized_only:
+        description: Capture only the four localized store screens
+        required: false
+        type: boolean
+        default: false
+      runner_label:
+        description: macOS runner label for simulator screenshots
+        required: false
+        default: xcode-27
       publish:
         description: Inspect or publish the listing instead of generating screenshots
         required: false
@@ -40,6 +59,14 @@ on:
       publish_create_version:
         description: Create this App Store version if none is editable (for example 1.1.1)
         required: false
+      publish_metadata:
+        description: Repository path to the locale metadata JSON (for example marketing/de-DE.json)
+        required: false
+      publish_localized:
+        description: Use the four-screen localized screenshot set
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,6 +89,9 @@ jobs:
             all)
               echo 'modes=["iphone","iphone-dark","ipad","ipad-dark","watch-light","watch-dark","carplay-light","carplay-dark"]' >> "$GITHUB_OUTPUT"
               ;;
+            localized)
+              echo 'modes=["iphone","iphone-dark","ipad","ipad-dark","watch-light","watch-dark"]' >> "$GITHUB_OUTPUT"
+              ;;
             iphone|iphone-dark|ipad|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|watch|carplay)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
               ;;
@@ -79,7 +109,7 @@ jobs:
     # simulators on the same runner can crash the simulator service.
     # The xcode-27 image ships iOS/watchOS simulator runtimes preinstalled;
     # standard macos-15 images do not, and xlarge runners are billing-blocked.
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner_label || 'xcode-27' }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -100,11 +130,20 @@ jobs:
           xcodebuild -version
 
       - name: Generate ${{ matrix.mode }} screenshots
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          SEARCH: ${{ inputs.search }}
+          NOW_PLAYING: ${{ inputs.now_playing }}
+          LOCALIZED_ONLY: ${{ inputs.localized_only }}
         run: |
+          set -Eeuo pipefail
           output="$RUNNER_TEMP/voxglass-screenshots"
-          bash scripts/generate-app-store-screenshots.sh \
-            --mode "${{ matrix.mode }}" \
-            --output "$output"
+          args=(--mode "${{ matrix.mode }}" --output "$output")
+          if [ -n "$LANGUAGE" ]; then args+=(--language "$LANGUAGE"); fi
+          if [ -n "$SEARCH" ]; then args+=(--search "$SEARCH"); fi
+          if [ -n "$NOW_PLAYING" ]; then args+=(--now-playing "$NOW_PLAYING"); fi
+          if [ "$LOCALIZED_ONLY" = "true" ]; then args+=(--localized-only); fi
+          bash scripts/generate-app-store-screenshots.sh "${args[@]}"
 
       - name: Upload ${{ matrix.mode }} screenshots
         uses: actions/upload-artifact@v4
@@ -185,9 +224,13 @@ jobs:
           CONFIRM: ${{ inputs.publish_confirm }}
           LOCALE: ${{ inputs.publish_locale }}
           CREATE_VERSION: ${{ inputs.publish_create_version }}
+          METADATA: ${{ inputs.publish_metadata }}
+          LOCALIZED: ${{ inputs.publish_localized }}
         run: |
           set -Eeuo pipefail
           test "$CONFIRM" = "UPDATE" || { echo "Type UPDATE in publish_confirm to apply" >&2; exit 2; }
           args=(apply --screenshots "$RUNNER_TEMP/app-store-screenshots" --locale "$LOCALE")
           if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
+          if [ -n "$METADATA" ]; then args+=(--metadata "$METADATA"); fi
+          if [ "$LOCALIZED" = "true" ]; then args+=(--localized); fi
           ruby scripts/app_store_listing.rb "${args[@]}"

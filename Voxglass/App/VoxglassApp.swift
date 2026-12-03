@@ -176,6 +176,33 @@ enum ScreenshotAutomation {
         value(for: "-VoxglassScreenshotNowPlaying")
     }
 
+    /// App language used for localized marketing screenshots. The simulator
+    /// system language is set by the capture script; this flag additionally
+    /// restricts the seeded library and language filter to the same language.
+    static var language: String? {
+        value(for: "-VoxglassScreenshotLanguage")
+    }
+
+    static var libraryLanguageID: String? {
+        switch language {
+        case "en", "en-GB": return "eng"
+        case "de": return "deu"
+        case "fr": return "fre"
+        case "es": return "spa"
+        case "it": return "ita"
+        case "pt-BR": return "por"
+        case "nl": return "nld"
+        case "ja": return "jpn"
+        case "zh-Hans", "zh-Hant": return "zho"
+        case "ru": return "rus"
+        case "pl": return "pol"
+        case "he": return "heb"
+        case "fi": return "fin"
+        case "el": return "ell"
+        default: return nil
+        }
+    }
+
     static var carPlayPreviewRequested: Bool {
         value(for: "-VoxglassCarPlayScreenshot") != nil
     }

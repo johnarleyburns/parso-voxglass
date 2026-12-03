@@ -48,6 +48,16 @@ struct ListenView: View {
             }
     }
 
+    /// Localized App Store screenshots must not show English recommendation
+    /// picks in the background of the Now Playing sheet.
+    private var isLocalizedScreenshotCapture: Bool {
+        #if DEBUG
+        ScreenshotAutomation.language != nil
+        #else
+        false
+        #endif
+    }
+
     private var content: some View {
         VoxglassScreen(
             title: "Listen",
@@ -61,7 +71,9 @@ struct ListenView: View {
                 yourReading
                 weekStrip
                 jumpBackIn
-                recommended
+                if !isLocalizedScreenshotCapture {
+                    recommended
+                }
             }
             .padding(.top, 12)
         }
@@ -326,7 +338,7 @@ struct ListenView: View {
                                     .padding(.top, 2)
                             }
                             if let progress = continueProgress(for: book) {
-                                Text(verbatim: "\(progress.percent)% listened")
+                                Text(String(localized: "\(progress.percent)% listened"))
                                     .voxFont(LibraryScreenTypography.card, weight: .semibold)
                                     .foregroundStyle(Palette.brass)
                                     .monospacedDigit()
