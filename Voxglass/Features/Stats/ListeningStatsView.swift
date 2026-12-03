@@ -9,7 +9,7 @@ struct ListeningStatsView: View {
     @State private var streak = 0
     @State private var dailyBars: [DayBar] = []
     @State private var topAuthors: [(term: String, seconds: TimeInterval)] = []
-    @State private var topSubjects: [(term: String, seconds: TimeInterval)] = []
+    @State private var topGenres: [(term: String, seconds: TimeInterval)] = []
     @State private var loaded = false
 
     struct DayBar: Identifiable {
@@ -39,8 +39,8 @@ struct ListeningStatsView: View {
                 if !topAuthors.isEmpty {
                     termsCard(title: "Top Authors", terms: topAuthors)
                 }
-                if !topSubjects.isEmpty {
-                    termsCard(title: "Top Genres", terms: topSubjects)
+                if !topGenres.isEmpty {
+                    termsCard(title: "Top Genres", terms: topGenres)
                 }
             }
             .padding(.horizontal, 18)
@@ -126,8 +126,8 @@ struct ListeningStatsView: View {
     private func load() async {
         totalTime = await stats.totalTime()
         streak = await stats.currentStreak()
-        topAuthors = await stats.topAuthors(limit: 5)
-        topSubjects = await stats.topSubjects(limit: 5)
+        topAuthors = await stats.topAuthors(limit: 10)
+        topGenres = await stats.topGenres(limit: 10)
         dailyBars = await buildWeeklyBars()
         loaded = true
     }

@@ -69,6 +69,92 @@ public final class ListeningStatsStore: ObservableObject {
         await topTerms(axis: "subject", limit: limit)
     }
 
+    /// Listening stats should report real genres, not catalog plumbing tags
+    /// such as "Librivox" or "Audiobooks". Map raw subject terms through the
+    /// curated LibriVox/Gutenberg browse categories and combine their seconds.
+    public func topGenres(limit: Int = 10) async -> [(term: String, seconds: TimeInterval)] {
+        let raw = await topTerms(axis: "subject", limit: 500)
+        return Self.canonicalGenres(from: raw, limit: limit)
+    }
+
+    public static func canonicalGenres(
+        from terms: [(term: String, seconds: TimeInterval)],
+        limit: Int = 10
+    ) -> [(term: String, seconds: TimeInterval)] {
+        var totals: [String: TimeInterval] = [:]
+        for item in terms {
+            guard let category = LibriVoxBrowseCategory.category(forSubjects: [item.term])
+                ?? fallbackGenre(for: item.term) else { continue }
+            totals[category.title, default: 0] += item.seconds
+        }
+        return totals
+            .map { (term: $0.key, seconds: $0.value) }
+            .sorted { $0.seconds > $1.seconds }
+            .prefix(max(0, limit))
+            .map { $0 }
+    }
+
+    private static func fallbackGenre(for raw: String) -> LibriVoxBrowseCategory? {
+        let term = raw.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !term.isEmpty else { return nil }
+        if term.contains("librivox") || term.contains("audiobook") || term.contains("audio book") {
+            return nil
+        }
+        let synonyms: [(String, LibriVoxBrowseCategory)] = [
+            ("literature", .generalFiction),
+            ("literary", .generalFiction),
+            ("science fiction", .scienceFiction),
+            ("fiction", .generalFiction),
+            ("novel", .generalFiction),
+            ("short story", .shortStories),
+            ("short stories", .shortStories),
+            ("poem", .poetry),
+            ("poetry", .poetry),
+            ("play", .dramaPlays),
+            ("drama", .dramaPlays),
+            ("history", .history),
+            ("biography", .biography),
+            ("autobiography", .biography),
+            ("memoir", .biography),
+            ("science", .scienceNature),
+            ("nature", .scienceNature),
+            ("religion", .religion),
+            ("scripture", .religion),
+            ("essay", .essaysIdeas),
+            ("criticism", .essaysIdeas),
+            ("travel", .travel),
+            ("exploration", .travel),
+            ("romance", .romance),
+            ("humour", .satireHumor),
+            ("humor", .satireHumor),
+            ("satire", .satireHumor),
+            ("mystery", .mysteryCrime),
+            ("detective", .mysteryCrime),
+            ("crime", .mysteryCrime),
+            ("horror", .horrorGothic),
+            ("gothic", .horrorGothic),
+            ("supernatural", .horrorGothic),
+            ("fantasy", .fantasyMythology),
+            ("mythology", .fantasyMythology),
+            ("fairy tale", .fantasyMythology),
+            ("folklore", .fantasyMythology),
+            ("adventure", .adventure),
+            ("western", .adventure),
+            ("war", .warMilitary),
+            ("military", .warMilitary),
+            ("philosophy", .philosophyMind),
+            ("psychology", .philosophyMind),
+            ("ancient", .ancientWorld),
+            ("classic", .ancientWorld),
+            ("children", .generalFiction),
+            ("young adult", .generalFiction)
+        ]
+        for (needle, category) in synonyms where term.contains(needle) {
+            return category
+        }
+        return nil
+    }
+
     private func topTerms(axis: String, limit: Int) async -> [(term: String, seconds: TimeInterval)] {
         guard let rows = try? await query("""
         SELECT bt.term AS term, SUM(le.seconds) AS total

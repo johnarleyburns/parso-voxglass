@@ -579,6 +579,9 @@ def add_language_css(soup: BeautifulSoup) -> None:
   .lang-links a[aria-current="true"] { color: var(--ink); }
   .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
   .catalog-claim { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.35; }
+  .libriVox-count { color: var(--muted); font-weight: 650; }
+  .lede .libriVox-count { display: inline; font-size: inherit; }
+  .stats .libriVox-count, .card .libriVox-count { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
   html[lang="zh-Hans"] .hero h1, html[lang="zh-Hant"] .hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
   @media (max-width: 720px) { .nav .lang-select { display: none; } }
 """
@@ -702,8 +705,10 @@ def set_localized_images(soup: BeautifulSoup, locale: str) -> None:
 
 
 def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
+    for existing in soup.select(".catalog-claim"):
+        existing.decompose()
     entry = CATALOG_COUNTS.get("languages", {}).get(locale)
-    if not entry:
+    if not entry or "claim" not in entry:
         return
     stats = soup.select_one(".stats")
     if not stats:
@@ -722,13 +727,80 @@ def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
     first.append(claim)
 
 
+def strip_book_count_qualifiers(soup: BeautifulSoup) -> None:
+    for existing in soup.select(".libriVox-count"):
+        existing.decompose()
+    all_labels = [
+        value.get("libriVoxClaim")
+        for value in CATALOG_COUNTS.get("languages", {}).values()
+        if value.get("libriVoxClaim")
+    ]
+    for meta in soup.select('meta[name="description"], meta[property="og:description"]'):
+        content = meta.get("content", "")
+        for label in all_labels:
+            content = content.replace(f" {label}", "").replace(label, "")
+        meta["content"] = content.rstrip()
+
+
+def add_book_count_qualifiers(soup: BeautifulSoup, locale: str) -> None:
+    """Put the language-specific LibriVox count next to every 70,000+ claim."""
+    entry = CATALOG_COUNTS.get("languages", {}).get(locale)
+    label = entry.get("libriVoxClaim") if entry else None
+    if not label:
+        return
+
+    for existing in soup.select(".libriVox-count"):
+        existing.decompose()
+
+    lede = soup.select_one(".lede")
+    if lede:
+        span = soup.new_tag("span", attrs={"class": "libriVox-count"})
+        span.string = f" {label}"
+        lede.append(span)
+
+    stats = soup.select_one(".stats")
+    if stats:
+        first = stats.find("div", recursive=False)
+        if first:
+            span = soup.new_tag("small", attrs={"class": "libriVox-count"})
+            span.string = label
+            claim = first.select_one(".catalog-claim")
+            if claim:
+                claim.insert_before(span)
+            else:
+                first.append(span)
+
+    first_card = soup.select_one(".cards article.card h3")
+    if first_card:
+        span = soup.new_tag("span", attrs={"class": "libriVox-count"})
+        span.string = f" {label}"
+        first_card.append(span)
+
+    # The meta descriptions are not visible, but they should not imply that
+    # the global LibriVox total is the size of this language's catalogue.
+    all_labels = [
+        value.get("libriVoxClaim")
+        for value in CATALOG_COUNTS.get("languages", {}).values()
+        if value.get("libriVoxClaim")
+    ]
+    for meta in soup.select('meta[name="description"], meta[property="og:description"]'):
+        content = meta.get("content", "")
+        for old_label in all_labels:
+            content = content.replace(f" {old_label}", "").replace(old_label, "")
+        if "70" in content and "000" in content:
+            meta["content"] = f"{content.rstrip()} {label}"
+
+
 def build_home(locale: str) -> str:
     source = (DOCS / "index.html").read_text(encoding="utf-8")
     soup = BeautifulSoup(source, "html.parser")
+    strip_book_count_qualifiers(soup)
     if locale == "en":
         add_language_css(soup)
         add_head_metadata(soup, "en", "/")
         add_language_switcher(soup, "en")
+        add_catalog_claim(soup, "en")
+        add_book_count_qualifiers(soup, "en")
         add_script(soup, "lang.js")
         return str(soup)
     strings = LOCALE_TRANSLATIONS.get(locale, {}).get("home", {})
@@ -747,8 +819,8 @@ def build_home(locale: str) -> str:
     if cite:
         cite.string = book_title
     rebuild_rails(soup, locale, book_title, strings)
-    if locale not in ("en", "en-GB"):
-        add_catalog_claim(soup, locale)
+    add_catalog_claim(soup, locale)
+    add_book_count_qualifiers(soup, locale)
     return str(soup)
 
 

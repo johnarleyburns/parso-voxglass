@@ -18,19 +18,30 @@ xcodebuild build -project Voxglass.xcodeproj -scheme Voxglass \
   CODE_SIGNING_ALLOWED=NO -quiet
 
 stringsdata() {
-  find "$derived_data/Build/Intermediates.noindex" -path "*/Debug-*/$1.build/*" -name '*.stringsdata'
+  local files
+  files="$(find "$derived_data" -name '*.stringsdata' \
+    \( -path "*/$1.build/*" -o -path "*/$1/*.build/*" \) 2>/dev/null || true)"
+  if [ -z "$files" ]; then
+    echo "No stringsdata found for target $1 under $derived_data" >&2
+    find "$derived_data" -name '*.stringsdata' 2>/dev/null | head -20 >&2 || true
+  fi
+  printf '%s\n' "$files"
 }
 
 # shellcheck disable=SC2046 # one argument per .stringsdata file is intended
 xcrun xcstringstool sync Voxglass/Resources/Localizable.xcstrings Voxglass/Resources/AppShortcuts.xcstrings \
-  --stringsdata $(stringsdata Voxglass)
+  --skip-marking-strings-stale --stringsdata $(stringsdata Voxglass)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync Voxglass/Core/Resources/Localizable.xcstrings --stringsdata $(stringsdata VoxglassCore)
+xcrun xcstringstool sync Voxglass/Core/Resources/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassCore)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync VoxglassWatch/Resources/Localizable.xcstrings --stringsdata $(stringsdata VoxglassWatch)
+xcrun xcstringstool sync VoxglassWatch/Resources/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassWatch)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync VoxglassWidgets/Localizable.xcstrings --stringsdata $(stringsdata VoxglassWidgets)
+xcrun xcstringstool sync VoxglassWidgets/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassWidgets)
 # shellcheck disable=SC2046
-xcrun xcstringstool sync VoxglassWatchWidgets/Localizable.xcstrings --stringsdata $(stringsdata VoxglassWatchWidgets)
+xcrun xcstringstool sync VoxglassWatchWidgets/Localizable.xcstrings \
+  --skip-marking-strings-stale --stringsdata $(stringsdata VoxglassWatchWidgets)
 
-echo "Catalogs synced. Stale keys are marked extractionState=stale; remove them once confirmed unused."
+echo "Catalogs synced. Existing keys are preserved; stale keys are not marked by this script."
