@@ -328,6 +328,7 @@ struct ListenView: View {
                                     .accessibilityIdentifier("listen.continueListening.narrator")
                             }
                             if LayoutMetrics.isPad,
+                               !isLocalizedScreenshotCapture,
                                let summary = book.book.summary,
                                !summary.isEmpty {
                                 Text(summary)
@@ -565,7 +566,7 @@ struct ListenView: View {
                                     LargeBookCard(
                                         title: book.book.title,
                                         author: book.book.displayAuthorLine,
-                                        description: book.book.summary,
+                                        description: isLocalizedScreenshotCapture ? nil : book.book.summary,
                                         coverURL: book.book.coverURL,
                                         metadata: libraryStore.source(for: book.book)?.title,
                                         accessory: .none,

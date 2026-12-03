@@ -133,6 +133,7 @@ set_language_args() {
   LAUNCH_LANGUAGE_ARGS=(
     -VoxglassScreenshotLanguage "$language"
     -VoxglassWatchScreenshotLanguage "$language"
+    -VoxglassScreenshotFindLibriVoxOnly 1
     -AppleLanguages "($language)"
     -AppleLocale "$locale"
   )

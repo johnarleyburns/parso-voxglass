@@ -1,0 +1,16 @@
+{
+  "language": "it",
+  "locale": "it",
+  "slug": "it",
+  "name": "Voxglass",
+  "subtitle": "LibriVox, con calma",
+  "description": "Oltre 70.000 audiolibri di pubblico dominio da LibriVox, provenienti da Internet Archive. Nessun account, nessuna pubblicità, nessun monitoraggio.\n\n• Ascolta in streaming o scarica il catalogo completo LibriVox.\n• Riprendere dal capitolo esatto e dalla posizione di riproduzione\n• Velocità variabile, timer di spegnimento, segnalibri e comandi per saltare\n• Ascolto offline, Apple Watch e CarPlay\n• Leggi con l'intelligenza artificiale: ascolta i libri Project Gutenberg.\n• Innanzitutto la modalità oscura, con supporto completo della modalità chiara\n\nLa tua libreria, la cronologia e la posizione di riproduzione rimangono sul tuo dispositivo. Voxglass contatta LibriVox, Project Gutenberg e Internet Archive solo quando si cerca o si sceglie il contenuto da riprodurre o scaricare.",
+  "keywords": "audiolibro,audiolibri,librivox,pubblico dominio,giocatore,offline,carplay,orologio,spegnimento",
+  "promotionalText": "Prima la modalità scura, con pieno supporto per la modalità chiara. Oltre 70.000 audiolibri LibriVox, senza pubblicità, senza account e senza tracciamento.",
+  "whatsNew": "Nuove schermate in modalità scura e pieno supporto per la modalità chiara.",
+  "supportUrl": "https://johnarleyburns.github.io/parso-voxglass/it/",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-voxglass/it/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-voxglass/it/privacy.html",
+  "search": "Le avventure di Pinocchio",
+  "nowPlaying": "Le avventure di Pinocchio"
+}

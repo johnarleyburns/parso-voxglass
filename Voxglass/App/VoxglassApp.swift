@@ -215,6 +215,13 @@ enum ScreenshotAutomation {
         value(for: "-VoxglassScreenshotPurchase") != nil
     }
 
+    /// Localized store screenshots must not show English Gutenberg results in
+    /// a French, Spanish, etc. Find screen. Restrict the Find source to
+    /// LibriVox, whose query already applies the selected language filter.
+    static var findLibriVoxOnly: Bool {
+        value(for: "-VoxglassScreenshotFindLibriVoxOnly") != nil
+    }
+
     static var seedMarkerURL: URL {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return documents.appendingPathComponent("VoxglassScreenshotsSeeded")

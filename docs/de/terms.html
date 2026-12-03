@@ -58,18 +58,25 @@
   .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
   .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
   @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  @media (max-width: 720px) { .nav .lang-select { display: none; } }
 </style>
-<link href="https://johnarleyburns.github.io/parso-voxglass/de/terms.html" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/terms.html" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/terms.html" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/terms.html" hreflang="x-default" rel="alternate"/></head>
+<link href="https://johnarleyburns.github.io/parso-voxglass/determs.html" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/terms.html" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/terms.html" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fr/terms.html" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/es/terms.html" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/terms.html" hreflang="x-default" rel="alternate"/><meta content="de_DE" property="og:locale"/></head>
 <body>
 <header class="site-nav">
 <div class="site-nav-inner">
 <a class="brand" href="./"><img alt="" height="28" src="../assets/icon-32.png" width="28"/><span>Voxglass</span></a>
 <nav aria-label="Website"><a href="./">Start</a><a href="privacy.html">Datenschutz</a><a aria-current="page" href="terms.html">Bedingungen</a></nav>
-<div aria-label="Language" class="lang-switch"><a data-lang="en" href="/parso-voxglass/terms.html" hreflang="en">EN</a><a aria-current="true" data-lang="de" href="/parso-voxglass/de/terms.html" hreflang="de">DE</a></div></div>
+<select aria-label="Language" class="lang-select" data-lang="de"><option data-lang="en" value="/parso-voxglass/terms.html">English (US)</option><option data-lang="de" selected="selected" value="/parso-voxglass/de/terms.html">Deutsch</option><option data-lang="fr" value="/parso-voxglass/fr/terms.html">Français</option><option data-lang="es" value="/parso-voxglass/es/terms.html">Español</option></select></div>
 </header>
 <main>
 <h1>Nutzungsbedingungen</h1>
-<p class="subtitle">Voxglass (Bundle-ID <code>guru.parso.voxglass</code>) · Parso Consulting · Zuletzt aktualisiert am 2. Dezember 2026</p>
+<p class="subtitle">Voxglass (Bundle-ID <code>guru.parso.voxglass</code>) · Parso Consulting · Zuletzt aktualisiert am 2. Dezember 2026</p><p class="translation-note">Dies ist eine Übersetzung zur Information. Die englische Fassung ist maßgeblich.</p>
 <p class="lede">Diese Bedingungen regeln deine Nutzung von Voxglass und dieser Website. Durch die Nutzung der App stimmst du ihnen zu.</p>
 <h2>Was Voxglass ist</h2>
 <p>Voxglass ist ein kostenloser Hörbuch-Player für iPhone, iPad, Apple Watch und CarPlay. Er hilft dir, gemeinfreie Hörbücher aus dem LibriVox-Katalog über das Internet Archive zu finden, zu streamen und herunterzuladen sowie Bücher von Project Gutenberg mitzulesen.</p>
@@ -93,7 +100,7 @@
 <footer>
     Fragen zu diesen Bedingungen: <a href="mailto:info@parso.guru">info@parso.guru</a> · Parso Consulting<br/>
 <a href="./">Start</a> · <a href="privacy.html">Datenschutz</a> · <a href="terms.html">Bedingungen</a> · <a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a>
-<div aria-label="Language" class="lang-switch"><a data-lang="en" href="/parso-voxglass/terms.html" hreflang="en">EN</a><a aria-current="true" data-lang="de" href="/parso-voxglass/de/terms.html" hreflang="de">DE</a></div></footer>
+<div aria-label="Languages" class="lang-links"><a data-lang="en" href="/parso-voxglass/terms.html" hreflang="en">English (US)</a><a aria-current="true" data-lang="de" href="/parso-voxglass/de/terms.html" hreflang="de">Deutsch</a><a data-lang="fr" href="/parso-voxglass/fr/terms.html" hreflang="fr">Français</a><a data-lang="es" href="/parso-voxglass/es/terms.html" hreflang="es">Español</a></div></footer>
 </main>
 <script defer="defer" src="../lang.js"></script></body>
 </html>

@@ -6,7 +6,7 @@
     'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/', 'ru': '/ru/', 'pl': '/pl/',
     'he': '/he/', 'fi': '/fi/', 'el': '/el/'
   };
-  var AVAILABLE = { 'en': true, 'de': true };
+  var AVAILABLE = { 'en': true, 'de': true, 'fr': true, 'es': true };
 
   function normalize(tag) {
     if (!tag) return null;
@@ -53,6 +53,15 @@
   document.querySelectorAll('[data-lang]').forEach(function (link) {
     link.addEventListener('click', function () {
       try { localStorage.setItem('voxglass.lang', link.getAttribute('data-lang')); } catch (error) {}
+    });
+  });
+
+  document.querySelectorAll('.lang-select').forEach(function (select) {
+    select.addEventListener('change', function () {
+      var option = select.options[select.selectedIndex];
+      var language = option ? option.getAttribute('data-lang') : select.getAttribute('data-lang');
+      try { localStorage.setItem('voxglass.lang', language); } catch (error) {}
+      location.href = select.value;
     });
   });
 })();

@@ -29,7 +29,8 @@ import Testing
 
     @Test func sourcePickerIsAHeaderMenuLeftOfFilterWithAllFirst() throws {
         let text = try source("Voxglass/Features/Discover/DiscoverView.swift")
-        #expect(text.contains("sourceFilter: FindSourceFilter = .all"))
+        #expect(text.contains("sourceFilter: FindSourceFilter = {"))
+        #expect(text.contains("return .all"))
         #expect(!text.contains("BookScopeBar("))
         #expect(text.contains("discover.sourceMenu"))
         #expect(text.contains("Image(systemName: \"books.vertical\")"))

@@ -216,15 +216,22 @@
   .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
   .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
   @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  @media (max-width: 720px) { .nav .lang-select { display: none; } }
 </style>
-<link href="https://johnarleyburns.github.io/parso-voxglass/" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://johnarleyburns.github.io/parso-voxglass/" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="x-default" rel="alternate"/><meta content="en_US" property="og:locale"/></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
 <div class="wrap nav-inner">
 <a aria-label="Voxglass home" class="brand" href="#top"><img alt="" height="30" src="assets/icon-32.png" width="30"/><span>Voxglass</span></a>
 <nav aria-label="Primary"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="#privacy">Privacy</a></nav>
-<div aria-label="Language" class="lang-switch"><a aria-current="true" data-lang="en" href="/parso-voxglass/" hreflang="en">EN</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">DE</a></div><span class="pill">Free on the App Store</span>
+<select aria-label="Language" class="lang-select" data-lang="en"><option data-lang="en" selected="selected" value="/parso-voxglass/">English (US)</option><option data-lang="de" value="/parso-voxglass/de/">Deutsch</option><option data-lang="fr" value="/parso-voxglass/fr/">Français</option><option data-lang="es" value="/parso-voxglass/es/">Español</option></select><span class="pill">Free on the App Store</span>
 </div>
 </header>
 <main id="main">
@@ -357,9 +364,9 @@
 <footer class="footer">
 <div class="wrap footer-inner">
 <div class="footer-brand"><img alt="" height="42" src="assets/icon-180.png" width="42"/><div><strong>Voxglass</strong><span>Public-domain audiobooks, beautifully played.</span></div></div>
-<nav aria-label="Footer"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a><div aria-label="Language" class="lang-switch"><a aria-current="true" data-lang="en" href="/parso-voxglass/" hreflang="en">EN</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">DE</a></div></nav>
+<nav aria-label="Footer"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#light-mode">Light mode</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">Support</a></nav>
 </div>
-<div class="wrap footer-bottom"><span>© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.</span><span>Made for iPhone, iPad, Apple Watch and CarPlay.</span></div>
+<div aria-label="Languages" class="lang-links"><a aria-current="true" data-lang="en" href="/parso-voxglass/" hreflang="en">English (US)</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">Deutsch</a><a data-lang="fr" href="/parso-voxglass/fr/" hreflang="fr">Français</a><a data-lang="es" href="/parso-voxglass/es/" hreflang="es">Español</a></div><div class="wrap footer-bottom"><span>© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.</span><span>Made for iPhone, iPad, Apple Watch and CarPlay.</span></div>
 </footer>
 <script defer="defer" src="lang.js"></script></body>
 </html>
