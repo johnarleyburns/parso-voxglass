@@ -1,0 +1,16 @@
+{
+  "language": "zh-Hant",
+  "locale": "zh-Hant",
+  "slug": "zh-hant",
+  "name": "Voxglass",
+  "subtitle": "LibriVox，靜心聆聽",
+  "description": "來自 LibriVox 的 70,000+ 本公共領域有聲書，內容透過 Internet Archive 提供。無需帳號、無廣告、無追蹤。\n\n• 串流播放或下載完整的 LibriVox 目錄\n• 精確恢復章節和播放位置\n• 可變速度、睡眠計時器、書籤和跳轉控制\n• 離線收聽、Apple Watch 和 CarPlay\n• 使用 AI 朗讀：收聽 Project Gutenberg 書籍\n• 深色模式優先，完整支援淺色模式\n\n您的書庫、收聽歷史和播放位置保留在裝置上。Voxglass 僅在您搜尋或選擇要播放或下載的內容時聯絡 LibriVox、Project Gutenberg 和 Internet Archive。",
+  "keywords": "有聲書,有聲讀物,librivox,公共領域,離線,carplay,watch,睡眠計時器,書籤,gutenberg",
+  "promotionalText": "深色模式優先，完整支援淺色模式。70,000+ 本 LibriVox 有聲書，無廣告、無帳號、無追蹤。",
+  "whatsNew": "全新深色模式優先截圖，並完整支援淺色模式。",
+  "supportUrl": "https://johnarleyburns.github.io/parso-voxglass/zh-hant/",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-voxglass/zh-hant/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-voxglass/zh-hant/privacy.html",
+  "search": "孫子兵法",
+  "nowPlaying": "孫子兵法"
+}

@@ -37,35 +37,23 @@
       "total": 1333,
       "claim": "(1.333 audioboeken in het Nederlands)"
     },
-    "pl": {
-      "libriVox": 31,
-      "gutenberg": 31,
-      "total": 62,
-      "claim": "(62 audiobooki po polsku)"
-    },
     "fi": {
       "libriVox": 16,
       "gutenberg": 3697,
       "total": 3713,
       "claim": "(3 713 äänikirjaa suomeksi)"
     },
-    "ru": {
-      "libriVox": 76,
-      "gutenberg": 5,
-      "total": 81,
-      "claim": "(81 аудиокнига на русском)"
+    "zh-Hans": {
+      "libriVox": 26,
+      "gutenberg": 443,
+      "total": 469,
+      "claim": "(469 本中文有声书)"
     },
-    "he": {
-      "libriVox": 24,
-      "gutenberg": 6,
-      "total": 30,
-      "claim": "(30 ספרי שמע בעברית)"
-    },
-    "el": {
-      "libriVox": 34,
-      "gutenberg": 221,
-      "total": 255,
-      "claim": "(255 ηχητικά βιβλία στα ελληνικά)"
+    "zh-Hant": {
+      "libriVox": 26,
+      "gutenberg": 443,
+      "total": 469,
+      "claim": "(469 本中文有聲書)"
     }
   }
 }
