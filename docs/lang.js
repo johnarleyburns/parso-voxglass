@@ -6,7 +6,7 @@
     'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/', 'ru': '/ru/', 'pl': '/pl/',
     'he': '/he/', 'fi': '/fi/', 'el': '/el/'
   };
-  var AVAILABLE = { 'en': true, 'en-GB': true, 'de': true, 'fr': true, 'es': true, 'it': true, 'pt-BR': true, 'nl': true, 'fi': true };
+  var AVAILABLE = { 'en': true, 'en-GB': true, 'de': true, 'fr': true, 'es': true, 'it': true, 'pt-BR': true, 'nl': true, 'fi': true, 'zh-Hans': true, 'zh-Hant': true };
 
   function normalize(tag) {
     if (!tag) return null;
