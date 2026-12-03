@@ -152,7 +152,7 @@ import Testing
         #expect(page.contains("presentationContext == .nowPlayingSheet"))
         #expect(script.contains("VoxglassScreenshotNowPlayingReady"))
         #expect(capture.contains("while [ ! -f \"$marker_path\" ]"))
-        #expect(script.contains("capture_ios_when_ready \"$udid\" \"$prefix\" \"now-playing\""))
+        #expect(script.contains("capture_ios_when_ready \"$udid\" \"$capture_prefix\" \"now-playing\""))
     }
 
     @Test func supporterBadgeUsesSmallerCaptionText() throws {
