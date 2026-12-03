@@ -1608,6 +1608,12 @@
             "state" : "translated",
             "value" : "\"%@\" is not a valid BCP-47 language tag."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"%@\" is not a valid BCP-47 language tag."
+          }
         }
       }
     },
@@ -1699,6 +1705,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"%@\" is not a valid archive.org identifier."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "\"%@\" is not a valid archive.org identifier."
@@ -2101,6 +2113,12 @@
             "state" : "translated",
             "value" : "%@ has no LibriVox intro paragraph."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ has no LibriVox intro paragraph."
+          }
         }
       }
     },
@@ -2192,6 +2210,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ has no LibriVox outro paragraph."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ has no LibriVox outro paragraph."
@@ -2594,6 +2618,12 @@
             "state" : "translated",
             "value" : "%@ must download before export can start."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ must download before export can start."
+          }
         }
       }
     },
@@ -2685,6 +2715,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ was updated."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ was updated."
@@ -2784,6 +2820,12 @@
             "state" : "translated",
             "value" : "%lld B"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld B"
+          }
         }
       }
     },
@@ -2875,6 +2917,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Hz"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Hz"
@@ -4903,6 +4951,12 @@
             "state" : "translated",
             "value" : "%lld%% recorded"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% recorded"
+          }
         }
       }
     },
@@ -5099,6 +5153,12 @@
             "state" : "translated",
             "value" : "30 LibriVox recordings from 3 works of the Great Books of the Western World, in Ancient Greek."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 LibriVox recordings from 3 works of the Great Books of the Western World, in Ancient Greek."
+          }
         }
       }
     },
@@ -5194,6 +5254,12 @@
             "state" : "translated",
             "value" : "405 LibriVox recordings spanning 102 works from the Great Books of the Western World, in English."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "405 LibriVox recordings spanning 102 works from the Great Books of the Western World, in English."
+          }
         }
       }
     },
@@ -5285,6 +5351,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "916 LibriVox recordings spanning 340 works from the 540-row Greater Books shortlist, in English."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "916 LibriVox recordings spanning 340 works from the 540-row Greater Books shortlist, in English."
@@ -5485,6 +5557,12 @@
             "state" : "translated",
             "value" : "A broader literary canon — the world’s essential novels, plays, and poetry"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A broader literary canon — the world’s essential novels, plays, and poetry"
+          }
         }
       }
     },
@@ -5576,6 +5654,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A conflicting change was received for %@; adopting the server copy."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A conflicting change was received for %@; adopting the server copy."
@@ -5675,6 +5759,12 @@
             "state" : "translated",
             "value" : "A description is required for this destination."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A description is required for this destination."
+          }
         }
       }
     },
@@ -5766,6 +5856,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A publisher is expected for this destination."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A publisher is expected for this destination."
@@ -5865,6 +5961,12 @@
             "state" : "translated",
             "value" : "AI audio in LibriVox project"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI audio in LibriVox project"
+          }
         }
       }
     },
@@ -5956,6 +6058,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI narration not disclosed"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI narration not disclosed"
@@ -6055,6 +6163,12 @@
             "state" : "translated",
             "value" : "Adventure"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adventure"
+          }
         }
       }
     },
@@ -6146,6 +6260,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Internet Archive identifier is required."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "An Internet Archive identifier is required."
@@ -6245,6 +6365,12 @@
             "state" : "translated",
             "value" : "An autosave session is in conflict with the current project state."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An autosave session is in conflict with the current project state."
+          }
         }
       }
     },
@@ -6336,6 +6462,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancient World"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ancient World"
@@ -6435,6 +6567,12 @@
             "state" : "translated",
             "value" : "Apple Books / Aggregator"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Books / Aggregator"
+          }
         }
       }
     },
@@ -6526,6 +6664,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approved, ready to package"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approved, ready to package"
@@ -6625,6 +6769,12 @@
             "state" : "translated",
             "value" : "Audio asset hash mismatch"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio asset hash mismatch"
+          }
         }
       }
     },
@@ -6716,6 +6866,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio confirmations"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio confirmations"
@@ -6815,6 +6971,12 @@
             "state" : "translated",
             "value" : "Author"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Author"
+          }
         }
       }
     },
@@ -6906,6 +7068,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-advance after review action"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auto-advance after review action"
@@ -7005,6 +7173,12 @@
             "state" : "translated",
             "value" : "Auto-advance, context, audio confirmations"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-advance, context, audio confirmations"
+          }
         }
       }
     },
@@ -7096,6 +7270,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Available"
@@ -7195,6 +7375,12 @@
             "state" : "translated",
             "value" : "Available when parked"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available when parked"
+          }
         }
       }
     },
@@ -7286,6 +7472,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BCP-47, e.g. en-US"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "BCP-47, e.g. en-US"
@@ -7385,6 +7577,12 @@
             "state" : "translated",
             "value" : "Backup file was created by a newer version of Voxglass."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup file was created by a newer version of Voxglass."
+          }
         }
       }
     },
@@ -7476,6 +7674,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biography"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Biography"
@@ -7575,6 +7779,12 @@
             "state" : "translated",
             "value" : "Books"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Books"
+          }
         }
       }
     },
@@ -7666,6 +7876,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brief literary gems by Poe, Chekhov, Maupassant, O. Henry, Saki, and dozens of LibriVox short-story collections."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brief literary gems by Poe, Chekhov, Maupassant, O. Henry, Saki, and dozens of LibriVox short-story collections."
@@ -7765,6 +7981,12 @@
             "state" : "translated",
             "value" : "Browse LibriVox"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browse LibriVox"
+          }
         }
       }
     },
@@ -7856,6 +8078,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browse LibriVox below"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Browse LibriVox below"
@@ -7955,6 +8183,12 @@
             "state" : "translated",
             "value" : "Browse by Author"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browse by Author"
+          }
         }
       }
     },
@@ -8046,6 +8280,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browse by Narrator"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Browse by Narrator"
@@ -8448,6 +8688,12 @@
             "state" : "translated",
             "value" : "Ch. end"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ch. end"
+          }
         }
       }
     },
@@ -8539,6 +8785,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Channel inconsistency"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Channel inconsistency"
@@ -8638,6 +8890,12 @@
             "state" : "translated",
             "value" : "Chapter %@ has no paragraphs."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter %@ has no paragraphs."
+          }
         }
       }
     },
@@ -8729,6 +8987,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter RMS out of range"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter RMS out of range"
@@ -8828,6 +9092,12 @@
             "state" : "translated",
             "value" : "Chapter too long"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter too long"
+          }
         }
       }
     },
@@ -8919,6 +9189,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter very long"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter very long"
@@ -9018,6 +9294,12 @@
             "state" : "translated",
             "value" : "Chapters"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapters"
+          }
         }
       }
     },
@@ -9109,6 +9391,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Chapter"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose Chapter"
@@ -9208,6 +9496,12 @@
             "state" : "translated",
             "value" : "Classic detective stories, whodunits, and true crime from Doyle, Chesterton, Wallace, and Green."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classic detective stories, whodunits, and true crime from Doyle, Chesterton, Wallace, and Green."
+          }
         }
       }
     },
@@ -9299,6 +9593,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classic novels and literary fiction from the 18th and 19th centuries, including Austen, Dickens, and the Brontës."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Classic novels and literary fiction from the 18th and 19th centuries, including Austen, Dickens, and the Brontës."
@@ -9398,6 +9698,12 @@
             "state" : "translated",
             "value" : "Classics"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classics"
+          }
         }
       }
     },
@@ -9489,6 +9795,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipping detected"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clipping detected"
@@ -9588,6 +9900,12 @@
             "state" : "translated",
             "value" : "Continue"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
         }
       }
     },
@@ -9679,6 +9997,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrupt database row: %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Corrupt database row: %@"
@@ -9778,6 +10102,12 @@
             "state" : "translated",
             "value" : "Could not access the backup file."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not access the backup file."
+          }
         }
       }
     },
@@ -9869,6 +10199,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover art not square"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cover art not square"
@@ -9968,6 +10304,12 @@
             "state" : "translated",
             "value" : "Cover art too small"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover art too small"
+          }
         }
       }
     },
@@ -10059,6 +10401,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover aspect ratio is %@; this destination requires 1:1."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cover aspect ratio is %@; this destination requires 1:1."
@@ -10259,6 +10607,12 @@
             "state" : "translated",
             "value" : "Curated"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curated"
+          }
         }
       }
     },
@@ -10354,6 +10708,12 @@
             "state" : "translated",
             "value" : "DC offset"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DC offset"
+          }
         }
       }
     },
@@ -10445,6 +10805,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database constraint violation: %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Database constraint violation: %@"
@@ -10645,6 +11011,12 @@
             "state" : "translated",
             "value" : "Date"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
         }
       }
     },
@@ -10736,6 +11108,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discover"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discover"
@@ -10835,6 +11213,12 @@
             "state" : "translated",
             "value" : "Download books on Wi-Fi to listen offline."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download books on Wi-Fi to listen offline."
+          }
         }
       }
     },
@@ -10926,6 +11310,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloaded"
@@ -11025,6 +11415,12 @@
             "state" : "translated",
             "value" : "Downloaded on Watch"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded on Watch"
+          }
         }
       }
     },
@@ -11116,6 +11512,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading to Watch %lld%%"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading to Watch %lld%%"
@@ -11215,6 +11617,12 @@
             "state" : "translated",
             "value" : "Draft"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draft"
+          }
         }
       }
     },
@@ -11306,6 +11714,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drama & Plays"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drama & Plays"
@@ -11405,6 +11819,12 @@
             "state" : "translated",
             "value" : "Driving Safety"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Driving Safety"
+          }
         }
       }
     },
@@ -11496,6 +11916,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate ordinal"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duplicate ordinal"
@@ -11595,6 +12021,12 @@
             "state" : "translated",
             "value" : "Duration outlier"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration outlier"
+          }
         }
       }
     },
@@ -11686,6 +12118,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Early speculative fiction, space exploration, and scientific romance from Wells, Verne, Burroughs, and more."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Early speculative fiction, space exploration, and scientific romance from Wells, Verne, Burroughs, and more."
@@ -11785,6 +12223,12 @@
             "state" : "translated",
             "value" : "Empty chapter"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty chapter"
+          }
         }
       }
     },
@@ -11876,6 +12320,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essays & Ideas"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essays & Ideas"
@@ -12076,6 +12526,12 @@
             "state" : "translated",
             "value" : "Estimated perceived volume out of band"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated perceived volume out of band"
+          }
         }
       }
     },
@@ -12167,6 +12623,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excessive leading silence"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Excessive leading silence"
@@ -12367,6 +12829,12 @@
             "state" : "translated",
             "value" : "Fairy tales, myths, legends, and early fantasy fiction from Carroll, Baum, the Brothers Grimm, and Wilde."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fairy tales, myths, legends, and early fantasy fiction from Carroll, Baum, the Brothers Grimm, and Wilde."
+          }
         }
       }
     },
@@ -12458,6 +12926,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fantasy & Mythology"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fantasy & Mythology"
@@ -12557,6 +13031,12 @@
             "state" : "translated",
             "value" : "Favourites"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites"
+          }
         }
       }
     },
@@ -12648,6 +13128,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiction"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fiction"
@@ -12747,6 +13233,12 @@
             "state" : "translated",
             "value" : "Find free audiobooks in Discover"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find free audiobooks in Discover"
+          }
         }
       }
     },
@@ -12838,6 +13330,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find your next book in Discover"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Find your next book in Discover"
@@ -12937,6 +13435,12 @@
             "state" : "translated",
             "value" : "Finished"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished"
+          }
         }
       }
     },
@@ -13028,6 +13532,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finishing Ch %lld"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finishing Ch %lld"
@@ -13127,6 +13637,12 @@
             "state" : "translated",
             "value" : "Flagged"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flagged"
+          }
         }
       }
     },
@@ -13218,6 +13734,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For You"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "For You"
@@ -13317,6 +13839,12 @@
             "state" : "translated",
             "value" : "Forms"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forms"
+          }
         }
       }
     },
@@ -13408,6 +13936,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frequently downloaded public-domain audio"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frequently downloaded public-domain audio"
@@ -13507,6 +14041,12 @@
             "state" : "translated",
             "value" : "General Fiction"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General Fiction"
+          }
         }
       }
     },
@@ -13598,6 +14138,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gothic tales, supernatural thrillers, and pioneering horror from Shelley, Stoker, Poe, and Lovecraft."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gothic tales, supernatural thrillers, and pioneering horror from Shelley, Stoker, Poe, and Lovecraft."
@@ -13697,6 +14243,12 @@
             "state" : "translated",
             "value" : "Great Books"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Great Books"
+          }
         }
       }
     },
@@ -13788,6 +14340,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greater Books"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Greater Books"
@@ -13887,6 +14445,12 @@
             "state" : "translated",
             "value" : "Head room tone out of range"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Head room tone out of range"
+          }
         }
       }
     },
@@ -13978,6 +14542,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headphones were removed"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Headphones were removed"
@@ -14077,6 +14647,12 @@
             "state" : "translated",
             "value" : "High-seas voyages, frontier tales, and daring quests from Dumas, Henty, Stevenson, and Twain."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High-seas voyages, frontier tales, and daring quests from Dumas, Henty, Stevenson, and Twain."
+          }
         }
       }
     },
@@ -14168,6 +14744,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "History"
@@ -14267,6 +14849,12 @@
             "state" : "translated",
             "value" : "Horror"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horror"
+          }
         }
       }
     },
@@ -14358,6 +14946,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horror & Gothic"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Horror & Gothic"
@@ -14457,6 +15051,12 @@
             "state" : "translated",
             "value" : "Ideas & Nonfiction"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ideas & Nonfiction"
+          }
         }
       }
     },
@@ -14548,6 +15148,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Progress"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Progress"
@@ -14647,6 +15253,12 @@
             "state" : "translated",
             "value" : "Include nearby audio before and after the paragraph."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include nearby audio before and after the paragraph."
+          }
         }
       }
     },
@@ -14738,6 +15350,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet Archive item not found: %@."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Internet Archive item not found: %@."
@@ -14837,6 +15455,12 @@
             "state" : "translated",
             "value" : "Internet Archive request failed with status %lld."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet Archive request failed with status %lld."
+          }
         }
       }
     },
@@ -14928,6 +15552,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid archive identifier"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid archive identifier"
@@ -15027,6 +15657,12 @@
             "state" : "translated",
             "value" : "Journals of exploration, travelogues, and voyage narratives from Verne, Bird, Muir, and Darwin."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journals of exploration, travelogues, and voyage narratives from Verne, Bird, Muir, and Darwin."
+          }
         }
       }
     },
@@ -15118,6 +15754,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jump to any chapter of the production"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jump to any chapter of the production"
@@ -15217,6 +15859,12 @@
             "state" : "translated",
             "value" : "Library"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
         }
       }
     },
@@ -15308,6 +15956,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibriVox Contribution"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "LibriVox Contribution"
@@ -15407,6 +16061,12 @@
             "state" : "translated",
             "value" : "LibriVox accepts only recordings made by human volunteers using their own voices. This project contains imported AI-generated audio and is not eligible."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibriVox accepts only recordings made by human volunteers using their own voices. This project contains imported AI-generated audio and is not eligible."
+          }
         }
       }
     },
@@ -15498,6 +16158,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibriVox public-domain audiobooks"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "LibriVox public-domain audiobooks"
@@ -15597,6 +16263,12 @@
             "state" : "translated",
             "value" : "LibriVox public-domain audiobooks."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibriVox public-domain audiobooks."
+          }
         }
       }
     },
@@ -15688,6 +16360,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lossless Chapter Masters"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lossless Chapter Masters"
@@ -15787,6 +16465,12 @@
             "state" : "translated",
             "value" : "Loudness discontinuity"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loudness discontinuity"
+          }
         }
       }
     },
@@ -15878,6 +16562,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Love, courtship, and the comedy of manners in classic novels from Austen, Brontë, Hugo, and Dumas."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Love, courtship, and the comedy of manners in classic novels from Austen, Brontë, Hugo, and Dumas."
@@ -15977,6 +16667,12 @@
             "state" : "translated",
             "value" : "Microphone access is denied."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microphone access is denied."
+          }
         }
       }
     },
@@ -16068,6 +16764,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Military strategy, wartime memoirs, and historical accounts from Clausewitz, Sun Tzu, Caesar, and Crane."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Military strategy, wartime memoirs, and historical accounts from Clausewitz, Sun Tzu, Caesar, and Crane."
@@ -16167,6 +16869,12 @@
             "state" : "translated",
             "value" : "Missing accepted take"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing accepted take"
+          }
         }
       }
     },
@@ -16258,6 +16966,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing archive identifier"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing archive identifier"
@@ -16357,6 +17071,12 @@
             "state" : "translated",
             "value" : "Missing audio asset"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing audio asset"
+          }
         }
       }
     },
@@ -16448,6 +17168,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing author"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing author"
@@ -16547,6 +17273,12 @@
             "state" : "translated",
             "value" : "Missing closing credits"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing closing credits"
+          }
         }
       }
     },
@@ -16638,6 +17370,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing copyright year"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing copyright year"
@@ -16737,6 +17475,12 @@
             "state" : "translated",
             "value" : "Missing cover art"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing cover art"
+          }
         }
       }
     },
@@ -16828,6 +17572,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing description"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing description"
@@ -16927,6 +17677,12 @@
             "state" : "translated",
             "value" : "Missing intro disclaimer"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing intro disclaimer"
+          }
         }
       }
     },
@@ -17018,6 +17774,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing narrator"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing narrator"
@@ -17117,6 +17879,12 @@
             "state" : "translated",
             "value" : "Missing opening credits"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing opening credits"
+          }
         }
       }
     },
@@ -17208,6 +17976,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing or invalid language"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing or invalid language"
@@ -17307,6 +18081,12 @@
             "state" : "translated",
             "value" : "Missing ordinal"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing ordinal"
+          }
         }
       }
     },
@@ -17398,6 +18178,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing outro disclaimer"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing outro disclaimer"
@@ -17497,6 +18283,12 @@
             "state" : "translated",
             "value" : "Missing publisher"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing publisher"
+          }
         }
       }
     },
@@ -17588,6 +18380,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing quality metrics"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing quality metrics"
@@ -17687,6 +18485,12 @@
             "state" : "translated",
             "value" : "Missing retail sample"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing retail sample"
+          }
         }
       }
     },
@@ -17778,6 +18582,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing source URL"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing source URL"
@@ -17877,6 +18687,12 @@
             "state" : "translated",
             "value" : "Missing title"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing title"
+          }
         }
       }
     },
@@ -17968,6 +18784,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixed bit depths"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mixed bit depths"
@@ -18067,6 +18889,12 @@
             "state" : "translated",
             "value" : "Move directly to the next queued paragraph."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move directly to the next queued paragraph."
+          }
         }
       }
     },
@@ -18158,6 +18986,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Productions"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "My Productions"
@@ -18257,6 +19091,12 @@
             "state" : "translated",
             "value" : "Mystery"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mystery"
+          }
         }
       }
     },
@@ -18348,6 +19188,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mystery & Crime"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mystery & Crime"
@@ -18447,6 +19293,12 @@
             "state" : "translated",
             "value" : "Narrated by %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narrated by %@"
+          }
         }
       }
     },
@@ -18538,6 +19390,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narrative histories, chronicles, and biographies covering antiquity, the Middle Ages, and the modern era."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Narrative histories, chronicles, and biographies covering antiquity, the Middle Ages, and the modern era."
@@ -18637,6 +19495,12 @@
             "state" : "translated",
             "value" : "Needs Pickup"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs Pickup"
+          }
         }
       }
     },
@@ -18728,6 +19592,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No chapter text file was found in that folder."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No chapter text file was found in that folder."
@@ -18827,6 +19697,12 @@
             "state" : "translated",
             "value" : "No downloads yet"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No downloads yet"
+          }
         }
       }
     },
@@ -18918,6 +19794,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No local file exists for asset %@."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No local file exists for asset %@."
@@ -19017,6 +19899,12 @@
             "state" : "translated",
             "value" : "No playable audio files were found for %@."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No playable audio files were found for %@."
+          }
         }
       }
     },
@@ -19108,6 +19996,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No productions yet"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No productions yet"
@@ -19207,6 +20101,12 @@
             "state" : "translated",
             "value" : "No project exists in this store yet."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No project exists in this store yet."
+          }
         }
       }
     },
@@ -19298,6 +20198,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No results"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No results"
@@ -19397,6 +20303,12 @@
             "state" : "translated",
             "value" : "No supported audio file was found in that folder."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No supported audio file was found in that folder."
+          }
         }
       }
     },
@@ -19488,6 +20400,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No usable microphone is available."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No usable microphone is available."
@@ -19587,6 +20505,12 @@
             "state" : "translated",
             "value" : "Noise floor too high"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noise floor too high"
+          }
         }
       }
     },
@@ -19678,6 +20602,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noise floor unreliable"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noise floor unreliable"
@@ -19777,6 +20707,12 @@
             "state" : "translated",
             "value" : "Normalisation is already on and cannot reach the band — re-record this paragraph closer to the others."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normalization is already on and cannot reach the band — re-record this paragraph closer to the others."
+          }
         }
       }
     },
@@ -19868,6 +20804,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not backed up yet"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not backed up yet"
@@ -19967,6 +20909,12 @@
             "state" : "translated",
             "value" : "Not enough disk space. Need %@ more."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough disk space. Need %@ more."
+          }
         }
       }
     },
@@ -20058,6 +21006,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough free space"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not enough free space"
@@ -20157,6 +21111,12 @@
             "state" : "translated",
             "value" : "Nothing flagged — everything reviewed is approved"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing flagged — everything reviewed is approved"
+          }
         }
       }
     },
@@ -20248,6 +21208,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing in progress yet"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nothing in progress yet"
@@ -20347,6 +21313,12 @@
             "state" : "translated",
             "value" : "Now Playing"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now Playing"
+          }
         }
       }
     },
@@ -20438,6 +21410,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Off"
@@ -20537,6 +21515,12 @@
             "state" : "translated",
             "value" : "On"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
         }
       }
     },
@@ -20628,6 +21612,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overview"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Overview"
@@ -20727,6 +21717,12 @@
             "state" : "translated",
             "value" : "Package"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package"
+          }
         }
       }
     },
@@ -20822,6 +21818,12 @@
             "state" : "translated",
             "value" : "Package ready to hand off"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package ready to hand off"
+          }
         }
       }
     },
@@ -20913,6 +21915,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph"
@@ -21517,6 +22525,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld has a selected take with an undeclared origin."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph %lld has a selected take with an undeclared origin."
+          }
         }
       }
     },
@@ -21611,6 +22625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld has metrics from an older analyser."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph %lld has metrics from an older analyzer."
           }
         }
       }
@@ -21707,6 +22727,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld has no audio-quality metrics."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph %lld has no audio-quality metrics."
+          }
         }
       }
     },
@@ -21798,6 +22824,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph %lld has too little silence to measure a reliable noise floor."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld has too little silence to measure a reliable noise floor."
@@ -22095,6 +23127,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph %lld is stereo; this destination expects mono."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld is stereo; this destination expects mono."
@@ -22800,6 +23838,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld starts or ends abruptly at the file edge."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph %lld starts or ends abruptly at the file edge."
+          }
         }
       }
     },
@@ -22891,6 +23935,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph Approved"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph Approved"
@@ -22990,6 +24040,12 @@
             "state" : "translated",
             "value" : "Paragraph Needs Pickup"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph Needs Pickup"
+          }
         }
       }
     },
@@ -23081,6 +24137,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph is approximately %@ dB louder or quieter than adjacent paragraphs."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph is approximately %@ dB louder or quieter than adjacent paragraphs."
@@ -23180,6 +24242,12 @@
             "state" : "translated",
             "value" : "Peak too hot"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peak too hot"
+          }
         }
       }
     },
@@ -23271,6 +24339,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal use only is not valid for a public destination."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personal use only is not valid for a public destination."
@@ -23370,6 +24444,12 @@
             "state" : "translated",
             "value" : "Personal-use rights"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal-use rights"
+          }
         }
       }
     },
@@ -23461,6 +24541,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Philosophy"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Philosophy"
@@ -23560,6 +24646,12 @@
             "state" : "translated",
             "value" : "Philosophy & Mind"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Philosophy & Mind"
+          }
         }
       }
     },
@@ -23651,6 +24743,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone call or system interruption"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phone call or system interruption"
@@ -23750,6 +24848,12 @@
             "state" : "translated",
             "value" : "Play Whole Book"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Whole Book"
+          }
         }
       }
     },
@@ -23841,6 +24945,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play a short cue after each review action."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play a short cue after each review action."
@@ -23940,6 +25050,12 @@
             "state" : "translated",
             "value" : "Play one second of context"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play one second of context"
+          }
         }
       }
     },
@@ -24031,6 +25147,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playback"
@@ -24130,6 +25252,12 @@
             "state" : "translated",
             "value" : "Playback paused while the audio source was buffering."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback paused while the audio source was buffering."
+          }
         }
       }
     },
@@ -24221,6 +25349,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback stopped before the chapter end could be verified."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playback stopped before the chapter end could be verified."
@@ -24320,6 +25454,12 @@
             "state" : "translated",
             "value" : "Playing"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing"
+          }
         }
       }
     },
@@ -24411,6 +25551,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlists"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playlists"
@@ -24510,6 +25656,12 @@
             "state" : "translated",
             "value" : "Poetry"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poetry"
+          }
         }
       }
     },
@@ -24601,6 +25753,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular LibriVox"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popular LibriVox"
@@ -24700,6 +25858,12 @@
             "state" : "translated",
             "value" : "Popular LibriVox surfaces the most frequently downloaded audiobooks across the entire LibriVox catalogue — thousands of hours of public-domain literature, science, philosophy, and more, all read by volunteers.\n\nLibriVox was founded in 2005 by Hugh McGuire as a volunteer-driven project to make public-domain books freely available as audiobooks. Today the catalogue spans over 18,000 completed works in more than 30 languages, all contributed by a global community of volunteer readers and proof-listeners. Every recording is released into the public domain and hosted permanently by the non-profit Internet Archive at [archive.org/details/librivoxaudio](https://archive.org/details/librivoxaudio).\n\nThis Popular collection is the best entry point for new listeners. It mixes perennial favourites like “Pride and Prejudice,” “Moby-Dick,” and “The Adventures of Sherlock Holmes” with community-shared gems discovered through the LibriVox forum and catalogue. The ranking reflects organic listener demand and changes as new recordings are released."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular LibriVox surfaces the most frequently downloaded audiobooks across the entire LibriVox catalog — thousands of hours of public-domain literature, science, philosophy, and more, all read by volunteers.\n\nLibriVox was founded in 2005 by Hugh McGuire as a volunteer-driven project to make public-domain books freely available as audiobooks. Today the catalog spans over 18,000 completed works in more than 30 languages, all contributed by a global community of volunteer readers and proof-listeners. Every recording is released into the public domain and hosted permanently by the non-profit Internet Archive at [archive.org/details/librivoxaudio](https://archive.org/details/librivoxaudio).\n\nThis Popular collection is the best entry point for new listeners. It mixes perennial favorites like “Pride and Prejudice,” “Moby-Dick,” and “The Adventures of Sherlock Holmes” with community-shared gems discovered through the LibriVox forum and catalog. The ranking reflects organic listener demand and changes as new recordings are released."
+          }
         }
       }
     },
@@ -24791,6 +25955,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular on LibriVox"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popular on LibriVox"
@@ -24890,6 +26060,12 @@
             "state" : "translated",
             "value" : "Popularity"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popularity"
+          }
         }
       }
     },
@@ -24981,6 +26157,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Productions"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Productions"
@@ -25080,6 +26262,12 @@
             "state" : "translated",
             "value" : "Productions you start in Voxglass on iPhone appear here."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Productions you start in Voxglass on iPhone appear here."
+          }
         }
       }
     },
@@ -25171,6 +26359,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punch-in recording is not supported."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Punch-in recording is not supported."
@@ -25270,6 +26464,12 @@
             "state" : "translated",
             "value" : "Queue %lld"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queue %lld"
+          }
         }
       }
     },
@@ -25361,6 +26561,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queued for Watch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Queued for Watch"
@@ -25460,6 +26666,12 @@
             "state" : "translated",
             "value" : "Read by %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read by %@"
+          }
         }
       }
     },
@@ -25551,6 +26763,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ready"
@@ -25650,6 +26868,12 @@
             "state" : "translated",
             "value" : "Ready to export"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready to export"
+          }
         }
       }
     },
@@ -25741,6 +26965,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently Finished"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recently Finished"
@@ -25840,6 +27070,12 @@
             "state" : "translated",
             "value" : "Recommendations are warming up"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommendations are warming up"
+          }
         }
       }
     },
@@ -25931,6 +27167,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record not found: %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Record not found: %@"
@@ -26030,6 +27272,12 @@
             "state" : "translated",
             "value" : "Recorded on a draft-quality input"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorded on a draft-quality input"
+          }
         }
       }
     },
@@ -26121,6 +27369,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recording"
@@ -26220,6 +27474,12 @@
             "state" : "translated",
             "value" : "Recovered from a previous session"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovered from a previous session"
+          }
         }
       }
     },
@@ -26311,6 +27571,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Religion & Scripture"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Religion & Scripture"
@@ -26410,6 +27676,12 @@
             "state" : "translated",
             "value" : "Restricted"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restricted"
+          }
         }
       }
     },
@@ -26501,6 +27773,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retail sample starts in credits"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retail sample starts in credits"
@@ -26600,6 +27878,12 @@
             "state" : "translated",
             "value" : "Retail sample too long"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retail sample too long"
+          }
         }
       }
     },
@@ -26695,6 +27979,12 @@
             "state" : "translated",
             "value" : "Retail sample too short"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retail sample too short"
+          }
         }
       }
     },
@@ -26786,6 +28076,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Review"
@@ -27190,6 +28486,12 @@
             "state" : "translated",
             "value" : "Review Action"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review Action"
+          }
         }
       }
     },
@@ -27281,6 +28583,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review Settings"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Review Settings"
@@ -27380,6 +28688,12 @@
             "state" : "translated",
             "value" : "Review queue range"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review queue range"
+          }
         }
       }
     },
@@ -27471,6 +28785,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rights and disclaimer ready"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rights and disclaimer ready"
@@ -27570,6 +28890,12 @@
             "state" : "translated",
             "value" : "Rights not attested"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rights not attested"
+          }
         }
       }
     },
@@ -27661,6 +28987,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romance"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Romance"
@@ -27760,6 +29092,12 @@
             "state" : "translated",
             "value" : "Sacred texts, theological treatises, spiritual autobiographies, and devotional literature from many traditions."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sacred texts, theological treatises, spiritual autobiographies, and devotional literature from many traditions."
+          }
         }
       }
     },
@@ -27851,6 +29189,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample rate mismatch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sample rate mismatch"
@@ -27950,6 +29294,12 @@
             "state" : "translated",
             "value" : "Satire & Humor"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satire & Humor"
+          }
         }
       }
     },
@@ -28041,6 +29391,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sci-Fi"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sci-Fi"
@@ -28140,6 +29496,12 @@
             "state" : "translated",
             "value" : "Science & Nature"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Science & Nature"
+          }
         }
       }
     },
@@ -28231,6 +29593,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Science Fiction"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Science Fiction"
@@ -28330,6 +29698,12 @@
             "state" : "translated",
             "value" : "Search My Books"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search My Books"
+          }
         }
       }
     },
@@ -28421,6 +29795,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search by title, author, or narrator"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search by title, author, or narrator"
@@ -28520,6 +29900,12 @@
             "state" : "translated",
             "value" : "Selected chapters"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected chapters"
+          }
         }
       }
     },
@@ -28611,6 +29997,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Short Stories"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Short Stories"
@@ -28710,6 +30102,12 @@
             "state" : "translated",
             "value" : "Sleep"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep"
+          }
         }
       }
     },
@@ -28805,6 +30203,12 @@
             "state" : "translated",
             "value" : "Sleep timer ended. Playback paused."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer ended. Playback paused."
+          }
         }
       }
     },
@@ -28896,6 +30300,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer off"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep timer off"
@@ -29300,6 +30710,12 @@
             "state" : "translated",
             "value" : "Sleep timer set to end of chapter"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer set to end of chapter"
+          }
         }
       }
     },
@@ -29391,6 +30807,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stale intro disclaimer"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stale intro disclaimer"
@@ -29490,6 +30912,12 @@
             "state" : "translated",
             "value" : "Stale outro disclaimer"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stale outro disclaimer"
+          }
         }
       }
     },
@@ -29581,6 +31009,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stale quality metrics"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stale quality metrics"
@@ -29680,6 +31114,12 @@
             "state" : "translated",
             "value" : "Start the flagged queue hands-free"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start the flagged queue hands-free"
+          }
         }
       }
     },
@@ -29771,6 +31211,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stereo where mono expected"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stereo where mono expected"
@@ -29870,6 +31316,12 @@
             "state" : "translated",
             "value" : "Storage filled during recording"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage filled during recording"
+          }
         }
       }
     },
@@ -29961,6 +31413,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspected truncated take"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspected truncated take"
@@ -30060,6 +31518,12 @@
             "state" : "translated",
             "value" : "Suspiciously quiet capture"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspiciously quiet capture"
+          }
         }
       }
     },
@@ -30151,6 +31615,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tail room tone out of range"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tail room tone out of range"
@@ -30250,6 +31720,12 @@
             "state" : "translated",
             "value" : "Temporarily Unavailable"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporarily Unavailable"
+          }
         }
       }
     },
@@ -30341,6 +31817,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text changed"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text changed"
@@ -30440,6 +31922,12 @@
             "state" : "translated",
             "value" : "Text changed after recording"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text changed after recording"
+          }
         }
       }
     },
@@ -30531,6 +32019,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Internet Archive item identifier is missing."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Internet Archive item identifier is missing."
@@ -30630,6 +32124,12 @@
             "state" : "translated",
             "value" : "The LibriVox intro for %@ has no recording."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The LibriVox intro for %@ has no recording."
+          }
         }
       }
     },
@@ -30721,6 +32221,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The LibriVox intro for %@ no longer matches the current metadata."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The LibriVox intro for %@ no longer matches the current metadata."
@@ -30820,6 +32326,12 @@
             "state" : "translated",
             "value" : "The LibriVox outro for %@ has no recording."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The LibriVox outro for %@ has no recording."
+          }
         }
       }
     },
@@ -30911,6 +32423,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The LibriVox outro for %@ no longer matches the current metadata."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The LibriVox outro for %@ no longer matches the current metadata."
@@ -31010,6 +32528,12 @@
             "state" : "translated",
             "value" : "The app was backgrounded or the device locked"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app was backgrounded or the device locked"
+          }
         }
       }
     },
@@ -31101,6 +32625,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The archive.org URL could not be built."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The archive.org URL could not be built."
@@ -31200,6 +32730,12 @@
             "state" : "translated",
             "value" : "The asset is already backed up and verified."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The asset is already backed up and verified."
+          }
         }
       }
     },
@@ -31291,6 +32827,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The audio asset referenced at \"%@\" is missing from the project."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The audio asset referenced at \"%@\" is missing from the project."
@@ -31390,6 +32932,12 @@
             "state" : "translated",
             "value" : "The audio could not continue playing."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The audio could not continue playing."
+          }
         }
       }
     },
@@ -31481,6 +33029,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The audio recorder is not ready."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The audio recorder is not ready."
@@ -31580,6 +33134,12 @@
             "state" : "translated",
             "value" : "The authorised source edition URL is required."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The authorized source edition URL is required."
+          }
         }
       }
     },
@@ -31671,6 +33231,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The book has no author."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The book has no author."
@@ -31770,6 +33336,12 @@
             "state" : "translated",
             "value" : "The book has no narrator."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The book has no narrator."
+          }
         }
       }
     },
@@ -31861,6 +33433,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The book has no title."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The book has no title."
@@ -31960,6 +33538,12 @@
             "state" : "translated",
             "value" : "The canonical authors of the Western tradition, read by LibriVox volunteers"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The canonical authors of the Western tradition, read by LibriVox volunteers"
+          }
         }
       }
     },
@@ -32051,6 +33635,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The chapter timestamps do not fit within the selected audio file."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The chapter timestamps do not fit within the selected audio file."
@@ -32150,6 +33740,12 @@
             "state" : "translated",
             "value" : "The classic works that shaped our understanding of the natural world: Darwin, Faraday, Newton, and more."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The classic works that shaped our understanding of the natural world: Darwin, Faraday, Newton, and more."
+          }
         }
       }
     },
@@ -32241,6 +33837,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The closing credits paragraph must be recorded for a retail deliverable."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The closing credits paragraph must be recorded for a retail deliverable."
@@ -32340,6 +33942,12 @@
             "state" : "translated",
             "value" : "The copyright year is required for this destination."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The copyright year is required for this destination."
+          }
         }
       }
     },
@@ -32431,6 +34039,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current microphone format is not supported."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The current microphone format is not supported."
@@ -32530,6 +34144,12 @@
             "state" : "translated",
             "value" : "The database is busy. Please try again."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The database is busy. Please try again."
+          }
         }
       }
     },
@@ -32621,6 +34241,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The downloaded recording did not verify against its checksum."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The downloaded recording did not verify against its checksum."
@@ -32720,6 +34346,12 @@
             "state" : "translated",
             "value" : "The essay as a literary form: reflections on politics, art, and culture by Montaigne, Emerson, Chesterton, and Thoreau."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The essay as a literary form: reflections on politics, art, and culture by Montaigne, Emerson, Chesterton, and Thoreau."
+          }
         }
       }
     },
@@ -32811,6 +34443,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file \"%@\" is not a Voxglass project package."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The file \"%@\" is not a Voxglass project package."
@@ -32910,6 +34548,12 @@
             "state" : "translated",
             "value" : "The foundational texts of classical antiquity: epic, drama, history, and philosophy from Greece and Rome."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The foundational texts of classical antiquity: epic, drama, history, and philosophy from Greece and Rome."
+          }
         }
       }
     },
@@ -33001,6 +34645,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The great stage works of Western drama: Shakespeare, Sophocles, Ibsen, Shaw, Molière, and Chekhov."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The great stage works of Western drama: Shakespeare, Sophocles, Ibsen, Shaw, Molière, and Chekhov."
@@ -33100,6 +34750,12 @@
             "state" : "translated",
             "value" : "The iPhone reply did not include a payload."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The iPhone reply did not include a payload."
+          }
         }
       }
     },
@@ -33191,6 +34847,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The input device was unplugged"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The input device was unplugged"
@@ -33290,6 +34952,12 @@
             "state" : "translated",
             "value" : "The life stories of remarkable figures, told by themselves or by contemporaries, from Franklin to Keller."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The life stories of remarkable figures, told by themselves or by contemporaries, from Franklin to Keller."
+          }
         }
       }
     },
@@ -33381,6 +35049,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The major works of Western philosophy, from Plato and Aristotle through Kant, Nietzsche, and the existentialists."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The major works of Western philosophy, from Plato and Aristotle through Kant, Nietzsche, and the existentialists."
@@ -33480,6 +35154,12 @@
             "state" : "translated",
             "value" : "The most-downloaded public-domain audiobooks from LibriVox, refreshed with every release."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The most-downloaded public-domain audiobooks from LibriVox, refreshed with every release."
+          }
         }
       }
     },
@@ -33571,6 +35251,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The narration backup zone does not exist yet."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The narration backup zone does not exist yet."
@@ -33670,6 +35356,12 @@
             "state" : "translated",
             "value" : "The opening credits paragraph must be recorded for a retail deliverable."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The opening credits paragraph must be recorded for a retail deliverable."
+          }
         }
       }
     },
@@ -33761,6 +35453,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project manifest is corrupted and cannot be read."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The project manifest is corrupted and cannot be read."
@@ -33860,6 +35558,12 @@
             "state" : "translated",
             "value" : "The project mixes bit depths: %@."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project mixes bit depths: %@."
+          }
         }
       }
     },
@@ -33951,6 +35655,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recording device changed to %@."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The recording device changed to %@."
@@ -34252,6 +35962,12 @@
             "state" : "translated",
             "value" : "The retail sample must begin with narration, not credits."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The retail sample must begin with narration, not credits."
+          }
         }
       }
     },
@@ -34343,6 +36059,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rights attestation has not been confirmed."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The rights attestation has not been confirmed."
@@ -34442,6 +36164,12 @@
             "state" : "translated",
             "value" : "The sync token expired; refreshing from scratch."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sync token expired; refreshing from scratch."
+          }
         }
       }
     },
@@ -34533,6 +36261,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The uploaded asset record %@ could not be re-read for verification."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The uploaded asset record %@ could not be re-read for verification."
@@ -34632,6 +36366,12 @@
             "state" : "translated",
             "value" : "The watch request did not include an action."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watch request did not include an action."
+          }
         }
       }
     },
@@ -34723,6 +36463,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is not enough storage space to save the recording."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "There is not enough storage space to save the recording."
@@ -34822,6 +36568,12 @@
             "state" : "translated",
             "value" : "This chapter"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter"
+          }
         }
       }
     },
@@ -34913,6 +36665,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter does not have a playable audio URL."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter does not have a playable audio URL."
@@ -35012,6 +36770,12 @@
             "state" : "translated",
             "value" : "This chapter's downloaded audio could not be opened."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter's downloaded audio could not be opened."
+          }
         }
       }
     },
@@ -35107,6 +36871,12 @@
             "state" : "translated",
             "value" : "This collection draws from the Greater Books shortlist at [greaterbooks.com](https://greaterbooks.com) — a literary canon that extends the Great Books tradition into a broader, more inclusive survey of world literature. Unlike the 60-volume Great Books set, which is weighted toward philosophy and natural science, the Greater Books list emphasizes novels, plays, poetry, scripture, history, and major works of modern literature.\n\nThe collection spans roughly 2,800 years: the epics of Homer and Virgil, the tragedies and comedies of classical Athens, the medieval visions of Dante and Chaucer, the plays of Shakespeare and his contemporaries Marlowe and Molière, the early novels of Cervantes, Defoe, and Fielding, the 19th-century triumphs of Austen, the Brontës, Dickens, Eliot, Melville, Hawthorne, Flaubert, Dostoevsky, and Tolstoy, and the transitional moderns — Conrad, Henry James, Chekhov, Ibsen, Kipling, Wilde, and Wells.\n\nEach entry links to a specific English LibriVox recording matched from the Internet Archive catalogue. Multiple complete recordings, translations, and public-domain readings are preserved as separate rows, while works without a completed English LibriVox recording are omitted from the listening list and tracked in the generator report. Browsing by Curation Order follows the greaterbooks.com shortlist sequence, grouped by period and then by recording version."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This collection draws from the Greater Books shortlist at [greaterbooks.com](https://greaterbooks.com) — a literary canon that extends the Great Books tradition into a broader, more inclusive survey of world literature. Unlike the 60-volume Great Books set, which is weighted toward philosophy and natural science, the Greater Books list emphasizes novels, plays, poetry, scripture, history, and major works of modern literature.\n\nThe collection spans roughly 2,800 years: the epics of Homer and Virgil, the tragedies and comedies of classical Athens, the medieval visions of Dante and Chaucer, the plays of Shakespeare and his contemporaries Marlowe and Molière, the early novels of Cervantes, Defoe, and Fielding, the 19th-century triumphs of Austen, the Brontës, Dickens, Eliot, Melville, Hawthorne, Flaubert, Dostoevsky, and Tolstoy, and the transitional moderns — Conrad, Henry James, Chekhov, Ibsen, Kipling, Wilde, and Wells.\n\nEach entry links to a specific English LibriVox recording matched from the Internet Archive catalog. Multiple complete recordings, translations, and public-domain readings are preserved as separate rows, while works without a completed English LibriVox recording are omitted from the listening list and tracked in the generator report. Browsing by Curation Order follows the greaterbooks.com shortlist sequence, grouped by period and then by recording version."
+          }
         }
       }
     },
@@ -35198,6 +36968,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This collection presents works from the [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (2nd edition, 1990) in their original Ancient Greek.\n\nIncludes recordings of Homer's Odyssey (all 24 books), Thucydides' Histories (books 1–7), and Plato's Apology and Definitions.\n\nLibriVox volunteers have contributed these recordings in the original language, making them a valuable resource for students and scholars of classical Greek. This collection complements the English-language Great Books collection."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This collection presents works from the [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (2nd edition, 1990) in their original Ancient Greek.\n\nIncludes recordings of Homer's Odyssey (all 24 books), Thucydides' Histories (books 1–7), and Plato's Apology and Definitions.\n\nLibriVox volunteers have contributed these recordings in the original language, making them a valuable resource for students and scholars of classical Greek. This collection complements the English-language Great Books collection."
@@ -35297,6 +37073,12 @@
             "state" : "translated",
             "value" : "This curated collection traces the intellectual and literary foundations of the Western tradition through a selection of works drawn from the [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (second edition, 1990), the 60-volume canon assembled by Mortimer Adler and a team of scholars at the University of Chicago.\n\nThe Great Books set spans nearly three millennia of thought: from Homer’s epic poems and the tragedies of Aeschylus, Sophocles, and Euripides, through the philosophy of Plato and Aristotle, the histories of Herodotus and Thucydides, the natural science of Hippocrates, Galen, and Archimedes, and on into the medieval and Renaissance syntheses of Augustine, Aquinas, Dante, and Chaucer. It continues through the scientific revolution with Copernicus, Kepler, Galileo, Bacon, Descartes, and Newton; the Enlightenment with Locke, Hume, Montesquieu, Rousseau, Smith, and Kant; the American founding documents and “The Federalist Papers”; and the 19th and early 20th centuries with Goethe, Austen, Darwin, Marx, Tolstoy, Dostoevsky, Nietzsche, William James, Freud, and Einstein, among others.\n\nEach entry in this collection links to a specific LibriVox recording of the work. Where no LibriVox recording yet exists for a required Great Books work (e.g. the mathematical treatises of Euclid, Archimedes, and Apollonius, or certain scientific works of Ptolemy, Copernicus, and Kepler), that work is noted but omitted from the listening list.\n\nThe LibriVox volunteer community has recorded many of these works multiple times, in different translations and by different readers. This English-language collection is the most comprehensive, but companion collections for Spanish, German, Italian, and Ancient Greek are also available."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This curated collection traces the intellectual and literary foundations of the Western tradition through a selection of works drawn from the [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (second edition, 1990), the 60-volume canon assembled by Mortimer Adler and a team of scholars at the University of Chicago.\n\nThe Great Books set spans nearly three millennia of thought: from Homer’s epic poems and the tragedies of Aeschylus, Sophocles, and Euripides, through the philosophy of Plato and Aristotle, the histories of Herodotus and Thucydides, the natural science of Hippocrates, Galen, and Archimedes, and on into the medieval and Renaissance syntheses of Augustine, Aquinas, Dante, and Chaucer. It continues through the scientific revolution with Copernicus, Kepler, Galileo, Bacon, Descartes, and Newton; the Enlightenment with Locke, Hume, Montesquieu, Rousseau, Smith, and Kant; the American founding documents and “The Federalist Papers”; and the 19th and early 20th centuries with Goethe, Austen, Darwin, Marx, Tolstoy, Dostoevsky, Nietzsche, William James, Freud, and Einstein, among others.\n\nEach entry in this collection links to a specific LibriVox recording of the work. Where no LibriVox recording yet exists for a required Great Books work (e.g. the mathematical treatises of Euclid, Archimedes, and Apollonius, or certain scientific works of Ptolemy, Copernicus, and Kepler), that work is noted but omitted from the listening list.\n\nThe LibriVox volunteer community has recorded many of these works multiple times, in different translations and by different readers. This English-language collection is the most comprehensive, but companion collections for Spanish, German, Italian, and Ancient Greek are also available."
+          }
         }
       }
     },
@@ -35388,6 +37170,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This destination requires cover art."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This destination requires cover art."
@@ -35487,6 +37275,12 @@
             "state" : "translated",
             "value" : "This project contains AI-origin narration; the disclosure line must appear in the delivered manifest and metadata."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This project contains AI-origin narration; the disclosure line must appear in the delivered manifest and metadata."
+          }
         }
       }
     },
@@ -35578,6 +37372,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This project was created by a newer version of Voxglass (schema version %lld). Please update the app."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This project was created by a newer version of Voxglass (schema version %lld). Please update the app."
@@ -35677,6 +37477,12 @@
             "state" : "translated",
             "value" : "Title"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
+          }
         }
       }
     },
@@ -35768,6 +37574,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel & Exploration"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Travel & Exploration"
@@ -35867,6 +37679,12 @@
             "state" : "translated",
             "value" : "Try a different title or author"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try a different title or author"
+          }
         }
       }
     },
@@ -35962,6 +37780,12 @@
             "state" : "translated",
             "value" : "Turn on take-to-take normalisation to bring it into the band without re-recording."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on take-to-take normalization to bring it into the band without re-recording."
+          }
         }
       }
     },
@@ -36053,6 +37877,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typing and free-form note entry are unavailable in CarPlay. Detailed notes can be added later on iPhone or Watch."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Typing and free-form note entry are unavailable in CarPlay. Detailed notes can be added later on iPhone or Watch."
@@ -36152,6 +37982,12 @@
             "state" : "translated",
             "value" : "Unapproved"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unapproved"
+          }
         }
       }
     },
@@ -36243,6 +38079,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unapproved paragraphs"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unapproved paragraphs"
@@ -36342,6 +38184,12 @@
             "state" : "translated",
             "value" : "Unknown"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
         }
       }
     },
@@ -36433,6 +38281,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown-origin take selected"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unknown-origin take selected"
@@ -36532,6 +38386,12 @@
             "state" : "translated",
             "value" : "Unrecorded intro"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unrecorded intro"
+          }
         }
       }
     },
@@ -36623,6 +38483,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unrecorded outro"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unrecorded outro"
@@ -36722,6 +38588,12 @@
             "state" : "translated",
             "value" : "Unresolved needs pickup"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unresolved needs pickup"
+          }
         }
       }
     },
@@ -36813,6 +38685,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use an archive.org item, collection, list, search, metadata, or download URL."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use an archive.org item, collection, list, search, metadata, or download URL."
@@ -36912,6 +38790,12 @@
             "state" : "translated",
             "value" : "Verse from every tradition: the epics of Homer and Dante, the sonnets of Shakespeare, the Romantics, and the Moderns."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verse from every tradition: the epics of Homer and Dante, the sonnets of Shakespeare, the Romantics, and the Moderns."
+          }
         }
       }
     },
@@ -37003,6 +38887,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass does not determine copyright status."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voxglass does not determine copyright status."
@@ -37102,6 +38992,12 @@
             "state" : "translated",
             "value" : "Voxglass prepares files; it does not guarantee acceptance or determine copyright."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass prepares files; it does not guarantee acceptance or determine copyright."
+          }
         }
       }
     },
@@ -37193,6 +39089,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "War & Military"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "War & Military"
@@ -37292,6 +39194,12 @@
             "state" : "translated",
             "value" : "Watch download failed"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch download failed"
+          }
         }
       }
     },
@@ -37383,6 +39291,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch download waiting"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Watch download waiting"
@@ -37482,6 +39396,12 @@
             "state" : "translated",
             "value" : "Whole book"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole book"
+          }
         }
       }
     },
@@ -37573,6 +39493,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wit, irony, and social commentary from Swift, Twain, Wodehouse, Jerome, and Voltaire."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wit, irony, and social commentary from Swift, Twain, Wodehouse, Jerome, and Voltaire."
@@ -37672,6 +39598,12 @@
             "state" : "translated",
             "value" : "You submit these files yourself. Voxglass never uploads on your behalf."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You submit these files yourself. Voxglass never uploads on your behalf."
+          }
         }
       }
     },
@@ -37767,6 +39699,12 @@
             "state" : "translated",
             "value" : "Your input device changed"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your input device changed"
+          }
         }
       }
     },
@@ -37858,6 +39796,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your library is empty"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your library is empty"
@@ -38165,7 +40109,8 @@
             "value" : "このオーディオブックのファイルは利用できません。再生を復元するには、フォルダーまたはファイルを再選択します。"
           }
         }
-      }
+      },
+      "comment" : "VoxglassCore app UI."
     },
     "This audiobook's online source is unavailable right now." : {
       "localizations" : {
@@ -38265,7 +40210,8 @@
             "value" : "このオーディオブックのオンライン ソースは現在利用できません。"
           }
         }
-      }
+      },
+      "comment" : "VoxglassCore app UI."
     },
     "Watch download paused" : {
       "localizations" : {
@@ -38365,7 +40311,8 @@
             "value" : "Apple Watchのダウンロードが一時停止されました"
           }
         }
-      }
+      },
+      "comment" : "VoxglassCore app UI."
     },
     "Watch download stalled" : {
       "localizations" : {
@@ -38465,7 +40412,8 @@
             "value" : "Apple Watchのダウンロードが停止する"
           }
         }
-      }
+      },
+      "comment" : "VoxglassCore app UI."
     }
   },
   "version" : "1.0"

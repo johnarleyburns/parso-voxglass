@@ -602,6 +602,12 @@
             "state" : "translated",
             "value" : "%@ left"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left"
+          }
         }
       }
     },
@@ -693,6 +699,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left in chapter"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ left in chapter"
@@ -792,6 +804,12 @@
             "state" : "translated",
             "value" : "%@ · streaming"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · streaming"
+          }
         }
       }
     },
@@ -883,6 +901,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minutes"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld minutes"
@@ -1079,6 +1103,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld percent"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld percent"
@@ -1382,6 +1412,12 @@
             "state" : "translated",
             "value" : "%lldm"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldm"
+          }
         }
       }
     },
@@ -1473,6 +1509,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%llds"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%llds"
@@ -1572,6 +1614,12 @@
             "state" : "translated",
             "value" : "About"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
         }
       }
     },
@@ -1663,6 +1711,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio Didn't Start"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio Didn't Start"
@@ -1762,6 +1816,12 @@
             "state" : "translated",
             "value" : "Back 15 seconds"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back 15 seconds"
+          }
         }
       }
     },
@@ -1853,6 +1913,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Chapter %lld"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to Chapter %lld"
@@ -1952,6 +2018,12 @@
             "state" : "translated",
             "value" : "Books on watch: %lld · %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Books on watch: %lld · %@"
+          }
         }
       }
     },
@@ -2043,6 +2115,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Books play through Bluetooth headphones or speakers connected to this watch."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Books play through Bluetooth headphones or speakers connected to this watch."
@@ -2142,6 +2220,12 @@
             "state" : "translated",
             "value" : "Buffering…"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buffering…"
+          }
         }
       }
     },
@@ -2233,6 +2317,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
@@ -2433,6 +2523,12 @@
             "state" : "translated",
             "value" : "Chapter %lld"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter %lld"
+          }
         }
       }
     },
@@ -2524,6 +2620,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter %lld isn't on this watch, and your iPhone isn't nearby to stream it."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter %lld isn't on this watch, and your iPhone isn't nearby to stream it."
@@ -2724,6 +2826,12 @@
             "state" : "translated",
             "value" : "Chapter Not on This Watch"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter Not on This Watch"
+          }
         }
       }
     },
@@ -2815,6 +2923,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapters"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapters"
@@ -3015,6 +3129,12 @@
             "state" : "translated",
             "value" : "Choose Output"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Output"
+          }
         }
       }
     },
@@ -3106,6 +3226,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect Bluetooth headphones, then try again."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connect Bluetooth headphones, then try again."
@@ -3205,6 +3331,12 @@
             "state" : "translated",
             "value" : "Connect Headphones"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect Headphones"
+          }
         }
       }
     },
@@ -3296,6 +3428,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to headphones…"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connecting to headphones…"
@@ -3597,6 +3735,12 @@
             "state" : "translated",
             "value" : "Continues the book you were listening to, or pauses it."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continues the book you were listening to, or pauses it."
+          }
         }
       }
     },
@@ -3688,6 +3832,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cover"
@@ -3787,6 +3937,12 @@
             "state" : "translated",
             "value" : "Current chapter"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current chapter"
+          }
         }
       }
     },
@@ -3878,6 +4034,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostic code %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostic code %@"
@@ -3977,6 +4139,12 @@
             "state" : "translated",
             "value" : "Double-tap to open"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to open"
+          }
         }
       }
     },
@@ -4068,6 +4236,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download"
@@ -4167,6 +4341,12 @@
             "state" : "translated",
             "value" : "Download failed: %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download failed: %@"
+          }
         }
       }
     },
@@ -4258,6 +4438,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download this chapter or reconnect to stream it."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download this chapter or reconnect to stream it."
@@ -4357,6 +4543,12 @@
             "state" : "translated",
             "value" : "Download · %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download · %@"
+          }
         }
       }
     },
@@ -4452,6 +4644,12 @@
             "state" : "translated",
             "value" : "Downloaded"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded"
+          }
         }
       }
     },
@@ -4543,6 +4741,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading"
@@ -4743,6 +4947,12 @@
             "state" : "translated",
             "value" : "Downloading %lld%%"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading %lld%%"
+          }
         }
       }
     },
@@ -4834,6 +5044,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading · %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading · %@"
@@ -4933,6 +5149,12 @@
             "state" : "translated",
             "value" : "Downloads"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads"
+          }
         }
       }
     },
@@ -5024,6 +5246,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End of Chapter"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "End of Chapter"
@@ -5123,6 +5351,12 @@
             "state" : "translated",
             "value" : "Finished"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished"
+          }
         }
       }
     },
@@ -5214,6 +5448,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward 30 seconds"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Forward 30 seconds"
@@ -5313,6 +5553,12 @@
             "state" : "translated",
             "value" : "Free software, GNU GPLv3+. Full source is public."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free software, GNU GPLv3+. Full source is public."
+          }
         }
       }
     },
@@ -5404,6 +5650,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Library"
@@ -5503,6 +5755,12 @@
             "state" : "translated",
             "value" : "Licence"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "License"
+          }
         }
       }
     },
@@ -5594,6 +5852,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Books"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "My Books"
@@ -5693,6 +5957,12 @@
             "state" : "translated",
             "value" : "Next"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
         }
       }
     },
@@ -5784,6 +6054,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next chapter"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next chapter"
@@ -5883,6 +6159,12 @@
             "state" : "translated",
             "value" : "No audio output"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No audio output"
+          }
         }
       }
     },
@@ -5974,6 +6256,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No books on this watch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No books on this watch"
@@ -6073,6 +6361,12 @@
             "state" : "translated",
             "value" : "No output"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No output"
+          }
         }
       }
     },
@@ -6164,6 +6458,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No playable chapter is available."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No playable chapter is available."
@@ -6263,6 +6563,12 @@
             "state" : "translated",
             "value" : "No playable chapters."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No playable chapters."
+          }
         }
       }
     },
@@ -6354,6 +6660,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on This Watch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not on This Watch"
@@ -6453,6 +6765,12 @@
             "state" : "translated",
             "value" : "Not on this watch"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this watch"
+          }
         }
       }
     },
@@ -6544,6 +6862,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this watch. Bring your iPhone nearby to stream or download it."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not on this watch. Bring your iPhone nearby to stream or download it."
@@ -6643,6 +6967,12 @@
             "state" : "translated",
             "value" : "Not started · %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not started · %@"
+          }
         }
       }
     },
@@ -6734,6 +7064,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing playing"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nothing playing"
@@ -6833,6 +7169,12 @@
             "state" : "translated",
             "value" : "Now: %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now: %@"
+          }
         }
       }
     },
@@ -6924,6 +7266,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Off"
@@ -7023,6 +7371,12 @@
             "state" : "translated",
             "value" : "On This Watch"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On This Watch"
+          }
         }
       }
     },
@@ -7114,6 +7468,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On Watch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "On Watch"
@@ -7213,6 +7573,12 @@
             "state" : "translated",
             "value" : "On iPhone, open a book and tap Download to Apple Watch. It keeps your place."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On iPhone, open a book and tap Download to Apple Watch. It keeps your place."
+          }
         }
       }
     },
@@ -7304,6 +7670,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this watch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "On this watch"
@@ -7504,6 +7876,12 @@
             "state" : "translated",
             "value" : "Output"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Output"
+          }
         }
       }
     },
@@ -7595,6 +7973,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
@@ -7694,6 +8078,12 @@
             "state" : "translated",
             "value" : "Pause this from Voxglass on your iPhone."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause this from Voxglass on your iPhone."
+          }
         }
       }
     },
@@ -7785,6 +8175,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused · %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paused · %@"
@@ -7884,6 +8280,12 @@
             "state" : "translated",
             "value" : "Play"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
+          }
         }
       }
     },
@@ -7975,6 +8377,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback failed: %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playback failed: %@"
@@ -8074,6 +8482,12 @@
             "state" : "translated",
             "value" : "Playing · %@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing · %@"
+          }
         }
       }
     },
@@ -8165,6 +8579,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing…"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing…"
@@ -8264,6 +8684,12 @@
             "state" : "translated",
             "value" : "Previous"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous"
+          }
         }
       }
     },
@@ -8355,6 +8781,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous chapter"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previous chapter"
@@ -8454,6 +8886,12 @@
             "state" : "translated",
             "value" : "Progress"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progress"
+          }
         }
       }
     },
@@ -8545,6 +8983,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read by %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read by %@"
@@ -8644,6 +9088,12 @@
             "state" : "translated",
             "value" : "Ready"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
         }
       }
     },
@@ -8735,6 +9185,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove"
@@ -8834,6 +9290,12 @@
             "state" : "translated",
             "value" : "Remove from Apple Watch?"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Apple Watch?"
+          }
         }
       }
     },
@@ -8929,6 +9391,12 @@
             "state" : "translated",
             "value" : "Resume"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume"
+          }
         }
       }
     },
@@ -9020,6 +9488,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume or Pause Voxglass"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume or Pause Voxglass"
@@ -9220,6 +9694,12 @@
             "state" : "translated",
             "value" : "Retry"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
         }
       }
     },
@@ -9311,6 +9791,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending from iPhone · %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sending from iPhone · %@"
@@ -9410,6 +9896,12 @@
             "state" : "translated",
             "value" : "Sleep Timer"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep Timer"
+          }
         }
       }
     },
@@ -9501,6 +9993,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer, %@ left"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep timer, %@ left"
@@ -9600,6 +10098,12 @@
             "state" : "translated",
             "value" : "Speed"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed"
+          }
         }
       }
     },
@@ -9691,6 +10195,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speed %@"
@@ -9790,6 +10300,12 @@
             "state" : "translated",
             "value" : "Start"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
         }
       }
     },
@@ -9881,6 +10397,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starting"
@@ -9980,6 +10502,12 @@
             "state" : "translated",
             "value" : "Stop"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
         }
       }
     },
@@ -10071,6 +10599,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop and Remove"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop and Remove"
@@ -10170,6 +10704,12 @@
             "state" : "translated",
             "value" : "Stop “%@”?"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop “%@”?"
+          }
         }
       }
     },
@@ -10261,6 +10801,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Storage"
@@ -10360,6 +10906,12 @@
             "state" : "translated",
             "value" : "Stream Chapter 1"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream Chapter 1"
+          }
         }
       }
     },
@@ -10451,6 +11003,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stream · %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream · %@"
@@ -10550,6 +11108,12 @@
             "state" : "translated",
             "value" : "Streaming"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streaming"
+          }
         }
       }
     },
@@ -10641,6 +11205,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The audio loaded but never started playing."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The audio loaded but never started playing."
@@ -10740,6 +11310,12 @@
             "state" : "translated",
             "value" : "The iPhone connection is not active."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The iPhone connection is not active."
+          }
         }
       }
     },
@@ -10831,6 +11407,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This book's audio is removed from the watch. Your place is kept."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This book's audio is removed from the watch. Your place is kept."
@@ -10930,6 +11512,12 @@
             "state" : "translated",
             "value" : "This chapter could not be played (%@)."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter could not be played (%@)."
+          }
         }
       }
     },
@@ -11021,6 +11609,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter could not be played."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter could not be played."
@@ -11120,6 +11714,12 @@
             "state" : "translated",
             "value" : "This chapter never became playable (%@)."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter never became playable (%@)."
+          }
         }
       }
     },
@@ -11211,6 +11811,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This chapter stopped unexpectedly."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter stopped unexpectedly."
@@ -11310,6 +11916,12 @@
             "state" : "translated",
             "value" : "Try Again"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
         }
       }
     },
@@ -11405,6 +12017,12 @@
             "state" : "translated",
             "value" : "Turn the Crown · 0.5× – 3×"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the Crown · 0.5× – 3×"
+          }
         }
       }
     },
@@ -11496,6 +12114,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
@@ -11696,6 +12320,12 @@
             "state" : "translated",
             "value" : "Voxglass plays audiobooks downloaded from your iPhone directly on your wrist — no phone nearby required once a book is on the watch."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass plays audiobooks downloaded from your iPhone directly on your wrist — no phone nearby required once a book is on the watch."
+          }
         }
       }
     },
@@ -11787,6 +12417,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for your iPhone to send it"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waiting for your iPhone to send it"
@@ -11886,6 +12522,12 @@
             "state" : "translated",
             "value" : "Your place is kept. You can download it again from your iPhone."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your place is kept. You can download it again from your iPhone."
+          }
         }
       }
     },
@@ -11977,6 +12619,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "by %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "by %@"
@@ -12076,6 +12724,12 @@
             "state" : "translated",
             "value" : "downloaded"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "downloaded"
+          }
         }
       }
     },
@@ -12167,6 +12821,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone"
@@ -12266,6 +12926,12 @@
             "state" : "translated",
             "value" : "iPhone connected"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone connected"
+          }
         }
       }
     },
@@ -12357,6 +13023,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in %@"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "in %@"
@@ -12456,6 +13128,12 @@
             "state" : "translated",
             "value" : "on iPhone"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "on iPhone"
+          }
         }
       }
     },
@@ -12547,6 +13225,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "on watch"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "on watch"
@@ -12949,6 +13633,12 @@
             "state" : "translated",
             "value" : "Send and manage books from Voxglass on your iPhone."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send and manage books from Voxglass on your iPhone."
+          }
         }
       }
     },
@@ -13040,6 +13730,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No books installed on this watch."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No books installed on this watch."
@@ -13139,6 +13835,12 @@
             "state" : "translated",
             "value" : "Sync Now available when connected to iPhone."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync Now available when connected to iPhone."
+          }
         }
       }
     },
@@ -13230,6 +13932,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed audio"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installed audio"
@@ -13329,6 +14037,12 @@
             "state" : "translated",
             "value" : "Audio submitted by iPhone; installation is unconfirmed."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio submitted by iPhone; installation is unconfirmed."
+          }
         }
       }
     },
@@ -13420,6 +14134,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostics"
@@ -13519,6 +14239,12 @@
             "state" : "translated",
             "value" : "Refresh"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
         }
       }
     },
@@ -13610,6 +14336,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync Status"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sync Status"
@@ -13709,6 +14441,12 @@
             "state" : "translated",
             "value" : "Reset watch listening data"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset watch listening data"
+          }
         }
       }
     },
@@ -13800,6 +14538,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close and reopen Voxglass on this watch to finish reset."
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Close and reopen Voxglass on this watch to finish reset."
@@ -13899,6 +14643,12 @@
             "state" : "translated",
             "value" : "Reset watch listening data?"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset watch listening data?"
+          }
         }
       }
     },
@@ -13990,6 +14740,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset"
@@ -14089,6 +14845,12 @@
             "state" : "translated",
             "value" : "Deletes watch audiobooks, artwork, and local listening settings on next launch. Your iPhone originals and unsubmitted narration review events are kept."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes watch audiobooks, artwork, and local listening settings on next launch. Your iPhone originals and unsubmitted narration review events are kept."
+          }
         }
       }
     },
@@ -14180,6 +14942,12 @@
           }
         },
         "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About Book"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "About Book"
@@ -14285,11 +15053,18 @@
             "value" : "この Apple Watch 上の %lld 冊の本"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "%lld of %lld chapters installed" : {
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld chapters installed"
+          }
+        },
+        "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld of %2$lld chapters installed"
@@ -14379,7 +15154,8 @@
             "value" : "%lld/%lld 章をインストール済み"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Added %@" : {
       "localizations" : {
@@ -14479,7 +15255,8 @@
             "value" : "%@ を追加しました"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Chapter %lld isn't on this watch. Send the book again from your iPhone." : {
       "localizations" : {
@@ -14579,7 +15356,8 @@
             "value" : "%lld 章はこの Apple Watch にありません。 iPhoneから本を再度送信してください。"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Checking installed books…" : {
       "localizations" : {
@@ -14679,7 +15457,8 @@
             "value" : "インストールされている書籍を確認しています…"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Choose Audio Output" : {
       "localizations" : {
@@ -14779,7 +15558,8 @@
             "value" : "オーディオ出力の選択"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Choose an audio output, then try again." : {
       "localizations" : {
@@ -14879,7 +15659,8 @@
             "value" : "オーディオ出力を選択して、もう一度試してください。"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Connect headphones or choose the Watch speaker." : {
       "localizations" : {
@@ -14979,7 +15760,8 @@
             "value" : "ヘッドフォンを接続するか、Apple Watch スピーカーを選択します。"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Last iPhone catalog: %@" : {
       "localizations" : {
@@ -15079,7 +15861,8 @@
             "value" : "最後の iPhone カタログ: %@"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "More" : {
       "localizations" : {
@@ -15179,7 +15962,8 @@
             "value" : "もっと見る"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "On iPhone, open Settings and choose books for Apple Watch." : {
       "localizations" : {
@@ -15279,7 +16063,8 @@
             "value" : "iPhone で [設定] を開き、Apple Watch の書籍を選択します。"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Remove from Watch" : {
       "localizations" : {
@@ -15379,7 +16164,8 @@
             "value" : "Apple Watchから削除する"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Send from your iPhone" : {
       "localizations" : {
@@ -15479,7 +16265,8 @@
             "value" : "iPhone から送信します"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "Send this book to Apple Watch from your iPhone." : {
       "localizations" : {
@@ -15579,7 +16366,8 @@
             "value" : "この本をあなたのiPhoneからApple Watchに送ってください。"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     },
     "iPhone not connected" : {
       "localizations" : {
@@ -15679,7 +16467,8 @@
             "value" : "iPhone が接続されていません"
           }
         }
-      }
+      },
+      "comment" : "Voxglass Apple Watch app UI."
     }
   },
   "version" : "1.0"
