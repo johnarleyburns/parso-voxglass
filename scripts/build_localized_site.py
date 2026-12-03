@@ -398,6 +398,9 @@ def available_locales() -> tuple[str, ...]:
 
 
 AVAILABLE = available_locales()
+CATALOG_COUNTS = json.loads(
+    (ROOT / "marketing" / "catalog-counts.json").read_text(encoding="utf-8")
+)
 
 
 def uk_spelling(text: str) -> str:
@@ -565,6 +568,7 @@ def add_language_css(soup: BeautifulSoup) -> None:
   .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
   .lang-links a[aria-current="true"] { color: var(--ink); }
   .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  .catalog-claim { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.35; }
   @media (max-width: 720px) { .nav .lang-select { display: none; } }
 """
     style.string = (style.string or "") + css
@@ -684,6 +688,27 @@ def set_localized_images(soup: BeautifulSoup, locale: str) -> None:
         watch["src"] = f"{prefix}/watch-dark-home.webp"
 
 
+def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
+    entry = CATALOG_COUNTS.get("languages", {}).get(locale)
+    if not entry:
+        return
+    stats = soup.select_one(".stats")
+    if not stats:
+        return
+    first = stats.find("div", recursive=False)
+    if not first:
+        return
+    claim = soup.new_tag(
+        "small",
+        attrs={
+            "class": "catalog-claim",
+            "title": "LibriVox + Project Gutenberg (Read with AI)",
+        },
+    )
+    claim.string = entry["claim"]
+    first.append(claim)
+
+
 def build_home(locale: str) -> str:
     source = (DOCS / "index.html").read_text(encoding="utf-8")
     soup = BeautifulSoup(source, "html.parser")
@@ -709,6 +734,8 @@ def build_home(locale: str) -> str:
     if cite:
         cite.string = book_title
     rebuild_rails(soup, locale, book_title, strings)
+    if locale not in ("en", "en-GB"):
+        add_catalog_claim(soup, locale)
     return str(soup)
 
 
