@@ -331,6 +331,8 @@ LANGUAGE_LABELS = {
     "nl": "Nederlands",
     "pl": "Polski",
     "fi": "Suomi",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
 }
 
 BOOK_TITLES = {
@@ -344,6 +346,8 @@ BOOK_TITLES = {
     "nl": "Groote Verwachtingen",
     "pl": "Antymonachomachia",
     "fi": "Helsinkiin",
+    "zh-Hans": "《孙子兵法》",
+    "zh-Hant": "《孫子兵法》",
 }
 
 LEGAL_NOTE = {
@@ -355,6 +359,8 @@ LEGAL_NOTE = {
     "nl": "Deze vertaling is alleen ter informatie. De Engelse versie is leidend.",
     "pl": "To tłumaczenie ma charakter informacyjny. Wiążąca jest wersja angielska.",
     "fi": "Tämä käännös on vain tiedoksi. Englanninkielinen versio on ratkaiseva.",
+    "zh-Hans": "本文仅为方便阅读提供翻译，以英文版本为准。",
+    "zh-Hant": "本文僅為方便閱讀提供翻譯，以英文版本為準。",
 }
 
 UK_SPELLINGS = {
@@ -386,7 +392,7 @@ def load_translations(locale: str) -> dict[str, dict[str, str]]:
 
 LOCALE_TRANSLATIONS = {
     locale: load_translations(locale)
-    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi")
+    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "zh-Hans", "zh-Hant")
 }
 def available_locales() -> tuple[str, ...]:
     locales = ["en"]
@@ -786,7 +792,7 @@ def main() -> None:
     (DOCS / "index.html").write_text(build_home("en"), encoding="utf-8")
     (DOCS / "privacy.html").write_text(build_legal("en", "privacy"), encoding="utf-8")
     (DOCS / "terms.html").write_text(build_legal("en", "terms"), encoding="utf-8")
-    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi")
+    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "zh-Hans", "zh-Hant")
     for locale in all_locales:
         directory = DOCS / locale_path(locale)
         if locale not in AVAILABLE:

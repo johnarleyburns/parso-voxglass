@@ -361,6 +361,7 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
         let language = screenshotLanguage
         let specs: [(title: String, author: String)]
         let chapterPrefix: String
+        var chapterSuffix = ""
         switch language {
         case "de":
             chapterPrefix = "Kapitel"
@@ -458,6 +459,19 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
                 ("Kalevala", "Elias Lönnrot"),
                 ("Tuntematon sotilas", "Väinö Linna")
             ]
+        case "zh-Hans", "zh-Hant":
+            chapterPrefix = "第"
+            chapterSuffix = "章"
+            specs = [
+                ("孫子兵法", "孫武"),
+                ("論語", "孔子"),
+                ("唐詩三百首", "多人"),
+                ("弟子規", "李毓秀"),
+                ("紅樓夢", "曹雪芹"),
+                ("西遊記", "吳承恩"),
+                ("三國演義", "羅貫中"),
+                ("水滸傳", "施耐庵")
+            ]
         case "en-GB":
             chapterPrefix = "Chapter"
             specs = [
@@ -489,7 +503,9 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
                 WatchChapterDTO(
                     id: WatchChapterID("watch-screenshot-\(index + 1)-\(chapter)"),
                     index: chapter - 1,
-                    title: "\(chapterPrefix) \(chapter)",
+                    title: chapterSuffix.isEmpty
+                        ? "\(chapterPrefix) \(chapter)"
+                        : "\(chapterPrefix)\(chapter)\(chapterSuffix)",
                     duration: 540 + Double(chapter * 30)
                 )
             }
