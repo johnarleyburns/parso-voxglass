@@ -27,6 +27,13 @@ import Testing
            !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return true
         }
+        if let set = localization["stringSet"] as? [String: Any],
+           set["state"] as? String == "translated",
+           let values = set["values"] as? [String],
+           !values.isEmpty,
+           values.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+            return true
+        }
         if let variations = localization["variations"] as? [String: Any] {
             for forms in variations.values {
                 guard let forms = forms as? [String: Any] else { return false }
