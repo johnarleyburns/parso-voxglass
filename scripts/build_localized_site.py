@@ -10,6 +10,7 @@ below; the German page is the pilot for the full 16-locale rollout.
 from __future__ import annotations
 
 import html
+import json
 import re
 from pathlib import Path
 
@@ -91,6 +92,7 @@ DE_HOME = {
     "Dark mode is the primary appearance": "Dunkelmodus ist die Hauptdarstellung",
     "Listen": "Hören",
     "Continue listening, your reading and recommendations.": "Weiterhören, deine Lektüre und Empfehlungen.",
+    "Now Playing": "Jetzt läuft",
     "Now Playing · The Art of War": "Jetzt läuft · Die Leiden des jungen Werther",
     "Cover, chapter, scrubber and transport.": "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
     "My Books": "Meine Bücher",
@@ -236,7 +238,10 @@ LANG_JS = """(function () {
     'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/', 'ru': '/ru/', 'pl': '/pl/',
     'he': '/he/', 'fi': '/fi/', 'el': '/el/'
   };
-  var AVAILABLE = { 'en': true, 'de': true };
+  var AVAILABLE = {
+    'en': true, 'en-GB': true, 'de': true, 'fr': true, 'es': true,
+    'it': true, 'pt-BR': true, 'nl': true, 'pl': true, 'fi': true
+  };
 
   function normalize(tag) {
     if (!tag) return null;
@@ -285,8 +290,113 @@ LANG_JS = """(function () {
       try { localStorage.setItem('voxglass.lang', link.getAttribute('data-lang')); } catch (error) {}
     });
   });
+
+  document.querySelectorAll('.lang-select').forEach(function (select) {
+    select.addEventListener('change', function () {
+      var option = select.options[select.selectedIndex];
+      var language = option ? option.getAttribute('data-lang') : select.getAttribute('data-lang');
+      try { localStorage.setItem('voxglass.lang', language); } catch (error) {}
+      location.href = select.value;
+    });
+  });
 })();
 """
+
+
+LANGUAGE_PATHS = {
+    "en": "/",
+    "en-GB": "/en-gb/",
+    "de": "/de/",
+    "fr": "/fr/",
+    "es": "/es/",
+    "it": "/it/",
+    "pt-BR": "/pt-br/",
+    "nl": "/nl/",
+    "pl": "/pl/",
+    "fi": "/fi/",
+    "ja": "/ja/",
+    "zh-Hans": "/zh-hans/",
+    "zh-Hant": "/zh-hant/",
+    "ru": "/ru/",
+    "he": "/he/",
+    "el": "/el/",
+}
+
+LANGUAGE_LABELS = {
+    "en": "English (US)",
+    "en-GB": "English (UK)",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt-BR": "Português (Brasil)",
+    "nl": "Nederlands",
+    "pl": "Polski",
+    "fi": "Suomi",
+}
+
+BOOK_TITLES = {
+    "en": "The Art of War",
+    "en-GB": "The Art of War",
+    "de": "Die Leiden des jungen Werther",
+    "fr": "Fables de La Fontaine, livre 01",
+    "es": "Don Quijote, Volume 1",
+    "it": "Le avventure di Pinocchio",
+    "pt-BR": "Amor de Perdição",
+    "nl": "Groote Verwachtingen",
+    "pl": "Antymonachomachia",
+    "fi": "Helsinkiin",
+}
+
+LEGAL_NOTE = {
+    "de": "Dies ist eine Übersetzung zur Information. Die englische Fassung ist maßgeblich.",
+    "fr": "Cette traduction est fournie à titre indicatif. La version anglaise fait foi.",
+    "es": "Esta traducción es solo informativa. La versión en inglés es la que prevalece.",
+    "it": "Questa traduzione è fornita solo a scopo informativo. Prevale la versione inglese.",
+    "pt-BR": "Esta tradução é apenas informativa. A versão em inglês prevalece.",
+    "nl": "Deze vertaling is alleen ter informatie. De Engelse versie is leidend.",
+    "pl": "To tłumaczenie ma charakter informacyjny. Wiążąca jest wersja angielska.",
+    "fi": "Tämä käännös on vain tiedoksi. Englanninkielinen versio on ratkaiseva.",
+}
+
+UK_SPELLINGS = {
+    "personalized": "personalised",
+    "personalize": "personalise",
+    "customizable": "customisable",
+    "normalization": "normalisation",
+    "recognize": "recognise",
+    "organized": "organised",
+    "organization": "organisation",
+    "color": "colour",
+    "center": "centre",
+    "favorite": "favourite",
+    "favorites": "favourites",
+    "behavior": "behaviour",
+    "license": "licence",
+    "optimize": "optimise",
+}
+
+
+def load_translations(locale: str) -> dict[str, dict[str, str]]:
+    if locale == "de":
+        return {"home": DE_HOME, "privacy": DE_PRIVACY, "terms": DE_TERMS}
+    path = ROOT / "marketing" / "site-i18n" / f"{locale}.json"
+    if not path.exists():
+        return {"home": {}, "privacy": {}, "terms": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+LOCALE_TRANSLATIONS = {
+    locale: load_translations(locale)
+    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi")
+}
+AVAILABLE = tuple(LANGUAGE_PATHS.keys())[:10]
+
+
+def uk_spelling(text: str) -> str:
+    for american, british in UK_SPELLINGS.items():
+        text = re.sub(re.escape(american), british, text, flags=re.IGNORECASE)
+    return text
 
 
 def text_with_whitespace(original: str, translated: str) -> str:
@@ -319,9 +429,11 @@ def add_head_metadata(
     head = soup.head
     for existing in head.find_all("link", rel=["canonical", "alternate"]):
         existing.decompose()
+    for existing in head.find_all("meta", property=["og:locale", "og:locale:alternate"]):
+        existing.decompose()
     canonical = soup.new_tag("link", rel="canonical", href=BASE_URL + path)
     head.append(canonical)
-    for language, language_path in LANGUAGES.items():
+    for language, language_path in LANGUAGE_PATHS.items():
         if language not in AVAILABLE:
             continue
         link = soup.new_tag(
@@ -337,48 +449,85 @@ def add_head_metadata(
         hreflang="x-default",
         href=BASE_URL + "/" + legal_suffix,
     ))
+    og_locale_values = {
+        "en": "en_US",
+        "en-GB": "en_GB",
+        "de": "de_DE",
+        "fr": "fr_FR",
+        "es": "es_ES",
+        "it": "it_IT",
+        "pt-BR": "pt_BR",
+        "nl": "nl_NL",
+        "pl": "pl_PL",
+        "fi": "fi_FI",
+    }
+    if locale in og_locale_values:
+        og_locale = soup.new_tag("meta", property="og:locale", content=og_locale_values[locale])
+        head.append(og_locale)
     og_url = head.find("meta", property="og:url")
     if og_url:
         og_url["content"] = BASE_URL + path
     html_tag = soup.find("html")
     if html_tag:
-        html_tag["lang"] = "en" if locale == "en" else locale
+        html_tag["lang"] = locale
         html_tag["dir"] = "rtl" if locale == "he" else "ltr"
 
 
-def make_language_switcher(soup: BeautifulSoup, current: str, suffix: str = "") -> Tag:
-    switcher = soup.new_tag("div", attrs={"class": "lang-switch", "aria-label": "Language"})
-    for language, label in (("en", "EN"), ("de", "DE")):
+def make_lang_select(soup: BeautifulSoup, current: str, suffix: str = "") -> Tag:
+    select = soup.new_tag(
+        "select",
+        attrs={
+            "class": "lang-select",
+            "aria-label": "Language",
+            "data-lang": current,
+        },
+    )
+    for language in AVAILABLE:
+        option = soup.new_tag(
+            "option",
+            value="/parso-voxglass" + LANGUAGE_PATHS[language] + suffix,
+            attrs={"data-lang": language},
+        )
+        option.string = LANGUAGE_LABELS[language]
+        if language == current:
+            option["selected"] = "selected"
+        select.append(option)
+    return select
+
+
+def make_lang_links(soup: BeautifulSoup, current: str, suffix: str = "") -> Tag:
+    links = soup.new_tag("div", attrs={"class": "lang-links", "aria-label": "Languages"})
+    for language in AVAILABLE:
         attrs = {
-            "href": "/parso-voxglass" + LANGUAGES[language] + suffix,
+            "href": "/parso-voxglass" + LANGUAGE_PATHS[language] + suffix,
             "hreflang": language,
             "data-lang": language,
         }
         if language == current:
             attrs["aria-current"] = "true"
         link = soup.new_tag("a", attrs=attrs)
-        link.string = label
-        switcher.append(link)
-    return switcher
+        link.string = LANGUAGE_LABELS[language]
+        links.append(link)
+    return links
 
 
 def add_language_switcher(soup: BeautifulSoup, current: str, suffix: str = "") -> None:
-    for existing in soup.select(".lang-switch"):
+    for existing in soup.select(".lang-switch, .lang-select, .lang-links"):
         existing.decompose()
     nav_inner = soup.select_one(".nav-inner") or soup.select_one(".site-nav-inner")
     if nav_inner:
         pill = nav_inner.select_one(".pill")
         if pill:
-            pill.insert_before(make_language_switcher(soup, current, suffix))
+            pill.insert_before(make_lang_select(soup, current, suffix))
         else:
-            nav_inner.append(make_language_switcher(soup, current, suffix))
-    footer_nav = soup.select_one(".footer nav")
-    if footer_nav:
-        footer_nav.append(make_language_switcher(soup, current, suffix))
-    else:
-        footer = soup.find("footer")
-        if footer:
-            footer.append(make_language_switcher(soup, current, suffix))
+            nav_inner.append(make_lang_select(soup, current, suffix))
+    footer = soup.find("footer")
+    if footer:
+        footer_bottom = footer.select_one(".footer-bottom")
+        if footer_bottom:
+            footer_bottom.insert_before(make_lang_links(soup, current, suffix))
+        else:
+            footer.append(make_lang_links(soup, current, suffix))
 
 
 def add_script(soup: BeautifulSoup, path: str) -> None:
@@ -401,15 +550,31 @@ def add_language_css(soup: BeautifulSoup) -> None:
     style = soup.find("style")
     if not style:
         return
-    if ".lang-switch" in (style.string or ""):
+    if ".lang-select" in (style.string or ""):
         return
     css = """
-  .lang-switch { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
-  .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
-  .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
-  @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  @media (max-width: 720px) { .nav .lang-select { display: none; } }
 """
     style.string = (style.string or "") + css
+
+
+def apply_text_transform(soup: BeautifulSoup, transform) -> None:
+    for node in list(soup.find_all(string=True)):
+        if isinstance(node, NavigableString) and node.parent and node.parent.name in {"style", "script"}:
+            continue
+        raw = str(node)
+        if raw.strip():
+            node.replace_with(text_with_whitespace(raw, transform(raw.strip())))
+    for tag in soup.find_all():
+        for attribute in ("alt", "aria-label", "title", "content"):
+            value = tag.get(attribute)
+            if isinstance(value, str) and value.strip():
+                tag[attribute] = transform(value)
 
 
 def make_shot(soup: BeautifulSoup, image: str, alt: str, title: str, subtitle: str) -> Tag:
@@ -436,150 +601,160 @@ def make_shot(soup: BeautifulSoup, image: str, alt: str, title: str, subtitle: s
     return figure
 
 
-def build_home_de(english: str) -> str:
-    soup = BeautifulSoup(english, "html.parser")
-    translate(soup, DE_HOME)
-    add_language_css(soup)
-    add_head_metadata(soup, "de", "/de/")
-    add_language_switcher(soup, "de")
-    add_script(soup, "../lang.js")
+def localized_asset_prefix(locale: str) -> str:
+    if locale == "en":
+        return "assets"
+    return "../assets/" + locale.lower().replace("-", "-")
 
+
+def rebuild_rails(
+    soup: BeautifulSoup,
+    locale: str,
+    book_title: str,
+    strings: dict[str, str],
+) -> None:
+    prefix = localized_asset_prefix(locale)
+    now_playing = strings.get("Now Playing", "Now Playing")
+    my_books = strings.get("My Books", "My Books")
+    find = strings.get("Find", "Find")
+    settings = strings.get("Settings", "Settings")
+    cover_subtitle = strings.get("Cover, chapter, scrubber and transport.", "Cover, chapter, scrubber and transport.")
+    books_subtitle = strings.get("Your library, progress and offline copies.", "Your library, progress and offline copies.")
+    find_subtitle = strings.get("Search LibriVox and Project Gutenberg.", "Search LibriVox and Project Gutenberg.")
+    settings_subtitle = strings.get("Playback, library, languages and privacy.", "Playback, library, languages and privacy.")
+    dark_rail = soup.select_one("#screens .shot-rail")
+    if dark_rail:
+        dark_rail.clear()
+        for name, alt_label, title, subtitle in [
+            ("now-playing", now_playing, f"{now_playing} · {book_title}", cover_subtitle),
+            ("my-books", my_books, my_books, books_subtitle),
+            ("find", find, find, find_subtitle),
+            ("settings", settings, settings, settings_subtitle),
+        ]:
+            dark_rail.append(make_shot(
+                soup,
+                f"{prefix}/iphone-dark-{name}.webp",
+                f"{book_title} — {alt_label}",
+                title,
+                subtitle,
+            ))
+    light_rail = soup.select_one("#light-mode .shot-rail")
+    if light_rail:
+        light_rail.clear()
+        for name, alt_label, title, subtitle in [
+            ("now-playing", now_playing, f"{now_playing} · {book_title}", cover_subtitle),
+            ("my-books", my_books, my_books, books_subtitle),
+            ("find", find, find, find_subtitle),
+            ("settings", settings, settings, settings_subtitle),
+        ]:
+            light_rail.append(make_shot(
+                soup,
+                f"{prefix}/iphone-{name}.webp",
+                f"{book_title} — {alt_label}",
+                title,
+                subtitle,
+            ))
+
+
+def set_localized_images(soup: BeautifulSoup, locale: str) -> None:
+    prefix = localized_asset_prefix(locale)
     hero = soup.select_one(".hero-art")
     if hero:
         left = hero.select_one(".side.left img")
         main = hero.select_one(".main img")
         right = hero.select_one(".side.right img")
         if left:
-            left["src"] = "../assets/de/iphone-dark-my-books.webp"
+            left["src"] = f"{prefix}/iphone-dark-my-books.webp"
         if main:
-            main["src"] = "../assets/de/iphone-dark-now-playing.webp"
+            main["src"] = f"{prefix}/iphone-dark-now-playing.webp"
         if right:
-            right["src"] = "../assets/de/iphone-dark-find.webp"
-
+            right["src"] = f"{prefix}/iphone-dark-find.webp"
     tablet = soup.select_one(".tablet img")
     if tablet:
-        tablet["src"] = "../assets/de/ipad-dark-my-books.webp"
+        tablet["src"] = f"{prefix}/ipad-dark-my-books.webp"
     watch = soup.select_one(".watch-frame img")
     if watch:
-        watch["src"] = "../assets/de/watch-dark-home.webp"
-
-    rebase_assets(soup)
-
-    dark_rail = soup.select_one("#screens .shot-rail")
-    if dark_rail:
-        dark_rail.clear()
-        for image, alt, title, subtitle in [
-            (
-                "../assets/de/iphone-dark-now-playing.webp",
-                "Voxglass „Jetzt läuft“ im Dunkelmodus mit Die Leiden des jungen Werther von Johann Wolfgang von Goethe",
-                "Jetzt läuft · Die Leiden des jungen Werther",
-                "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
-            ),
-            (
-                "../assets/de/iphone-dark-my-books.webp",
-                "Voxglass „Meine Bücher“ im Dunkelmodus mit Fortschritt",
-                "Meine Bücher",
-                "Deine Bibliothek, Fortschritt und Offline-Kopien.",
-            ),
-            (
-                "../assets/de/iphone-dark-find.webp",
-                "Voxglass „Finden“ im Dunkelmodus mit Suche über LibriVox und Project Gutenberg",
-                "Finden",
-                "Durchsuche LibriVox und Project Gutenberg.",
-            ),
-            (
-                "../assets/de/iphone-dark-settings.webp",
-                "Voxglass-Einstellungen im Dunkelmodus für Wiedergabe, Bibliothek und Sprachen",
-                "Einstellungen",
-                "Wiedergabe, Bibliothek, Sprachen und Datenschutz.",
-            ),
-        ]:
-            dark_rail.append(make_shot(soup, image, alt, title, subtitle))
-
-    light_rail = soup.select_one("#light-mode .shot-rail")
-    if light_rail:
-        light_rail.clear()
-        for image, alt, title, subtitle in [
-            (
-                "../assets/de/iphone-now-playing.webp",
-                "Voxglass „Jetzt läuft“ im Hellmodus mit Die Leiden des jungen Werther von Johann Wolfgang von Goethe",
-                "Jetzt läuft · Die Leiden des jungen Werther",
-                "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
-            ),
-            (
-                "../assets/de/iphone-my-books.webp",
-                "Voxglass „Meine Bücher“ im Hellmodus mit Fortschritt",
-                "Meine Bücher",
-                "Deine Bibliothek, Fortschritt und Offline-Kopien.",
-            ),
-            (
-                "../assets/de/iphone-find.webp",
-                "Voxglass „Finden“ im Hellmodus mit Suche über LibriVox und Project Gutenberg",
-                "Finden",
-                "Durchsuche LibriVox und Project Gutenberg.",
-            ),
-            (
-                "../assets/de/iphone-settings.webp",
-                "Voxglass-Einstellungen im Hellmodus für Wiedergabe, Bibliothek und Sprachen",
-                "Einstellungen",
-                "Wiedergabe, Bibliothek, Sprachen und Datenschutz.",
-            ),
-        ]:
-            light_rail.append(make_shot(soup, image, alt, title, subtitle))
-
-    return str(soup)
+        watch["src"] = f"{prefix}/watch-dark-home.webp"
 
 
-def build_legal_de(
-    source: str,
-    strings: dict[str, str],
-    path: str,
-    suffix: str,
-) -> str:
+def build_home(locale: str) -> str:
+    source = (DOCS / "index.html").read_text(encoding="utf-8")
     soup = BeautifulSoup(source, "html.parser")
-    translate(soup, strings)
+    if locale == "en":
+        add_language_css(soup)
+        add_head_metadata(soup, "en", "/")
+        add_language_switcher(soup, "en")
+        add_script(soup, "lang.js")
+        return str(soup)
+    strings = LOCALE_TRANSLATIONS.get(locale, {}).get("home", {})
+    if locale == "en-GB":
+        apply_text_transform(soup, uk_spelling)
+    else:
+        translate(soup, strings)
     add_language_css(soup)
-    add_head_metadata(soup, "de", path, suffix)
-    add_language_switcher(soup, "de", suffix)
+    add_head_metadata(soup, locale, LANGUAGE_PATHS[locale])
+    add_language_switcher(soup, locale)
     add_script(soup, "../lang.js")
     rebase_assets(soup)
+    set_localized_images(soup, locale)
+    book_title = BOOK_TITLES[locale]
+    cite = soup.select_one("#screens cite")
+    if cite:
+        cite.string = book_title
+    rebuild_rails(soup, locale, book_title, strings)
     return str(soup)
 
 
-def build_english() -> None:
-    pages = [
-        ("index.html", "/", "", "lang.js"),
-        ("privacy.html", "/privacy.html", "privacy.html", "lang.js"),
-        ("terms.html", "/terms.html", "terms.html", "lang.js"),
-    ]
-    for filename, path, suffix, script in pages:
-        source = (DOCS / filename).read_text(encoding="utf-8")
-        soup = BeautifulSoup(source, "html.parser")
+def build_legal(locale: str, page: str) -> str:
+    source = (DOCS / f"{page}.html").read_text(encoding="utf-8")
+    soup = BeautifulSoup(source, "html.parser")
+    if locale == "en":
         add_language_css(soup)
-        add_head_metadata(soup, "en", path, suffix)
-        add_language_switcher(soup, "en", suffix)
-        add_script(soup, script)
-        (DOCS / filename).write_text(str(soup), encoding="utf-8")
+        add_head_metadata(soup, "en", f"/{page}.html", f"{page}.html")
+        add_language_switcher(soup, "en", f"{page}.html")
+        add_script(soup, "lang.js")
+        return str(soup)
+    strings = LOCALE_TRANSLATIONS.get(locale, {}).get(page, {})
+    if locale == "en-GB":
+        apply_text_transform(soup, uk_spelling)
+    else:
+        translate(soup, strings)
+    add_language_css(soup)
+    add_head_metadata(
+        soup,
+        locale,
+        f"/{locale_path(locale)}{page}.html",
+        f"{page}.html",
+    )
+    add_language_switcher(soup, locale, f"{page}.html")
+    add_script(soup, "../lang.js")
+    rebase_assets(soup)
+    note = LEGAL_NOTE.get(locale)
+    if note:
+        subtitle = soup.select_one(".subtitle")
+        if subtitle:
+            paragraph = soup.new_tag("p", attrs={"class": "translation-note"})
+            paragraph.string = note
+            subtitle.insert_after(paragraph)
+    return str(soup)
+
+
+def locale_path(locale: str) -> str:
+    return LANGUAGE_PATHS[locale].strip("/")
 
 
 def main() -> None:
     (DOCS / "lang.js").write_text(LANG_JS, encoding="utf-8")
-    build_english()
-    english = (DOCS / "index.html").read_text(encoding="utf-8")
-    german_dir = DOCS / "de"
-    german_dir.mkdir(exist_ok=True)
-    (german_dir / "index.html").write_text(build_home_de(english), encoding="utf-8")
-    privacy = (DOCS / "privacy.html").read_text(encoding="utf-8")
-    terms = (DOCS / "terms.html").read_text(encoding="utf-8")
-    (german_dir / "privacy.html").write_text(
-        build_legal_de(privacy, DE_PRIVACY, "/de/privacy.html", "privacy.html"),
-        encoding="utf-8",
-    )
-    (german_dir / "terms.html").write_text(
-        build_legal_de(terms, DE_TERMS, "/de/terms.html", "terms.html"),
-        encoding="utf-8",
-    )
-    print("Built English switcher, German homepage, privacy and terms")
+    (DOCS / "index.html").write_text(build_home("en"), encoding="utf-8")
+    (DOCS / "privacy.html").write_text(build_legal("en", "privacy"), encoding="utf-8")
+    (DOCS / "terms.html").write_text(build_legal("en", "terms"), encoding="utf-8")
+    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi"):
+        directory = DOCS / locale_path(locale)
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "index.html").write_text(build_home(locale), encoding="utf-8")
+        (directory / "privacy.html").write_text(build_legal(locale, "privacy"), encoding="utf-8")
+        (directory / "terms.html").write_text(build_legal(locale, "terms"), encoding="utf-8")
+        print("built", locale)
 
 
 if __name__ == "__main__":
