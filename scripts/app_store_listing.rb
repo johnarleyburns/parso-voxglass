@@ -440,13 +440,40 @@ def apply_listing(
   puts "App Store screenshots updated"
 end
 
+def remove_listing(api, locale, confirmation)
+  abort "Type UPDATE in confirm to remove a localization" unless confirmation == "UPDATE"
+  app = app_record(api)
+  version = editable_version(api, app, nil)
+  abort "No editable App Store version found for #{BUNDLE_ID}" unless version
+
+  localization = localization(api, version, locale)
+  if localization
+    api.delete("/appStoreVersionLocalizations/#{localization.fetch('id')}")
+    puts "Deleted #{locale} version localization"
+  else
+    puts "No #{locale} version localization"
+  end
+
+  infos = api.get("/apps/#{app.fetch('id')}/appInfos", { "limit" => 50 }).fetch("data", [])
+  infos.each do |info|
+    localizations = api.get("/appInfos/#{info.fetch('id')}/appInfoLocalizations", {
+      "limit" => 50
+    }).fetch("data", [])
+    app_info = localizations.find { |item| item.dig("attributes", "locale") == locale }
+    next unless app_info
+    api.delete("/appInfoLocalizations/#{app_info.fetch('id')}")
+    puts "Deleted #{locale} App Information localization"
+  end
+end
+
 options = {
   locale: "en-US",
   version: nil,
   screenshots: nil,
   create_version: nil,
   metadata: nil,
-  localized: false
+  localized: false,
+  confirm: nil
 }
 command = ARGV.shift
 OptionParser.new do |parser|
@@ -456,6 +483,7 @@ OptionParser.new do |parser|
   parser.on("--create-version VERSION") { |value| options[:create_version] = value }
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
   parser.on("--localized") { options[:localized] = true }
+  parser.on("--confirm WORD") { |value| options[:confirm] = value }
 end.parse!
 
 api = Api.new
@@ -475,6 +503,8 @@ when "apply"
     metadata,
     options[:localized]
   )
+when "remove"
+  remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply --screenshots DIR [--locale en-US] [--version 1.1] [--create-version 1.1.1] [--metadata FILE] [--localized]"
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|remove ..."
 end

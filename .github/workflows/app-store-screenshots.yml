@@ -46,6 +46,7 @@ on:
           - none
           - inspect
           - apply
+          - remove
       publish_run_ids:
         description: Comma-separated screenshot run IDs to publish (apply only)
         required: false
@@ -234,3 +235,13 @@ jobs:
           if [ -n "$METADATA" ]; then args+=(--metadata "$METADATA"); fi
           if [ "$LOCALIZED" = "true" ]; then args+=(--localized); fi
           ruby scripts/app_store_listing.rb "${args[@]}"
+
+      - name: Remove App Store localization
+        if: inputs.publish == 'remove'
+        env:
+          CONFIRM: ${{ inputs.publish_confirm }}
+          LOCALE: ${{ inputs.publish_locale }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "UPDATE" || { echo "Type UPDATE in publish_confirm to remove" >&2; exit 2; }
+          ruby scripts/app_store_listing.rb remove --locale "$LOCALE" --confirm "$CONFIRM"
