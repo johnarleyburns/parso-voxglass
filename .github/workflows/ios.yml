@@ -6,6 +6,11 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+    inputs:
+      localization_sync:
+        description: Sync string catalogs and upload them as an artifact
+        type: boolean
+        default: false
 
 # TestFlight build trigger: 2026-11-28 1.1 verification (build number is commit count;
 # marketing version comes from project.yml and is guarded against repo-variable drift).
@@ -19,6 +24,44 @@ permissions:
   contents: read
 
 jobs:
+  localization-sync:
+    name: Localization Sync
+    if: github.event_name == 'workflow_dispatch' && inputs.localization_sync
+    runs-on: xcode-27
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode 27 (iOS 27 SDK)
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          elif [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          elif [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+
+      - name: Sync string catalogs
+        run: bash scripts/sync_localization_catalogs.sh
+
+      - name: Upload synced catalogs
+        uses: actions/upload-artifact@v4
+        with:
+          name: synced-catalogs
+          path: |
+            Voxglass/Resources/Localizable.xcstrings
+            Voxglass/Resources/AppShortcuts.xcstrings
+            Voxglass/Core/Resources/Localizable.xcstrings
+            VoxglassWatch/Resources/Localizable.xcstrings
+            VoxglassWidgets/Localizable.xcstrings
+            VoxglassWatchWidgets/Localizable.xcstrings
+
   compile:
     name: Compile (iOS)
     # The xcode-27 image supplies the iOS 27 SDK and simulator runtimes
