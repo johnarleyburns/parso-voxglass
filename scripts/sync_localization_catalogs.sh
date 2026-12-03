@@ -18,7 +18,14 @@ xcodebuild build -project Voxglass.xcodeproj -scheme Voxglass \
   CODE_SIGNING_ALLOWED=NO -quiet
 
 stringsdata() {
-  find "$derived_data/Build/Intermediates.noindex" -path "*/Debug-*/$1.build/*" -name '*.stringsdata'
+  local files
+  files="$(find "$derived_data" -name '*.stringsdata' \
+    \( -path "*/$1.build/*" -o -path "*/$1/*.build/*" \) 2>/dev/null || true)"
+  if [ -z "$files" ]; then
+    echo "No stringsdata found for target $1 under $derived_data" >&2
+    find "$derived_data" -name '*.stringsdata' 2>/dev/null | head -20 >&2 || true
+  fi
+  printf '%s\n' "$files"
 }
 
 # shellcheck disable=SC2046 # one argument per .stringsdata file is intended
