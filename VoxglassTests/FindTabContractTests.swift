@@ -27,21 +27,26 @@ import Testing
         #expect(!text.contains("title: \"Discover\""))
     }
 
-    @Test func sourcePickerIsAHeaderMenuLeftOfFilterWithAllFirst() throws {
+    @Test func sourcePickerIsALeadingCatalogMenuWithAllFirst() throws {
         let text = try source("Voxglass/Features/Discover/DiscoverView.swift")
         #expect(text.contains("sourceFilter: FindSourceFilter = {"))
         #expect(text.contains("return .all"))
         #expect(!text.contains("BookScopeBar("))
+        #expect(text.contains("headerLeadingContent: AnyView(discoverCatalogMenu)"))
+        #expect(text.contains("private var discoverCatalogMenu"))
         #expect(text.contains("discover.sourceMenu"))
         #expect(text.contains("Image(systemName: \"books.vertical\")"))
         #expect(text.contains("Text(\"All\").tag(FindSourceFilter.all)"))
         #expect(text.contains("Text(\"LibriVox Collections\").tag(FindSourceFilter.collections)"))
+        #expect(text.contains("Text(\"Wolne Lektury Audiobooks\").tag(FindSourceFilter.wolneAudiobooks)"))
+        #expect(text.contains("Text(\"Wolne Lektury Books\").tag(FindSourceFilter.wolneText)"))
+        #expect(!text.contains("sourcePill"))
 
-        let header = try #require(text.range(of: "private var discoverHeaderActions"))
-        let rest = String(text[header.lowerBound...])
-        let sourceMenu = try #require(rest.range(of: "discover.sourceMenu"))
-        let filter = try #require(rest.range(of: "discover.filterButton"))
-        #expect(sourceMenu.lowerBound < filter.lowerBound)
+        let catalogMenu = try #require(text.range(of: "private var discoverCatalogMenu"))
+        let trailing = try #require(text.range(of: "private var discoverHeaderActions"))
+        #expect(catalogMenu.lowerBound < trailing.lowerBound)
+        let trailingBody = String(text[trailing.lowerBound...])
+        #expect(!trailingBody.contains("discover.sourceMenu"))
     }
 
     @Test func gutenbergEpubDownloadUsesTheMirrorIdentityAndExplainsFailures() throws {

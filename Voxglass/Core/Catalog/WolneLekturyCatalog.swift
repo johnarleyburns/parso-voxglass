@@ -137,16 +137,39 @@ public struct WolneLekturyClient: @unchecked Sendable {
         return URLSession(configuration: configuration)
     }
 
-    /// Fetches the complete catalogue. `books/` includes text editions and
-    /// `audiobooks/` marks which slugs also have native human narration.
-    public func fetchCatalog() async throws -> [WolneLekturyBook] {
-        async let books = fetchList(path: "books/")
-        async let audiobooks = fetchList(path: "audiobooks/")
-        let (allBooks, allAudiobooks) = try await (books, audiobooks)
+    /// Text catalogue only. This stream is independent of the audiobook
+    /// endpoint so a text search still works when audio discovery is down.
+    public func fetchBooks() async throws -> [WolneLekturyBook] {
+        try await fetchList(path: "books/")
+    }
 
+    /// Native audiobook catalogue only. Every item is marked `hasAudio`.
+    public func fetchAudiobooks() async throws -> [WolneLekturyBook] {
+        try await fetchList(path: "audiobooks/").map { item in
+            var book = item
+            book.hasAudio = true
+            return book
+        }
+    }
+
+    /// Combined convenience view used only by the All source. The two streams
+    /// are fetched independently; a failed audiobook request does not discard
+    /// a healthy text catalogue.
+    public func fetchCatalog() async throws -> [WolneLekturyBook] {
+        async let books = fetchBooks()
+        async let audiobooks = fetchAudiobooks()
+        let allBooks = try await books
+        let allAudiobooks = (try? await audiobooks) ?? []
+        return Self.merge(books: allBooks, audiobooks: allAudiobooks)
+    }
+
+    static func merge(
+        books: [WolneLekturyBook],
+        audiobooks: [WolneLekturyBook]
+    ) -> [WolneLekturyBook] {
         var bySlug: [String: WolneLekturyBook] = [:]
-        for book in allBooks { bySlug[book.slug] = book }
-        for audiobook in allAudiobooks {
+        for book in books { bySlug[book.slug] = book }
+        for audiobook in audiobooks {
             if var existing = bySlug[audiobook.slug] {
                 existing.hasAudio = true
                 if existing.coverURL == nil { existing.coverURL = audiobook.coverURL }
@@ -157,7 +180,6 @@ public struct WolneLekturyClient: @unchecked Sendable {
                 bySlug[audiobook.slug] = value
             }
         }
-
         return bySlug.values.sorted {
             $0.title.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
                 < $1.title.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
@@ -166,7 +188,7 @@ public struct WolneLekturyClient: @unchecked Sendable {
 
     public func fetchDetail(slug: String) async throws -> WolneLekturyDetail {
         let url = try endpoint(path: "books/\(slug)/")
-        let (data, response) = try await session.data(from: url)
+        let (data, response) = try await session.data(for: request(for: url))
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw WolneLekturyError.invalidResponse
         }
@@ -175,12 +197,19 @@ public struct WolneLekturyClient: @unchecked Sendable {
 
     private func fetchList(path: String) async throws -> [WolneLekturyBook] {
         let url = try endpoint(path: path)
-        let (data, response) = try await session.data(from: url)
+        let (data, response) = try await session.data(for: request(for: url))
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw WolneLekturyError.invalidResponse
         }
         let items = try JSONDecoder().decode([ListItem].self, from: data)
         return items.map(\.book)
+    }
+
+    private func request(for url: URL) -> URLRequest {
+        var request = URLRequest(url: url)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Voxglass/1.1 (iOS; Wolne Lektury)", forHTTPHeaderField: "User-Agent")
+        return request
     }
 
     private func endpoint(path: String) throws -> URL {
@@ -243,20 +272,26 @@ public struct WolneLekturyClient: @unchecked Sendable {
     }
 }
 
-/// Loads, caches, and searches the Wolne Lektury catalogue. The index is only
-/// consulted when Polish is enabled in the user's book-language selection.
+/// Loads, caches, and searches the two Wolne Lektury streams independently.
+/// The audiobook endpoint is never required for a text search, and vice versa.
 @MainActor
 @Observable
 public final class WolneLekturyStore {
     public private(set) var books: [WolneLekturyBook] = []
-    public private(set) var isLoading = false
-    public private(set) var lastError: String?
+    public private(set) var audiobooks: [WolneLekturyBook] = []
+    public private(set) var isLoadingBooks = false
+    public private(set) var isLoadingAudiobooks = false
+    public private(set) var booksError: String?
+    public private(set) var audiobooksError: String?
 
     @ObservationIgnored private let client: WolneLekturyClient
-    @ObservationIgnored private let cacheURL: URL
-    @ObservationIgnored private var lastLoadedAt: Date?
-    @ObservationIgnored private var isLoaded = false
-    @ObservationIgnored private var loadTask: Task<Void, Never>?
+    @ObservationIgnored private let storageDirectory: URL
+    @ObservationIgnored private var booksLoadedAt: Date?
+    @ObservationIgnored private var audiobooksLoadedAt: Date?
+    @ObservationIgnored private var booksAreLoaded = false
+    @ObservationIgnored private var audiobooksAreLoaded = false
+    @ObservationIgnored private var booksTask: Task<Void, Never>?
+    @ObservationIgnored private var audiobooksTask: Task<Void, Never>?
 
     public init(
         client: WolneLekturyClient = WolneLekturyClient(),
@@ -266,51 +301,105 @@ public final class WolneLekturyStore {
         let directory = storageDirectory
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
                 .appendingPathComponent("Voxglass/WolneLektury", isDirectory: true)
-        self.cacheURL = directory.appendingPathComponent("catalog.json")
+        self.storageDirectory = directory
         loadCacheIfPresent()
     }
 
-    public var isAvailable: Bool { !books.isEmpty }
+    public var isAvailable: Bool { !books.isEmpty || !audiobooks.isEmpty }
+    public var isBooksAvailable: Bool { !books.isEmpty }
+    public var isAudiobooksAvailable: Bool { !audiobooks.isEmpty }
 
+    /// Loads both streams for the All source. Failures stay on their own stream.
     public func loadIfNeeded(force: Bool = false) async {
-        if let loadTask {
-            await loadTask.value
-            return
-        }
-        if !force, isLoaded,
-           let lastLoadedAt,
-           Date().timeIntervalSince(lastLoadedAt) < WolneLekturyClient.catalogRefreshInterval {
-            return
-        }
+        await loadBooksIfNeeded(force: force)
+        await loadAudiobooksIfNeeded(force: force)
+    }
 
+    public func loadBooksIfNeeded(force: Bool = false) async {
+        if let booksTask {
+            await booksTask.value
+            return
+        }
+        if !force, booksAreLoaded,
+           let booksLoadedAt,
+           Date().timeIntervalSince(booksLoadedAt) < WolneLekturyClient.catalogRefreshInterval {
+            return
+        }
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
-            await self.performLoad()
+            await self.performLoadBooks()
         }
-        loadTask = task
+        booksTask = task
         await task.value
-        loadTask = nil
+        booksTask = nil
     }
 
-    private func performLoad() async {
-        isLoading = true
-        defer { isLoading = false }
+    public func loadAudiobooksIfNeeded(force: Bool = false) async {
+        if let audiobooksTask {
+            await audiobooksTask.value
+            return
+        }
+        if !force, audiobooksAreLoaded,
+           let audiobooksLoadedAt,
+           Date().timeIntervalSince(audiobooksLoadedAt) < WolneLekturyClient.catalogRefreshInterval {
+            return
+        }
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            await self.performLoadAudiobooks()
+        }
+        audiobooksTask = task
+        await task.value
+        audiobooksTask = nil
+    }
+
+    private func performLoadBooks() async {
+        isLoadingBooks = true
+        defer { isLoadingBooks = false }
         do {
-            let fetched = try await client.fetchCatalog()
+            let fetched = try await client.fetchBooks()
             guard !fetched.isEmpty else { throw WolneLekturyError.invalidResponse }
             books = fetched
-            isLoaded = true
-            lastLoadedAt = Date()
-            lastError = nil
-            saveCache(fetched)
+            booksAreLoaded = true
+            booksLoadedAt = Date()
+            booksError = nil
+            saveCache(fetched, name: "books.json")
         } catch {
-            if books.isEmpty { loadCacheIfPresent() }
-            if books.isEmpty { lastError = error.localizedDescription }
+            if books.isEmpty { loadBooksCacheIfPresent() }
+            if books.isEmpty { booksError = error.localizedDescription }
         }
     }
 
+    private func performLoadAudiobooks() async {
+        isLoadingAudiobooks = true
+        defer { isLoadingAudiobooks = false }
+        do {
+            let fetched = try await client.fetchAudiobooks()
+            guard !fetched.isEmpty else { throw WolneLekturyError.invalidResponse }
+            audiobooks = fetched
+            audiobooksAreLoaded = true
+            audiobooksLoadedAt = Date()
+            audiobooksError = nil
+            saveCache(fetched, name: "audiobooks.json")
+        } catch {
+            if audiobooks.isEmpty { loadAudiobooksCacheIfPresent() }
+            if audiobooks.isEmpty { audiobooksError = error.localizedDescription }
+        }
+    }
+
+    /// All-source search. Duplicate slugs collapse to one result and keep the
+    /// audiobook flag when either stream has a native recording.
     public func search(_ query: String, limit: Int = 50) -> [WolneLekturyBook] {
+        let merged = WolneLekturyClient.merge(books: books, audiobooks: audiobooks)
+        return WolneLekturySearch.rank(query, in: merged, limit: limit)
+    }
+
+    public func searchBooks(_ query: String, limit: Int = 50) -> [WolneLekturyBook] {
         WolneLekturySearch.rank(query, in: books, limit: limit)
+    }
+
+    public func searchAudiobooks(_ query: String, limit: Int = 50) -> [WolneLekturyBook] {
+        WolneLekturySearch.rank(query, in: audiobooks, limit: limit)
     }
 
     public func detail(for book: WolneLekturyBook) async throws -> WolneLekturyDetail {
@@ -318,25 +407,49 @@ public final class WolneLekturyStore {
     }
 
     private func loadCacheIfPresent() {
-        guard let data = try? Data(contentsOf: cacheURL),
-              let cached = try? JSONDecoder().decode([WolneLekturyBook].self, from: data),
-              !cached.isEmpty else {
-            return
-        }
+        loadBooksCacheIfPresent()
+        loadAudiobooksCacheIfPresent()
+    }
+
+    private func loadBooksCacheIfPresent() {
+        let cached = loadCache(named: "books.json")
+        guard !cached.isEmpty else { return }
         books = cached
-        isLoaded = true
-        lastLoadedAt = (try? cacheURL.resourceValues(forKeys: [.contentModificationDateKey]))?
+        booksAreLoaded = true
+        booksLoadedAt = cacheDate(named: "books.json")
+    }
+
+    private func loadAudiobooksCacheIfPresent() {
+        let cached = loadCache(named: "audiobooks.json")
+        guard !cached.isEmpty else { return }
+        audiobooks = cached
+        audiobooksAreLoaded = true
+        audiobooksLoadedAt = cacheDate(named: "audiobooks.json")
+    }
+
+    private func loadCache(named name: String) -> [WolneLekturyBook] {
+        let url = storageDirectory.appendingPathComponent(name)
+        guard let data = try? Data(contentsOf: url),
+              let cached = try? JSONDecoder().decode([WolneLekturyBook].self, from: data) else {
+            return []
+        }
+        return cached
+    }
+
+    private func cacheDate(named name: String) -> Date? {
+        let url = storageDirectory.appendingPathComponent(name)
+        return (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?
             .contentModificationDate
     }
 
-    private func saveCache(_ books: [WolneLekturyBook]) {
+    private func saveCache(_ books: [WolneLekturyBook], name: String) {
         do {
             try FileManager.default.createDirectory(
-                at: cacheURL.deletingLastPathComponent(),
+                at: storageDirectory,
                 withIntermediateDirectories: true
             )
             let data = try JSONEncoder().encode(books)
-            try data.write(to: cacheURL, options: .atomic)
+            try data.write(to: storageDirectory.appendingPathComponent(name), options: .atomic)
         } catch {
             // A cache failure must not block search; the in-memory catalogue is
             // still usable and the next launch will try the network again.

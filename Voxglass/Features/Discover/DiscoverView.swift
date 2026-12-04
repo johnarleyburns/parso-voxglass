@@ -31,7 +31,6 @@ struct BrowseView: View {
     @State private var wolneResults: [WolneLekturyBook] = []
     @State private var isSearchingGutenberg = false
     @State private var isSearchingWolne = false
-    @State private var wolneOnly = false
     @State private var gutenbergSearchID = UUID()
     @State private var wolneSearchID = UUID()
     @State private var combinedSearchID = UUID()
@@ -54,6 +53,7 @@ struct BrowseView: View {
         VoxglassScreen(
             title: "Find",
             scrollToTopTrigger: AnyHashable(selectedCollection?.id ?? "discover.featured"),
+            headerLeadingContent: AnyView(discoverCatalogMenu),
             headerTrailingContent: AnyView(discoverHeaderActions),
             content: { discoverContent }
         )
@@ -116,8 +116,10 @@ struct BrowseView: View {
                     await wolneLektury.loadIfNeeded()
                 }
             } else {
-                wolneOnly = false
                 wolneResults = []
+                if sourceFilter == .wolneAudiobooks || sourceFilter == .wolneText {
+                    sourceFilter = .all
+                }
             }
             if searchLifecycle.isCurrent(draft: catalogStore.query) {
                 Task { await runSearch() }
@@ -158,9 +160,6 @@ struct BrowseView: View {
     private var discoverContent: some View {
             VStack(alignment: .leading, spacing: 18) {
                 searchPanel
-                if wolneEnabled {
-                    wolneSourcePill
-                }
                 if let selectedCollection {
                     selectedCollectionPill(selectedCollection)
                 }
@@ -193,7 +192,6 @@ struct BrowseView: View {
     }
 
     private func handleSourceChange() {
-        if sourceFilter != .all { wolneOnly = false }
         let hasQuery = searchLifecycle.isCurrent(draft: catalogStore.query)
         cancelSearchRequests()
         preflightTask?.cancel()
@@ -215,44 +213,34 @@ struct BrowseView: View {
         }
     }
 
-    private var wolneSourcePill: some View {
-        FilterChip(
-            title: "Wolne Lektury",
-            systemImage: "books.vertical",
-            isSelected: wolneOnly,
-            height: 34,
-            action: toggleWolnePill
-        )
-        .accessibilityIdentifier("discover.sourcePill.wolne")
-    }
-
-    private func toggleWolnePill() {
-        if sourceFilter != .all {
-            sourceFilter = .all
-            wolneOnly = true
-        } else {
-            wolneOnly.toggle()
+    /// The catalogue selector lives in the leading navigation slot, outside
+    /// the trailing filter/history group, so it is a single large top-left
+    /// target instead of one control in a crowded glass group.
+    private var discoverCatalogMenu: some View {
+        Menu {
+            Picker("Search source", selection: $sourceFilter) {
+                Text("All").tag(FindSourceFilter.all)
+                Text("LibriVox").tag(FindSourceFilter.librivox)
+                Text("LibriVox Collections").tag(FindSourceFilter.collections)
+                Text("Gutenberg Read by AI").tag(FindSourceFilter.gutenberg)
+                if wolneEnabled {
+                    Text("Wolne Lektury Audiobooks").tag(FindSourceFilter.wolneAudiobooks)
+                    Text("Wolne Lektury Books").tag(FindSourceFilter.wolneText)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Image(systemName: "books.vertical")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.brass)
+                .frame(width: 44, height: 44)
         }
+        .accessibilityLabel("Search source")
+        .accessibilityIdentifier("discover.sourceMenu")
     }
 
     private var discoverHeaderActions: some View {
         HStack(spacing: 2) {
-            Menu {
-                Picker("Search source", selection: $sourceFilter) {
-                    Text("All").tag(FindSourceFilter.all)
-                    Text("LibriVox").tag(FindSourceFilter.librivox)
-                    Text("LibriVox Collections").tag(FindSourceFilter.collections)
-                    Text("Gutenberg Read by AI").tag(FindSourceFilter.gutenberg)
-                }
-                .pickerStyle(.inline)
-            } label: {
-                Image(systemName: "books.vertical")
-                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
-                    .foregroundStyle(Palette.brass)
-                    .frame(width: 36, height: 36)
-            }
-            .accessibilityLabel("Search source")
-            .accessibilityIdentifier("discover.sourceMenu")
 
             Menu {
                 Picker("Search in", selection: $searchScope) {
@@ -433,18 +421,24 @@ struct BrowseView: View {
                 }
 
                 if sourceFilter == .all {
-                    if !visibleCombinedResults.isEmpty {
+                    if !combinedResults.isEmpty {
                         combinedResultSection
                     } else if isSearchingCurrentSource {
                         combinedLoadingSection
                     } else if !gutenbergIndex.isAvailable, gutenbergIndex.lastRefreshError != nil {
                         gutenbergUnavailablePanel
                     } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
-                        if wolneOnly {
-                            EmptyStatePanel(title: "No Wolne Lektury Results", message: "Try a Polish title or author, or turn off the Wolne Lektury filter.", systemImage: "books.vertical", usesThreeSizeTypography: true)
-                        } else {
-                            EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
-                        }
+                        EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
+                    }
+                } else if sourceFilter == .wolneAudiobooks || sourceFilter == .wolneText {
+                    if !combinedResults.isEmpty {
+                        combinedResultSection
+                    } else if isSearchingWolne {
+                        combinedLoadingSection
+                    } else if let error = activeWolneError {
+                        wolneUnavailablePanel(error)
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                        EmptyStatePanel(title: wolneEmptyTitle, message: wolneEmptyMessage, systemImage: "books.vertical", usesThreeSizeTypography: true)
                     }
                 } else if sourceFilter == .gutenberg {
                     if !gutenbergResults.isEmpty {
@@ -581,6 +575,7 @@ struct BrowseView: View {
         switch sourceFilter {
         case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne
         case .gutenberg: isSearchingGutenberg
+        case .wolneAudiobooks, .wolneText: isSearchingWolne
         case .librivox, .collections: catalogStore.isSearching
         }
     }
@@ -592,7 +587,8 @@ struct BrowseView: View {
             isSearching: isSearchingCurrentSource,
             hasResults: {
                 switch sourceFilter {
-                case .all: !visibleCombinedResults.isEmpty
+                case .all: !combinedResults.isEmpty
+                case .wolneAudiobooks, .wolneText: !combinedResults.isEmpty
                 case .gutenberg: !gutenbergResults.isEmpty
                 case .librivox, .collections: !catalogStore.results.isEmpty
                 }
@@ -814,8 +810,20 @@ struct BrowseView: View {
             }
             wolneTask = Task {
                 guard !Task.isCancelled else { return }
-                await searchWolne(term, searchID: wolneID)
+                await searchWolne(term, searchID: wolneID, mode: .all)
                 await refreshCombinedResults(term: term, searchID: combinedID)
+            }
+        case .wolneAudiobooks, .wolneText:
+            let wolneID = wolneSearchID
+            let combinedID = UUID()
+            combinedSearchID = combinedID
+            combinedResults = []
+            wolneResults = []
+            let mode: WolneSearchMode = destination == .wolneAudiobooks ? .audiobooks : .text
+            wolneTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchWolne(term, searchID: wolneID, mode: mode)
+                await refreshWolneOnlyResults(term: term, searchID: combinedID)
             }
         case .collection:
             guard let selectedCollection else { return }
@@ -860,7 +868,7 @@ struct BrowseView: View {
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
-            let request = gutenbergTask ?? librivoxTask
+            let request = gutenbergTask ?? librivoxTask ?? wolneTask
             await withTaskCancellationHandler {
                 await request?.value
             } onCancel: {
@@ -901,7 +909,15 @@ struct BrowseView: View {
         invalidateGutenbergSearch()
     }
 
-    private func searchWolne(_ term: String, searchID: UUID) async {
+    private enum WolneSearchMode {
+        case all, audiobooks, text
+    }
+
+    private func searchWolne(
+        _ term: String,
+        searchID: UUID,
+        mode: WolneSearchMode
+    ) async {
         guard wolneSearchID == searchID, wolneEnabled, !term.isEmpty, !Task.isCancelled else {
             return
         }
@@ -909,9 +925,34 @@ struct BrowseView: View {
         defer {
             if wolneSearchID == searchID { isSearchingWolne = false }
         }
-        await wolneLektury.loadIfNeeded()
+
+        let results: [WolneLekturyBook]
+        switch mode {
+        case .all:
+            await wolneLektury.loadIfNeeded()
+            results = wolneLektury.search(term)
+        case .audiobooks:
+            await wolneLektury.loadAudiobooksIfNeeded()
+            results = wolneLektury.searchAudiobooks(term)
+        case .text:
+            await wolneLektury.loadBooksIfNeeded()
+            results = wolneLektury.searchBooks(term)
+        }
         guard wolneSearchID == searchID, !Task.isCancelled else { return }
-        wolneResults = wolneLektury.search(term)
+        wolneResults = results
+    }
+
+    private func refreshWolneOnlyResults(term: String, searchID: UUID) async {
+        guard sourceFilter == .wolneAudiobooks || sourceFilter == .wolneText,
+              combinedSearchID == searchID,
+              !Task.isCancelled else { return }
+        combinedResults = MergedSearchRanker().rank(
+            query: term,
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: wolneResults,
+            preferredLanguages: selectedLanguages
+        )
     }
 
     private func searchGutenberg(_ term: String, searchID: UUID) async {
@@ -988,29 +1029,49 @@ struct BrowseView: View {
         switch sourceFilter {
         case .all: "Searching all sources"
         case .gutenberg: "Searching Project Gutenberg"
+        case .wolneAudiobooks: "Searching Wolne Lektury audiobooks"
+        case .wolneText: "Searching Wolne Lektury books"
         case .librivox: "Searching LibriVox"
         case .collections: "Loading collection"
         }
     }
 
-    private var visibleCombinedResults: [MergedSearchResult] {
-        wolneOnly ? MergedSearchRanker.promotingWolne(in: combinedResults) : combinedResults
+    private var activeWolneError: String? {
+        switch sourceFilter {
+        case .wolneAudiobooks: wolneLektury.audiobooksError
+        case .wolneText: wolneLektury.booksError
+        default: nil
+        }
+    }
+
+    private var wolneEmptyTitle: LocalizedStringKey {
+        if sourceFilter == .wolneAudiobooks {
+            return "No Wolne Lektury Audiobooks"
+        }
+        return "No Wolne Lektury Books"
+    }
+
+    private var wolneEmptyMessage: LocalizedStringKey {
+        if sourceFilter == .wolneAudiobooks {
+            return "Try a Polish audiobook title or author, like Lalka or Quo Vadis."
+        }
+        return "Try a Polish book title or author, like Lalka or Antymonachomachia."
     }
 
     @ViewBuilder
     private var combinedResultSection: some View {
         if LayoutMetrics.isPad {
             LazyVGrid(columns: discoverColumns, spacing: 16) {
-                ForEach(visibleCombinedResults) { result in
+                ForEach(combinedResults) { result in
                     combinedResultRow(result)
                 }
             }
             .padding(.top, 4)
         } else {
             LazyVStack(spacing: 0) {
-                ForEach(Array(visibleCombinedResults.enumerated()), id: \.element.id) { index, result in
+                ForEach(Array(combinedResults.enumerated()), id: \.element.id) { index, result in
                     combinedResultRow(result)
-                    if index < visibleCombinedResults.count - 1 {
+                    if index < combinedResults.count - 1 {
                         VoxglassListDivider()
                     }
                 }
@@ -1218,6 +1279,45 @@ struct BrowseView: View {
         .padding(16)
         .raisedSurface()
         .accessibilityIdentifier("discover.gutenberg.unavailable")
+    }
+
+    private func wolneUnavailablePanel(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(sourceFilter == .wolneAudiobooks ? "Wolne audiobook catalogue unavailable" : "Wolne book catalogue unavailable")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text(error)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                Task { await retryWolneCatalog() }
+            } label: {
+                Label("Retry catalogue", systemImage: "arrow.clockwise")
+                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                    .foregroundStyle(Palette.brass)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("discover.wolne.retry")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.wolne.unavailable")
+    }
+
+    private func retryWolneCatalog() async {
+        switch sourceFilter {
+        case .wolneAudiobooks:
+            await wolneLektury.loadAudiobooksIfNeeded(force: true)
+        case .wolneText:
+            await wolneLektury.loadBooksIfNeeded(force: true)
+        default:
+            await wolneLektury.loadIfNeeded(force: true)
+        }
+        if searchLifecycle.isCurrent(draft: catalogStore.query) {
+            await runSearch()
+        }
     }
 
     private func retryGutenbergCatalog() async {
