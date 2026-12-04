@@ -11,6 +11,7 @@ on:
         options:
           - all
           - localized
+          - localized-all
           - iphone
           - iphone-dark
           - ipad
@@ -92,6 +93,9 @@ jobs:
               ;;
             localized)
               echo 'modes=["iphone","iphone-dark","ipad","ipad-dark","watch-light","watch-dark"]' >> "$GITHUB_OUTPUT"
+              ;;
+            localized-all)
+              echo 'modes=["localized-all"]' >> "$GITHUB_OUTPUT"
               ;;
             iphone|iphone-dark|ipad|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|watch|carplay)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
