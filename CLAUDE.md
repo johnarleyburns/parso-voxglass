@@ -28,6 +28,25 @@ Always use the `gh` CLI directly for every GitHub interaction (issues, PRs, comm
 - Never lose a take (bytes durable before metadata mutation); `LicenseGate` appears only in the export destination picker, export runner, and Settings; validation is never gated; do not regress the consumer player, downloads, CarPlay, or local position persistence.
 - Verification: `swift test` (what CI runs), `scripts/test_logic.sh`, `scripts/guard_production.sh`, `scripts/test_guards.sh` (every new gate needs an entry), `scripts/test.sh` (Swift Testing wrapper; CI runs no simulator).
 
+## Adding a content source — privacy policy is mandatory
+
+**Every new catalogue/content provider must update the privacy policy in the same change that adds
+the source.** Do not ship a source, source menu entry, or network request without naming the provider
+and what it serves in:
+- `docs/privacy.html` and every localized privacy page (update `marketing/site-i18n/*.json` and run
+  `scripts/build_localized_site.py`),
+- the in-app About/privacy copy in `SettingsView` and its String Catalog translations.
+
+A source is not complete until the disclosure is live. Treat a missing privacy-policy update as a
+release blocker.
+
+Direct libraries must also follow the Find contract:
+- expose independent audio and text streams; a failure in one must not empty the other,
+- include both streams in **All** by default,
+- expose them as entries in the catalogue menu, not as a separate filter pill,
+- cache and report errors per stream,
+- add tests proving each stream works when the other endpoint fails.
+
 ## Physical iPhone first
 
 - Never start, boot, build for, or run tests on an iOS or watchOS simulator unless the user explicitly asks for a simulator run.

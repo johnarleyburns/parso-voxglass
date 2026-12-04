@@ -4,7 +4,7 @@ import Foundation
 
 @Suite struct FindSearchLifecycleTests {
     @Test func allIsFirstAndRoutesToCombinedSearch() {
-        #expect(FindSourceFilter.allCases == [.all, .librivox, .collections, .gutenberg])
+        #expect(FindSourceFilter.allCases == [.all, .librivox, .collections, .gutenberg, .wolneAudiobooks, .wolneText])
         #expect(FindSourceFilter.all.searchDestination(hasSelectedCollection: false) == .combined)
         #expect(FindSourceFilter.all.searchDestination(hasSelectedCollection: true) == .combined)
     }
@@ -13,6 +13,8 @@ import Foundation
         for hasCollection in [false, true] {
             #expect(FindSourceFilter.librivox.searchDestination(hasSelectedCollection: hasCollection) == .librivox)
             #expect(FindSourceFilter.gutenberg.searchDestination(hasSelectedCollection: hasCollection) == .gutenberg)
+            #expect(FindSourceFilter.wolneAudiobooks.searchDestination(hasSelectedCollection: hasCollection) == .wolneAudiobooks)
+            #expect(FindSourceFilter.wolneText.searchDestination(hasSelectedCollection: hasCollection) == .wolneText)
         }
         #expect(FindSourceFilter.collections.searchDestination(hasSelectedCollection: false) == .none)
         #expect(FindSourceFilter.collections.searchDestination(hasSelectedCollection: true) == .collection)

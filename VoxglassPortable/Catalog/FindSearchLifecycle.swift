@@ -56,16 +56,19 @@ public struct FindSearchLifecycle: Equatable, Sendable {
     }
 }
 
-/// The Find source menu. `all` combines LibriVox and Gutenberg results through
-/// the relevance ranker; the remaining sources stay exclusive. Collections never
-/// fall back to a broad search when no collection is selected.
+/// The Find source menu. `all` combines LibriVox, Gutenberg, and enabled direct
+/// libraries through the relevance ranker; the remaining sources stay exclusive.
+/// Collections never fall back to a broad search when no collection is selected.
 public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
-    /// Combined relevance search across LibriVox and Gutenberg Read with AI.
+    /// Combined relevance search across LibriVox, Gutenberg Read with AI, and
+    /// enabled direct libraries such as Wolne Lektury.
     case all
     case librivox, collections, gutenberg
+    /// Independent Polish public-domain streams, available when Polish is enabled.
+    case wolneAudiobooks, wolneText
 
     public enum SearchDestination: Equatable, Sendable {
-        case combined, librivox, collection, gutenberg, none
+        case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText, none
     }
 
     public func searchDestination(hasSelectedCollection: Bool) -> SearchDestination {
@@ -74,6 +77,8 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
         case .librivox: .librivox
         case .collections: hasSelectedCollection ? .collection : .none
         case .gutenberg: .gutenberg
+        case .wolneAudiobooks: .wolneAudiobooks
+        case .wolneText: .wolneText
         }
     }
 }

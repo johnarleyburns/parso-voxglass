@@ -98,6 +98,37 @@ import Testing
         #expect(results[0].primary.isWolneLektury)
     }
 
+    @Test func lalkaIsFoundAndPromotedAcrossIndependentSources() {
+        let lalka = WolneLekturyBook(
+            slug: "lalka",
+            title: "Lalka",
+            author: "Bolesław Prus",
+            hasAudio: true,
+            detailsURL: URL(string: "https://wolnelektury.pl/katalog/lektura/lalka/")!
+        )
+        let librivox = InternetArchiveSearchResult(
+            identifier: "lalka_tom1_librivox",
+            title: "Lalka (tom 1)",
+            creators: ["Bolesław Prus"],
+            description: nil,
+            collections: ["librivoxaudio"],
+            downloads: 100,
+            date: nil,
+            languages: ["Polish"],
+            subjects: []
+        )
+        let results = MergedSearchRanker().rank(
+            query: "Lalka",
+            libriVox: [librivox],
+            gutenberg: [],
+            wolneLektury: [lalka],
+            preferredLanguages: ["pol"]
+        )
+        #expect(results.count == 1)
+        #expect(results[0].alternates.contains { $0.isWolneLektury })
+        #expect(MergedSearchRanker.promotingWolne(in: results).first?.primary.isWolneLektury == true)
+    }
+
     @Test func localSearchMatchesPolishDiacriticsAndAuthors() {
         let lalka = WolneLekturyBook(
             slug: "lalka",
@@ -111,4 +142,130 @@ import Testing
         #expect(WolneLekturySearch.rank("Boleslaw", in: books).first?.slug == "lalka")
         #expect(WolneLekturySearch.rank("   ", in: books).isEmpty)
     }
+}
+
+private let wolneBooksJSON = """
+[{"slug":"lalka","title":"Lalka","author":"Bolesław Prus","genre":"powieść","epoch":"Pozytywizm","kind":"Epika","has_audio":true,"simple_thumb":"https://wolnelektury.pl/media/book/cover/lalka.jpg","url":"https://wolnelektury.pl/katalog/lektura/lalka/"}]
+"""
+private let wolneAudiobooksJSON = """
+[{"slug":"lalka","title":"Lalka","author":"Bolesław Prus","genre":"powieść","epoch":"Pozytywizm","kind":"Epika","has_audio":true,"simple_thumb":"https://wolnelektury.pl/media/book/cover/lalka.jpg","url":"https://wolnelektury.pl/katalog/lektura/lalka/"}]
+"""
+
+@Suite(.serialized) @MainActor
+struct WolneLekturyStreamTests {
+
+    private func session() -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [WolneURLProtocol.self]
+        return URLSession(configuration: configuration)
+    }
+
+    private func store() -> WolneLekturyStore {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("wolne-tests-\(UUID().uuidString)", isDirectory: true)
+        return WolneLekturyStore(
+            client: WolneLekturyClient(
+                session: session(),
+                baseURL: URL(string: "https://wolne.test/api/")!
+            ),
+            storageDirectory: directory
+        )
+    }
+
+    @Test func audiobookSearchIsIndependentOfTheBooksEndpoint() async {
+        WolneURLProtocol.state.set { request in
+            let path = request.url?.path ?? ""
+            if path.contains("audiobooks") {
+                return .success((200, Data(wolneAudiobooksJSON.utf8)))
+            }
+            return .success((500, Data()))
+        }
+        let store = store()
+        await store.loadAudiobooksIfNeeded()
+        #expect(store.audiobooks.map(\.slug) == ["lalka"])
+        #expect(store.searchAudiobooks("Lalka").map(\.slug) == ["lalka"])
+        #expect(store.audiobooksError == nil)
+    }
+
+    @Test func bookSearchIsIndependentOfTheAudiobooksEndpoint() async {
+        WolneURLProtocol.state.set { request in
+            let path = request.url?.path ?? ""
+            if path.contains("books") && !path.contains("audiobooks") {
+                return .success((200, Data(wolneBooksJSON.utf8)))
+            }
+            return .success((500, Data()))
+        }
+        let store = store()
+        await store.loadBooksIfNeeded()
+        #expect(store.books.map(\.slug) == ["lalka"])
+        #expect(store.searchBooks("Lalka").map(\.slug) == ["lalka"])
+        #expect(store.booksError == nil)
+    }
+
+    @Test func allSourceCombinesTheTwoIndependentStreams() async {
+        WolneURLProtocol.state.set { request in
+            let path = request.url?.path ?? ""
+            let body = path.contains("audiobooks") ? wolneAudiobooksJSON : wolneBooksJSON
+            return .success((200, Data(body.utf8)))
+        }
+        let store = store()
+        await store.loadIfNeeded()
+        #expect(store.books.count == 1)
+        #expect(store.audiobooks.count == 1)
+        #expect(store.search("Lalka").first?.hasAudio == true)
+    }
+
+    @Test func sourceDestinationsKeepAudiobooksAndBooksSeparate() {
+        #expect(FindSourceFilter.wolneAudiobooks.searchDestination(hasSelectedCollection: false) == .wolneAudiobooks)
+        #expect(FindSourceFilter.wolneText.searchDestination(hasSelectedCollection: false) == .wolneText)
+    }
+}
+
+final class WolneURLProtocolState: @unchecked Sendable {
+    typealias Handler = @Sendable (URLRequest) -> Result<(Int, Data), Error>
+
+    private let lock = NSLock()
+    private var value: Handler?
+
+    func set(_ handler: @escaping Handler) {
+        lock.lock()
+        value = handler
+        lock.unlock()
+    }
+
+    func handler() -> Handler? {
+        lock.lock()
+        defer { lock.unlock() }
+        return value
+    }
+}
+
+final class WolneURLProtocol: URLProtocol, @unchecked Sendable {
+    static let state = WolneURLProtocolState()
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        guard let handler = Self.state.handler() else {
+            client?.urlProtocol(self, didFailWithError: WolneLekturyError.invalidResponse)
+            return
+        }
+        switch handler(request) {
+        case .success(let (status, data)):
+            let response = HTTPURLResponse(
+                url: request.url!,
+                statusCode: status,
+                httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "application/json"]
+            )!
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: data)
+            client?.urlProtocolDidFinishLoading(self)
+        case .failure(let error):
+            client?.urlProtocol(self, didFailWithError: error)
+        }
+    }
+
+    override func stopLoading() {}
 }
