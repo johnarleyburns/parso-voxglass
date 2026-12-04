@@ -352,16 +352,16 @@ public enum WolneLekturySearch {
         in books: [WolneLekturyBook],
         limit: Int = 50
     ) -> [WolneLekturyBook] {
-        let folded = GutenbergCatalogIndex.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
+        let folded = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !folded.isEmpty else { return [] }
         let tokens = folded.split(whereSeparator: \.isWhitespace).map(String.init)
         guard !tokens.isEmpty else { return [] }
 
         var scored: [(score: Int, book: WolneLekturyBook)] = []
         for book in books {
-            let title = GutenbergCatalogIndex.fold(book.title)
-            let author = GutenbergCatalogIndex.fold(book.author)
-            let subjects = GutenbergCatalogIndex.fold(
+            let title = fold(book.title)
+            let author = fold(book.author)
+            let subjects = fold(
                 [book.genre, book.epoch, book.kind].compactMap { $0 }.joined(separator: " ")
             )
             let haystack = "\(title) \(author) \(subjects)"
@@ -394,11 +394,19 @@ public enum WolneLekturySearch {
         return scored
             .sorted {
                 if $0.score != $1.score { return $0.score > $1.score }
-                return GutenbergCatalogIndex.fold($0.book.title)
-                    < GutenbergCatalogIndex.fold($1.book.title)
+                return fold($0.book.title) < fold($1.book.title)
             }
             .prefix(limit)
             .map(\.book)
+    }
+
+    /// Gutenberg's fold handles accents but not stroke letters such as Polish
+    /// `ł`, so an ASCII query like "Boleslaw" would otherwise miss "Bolesław".
+    private static func fold(_ value: String) -> String {
+        GutenbergCatalogIndex.fold(value)
+            .replacingOccurrences(of: "ł", with: "l")
+            .replacingOccurrences(of: "ø", with: "o")
+            .replacingOccurrences(of: "đ", with: "d")
     }
 }
 
