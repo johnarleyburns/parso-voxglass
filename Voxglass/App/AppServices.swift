@@ -10,6 +10,7 @@ final class AppServices: ObservableObject {
     let libraryStore: LibraryStore
     let catalogStore: CatalogStore
     let gutenbergIndexStore: GutenbergIndexStore
+    let wolneLekturyStore: WolneLekturyStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -43,6 +44,7 @@ final class AppServices: ObservableObject {
         self.gutenbergIndexStore = GutenbergIndexStore(
             baseURL: URL(string: "https://gutenberg.parso.guru")!
         )
+        self.wolneLekturyStore = WolneLekturyStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,

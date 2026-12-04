@@ -580,6 +580,8 @@ struct ProvenanceChip: View {
             return ("iphone", "ON DEVICE")
         case .readWithAI:
             return ("text.book.closed", "READ WITH AI")
+        case .wolneLektury:
+            return ("books.vertical", "WOLNE LEKTURY")
         }
     }
 }
@@ -611,6 +613,8 @@ extension SourceKind {
             return String(localized: "Imported")
         case .readWithAI:
             return String(localized: "Read with AI")
+        case .wolneLektury:
+            return "Wolne Lektury"
         }
     }
 }
