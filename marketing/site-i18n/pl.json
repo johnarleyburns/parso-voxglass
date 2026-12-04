@@ -168,7 +168,8 @@
     "Site": "Witryna",
     "Language": "Język",
     "Now Playing": "Teraz odtwarzane",
-    "This is a convenience translation. The English version controls.": "To jest tłumaczenie dla wygody. Sterowanie w wersji angielskiej."
+    "This is a convenience translation. The English version controls.": "To jest tłumaczenie dla wygody. Sterowanie w wersji angielskiej.",
+    "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Gdy język polski jest włączony, Voxglass kontaktuje się również z Wolne Lektury w celu pobrania polskich nagrań audio i tekstów EPUB. Wolne Lektury otrzymuje te same zwykłe informacje o sieci opisane powyżej."
   },
   "terms": {
     "html": "HTML",
