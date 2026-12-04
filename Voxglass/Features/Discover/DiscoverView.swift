@@ -216,22 +216,22 @@ struct BrowseView: View {
     }
 
     private var wolneSourcePill: some View {
-        HStack(spacing: 8) {
-            FilterChip(
-                title: "Wolne Lektury",
-                systemImage: "books.vertical",
-                isSelected: wolneOnly,
-                height: 34
-            ) {
-                if sourceFilter != .all {
-                    sourceFilter = .all
-                    wolneOnly = true
-                } else {
-                    wolneOnly.toggle()
-                }
-            }
-            .accessibilityIdentifier("discover.sourcePill.wolne")
-            Spacer(minLength: 0)
+        FilterChip(
+            title: "Wolne Lektury",
+            systemImage: "books.vertical",
+            isSelected: wolneOnly,
+            height: 34,
+            action: toggleWolnePill
+        )
+        .accessibilityIdentifier("discover.sourcePill.wolne")
+    }
+
+    private func toggleWolnePill() {
+        if sourceFilter != .all {
+            sourceFilter = .all
+            wolneOnly = true
+        } else {
+            wolneOnly.toggle()
         }
     }
 
@@ -1120,7 +1120,7 @@ struct BrowseView: View {
                 .padding(14)
             }
         case .wolneLektury(let book):
-            let metadata = "WOLNE LEKTURY · \(book.hasAudio ? "AUDIOBOOK" : "TEXT")"
+            let metadata = "WOLNE LEKTURY · \(book.mediaLabel.uppercased())"
             if LayoutMetrics.isPad {
                 LargeBookCard(
                     title: book.title,
