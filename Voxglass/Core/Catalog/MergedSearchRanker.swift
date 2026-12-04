@@ -223,6 +223,27 @@ public struct MergedSearchRanker: Sendable {
             .map { $0 }
     }
 
+    /// When the user filters Find to Wolne Lektury, promote an available Wolne
+    /// edition to the primary row. A work that also has a LibriVox recording
+    /// must not disappear just because the human recording wins the All view.
+    public static func promotingWolne(in results: [MergedSearchResult]) -> [MergedSearchResult] {
+        results.compactMap { result in
+            if result.primary.isWolneLektury { return result }
+            guard let wolne = result.alternates.first(where: \.isWolneLektury) else {
+                return nil
+            }
+            var alternates = result.alternates.filter { !$0.isWolneLektury }
+            alternates.insert(result.primary, at: 0)
+            return MergedSearchResult(
+                id: "\(result.workKey)#\(wolne.id)",
+                workKey: result.workKey,
+                primary: wolne,
+                alternates: alternates,
+                relevance: result.relevance
+            )
+        }
+    }
+
     private struct ScoredCandidate {
         var candidate: MergedSearchCandidate
         var relevance: Int
