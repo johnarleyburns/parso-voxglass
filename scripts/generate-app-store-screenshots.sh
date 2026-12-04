@@ -292,7 +292,7 @@ seed_ios() {
   local container marker
   container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
   marker="$container/Documents/VoxglassScreenshotsSeeded"
-  for _ in $(seq 1 300); do
+  for _ in $(seq 1 600); do
     [ -f "$marker" ] && return 0
     sleep 1
   done

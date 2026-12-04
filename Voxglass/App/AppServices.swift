@@ -324,7 +324,7 @@ extension AppServices {
         do {
             let results = try await client.searchAdvanced(
                 query: query,
-                rows: 24,
+                rows: 12,
                 sort: .popularity
             )
             for result in results {
