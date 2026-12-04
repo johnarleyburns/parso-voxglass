@@ -12,12 +12,16 @@ on:
           - all
           - localized
           - localized-all
+          - localized-pairs
           - iphone
           - iphone-dark
+          - iphone-pair
           - ipad
           - ipad-dark
+          - ipad-pair
           - watch-light
           - watch-dark
+          - watch-pair
           - carplay-light
           - carplay-dark
       language:
@@ -97,7 +101,10 @@ jobs:
             localized-all)
               echo 'modes=["localized-all"]' >> "$GITHUB_OUTPUT"
               ;;
-            iphone|iphone-dark|ipad|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|watch|carplay)
+            localized-pairs)
+              echo 'modes=["iphone-pair","ipad-pair","watch-pair"]' >> "$GITHUB_OUTPUT"
+              ;;
+            iphone|iphone-dark|iphone-pair|ipad|ipad-dark|ipad-pair|watch-light|watch-dark|watch-pair|carplay-light|carplay-dark|watch|carplay)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
               ;;
             *)

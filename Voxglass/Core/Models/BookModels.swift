@@ -170,6 +170,8 @@ public enum SourceKind: String, Codable, CaseIterable, Sendable {
     case localFiles
     /// A local EPUB-derived text book spoken by the system voice at playback.
     case readWithAI
+    /// A directly imported Wolne Lektury audio or text book.
+    case wolneLektury
 }
 
 public struct BookWithChapters: Identifiable, Codable, Equatable, Sendable {

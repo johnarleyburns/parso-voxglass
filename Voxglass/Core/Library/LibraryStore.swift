@@ -270,6 +270,24 @@ public final class LibraryStore: ObservableObject {
         }
     }
 
+    public func importWolneLekturyAudio(
+        _ book: WolneLekturyBook,
+        detail: WolneLekturyDetail
+    ) async -> BookWithChapters? {
+        isImporting = true
+        defer { isImporting = false }
+
+        do {
+            let imported = try await repository.importWolneLekturyAudio(book, detail: detail)
+            await refresh()
+            await onBookImported?(imported.book.id)
+            return imported
+        } catch {
+            importError = error.localizedDescription
+            return nil
+        }
+    }
+
     /// Renews bookmarks for imported files under a user-reselected folder or
     /// file. The caller must hold security-scoped access to `url`.
     @discardableResult

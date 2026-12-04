@@ -23,6 +23,7 @@ struct VoxglassApp: App {
                 .environmentObject(services.libraryStore)
                 .environment(services.catalogStore)
                 .environment(services.gutenbergIndexStore)
+                .environment(services.wolneLekturyStore)
                 .environment(services.playbackCoordinator)
                 .environmentObject(services.homeRecommendationStore)
                 .environmentObject(services.offlineDownloadManager)

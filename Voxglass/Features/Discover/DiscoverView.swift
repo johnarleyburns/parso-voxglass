@@ -5,6 +5,7 @@ struct BrowseView: View {
     @EnvironmentObject private var libraryStore: LibraryStore
     @Environment(CatalogStore.self) private var catalogStore
     @Environment(GutenbergIndexStore.self) private var gutenbergIndex
+    @Environment(WolneLekturyStore.self) private var wolneLektury
     @Environment(PlaybackCoordinator.self) private var playback
     @Binding var showingNowPlaying: Bool
     @State private var selectedCollection: IACollection?
@@ -12,7 +13,7 @@ struct BrowseView: View {
     @State private var collectionSort: CatalogSort = .popularity
     @StateObject private var coverStore = CollectionCoverStore(artwork: ArtworkService.shared)
     @AppStorage(AppPreferencesStore.Keys.selectedCollectionIDs) private var selectedCollectionIDsRaw = ""
-    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
+    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = ""
     @State private var showDownloadAllAlert = false
     // Advanced catalog filters belong to this discovery surface only. Do not
     // persist them as app-wide preferences or a choice here can silently
@@ -27,13 +28,19 @@ struct BrowseView: View {
     }()
     @State private var gutenbergResults: [GutenbergBook] = []
     @State private var combinedResults: [MergedSearchResult] = []
+    @State private var wolneResults: [WolneLekturyBook] = []
     @State private var isSearchingGutenberg = false
+    @State private var isSearchingWolne = false
+    @State private var wolneOnly = false
     @State private var gutenbergSearchID = UUID()
+    @State private var wolneSearchID = UUID()
     @State private var combinedSearchID = UUID()
     @State private var gutenbergTask: Task<Void, Never>?
+    @State private var wolneTask: Task<Void, Never>?
     @State private var librivoxTask: Task<Void, Never>?
     @State private var collectionLoadTask: Task<Void, Never>?
     @State private var selectedGutenbergBook: GutenbergBook?
+    @State private var selectedWolneBook: WolneLekturyBook?
     @State private var searchLifecycle = FindSearchLifecycle()
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
@@ -60,6 +67,12 @@ struct BrowseView: View {
                 .environmentObject(libraryStore)
                 .environment(playback)
         }
+        .sheet(item: $selectedWolneBook) { book in
+            WolneLekturyBookPreview(book: book, showingNowPlaying: $showingNowPlaying)
+                .environmentObject(libraryStore)
+                .environment(wolneLektury)
+                .environment(playback)
+        }
         .alert(isPresented: errorBinding) {
             Alert(
                 title: Text("Find Failed"),
@@ -79,6 +92,11 @@ struct BrowseView: View {
                 await indexStore.load()
                 await indexStore.refreshIfNeeded()
             }
+            if wolneEnabled {
+                Task { @MainActor in
+                    await wolneLektury.loadIfNeeded()
+                }
+            }
             let collections = IACollectionStore.collections(for: selectedCollectionIDs, languages: selectedLanguages)
             async let covers: Void = coverStore.resolveCovers(for: collections, languages: selectedLanguages)
             async let counts: Void = coverStore.resolveCounts(for: collections, languages: selectedLanguages)
@@ -93,6 +111,17 @@ struct BrowseView: View {
         #endif
         .onChange(of: selectedLanguagesRaw) { _, _ in
             catalogStore.selectedLanguages = selectedLanguages
+            if wolneEnabled {
+                Task { @MainActor in
+                    await wolneLektury.loadIfNeeded()
+                }
+            } else {
+                wolneOnly = false
+                wolneResults = []
+            }
+            if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                Task { await runSearch() }
+            }
             Task {
                 let collections = IACollectionStore.collections(for: selectedCollectionIDs, languages: selectedLanguages)
                 async let covers: Void = coverStore.resolveCovers(for: collections, languages: selectedLanguages, force: true)
@@ -129,6 +158,9 @@ struct BrowseView: View {
     private var discoverContent: some View {
             VStack(alignment: .leading, spacing: 18) {
                 searchPanel
+                if wolneEnabled {
+                    wolneSourcePill
+                }
                 if let selectedCollection {
                     selectedCollectionPill(selectedCollection)
                 }
@@ -161,6 +193,7 @@ struct BrowseView: View {
     }
 
     private func handleSourceChange() {
+        if sourceFilter != .all { wolneOnly = false }
         let hasQuery = searchLifecycle.isCurrent(draft: catalogStore.query)
         cancelSearchRequests()
         preflightTask?.cancel()
@@ -179,6 +212,26 @@ struct BrowseView: View {
             if let selectedCollection { rememberedCollection = selectedCollection }
             selectedCollection = nil
             if hasQuery { Task { await runSearch() } }
+        }
+    }
+
+    private var wolneSourcePill: some View {
+        FilterChip(
+            title: "Wolne Lektury",
+            systemImage: "books.vertical",
+            isSelected: wolneOnly,
+            height: 34,
+            action: toggleWolnePill
+        )
+        .accessibilityIdentifier("discover.sourcePill.wolne")
+    }
+
+    private func toggleWolnePill() {
+        if sourceFilter != .all {
+            sourceFilter = .all
+            wolneOnly = true
+        } else {
+            wolneOnly.toggle()
         }
     }
 
@@ -380,14 +433,18 @@ struct BrowseView: View {
                 }
 
                 if sourceFilter == .all {
-                    if !combinedResults.isEmpty {
+                    if !visibleCombinedResults.isEmpty {
                         combinedResultSection
                     } else if isSearchingCurrentSource {
                         combinedLoadingSection
                     } else if !gutenbergIndex.isAvailable, gutenbergIndex.lastRefreshError != nil {
                         gutenbergUnavailablePanel
                     } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
-                        EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
+                        if wolneOnly {
+                            EmptyStatePanel(title: "No Wolne Lektury Results", message: "Try a Polish title or author, or turn off the Wolne Lektury filter.", systemImage: "books.vertical", usesThreeSizeTypography: true)
+                        } else {
+                            EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
+                        }
                     }
                 } else if sourceFilter == .gutenberg {
                     if !gutenbergResults.isEmpty {
@@ -522,7 +579,7 @@ struct BrowseView: View {
 
     private var isSearchingCurrentSource: Bool {
         switch sourceFilter {
-        case .all: catalogStore.isSearching || isSearchingGutenberg
+        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne
         case .gutenberg: isSearchingGutenberg
         case .librivox, .collections: catalogStore.isSearching
         }
@@ -535,7 +592,7 @@ struct BrowseView: View {
             isSearching: isSearchingCurrentSource,
             hasResults: {
                 switch sourceFilter {
-                case .all: !combinedResults.isEmpty
+                case .all: !visibleCombinedResults.isEmpty
                 case .gutenberg: !gutenbergResults.isEmpty
                 case .librivox, .collections: !catalogStore.results.isEmpty
                 }
@@ -739,9 +796,11 @@ struct BrowseView: View {
         switch destination {
         case .combined:
             let searchID = gutenbergSearchID
+            let wolneID = wolneSearchID
             let combinedID = UUID()
             combinedSearchID = combinedID
             combinedResults = []
+            wolneResults = []
             let store = catalogStore
             librivoxTask = Task {
                 guard !Task.isCancelled else { return }
@@ -751,6 +810,11 @@ struct BrowseView: View {
             gutenbergTask = Task {
                 guard !Task.isCancelled else { return }
                 await searchGutenberg(term, searchID: searchID)
+                await refreshCombinedResults(term: term, searchID: combinedID)
+            }
+            wolneTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchWolne(term, searchID: wolneID)
                 await refreshCombinedResults(term: term, searchID: combinedID)
             }
         case .collection:
@@ -784,12 +848,15 @@ struct BrowseView: View {
         if destination == .combined {
             let libriVox = librivoxTask
             let gutenberg = gutenbergTask
+            let wolne = wolneTask
             await withTaskCancellationHandler {
                 await libriVox?.value
                 await gutenberg?.value
+                await wolne?.value
             } onCancel: {
                 libriVox?.cancel()
                 gutenberg?.cancel()
+                wolne?.cancel()
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
@@ -810,6 +877,7 @@ struct BrowseView: View {
             query: term,
             libriVox: catalogStore.results,
             gutenberg: gutenbergResults,
+            wolneLektury: wolneResults,
             preferredLanguages: selectedLanguages
         )
     }
@@ -823,9 +891,27 @@ struct BrowseView: View {
         librivoxTask = nil
         gutenbergTask?.cancel()
         gutenbergTask = nil
+        wolneTask?.cancel()
+        wolneTask = nil
+        wolneSearchID = UUID()
+        wolneResults = []
+        isSearchingWolne = false
         combinedSearchID = UUID()
         combinedResults = []
         invalidateGutenbergSearch()
+    }
+
+    private func searchWolne(_ term: String, searchID: UUID) async {
+        guard wolneSearchID == searchID, wolneEnabled, !term.isEmpty, !Task.isCancelled else {
+            return
+        }
+        isSearchingWolne = true
+        defer {
+            if wolneSearchID == searchID { isSearchingWolne = false }
+        }
+        await wolneLektury.loadIfNeeded()
+        guard wolneSearchID == searchID, !Task.isCancelled else { return }
+        wolneResults = wolneLektury.search(term)
     }
 
     private func searchGutenberg(_ term: String, searchID: UUID) async {
@@ -907,20 +993,24 @@ struct BrowseView: View {
         }
     }
 
+    private var visibleCombinedResults: [MergedSearchResult] {
+        wolneOnly ? combinedResults.filter { $0.primary.isWolneLektury } : combinedResults
+    }
+
     @ViewBuilder
     private var combinedResultSection: some View {
         if LayoutMetrics.isPad {
             LazyVGrid(columns: discoverColumns, spacing: 16) {
-                ForEach(combinedResults) { result in
+                ForEach(visibleCombinedResults) { result in
                     combinedResultRow(result)
                 }
             }
             .padding(.top, 4)
         } else {
             LazyVStack(spacing: 0) {
-                ForEach(Array(combinedResults.enumerated()), id: \.element.id) { index, result in
+                ForEach(Array(visibleCombinedResults.enumerated()), id: \.element.id) { index, result in
                     combinedResultRow(result)
-                    if index < combinedResults.count - 1 {
+                    if index < visibleCombinedResults.count - 1 {
                         VoxglassListDivider()
                     }
                 }
@@ -1029,6 +1119,41 @@ struct BrowseView: View {
                 }
                 .padding(14)
             }
+        case .wolneLektury(let book):
+            let metadata = "WOLNE LEKTURY · \(book.mediaLabel.uppercased())"
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: book.title,
+                    author: book.authorLine,
+                    description: [book.genre, book.epoch].compactMap { $0 }.joined(separator: " · "),
+                    coverURL: book.coverURL,
+                    metadata: metadata,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(
+                        title: book.title,
+                        author: book.authorLine,
+                        coverURL: book.coverURL,
+                        size: 48,
+                        shape: .portrait
+                    )
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text(metadata)
+                            .voxFont(LibraryScreenTypography.card, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }
+                .padding(14)
+            }
         }
     }
 
@@ -1038,6 +1163,8 @@ struct BrowseView: View {
             String(localized: "LibriVox")
         case .readByAI:
             String(localized: "Read with AI")
+        case .wolneLektury:
+            "Wolne Lektury"
         }
     }
 
@@ -1047,6 +1174,8 @@ struct BrowseView: View {
             Task { await presentResult(result) }
         case .readByAI(let book):
             selectedGutenbergBook = book
+        case .wolneLektury(let book):
+            selectedWolneBook = book
         }
     }
 
@@ -1224,6 +1353,10 @@ struct BrowseView: View {
 
     private var selectedLanguages: Set<String> {
         AppPreferencesStore.decodeLanguages(selectedLanguagesRaw)
+    }
+
+    private var wolneEnabled: Bool {
+        WolneLekturySource.isEnabled(for: selectedLanguages)
     }
 
     private var discoverErrorMessage: String {
