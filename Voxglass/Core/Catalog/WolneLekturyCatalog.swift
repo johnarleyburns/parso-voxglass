@@ -104,7 +104,7 @@ public struct WolneLekturyDetail: Decodable, Equatable, Sendable {
 }
 
 /// Small client for the public Wolne Lektury JSON API.
-public struct WolneLekturyClient: Sendable {
+public struct WolneLekturyClient: @unchecked Sendable {
     public static let catalogRefreshInterval: TimeInterval = 7 * 24 * 60 * 60
 
     private let session: URLSession
@@ -244,6 +244,7 @@ public final class WolneLekturyStore {
     @ObservationIgnored private let cacheURL: URL
     @ObservationIgnored private var lastLoadedAt: Date?
     @ObservationIgnored private var isLoaded = false
+    @ObservationIgnored private var loadTask: Task<Void, Never>?
 
     public init(
         client: WolneLekturyClient = WolneLekturyClient(),
@@ -260,13 +261,26 @@ public final class WolneLekturyStore {
     public var isAvailable: Bool { !books.isEmpty }
 
     public func loadIfNeeded(force: Bool = false) async {
-        guard !isLoading else { return }
+        if let loadTask {
+            await loadTask.value
+            return
+        }
         if !force, isLoaded,
            let lastLoadedAt,
            Date().timeIntervalSince(lastLoadedAt) < WolneLekturyClient.catalogRefreshInterval {
             return
         }
 
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            await self.performLoad()
+        }
+        loadTask = task
+        await task.value
+        loadTask = nil
+    }
+
+    private func performLoad() async {
         isLoading = true
         defer { isLoading = false }
         do {
