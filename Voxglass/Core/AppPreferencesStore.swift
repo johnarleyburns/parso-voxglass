@@ -35,7 +35,7 @@ public struct AppPreferencesStore: DynamicProperty {
     }
 
     @AppStorage(Keys.selectedCollectionIDs) private var selectedCollectionIDsRaw = ""
-    @AppStorage(Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
+    @AppStorage(Keys.selectedLanguages) private var selectedLanguagesRaw = ""
     public var selectedCollectionIDs: Set<String> {
         get { Self.decodeCollectionIDs(selectedCollectionIDsRaw) }
         nonmutating set { selectedCollectionIDsRaw = Self.encodeCollectionIDs(newValue) }

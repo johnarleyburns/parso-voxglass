@@ -29,7 +29,7 @@ struct ListenView: View {
     @State private var refreshGeneration = 0
     private let performanceLogger = Logger(subsystem: "guru.parso.voxglass", category: "ListenPerformance")
     @AppStorage(AppPreferencesStore.Keys.selectedCollectionIDs) private var selectedCollectionIDsRaw = ""
-    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
+    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = ""
     @AppStorage(AppPreferencesStore.Keys.isSupporter) private var isSupporter = false
     @AppStorage(AppPreferencesStore.Keys.showSupporterBadge) private var showSupporterBadge = true
     @AppStorage(AppPreferencesStore.Keys.showYourReading) private var showYourReading = true
