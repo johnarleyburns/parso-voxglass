@@ -29,6 +29,12 @@ public enum ContentKey {
         case .readWithAI:
             guard let url else { return nil }
             return "read-with-ai:\(normalize(url.lastPathComponent))"
+        case .wolneLektury:
+            guard let url else { return nil }
+            let slug = url.path.split(separator: "/").last.map(String.init) ?? ""
+            let normalized = normalize(slug)
+            guard !normalized.isEmpty else { return nil }
+            return "wolne:\(normalized)"
         }
     }
 

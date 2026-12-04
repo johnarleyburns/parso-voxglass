@@ -75,6 +75,10 @@
       "total": 469,
       "claim": "(469 本中文有聲書)",
       "libriVoxClaim": "(26 本中文有聲書)"
+    },
+    "pl": {
+      "libriVox": 31,
+      "libriVoxClaim": "(31 książek audio po polsku)"
     }
   }
 }

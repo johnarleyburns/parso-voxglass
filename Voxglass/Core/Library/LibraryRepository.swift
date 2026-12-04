@@ -1501,6 +1501,118 @@ public final class LibraryRepository: @unchecked Sendable {
         return source
     }
 
+    /// Imports a native Wolne Lektury audiobook. The catalogue list gives us
+    /// the work metadata; the detail response supplies the MP3 chapter files.
+    public func importWolneLekturyAudio(
+        _ catalogBook: WolneLekturyBook,
+        detail: WolneLekturyDetail
+    ) async throws -> BookWithChapters {
+        let audioFiles = detail.audioFiles
+        guard !audioFiles.isEmpty else {
+            throw WolneLekturyError.noPlayableAudio
+        }
+
+        if let source = try await source(forURL: catalogBook.detailsURL),
+           let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let source = try await ensureDirectSource(
+            kind: .wolneLektury,
+            title: "Wolne Lektury",
+            url: catalogBook.detailsURL
+        )
+        if let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let now = Date()
+        let narrators = Array(Set(audioFiles.compactMap { file -> String? in
+            let value = file.artist?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return value.isEmpty ? nil : value
+        })).sorted()
+
+        let book = Book(
+            title: catalogBook.title,
+            authors: catalogBook.author.isEmpty ? ["Wolne Lektury"] : [catalogBook.author],
+            narrators: narrators,
+            summary: nil,
+            sourceID: source.id,
+            coverURL: catalogBook.coverURL ?? detail.coverURL,
+            createdAt: now,
+            updatedAt: now
+        )
+
+        let chapters = audioFiles.enumerated().compactMap { index, media -> Chapter? in
+            guard let url = URL(string: media.url) else { return nil }
+            let narrator = media.artist.map { [$0] } ?? []
+            return Chapter(
+                bookID: book.id,
+                title: Self.wolneChapterTitle(media.name ?? "", bookTitle: catalogBook.title, index: index),
+                sortKey: String(format: "%04d", index),
+                index: index,
+                remoteURL: url,
+                narrators: narrator
+            )
+        }
+        guard !chapters.isEmpty else {
+            throw WolneLekturyError.noPlayableAudio
+        }
+
+        try await insert(
+            book: book,
+            chapters: chapters,
+            bookContentKey: ContentKey.book(forSourceURL: catalogBook.detailsURL, kind: .wolneLektury)
+        )
+        return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    private static func wolneChapterTitle(_ raw: String, bookTitle: String, index: Int) -> String {
+        var value = raw.replacingOccurrences(
+            of: #"^\d+\.\s*"#,
+            with: "",
+            options: .regularExpression
+        ).trimmingCharacters(in: .whitespacesAndNewlines)
+        if value.localizedCaseInsensitiveContains(bookTitle) {
+            let pieces = value.split(separator: ",", omittingEmptySubsequences: true)
+            if let last = pieces.last {
+                value = String(last).trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+        }
+        return value.isEmpty ? "Chapter \(index + 1)" : value
+    }
+
+    private func source(forURL url: URL) async throws -> Source? {
+        let rows = try await database.query(
+            "SELECT id, kind, title, url, created_at FROM sources WHERE url = ? LIMIT 1",
+            [ModelMapping.databaseValue(url)]
+        )
+        guard let row = rows.first else { return nil }
+        return try Self.source(from: row)
+    }
+
+    private func ensureDirectSource(
+        kind: SourceKind,
+        title: String,
+        url: URL
+    ) async throws -> Source {
+        if let existing = try await source(forURL: url) {
+            return existing
+        }
+        let source = Source(kind: kind, title: title, url: url)
+        try await database.execute("""
+        INSERT INTO sources (id, kind, title, url, created_at)
+        VALUES (?, ?, ?, ?, ?)
+        """, [
+            ModelMapping.databaseValue(source.id),
+            .string(source.kind.rawValue),
+            .string(source.title),
+            ModelMapping.databaseValue(source.url),
+            ModelMapping.databaseValue(source.createdAt)
+        ])
+        return source
+    }
+
     private func ensureInternetArchiveSource(
         identifier: String,
         title: String,
