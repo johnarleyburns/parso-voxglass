@@ -17,6 +17,8 @@
 #       --mode ipad|ipad-dark|iphone|iphone-dark|watch-light|watch-dark|carplay-light|carplay-dark \
 #       [--output DIR] [--search QUERY] [--now-playing TITLE] \
 #       [--language LANG] [--languages LANG,LANG,...] [--localized-only]
+#   Use --mode localized-all to capture all six localized modes in one job,
+#   reusing the same derived data and simulator process.
 #
 # `--language` captures one app language into an output subdirectory. The
 # `--languages` form builds once and loops the capture sequence over every
@@ -58,6 +60,21 @@ while [ "$#" -gt 0 ]; do
     *) echo "unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+if [ "$mode" = "localized-all" ]; then
+  for localized_mode in iphone iphone-dark ipad ipad-dark watch-light watch-dark; do
+    args=(--mode "$localized_mode" --output "$output_dir")
+    if [ -n "$language_list" ]; then
+      args+=(--language "$language_list")
+    fi
+    args+=(--search "$search_query" --now-playing "$now_playing_title")
+    if [ "$localized_only" = 1 ]; then
+      args+=(--localized-only)
+    fi
+    "$0" "${args[@]}"
+  done
+  exit 0
+fi
 
 apple_locale_for_language() {
   case "$1" in
@@ -275,7 +292,7 @@ seed_ios() {
   local container marker
   container="$(xcrun simctl get_app_container "$udid" guru.parso.voxglass data)"
   marker="$container/Documents/VoxglassScreenshotsSeeded"
-  for _ in $(seq 1 300); do
+  for _ in $(seq 1 600); do
     [ -f "$marker" ] && return 0
     sleep 1
   done
