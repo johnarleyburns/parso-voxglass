@@ -994,7 +994,7 @@ struct BrowseView: View {
     }
 
     private var visibleCombinedResults: [MergedSearchResult] {
-        wolneOnly ? combinedResults.filter { $0.primary.isWolneLektury } : combinedResults
+        wolneOnly ? MergedSearchRanker.promotingWolne(in: combinedResults) : combinedResults
     }
 
     @ViewBuilder
