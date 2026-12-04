@@ -12,7 +12,7 @@ struct BrowseView: View {
     @State private var collectionSort: CatalogSort = .popularity
     @StateObject private var coverStore = CollectionCoverStore(artwork: ArtworkService.shared)
     @AppStorage(AppPreferencesStore.Keys.selectedCollectionIDs) private var selectedCollectionIDsRaw = ""
-    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
+    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = ""
     @State private var showDownloadAllAlert = false
     // Advanced catalog filters belong to this discovery surface only. Do not
     // persist them as app-wide preferences or a choice here can silently

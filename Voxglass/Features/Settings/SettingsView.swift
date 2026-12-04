@@ -466,7 +466,7 @@ private struct SupportDevelopmentCard: View {
 }
 
 private struct LanguagesCard: View {
-    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = "eng"
+    @AppStorage(AppPreferencesStore.Keys.selectedLanguages) private var selectedLanguagesRaw = ""
 
     private var selection: Binding<Set<String>> {
         Binding(
