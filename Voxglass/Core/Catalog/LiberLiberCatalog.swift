@@ -235,7 +235,7 @@ public struct LiberLiberClient: @unchecked Sendable {
     }
 
     static func parseEPUBDownloadHTML(_ html: String) -> URL? {
-        let pattern = #"(?is)href="(https?://[^"]+\.epub)""#
+        let pattern = #"(?is)(?:href|value)="(https?://[^"]+\.epub)""#
         guard let regex = try? NSRegularExpression(pattern: pattern) else { return nil }
         let range = NSRange(html.startIndex..<html.endIndex, in: html)
         guard let match = regex.firstMatch(in: html, range: range),
