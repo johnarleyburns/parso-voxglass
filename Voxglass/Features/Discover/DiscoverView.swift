@@ -119,6 +119,9 @@ struct BrowseView: View {
                 wolneOnly = false
                 wolneResults = []
             }
+            if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                Task { await runSearch() }
+            }
             Task {
                 let collections = IACollectionStore.collections(for: selectedCollectionIDs, languages: selectedLanguages)
                 async let covers: Void = coverStore.resolveCovers(for: collections, languages: selectedLanguages, force: true)
