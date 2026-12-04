@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled and Liber Liber when Italian is enabled, only when you search or choose something to play or download. Those providers receive the ordinary network information needed to answer your request." : {
+      "comment" : "About privacy: names the optional direct libraries and their network use.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
