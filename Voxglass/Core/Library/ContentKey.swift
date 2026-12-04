@@ -31,7 +31,7 @@ public enum ContentKey {
             return "read-with-ai:\(normalize(url.lastPathComponent))"
         case .wolneLektury:
             guard let url else { return nil }
-            let slug = url.pathComponents.last { !$0.isEmpty && $0 != "/" } ?? ""
+            let slug = url.path.split(separator: "/").last.map(String.init) ?? ""
             let normalized = normalize(slug)
             guard !normalized.isEmpty else { return nil }
             return "wolne:\(normalized)"
