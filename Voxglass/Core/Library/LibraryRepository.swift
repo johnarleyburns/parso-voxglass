@@ -1567,6 +1567,63 @@ public final class LibraryRepository: @unchecked Sendable {
         return BookWithChapters(book: book, chapters: chapters)
     }
 
+    /// Imports a native Liber Liber audiobook from the item page's MP3 links.
+    public func importLiberLiberAudio(
+        _ catalogBook: LiberLiberBook,
+        detail: LiberLiberDetail
+    ) async throws -> BookWithChapters {
+        guard !detail.audioFiles.isEmpty else {
+            throw LiberLiberError.noPlayableAudio
+        }
+
+        if let source = try await source(forURL: catalogBook.url),
+           let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let source = try await ensureDirectSource(
+            kind: .liberLiber,
+            title: "Liber Liber",
+            url: catalogBook.url
+        )
+        if let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let now = Date()
+        let book = Book(
+            title: catalogBook.title,
+            authors: [catalogBook.author],
+            narrators: [],
+            summary: nil,
+            sourceID: source.id,
+            coverURL: detail.coverURL,
+            createdAt: now,
+            updatedAt: now
+        )
+
+        let chapters = detail.audioFiles.enumerated().map { index, file in
+            Chapter(
+                bookID: book.id,
+                title: file.title,
+                sortKey: String(format: "%04d", index),
+                index: index,
+                remoteURL: file.url,
+                narrators: []
+            )
+        }
+        guard !chapters.isEmpty else {
+            throw LiberLiberError.noPlayableAudio
+        }
+
+        try await insert(
+            book: book,
+            chapters: chapters,
+            bookContentKey: ContentKey.book(forSourceURL: catalogBook.url, kind: .liberLiber)
+        )
+        return BookWithChapters(book: book, chapters: chapters)
+    }
+
     private static func wolneChapterTitle(_ raw: String, bookTitle: String, index: Int) -> String {
         var value = raw.replacingOccurrences(
             of: #"^\d+\.\s*"#,

@@ -5,12 +5,14 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
     case libriVox(InternetArchiveSearchResult)
     case readByAI(GutenbergBook)
     case wolneLektury(WolneLekturyBook)
+    case liberLiber(LiberLiberBook)
 
     public var id: String {
         switch self {
         case .libriVox(let result): "librivox:\(result.identifier)"
         case .readByAI(let book): "gutenberg:\(book.id)"
         case .wolneLektury(let book): book.id
+        case .liberLiber(let book): "liberliber:\(book.id)"
         }
     }
 
@@ -19,6 +21,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .libriVox(let result): result.title
         case .readByAI(let book): book.title
         case .wolneLektury(let book): book.title
+        case .liberLiber(let book): book.title
         }
     }
 
@@ -27,6 +30,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .libriVox(let result): result.displayAuthorLine ?? result.authorLine
         case .readByAI(let book): book.authorLine
         case .wolneLektury(let book): book.authorLine
+        case .liberLiber(let book): book.authorLine
         }
     }
 
@@ -35,6 +39,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .libriVox(let result): result.languages
         case .readByAI(let book): book.languages
         case .wolneLektury(let book): book.languages
+        case .liberLiber(let book): book.languages
         }
     }
 
@@ -43,6 +48,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .libriVox: true
         case .readByAI: false
         case .wolneLektury(let book): book.hasAudio
+        case .liberLiber(let book): book.hasAudio
         }
     }
 
@@ -51,11 +57,17 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         return false
     }
 
+    public var isLiberLiber: Bool {
+        if case .liberLiber = self { return true }
+        return false
+    }
+
     var downloads: Int {
         switch self {
         case .libriVox(let result): result.downloads ?? 0
         case .readByAI: 0
         case .wolneLektury: 0
+        case .liberLiber: 0
         }
     }
 }
@@ -119,6 +131,7 @@ public struct MergedSearchRanker: Sendable {
         libriVox: [InternetArchiveSearchResult],
         gutenberg: [GutenbergBook],
         wolneLektury: [WolneLekturyBook] = [],
+        liberLiber: [LiberLiberBook] = [],
         preferredLanguages: Set<String> = [],
         limit: Int = 50
     ) -> [MergedSearchResult] {
@@ -177,6 +190,24 @@ public struct MergedSearchRanker: Sendable {
                 title: book.title,
                 author: book.authorLine,
                 subjects: [book.genre, book.epoch, book.kind].compactMap { $0 },
+                shelves: []
+            )
+            scored.append(makeScored(
+                candidate,
+                relevance: relevance,
+                preferredCodes: preferredCodes
+            ))
+        }
+
+        for book in liberLiber {
+            guard seen.insert("liberliber:\(book.id)").inserted else { continue }
+            let candidate = MergedSearchCandidate.liberLiber(book)
+            let relevance = relevance(
+                query: foldedQuery,
+                tokens: queryTokens,
+                title: book.title,
+                author: book.authorLine,
+                subjects: [],
                 shelves: []
             )
             scored.append(makeScored(

@@ -35,6 +35,11 @@ public enum ContentKey {
             let normalized = normalize(slug)
             guard !normalized.isEmpty else { return nil }
             return "wolne:\(normalized)"
+        case .liberLiber:
+            guard let url else { return nil }
+            let normalized = normalize(url.path)
+            guard !normalized.isEmpty else { return nil }
+            return "liberliber:\(normalized)"
         }
     }
 
