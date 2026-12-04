@@ -173,7 +173,7 @@ struct WolneLekturyStreamTests {
     }
 
     @Test func audiobookSearchIsIndependentOfTheBooksEndpoint() async {
-        WolneURLProtocol.handler = { request in
+        WolneURLProtocol.state.set { request in
             let path = request.url?.path ?? ""
             if path.contains("audiobooks") {
                 return .success((200, Data(wolneAudiobooksJSON.utf8)))
@@ -188,7 +188,7 @@ struct WolneLekturyStreamTests {
     }
 
     @Test func bookSearchIsIndependentOfTheAudiobooksEndpoint() async {
-        WolneURLProtocol.handler = { request in
+        WolneURLProtocol.state.set { request in
             let path = request.url?.path ?? ""
             if path.contains("books") && !path.contains("audiobooks") {
                 return .success((200, Data(wolneBooksJSON.utf8)))
@@ -203,7 +203,7 @@ struct WolneLekturyStreamTests {
     }
 
     @Test func allSourceCombinesTheTwoIndependentStreams() async {
-        WolneURLProtocol.handler = { request in
+        WolneURLProtocol.state.set { request in
             let path = request.url?.path ?? ""
             let body = path.contains("audiobooks") ? wolneAudiobooksJSON : wolneBooksJSON
             return .success((200, Data(body.utf8)))
@@ -221,14 +221,33 @@ struct WolneLekturyStreamTests {
     }
 }
 
+final class WolneURLProtocolState: @unchecked Sendable {
+    typealias Handler = @Sendable (URLRequest) -> Result<(Int, Data), Error>
+
+    private let lock = NSLock()
+    private var value: Handler?
+
+    func set(_ handler: @escaping Handler) {
+        lock.lock()
+        value = handler
+        lock.unlock()
+    }
+
+    func handler() -> Handler? {
+        lock.lock()
+        defer { lock.unlock() }
+        return value
+    }
+}
+
 final class WolneURLProtocol: URLProtocol, @unchecked Sendable {
-    nonisolated(unsafe) static var handler: (@Sendable (URLRequest) -> Result<(Int, Data), Error>)?
+    static let state = WolneURLProtocolState()
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
-        guard let handler = Self.handler else {
+        guard let handler = Self.state.handler() else {
             client?.urlProtocol(self, didFailWithError: WolneLekturyError.invalidResponse)
             return
         }
