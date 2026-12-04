@@ -74,6 +74,11 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
+**Direct libraries:** Polish is the first optional direct library. When Polish is enabled, the
+**Wolne Lektury** catalogue joins the unified Find results behind a Wolne Lektury pill. Native
+recordings import as audiobooks; text editions use the EPUB → Read with AI path. The catalogue is
+cached locally and only loads when Polish is enabled (an empty selection means all languages).
+
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
 reviewed entries to `translated`. Drafts ship to TestFlight so reviewers can check them in context;
@@ -117,6 +122,8 @@ The opening is: *the same catalog in a player that respects you*.
       never loses your place.
 - [x] **CarPlay** — free and standalone: search, browse, resume, and play entirely from the car, no
       phone needed.
+- [x] **Wolne Lektury (Polish)** — native Polish audio and EPUB text in unified Find when Polish is
+      enabled.
 
 ### Future (not yet planned)
 
