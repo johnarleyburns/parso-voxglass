@@ -213,10 +213,34 @@ public struct LiberLiberClient: @unchecked Sendable {
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw LiberLiberError.invalidResponse
         }
-        return Self.parseDetailHTML(
+        var detail = Self.parseDetailHTML(
             String(decoding: data, as: UTF8.self),
             url: book.url
         )
+        // The item page links to a download wrapper; the wrapper contains the
+        // real EPUB URL. Resolve it before Read with AI sees the URL.
+        if let epub = detail.epubURL, epub.path.contains("/opere/download/"),
+           let resolved = try? await resolveEPUBDownload(epub) {
+            detail.epubURL = resolved
+        }
+        return detail
+    }
+
+    private func resolveEPUBDownload(_ url: URL) async throws -> URL? {
+        let (data, response) = try await session.data(for: request(for: url))
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            return nil
+        }
+        return Self.parseEPUBDownloadHTML(String(decoding: data, as: UTF8.self))
+    }
+
+    static func parseEPUBDownloadHTML(_ html: String) -> URL? {
+        let pattern = #"(?is)href="(https?://[^"]+\.epub)""#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return nil }
+        let range = NSRange(html.startIndex..<html.endIndex, in: html)
+        guard let match = regex.firstMatch(in: html, range: range),
+              let valueRange = Range(match.range(at: 1), in: html) else { return nil }
+        return URL(string: String(html[valueRange]))
     }
 
     private func request(for url: URL) -> URLRequest {

@@ -69,6 +69,11 @@ import Testing
         #expect(detail.license == "Pubblico dominio")
     }
 
+    @Test func downloadWrapperResolvesToTheRealEPUBURL() {
+        let html = #"<input type="hidden" value="https://www.liberliber.eu/mediateca/libri/m/manzoni/i_promessi_sposi/epub/manzoni_i_promessi_sposi.epub" />"#
+        #expect(LiberLiberClient.parseEPUBDownloadHTML(html)?.absoluteString.hasSuffix(".epub") == true)
+    }
+
     @Test func audioIndexDecodesAndSearchesLocally() throws {
         let json = """
         [{"id":"promessi-audiolibro","title":"I promessi sposi","author":"Alessandro Manzoni","url":"https://liberliber.it/autori/autori-m/alessandro-manzoni/i-promessi-sposi-audiolibro/","language":"it","hasAudio":true}]
