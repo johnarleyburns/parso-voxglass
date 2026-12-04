@@ -168,7 +168,8 @@
     "Site": "Sito",
     "Language": "Lingua",
     "Now Playing": "Ora in riproduzione",
-    "This is a convenience translation. The English version controls.": "Questa è una traduzione di convenienza. La versione inglese controlla."
+    "This is a convenience translation. The English version controls.": "Questa è una traduzione di convenienza. La versione inglese controlla.",
+    "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Quando il polacco è attivato, Voxglass contatta anche Wolne Lektury per audiolibri polacchi nativi e testi EPUB. Wolne Lektury riceve le stesse informazioni di rete ordinarie descritte sopra."
   },
   "terms": {
     "html": "html",
