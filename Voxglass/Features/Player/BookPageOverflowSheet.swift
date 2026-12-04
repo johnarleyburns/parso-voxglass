@@ -203,7 +203,7 @@ struct BookPageOverflowSheet: View {
                 Label("Available offline", systemImage: "checkmark.circle")
             }
             if let source = libraryStore.source(for: book.book),
-               source.kind == .librivox || source.kind == .readWithAI || source.kind == .wolneLektury {
+               source.kind == .librivox || source.kind == .readWithAI || source.kind == .wolneLektury || source.kind == .liberLiber {
                 Text("Public domain")
             }
             if let genre { Text(genre.title) }

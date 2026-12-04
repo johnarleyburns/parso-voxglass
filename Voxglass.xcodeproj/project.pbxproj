@@ -179,6 +179,7 @@
 		CF5B708D0222E8900BB02D3D /* memoirs_holmes_0709_librivox.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A863A5C2B74DE190C0ED26CB /* memoirs_holmes_0709_librivox.jpg */; };
 		CFFA9AD88269992EB457F35D /* gods_of_mars_librivox.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 7CB5032639CF00041C20C04D /* gods_of_mars_librivox.jpg */; };
 		D1DB078A196600B28D4BD877 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC318EB68E5165403477C6D /* DiscoverView.swift */; };
+		C9D1E2F3A4B5C6D7E8F90123 /* LiberLiberBookPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E1F2A3B4C5D6E7F8091234 /* LiberLiberBookPreview.swift */; };
 		A7F3C2D1E4B5968071625348 /* WolneLekturyBookPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E4D3C2F5A6978172635449 /* WolneLekturyBookPreview.swift */; };
 		D26FD2F4000293F3BCA28FA0 /* WatchProgressViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6456ADE77DB02236C72B4539 /* WatchProgressViews.swift */; };
 		D4505117C8D75D481294269A /* romeo_and_juliet_librivox.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2220F5BD5DBA4CE50C8E4459 /* romeo_and_juliet_librivox.jpg */; };
@@ -498,6 +499,7 @@
 		CE26F9079A1C12E2BAD8E865 /* CatalogDiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogDiscoveryView.swift; sourceTree = "<group>"; };
 		CE9B0381803F242B696298F4 /* anne_greengables_librivox.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = anne_greengables_librivox.jpg; sourceTree = "<group>"; };
 		CEC318EB68E5165403477C6D /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		D0E1F2A3B4C5D6E7F8091234 /* LiberLiberBookPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiberLiberBookPreview.swift; sourceTree = "<group>"; };
 		B8E4D3C2F5A6978172635449 /* WolneLekturyBookPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WolneLekturyBookPreview.swift; sourceTree = "<group>"; };
 		D0246C1D0EFE745A9F058847 /* ReadWithAIWatchNarrationRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadWithAIWatchNarrationRenderer.swift; sourceTree = "<group>"; };
 		D0A50704B228AFE1B6B197E6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -882,6 +884,7 @@
 			isa = PBXGroup;
 			children = (
 				CEC318EB68E5165403477C6D /* DiscoverView.swift */,
+				D0E1F2A3B4C5D6E7F8091234 /* LiberLiberBookPreview.swift */,
 				B8E4D3C2F5A6978172635449 /* WolneLekturyBookPreview.swift */,
 				385DE7B6080DA38D4B429672 /* HistoryView.swift */,
 			);
@@ -1425,6 +1428,7 @@
 				8081D5896F8561DDA17DD65A /* CoverPlate.swift in Sources */,
 				F552ADEBC9EC4EB914713D30 /* CoverThumbnailStore.swift in Sources */,
 				D1DB078A196600B28D4BD877 /* DiscoverView.swift in Sources */,
+				C9D1E2F3A4B5C6D7E8F90123 /* LiberLiberBookPreview.swift in Sources */,
 				A7F3C2D1E4B5968071625348 /* WolneLekturyBookPreview.swift in Sources */,
 				6CDE07AD83D42675CA6333C4 /* EQView.swift in Sources */,
 				754A7A41F77C785EFA367369 /* FolderWatchView.swift in Sources */,

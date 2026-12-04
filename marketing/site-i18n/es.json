@@ -169,7 +169,8 @@
     "Language": "Idioma",
     "Now Playing": "Ahora jugando",
     "This is a convenience translation. The English version controls.": "Esta es una traducción de conveniencia. La versión en inglés controla.",
-    "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Cuando el polaco está activado, Voxglass también contacta con Wolne Lektury para audiolibros polacos nativos y textos EPUB. Wolne Lektury recibe la misma información de red ordinaria descrita anteriormente."
+    "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Cuando el polaco está activado, Voxglass también contacta con Wolne Lektury para audiolibros polacos nativos y textos EPUB. Wolne Lektury recibe la misma información de red ordinaria descrita anteriormente.",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text. These providers receive the same ordinary network information described above.": "Bibliotecas directas: cuando el polaco está activado, Voxglass también contacta con Wolne Lektury; cuando el italiano está activado, también contacta con Liber Liber para audiolibros italianos nativos y textos EPUB. Estos proveedores reciben la misma información de red ordinaria descrita anteriormente."
   },
   "terms": {
     "html": "HTML",

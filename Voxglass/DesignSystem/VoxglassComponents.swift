@@ -582,6 +582,8 @@ struct ProvenanceChip: View {
             return ("text.book.closed", "READ WITH AI")
         case .wolneLektury:
             return ("books.vertical", "WOLNE LEKTURY")
+        case .liberLiber:
+            return ("books.vertical", "LIBER LIBER")
         }
     }
 }
@@ -615,6 +617,8 @@ extension SourceKind {
             return String(localized: "Read with AI")
         case .wolneLektury:
             return "Wolne Lektury"
+        case .liberLiber:
+            return "Liber Liber"
         }
     }
 }

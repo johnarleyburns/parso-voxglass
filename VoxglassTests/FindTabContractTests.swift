@@ -40,6 +40,8 @@ import Testing
         #expect(text.contains("Text(\"LibriVox Collections\").tag(FindSourceFilter.collections)"))
         #expect(text.contains("Text(\"Wolne Lektury Audiobooks\").tag(FindSourceFilter.wolneAudiobooks)"))
         #expect(text.contains("Text(\"Wolne Lektury Books\").tag(FindSourceFilter.wolneText)"))
+        #expect(text.contains("Text(\"Liber Liber Audiobooks\").tag(FindSourceFilter.liberLiberAudiobooks)"))
+        #expect(text.contains("Text(\"Liber Liber Books\").tag(FindSourceFilter.liberLiberText)"))
         #expect(!text.contains("sourcePill"))
 
         let catalogMenu = try #require(text.range(of: "private var discoverCatalogMenu"))

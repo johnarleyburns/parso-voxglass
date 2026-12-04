@@ -169,7 +169,8 @@
     "Language": "Taal",
     "Now Playing": "Nu aan het spelen",
     "This is a convenience translation. The English version controls.": "Dit is een gemaksvertaling. De Engelse versie beheert.",
-    "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Wanneer Pools is ingeschakeld, neemt Voxglass ook contact op met Wolne Lektury voor native Poolse audioboeken en EPUB-teksten. Wolne Lektury ontvangt dezelfde gewone netwerkinformatie als hierboven beschreven."
+    "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Wanneer Pools is ingeschakeld, neemt Voxglass ook contact op met Wolne Lektury voor native Poolse audioboeken en EPUB-teksten. Wolne Lektury ontvangt dezelfde gewone netwerkinformatie als hierboven beschreven.",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text. These providers receive the same ordinary network information described above.": "Directe bibliotheken: wanneer Pools is ingeschakeld, neemt Voxglass ook contact op met Wolne Lektury; wanneer Italiaans is ingeschakeld, ook met Liber Liber voor native Italiaanse audioboeken en EPUB-teksten. Deze aanbieders ontvangen dezelfde gewone netwerkinformatie als hierboven beschreven."
   },
   "terms": {
     "html": "html",

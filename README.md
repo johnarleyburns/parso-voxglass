@@ -74,12 +74,13 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
-**Direct libraries:** Polish is the first optional direct library. When Polish is enabled, the Find
+**Direct libraries:** Polish and Italian are the first optional direct libraries. When Polish is enabled, the Find
 catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne Lektury Books** as independent
-sources; both are included in **All** by default. Native recordings import as audiobooks; text
-editions use the EPUB → Read with AI path. The two streams load, cache, search, and report errors
-independently — one endpoint being unavailable must never empty the other — and only load when
-Polish is enabled (an empty selection means all languages). Each new direct library must follow the
+sources; when Italian is enabled it exposes **Liber Liber Audiobooks** and **Liber Liber Books**.
+Both streams are included in **All** by default. Native recordings import as audiobooks; text
+editions use the EPUB → Read with AI path. Each stream loads, caches, searches, and reports errors
+independently — one endpoint being unavailable must never empty the other — and only loads when its
+language is enabled (an empty selection means all languages). Each new direct library must follow the
 same contract: independent audio and text streams, included in All, a catalogue-menu entry, and a
 same-PR privacy-policy update naming the provider and what it serves.
 
@@ -128,6 +129,8 @@ The opening is: *the same catalog in a player that respects you*.
       phone needed.
 - [x] **Wolne Lektury (Polish)** — independent native-audiobook and book/EPUB catalogues in Find's
       catalogue menu and in All when Polish is enabled.
+- [x] **Liber Liber (Italian)** — a bundled 103-title native-audiobook index plus independent live
+      book/EPUB search in Find's catalogue menu and in All when Italian is enabled.
 
 ### Future (not yet planned)
 

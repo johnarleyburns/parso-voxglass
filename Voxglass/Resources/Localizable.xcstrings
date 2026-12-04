@@ -1,6 +1,106 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled and Liber Liber when Italian is enabled, only when you search or choose something to play or download. Those providers receive the ordinary network information needed to answer your request." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled and Liber Liber when Italian is enabled, only when you search or choose something to play or download. Those providers receive the ordinary network information needed to answer your request."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled and Liber Liber when Italian is enabled, only when you search or choose something to play or download. Those providers receive the ordinary network information needed to answer your request."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direktbibliotheken: Voxglass kontaktiert Wolne Lektury, wenn Polnisch aktiviert ist, und Liber Liber, wenn Italienisch aktiviert ist – nur wenn du suchst oder Inhalte zum Abspielen oder Herunterladen auswählst. Diese Anbieter erhalten die üblichen Netzwerkinformationen, die zur Beantwortung deiner Anfrage nötig sind."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothèques directes : Voxglass contacte Wolne Lektury lorsque le polonais est activé et Liber Liber lorsque l’italien est activé, uniquement lorsque vous recherchez ou choisissez un contenu à lire ou à télécharger. Ces fournisseurs reçoivent les informations réseau ordinaires nécessaires pour répondre à votre demande."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotecas directas: Voxglass contacta con Wolne Lektury cuando el polaco está activado y con Liber Liber cuando el italiano está activado, solo cuando buscas o eliges contenido para reproducir o descargar. Estos proveedores reciben la información de red habitual necesaria para responder a tu solicitud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biblioteche dirette: Voxglass contatta Wolne Lektury quando il polacco è attivato e Liber Liber quando l’italiano è attivato, solo quando cerchi o scegli contenuti da riprodurre o scaricare. Questi fornitori ricevono le normali informazioni di rete necessarie per rispondere alla tua richiesta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotecas diretas: o Voxglass contata o Wolne Lektury quando o polonês está ativado e o Liber Liber quando o italiano está ativado, apenas quando você pesquisa ou escolhe conteúdo para reproduzir ou baixar. Esses provedores recebem as informações de rede comuns necessárias para responder à sua solicitação."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directe bibliotheken: Voxglass neemt contact op met Wolne Lektury wanneer Pools is ingeschakeld en met Liber Liber wanneer Italiaans is ingeschakeld, alleen wanneer je zoekt of inhoud kiest om af te spelen of te downloaden. Deze aanbieders ontvangen de gewone netwerkinformatie die nodig is om je verzoek te beantwoorden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接ライブラリ：Voxglass は、ポーランド語が有効なときは Wolne Lektury に、イタリア語が有効なときは Liber Liber に、検索または再生・ダウンロードするコンテンツを選んだ場合にのみ接続します。これらの提供元は、リクエストに応答するために必要な通常のネットワーク情報を受け取ります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接图书馆：启用波兰语时，Voxglass 会联系 Wolne Lektury；启用意大利语时，会联系 Liber Liber；仅在您搜索或选择要播放或下载的内容时才会联系。这些提供商会收到回应您的请求所需的常规网络信息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接圖書館：啟用波蘭語時，Voxglass 會聯絡 Wolne Lektury；啟用義大利語時，會聯絡 Liber Liber；僅在您搜尋或選擇要播放或下載的內容時才會聯絡。這些提供者會收到回應您的請求所需的常規網路資訊。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямые библиотеки: Voxglass обращается к Wolne Lektury, когда включён польский, и к Liber Liber, когда включён итальянский, только когда вы ищете или выбираете контент для воспроизведения или загрузки. Эти поставщики получают обычную сетевую информацию, необходимую для ответа на ваш запрос."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biblioteki bezpośrednie: Voxglass kontaktuje się z Wolne Lektury, gdy język polski jest włączony, oraz z Liber Liber, gdy język włoski jest włączony — tylko gdy wyszukujesz lub wybierasz treści do odtwarzania albo pobrania. Dostawcy ci otrzymują zwykłe informacje o sieci potrzebne do odpowiedzi na Twoje żądanie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספריות ישירות: Voxglass יוצר קשר עם Wolne Lektury כאשר פולנית מופעלת ועם Liber Liber כאשר איטלקית מופעלת, רק כאשר אתה מחפש או בוחר תוכן להשמעה או להורדה. ספקים אלה מקבלים את המידע הרגיל ברשת הדרוש כדי להשיב לבקשה שלך."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suorat kirjastot: Voxglass ottaa yhteyttä Wolne Lekturyyn, kun puola on käytössä, ja Liber Liberiin, kun italia on käytössä, vain kun haet tai valitset sisältöä toistettavaksi tai ladattavaksi. Nämä palveluntarjoajat vastaanottavat pyyntösi vastaamiseen tarvittavat tavalliset verkkotiedot."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άμεσες βιβλιοθήκες: Το Voxglass επικοινωνεί με το Wolne Lektury όταν τα πολωνικά είναι ενεργά και με το Liber Liber όταν τα ιταλικά είναι ενεργά, μόνο όταν αναζητάτε ή επιλέγετε περιεχόμενο για αναπαραγωγή ή λήψη. Αυτοί οι πάροχοι λαμβάνουν τις συνήθεις πληροφορίες δικτύου που απαιτούνται για την απάντηση στο αίτημά σας."
+          }
+        }
+      }
+    },
     "Book added to My Books" : {
       "comment" : "Toast after adding a catalog book to the library; deliberately omits the long title.",
       "localizations" : {

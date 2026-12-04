@@ -66,9 +66,12 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
     case librivox, collections, gutenberg
     /// Independent Polish public-domain streams, available when Polish is enabled.
     case wolneAudiobooks, wolneText
+    /// Independent Italian public-domain streams from Liber Liber.
+    case liberLiberAudiobooks, liberLiberText
 
     public enum SearchDestination: Equatable, Sendable {
-        case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText, none
+        case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText,
+             liberLiberAudiobooks, liberLiberText, none
     }
 
     public func searchDestination(hasSelectedCollection: Bool) -> SearchDestination {
@@ -79,6 +82,8 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
         case .gutenberg: .gutenberg
         case .wolneAudiobooks: .wolneAudiobooks
         case .wolneText: .wolneText
+        case .liberLiberAudiobooks: .liberLiberAudiobooks
+        case .liberLiberText: .liberLiberText
         }
     }
 }
