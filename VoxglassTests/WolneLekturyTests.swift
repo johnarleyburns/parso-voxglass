@@ -31,6 +31,7 @@ import Testing
     @Test func catalogueBookCarriesPolishMetadata() {
         let value = book()
         #expect(value.id == "wolne:antymonachomachia")
+        #expect(ContentKey.book(forSourceURL: value.detailsURL, kind: .wolneLektury) == "wolne:antymonachomachia")
         #expect(value.languages == ["pl"])
         #expect(value.authorLine == "Ignacy Krasicki")
         #expect(value.mediaLabel == "Text")
