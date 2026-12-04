@@ -79,6 +79,11 @@ import Testing
         #expect(results.count == 1)
         #expect(results[0].primary.isWolneLektury == false)
         #expect(results[0].alternates.contains { $0.isWolneLektury })
+
+        let promoted = MergedSearchRanker.promotingWolne(in: results)
+        #expect(promoted.count == 1)
+        #expect(promoted[0].primary.isWolneLektury)
+        #expect(promoted[0].alternates.contains { !$0.isWolneLektury })
     }
 
     @Test func rankerReturnsWolneWhenItIsTheOnlyMatch() {
