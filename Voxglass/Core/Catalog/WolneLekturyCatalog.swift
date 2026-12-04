@@ -2,10 +2,21 @@ import Foundation
 import Observation
 
 /// Errors surfaced by the optional Wolne Lektury public-domain library.
-public enum WolneLekturyError: Error, Equatable, Sendable {
+public enum WolneLekturyError: Error, LocalizedError, Equatable, Sendable {
     case invalidResponse
     case noPlayableAudio
     case noReadableText
+
+    public var errorDescription: String? {
+        switch self {
+        case .invalidResponse:
+            return "Wolne Lektury returned an unexpected response."
+        case .noPlayableAudio:
+            return "This Wolne Lektury title has no playable audio files."
+        case .noReadableText:
+            return "This Wolne Lektury title has no readable EPUB file."
+        }
+    }
 }
 
 /// One work from the Wolne Lektury catalogue. The list endpoint is enough for
