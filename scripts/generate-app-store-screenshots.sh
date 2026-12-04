@@ -18,7 +18,9 @@
 #       [--output DIR] [--search QUERY] [--now-playing TITLE] \
 #       [--language LANG] [--languages LANG,LANG,...] [--localized-only]
 #   Use --mode localized-all to capture all six localized modes in one job,
-#   reusing the same derived data and simulator process.
+#   reusing the same derived data and simulator process. Use
+#   --mode localized-pairs (or iphone-pair, ipad-pair, watch-pair) to capture
+#   light and dark for one device in the same job.
 #
 # `--language` captures one app language into an output subdirectory. The
 # `--languages` form builds once and loops the capture sequence over every
@@ -61,20 +63,50 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+run_screenshot_mode() {
+  local next_mode="$1"
+  local args=(--mode "$next_mode" --output "$output_dir")
+  if [ -n "$language_list" ]; then
+    args+=(--language "$language_list")
+  fi
+  args+=(--search "$search_query" --now-playing "$now_playing_title")
+  if [ "$localized_only" = 1 ]; then
+    args+=(--localized-only)
+  fi
+  "$0" "${args[@]}"
+}
+
 if [ "$mode" = "localized-all" ]; then
   for localized_mode in iphone iphone-dark ipad ipad-dark watch-light watch-dark; do
-    args=(--mode "$localized_mode" --output "$output_dir")
-    if [ -n "$language_list" ]; then
-      args+=(--language "$language_list")
-    fi
-    args+=(--search "$search_query" --now-playing "$now_playing_title")
-    if [ "$localized_only" = 1 ]; then
-      args+=(--localized-only)
-    fi
-    "$0" "${args[@]}"
+    run_screenshot_mode "$localized_mode"
   done
   exit 0
 fi
+
+if [ "$mode" = "localized-pairs" ]; then
+  for localized_mode in iphone-pair ipad-pair watch-pair; do
+    run_screenshot_mode "$localized_mode"
+  done
+  exit 0
+fi
+
+case "$mode" in
+  iphone-pair)
+    run_screenshot_mode iphone
+    run_screenshot_mode iphone-dark
+    exit 0
+    ;;
+  ipad-pair)
+    run_screenshot_mode ipad
+    run_screenshot_mode ipad-dark
+    exit 0
+    ;;
+  watch-pair)
+    run_screenshot_mode watch-light
+    run_screenshot_mode watch-dark
+    exit 0
+    ;;
+esac
 
 apple_locale_for_language() {
   case "$1" in
