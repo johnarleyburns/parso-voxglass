@@ -144,7 +144,8 @@ public struct WolneLekturyClient: @unchecked Sendable {
         async let audiobooks = fetchList(path: "audiobooks/")
         let (allBooks, allAudiobooks) = try await (books, audiobooks)
 
-        var bySlug = Dictionary(uniqueKeysWithValues: allBooks.map { ($0.slug, $0) })
+        var bySlug: [String: WolneLekturyBook] = [:]
+        for book in allBooks { bySlug[book.slug] = book }
         for audiobook in allAudiobooks {
             if var existing = bySlug[audiobook.slug] {
                 existing.hasAudio = true
