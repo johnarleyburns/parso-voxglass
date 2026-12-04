@@ -172,7 +172,7 @@ final class AppServices: ObservableObject {
             UserDefaults.standard.string(forKey: AppPreferencesStore.Keys.selectedCollectionIDs) ?? ""
         )
         let selectedLanguages = AppPreferencesStore.decodeLanguages(
-            UserDefaults.standard.string(forKey: AppPreferencesStore.Keys.selectedLanguages) ?? "eng"
+            UserDefaults.standard.string(forKey: AppPreferencesStore.Keys.selectedLanguages) ?? ""
         )
         await homeRecommendationStore.load(selectedCollectionIDs: selectedIDs, selectedLanguages: selectedLanguages)
 
