@@ -74,10 +74,14 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
-**Direct libraries:** Polish is the first optional direct library. When Polish is enabled, the
-**Wolne Lektury** catalogue joins the unified Find results behind a Wolne Lektury pill. Native
-recordings import as audiobooks; text editions use the EPUB → Read with AI path. The catalogue is
-cached locally and only loads when Polish is enabled (an empty selection means all languages).
+**Direct libraries:** Polish is the first optional direct library. When Polish is enabled, the Find
+catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne Lektury Books** as independent
+sources; both are included in **All** by default. Native recordings import as audiobooks; text
+editions use the EPUB → Read with AI path. The two streams load, cache, search, and report errors
+independently — one endpoint being unavailable must never empty the other — and only load when
+Polish is enabled (an empty selection means all languages). Each new direct library must follow the
+same contract: independent audio and text streams, included in All, a catalogue-menu entry, and a
+same-PR privacy-policy update naming the provider and what it serves.
 
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
@@ -122,8 +126,8 @@ The opening is: *the same catalog in a player that respects you*.
       never loses your place.
 - [x] **CarPlay** — free and standalone: search, browse, resume, and play entirely from the car, no
       phone needed.
-- [x] **Wolne Lektury (Polish)** — native Polish audio and EPUB text in unified Find when Polish is
-      enabled.
+- [x] **Wolne Lektury (Polish)** — independent native-audiobook and book/EPUB catalogues in Find's
+      catalogue menu and in All when Polish is enabled.
 
 ### Future (not yet planned)
 
