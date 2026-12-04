@@ -30,16 +30,11 @@ struct WolneLekturyBookPreview: View {
                     Text(book.authorLine)
                         .voxFont(.body)
                         .foregroundStyle(Palette.ink2)
-                    Label(
-                        book.hasAudio ? "Wolne Lektury audiobook" : "Wolne Lektury text",
-                        systemImage: book.hasAudio ? "waveform" : "book"
-                    )
-                    .voxFont(.caption, weight: .bold)
-                    .foregroundStyle(Palette.brass)
+                    Label(mediaTitle, systemImage: book.hasAudio ? "waveform" : "book")
+                        .voxFont(.caption, weight: .bold)
+                        .foregroundStyle(Palette.brass)
 
-                    Text(book.hasAudio
-                         ? "Voxglass will stream this native Polish recording and keep your position in My Books."
-                         : "Voxglass will download the EPUB once, keep its text on this iPhone, and read it aloud with your selected system voice.")
+                    Text(preparationDescription)
                         .voxFont(.body)
                         .foregroundStyle(Palette.ink2)
 
@@ -55,9 +50,7 @@ struct WolneLekturyBookPreview: View {
                     } label: {
                         HStack {
                             if isPreparing { ProgressView() }
-                            Text(isPreparing
-                                 ? "Preparing…"
-                                 : (book.hasAudio ? "Preview audiobook" : "Preview with Read with AI"))
+                            Text(isPreparing ? "Preparing…" : actionTitle)
                                 .frame(maxWidth: .infinity)
                         }
                     }
@@ -82,6 +75,20 @@ struct WolneLekturyBookPreview: View {
                 }
             }
         }
+    }
+
+    private var mediaTitle: String {
+        book.hasAudio ? "Wolne Lektury audiobook" : "Wolne Lektury text"
+    }
+
+    private var preparationDescription: String {
+        book.hasAudio
+            ? "Voxglass will stream this native Polish recording and keep your position in My Books."
+            : "Voxglass will download the EPUB once, keep its text on this iPhone, and read it aloud with your selected system voice."
+    }
+
+    private var actionTitle: String {
+        book.hasAudio ? "Preview audiobook" : "Preview with Read with AI"
     }
 
     private func addAndPreview() async {
