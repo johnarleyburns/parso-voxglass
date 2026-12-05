@@ -67,7 +67,7 @@ public struct LitteratureAudioBook: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
-public enum LitteratureAudioLicence: String, Codable, CaseIterable, Sendable {
+public enum LitteratureAudioLicence: String, Codable, CaseIterable, Hashable, Sendable {
     case publicDomain = "domainepublic"
     case by
     case bySA = "by-sa"
