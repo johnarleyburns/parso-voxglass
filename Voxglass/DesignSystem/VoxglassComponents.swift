@@ -584,6 +584,8 @@ struct ProvenanceChip: View {
             return ("books.vertical", "WOLNE LEKTURY")
         case .liberLiber:
             return ("books.vertical", "LIBER LIBER")
+        case .litteratureAudio:
+            return ("waveform", "LITTERATUREAUDIO")
         }
     }
 }
@@ -619,6 +621,8 @@ extension SourceKind {
             return "Wolne Lektury"
         case .liberLiber:
             return "Liber Liber"
+        case .litteratureAudio:
+            return "Litteratureaudio"
         }
     }
 }

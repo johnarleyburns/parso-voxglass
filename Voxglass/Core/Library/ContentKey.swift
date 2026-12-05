@@ -40,6 +40,11 @@ public enum ContentKey {
             let normalized = normalize(url.path)
             guard !normalized.isEmpty else { return nil }
             return "liberliber:\(normalized)"
+        case .litteratureAudio:
+            guard let url else { return nil }
+            let normalized = normalize(url.path)
+            guard !normalized.isEmpty else { return nil }
+            return "litteratureaudio:\(normalized)"
         }
     }
 

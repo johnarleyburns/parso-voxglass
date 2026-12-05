@@ -202,9 +202,12 @@ struct BookPageOverflowSheet: View {
             if offlineState == .cached || libraryStore.source(for: book.book)?.kind == .localFiles {
                 Label("Available offline", systemImage: "checkmark.circle")
             }
-            if let source = libraryStore.source(for: book.book),
-               source.kind == .librivox || source.kind == .readWithAI || source.kind == .wolneLektury || source.kind == .liberLiber {
-                Text("Public domain")
+            if let source = libraryStore.source(for: book.book) {
+                if source.kind == .litteratureAudio {
+                    Text("Licensed recording")
+                } else if source.kind == .librivox || source.kind == .readWithAI || source.kind == .wolneLektury || source.kind == .liberLiber {
+                    Text("Public domain")
+                }
             }
             if let genre { Text(genre.title) }
             if let summary = book.book.summary, !summary.isEmpty { Text(summary) }

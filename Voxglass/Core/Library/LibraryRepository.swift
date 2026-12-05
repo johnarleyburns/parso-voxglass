@@ -1316,11 +1316,12 @@ public final class LibraryRepository: @unchecked Sendable {
         WHERE c.book_id = ?
           AND c.duration_seconds IS NULL
           AND c.remote_url IS NOT NULL
-          AND s.kind IN (?, ?)
+          AND s.kind IN (?, ?, ?)
         """, [
             ModelMapping.databaseValue(bookID),
             .string(SourceKind.wolneLektury.rawValue),
-            .string(SourceKind.liberLiber.rawValue)
+            .string(SourceKind.liberLiber.rawValue),
+            .string(SourceKind.litteratureAudio.rawValue)
         ])
         guard !rows.isEmpty else { return try await bookWithChapters(forBookID: bookID) }
 
@@ -1706,6 +1707,101 @@ public final class LibraryRepository: @unchecked Sendable {
             book: book,
             chapters: chapters,
             bookContentKey: ContentKey.book(forSourceURL: catalogBook.url, kind: .liberLiber)
+        )
+        return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    /// Imports a Litteratureaudio audiobook. Only works with an explicit
+    /// CC/public-domain term reach this path; the live detail endpoint supplies
+    /// the ordered MP3 tracks and narrator credits.
+    public func importLitteratureAudio(
+        _ catalogBook: LitteratureAudioBook,
+        detail: LitteratureAudioDetail
+    ) async throws -> BookWithChapters {
+        guard !detail.tracks.isEmpty else {
+            throw LitteratureAudioError.noPlayableAudio
+        }
+
+        if let source = try await source(forURL: catalogBook.detailsURL),
+           let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let source = try await ensureDirectSource(
+            kind: .litteratureAudio,
+            title: "Litteratureaudio",
+            url: catalogBook.detailsURL
+        )
+        if let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let now = Date()
+        let narrators = Array(Set(
+            detail.tracks.compactMap { track -> String? in
+                let value = track.narrator?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                return value.isEmpty ? nil : value
+            } + catalogBook.narrators
+        )).sorted()
+
+        var summary = catalogBook.attributionText
+        if let deed = catalogBook.licence.deedURL {
+            summary += "\n\(deed.absoluteString)"
+        }
+
+        let book = Book(
+            title: catalogBook.title,
+            authors: catalogBook.authors.isEmpty ? [String(localized: "Unknown author", bundle: .module)] : catalogBook.authors,
+            narrators: narrators,
+            summary: summary,
+            sourceID: source.id,
+            coverURL: nil,
+            createdAt: now,
+            updatedAt: now
+        )
+
+        var durations: [URL: TimeInterval] = [:]
+        for track in detail.tracks {
+            if let seconds = track.duration { durations[track.streamURL] = seconds }
+        }
+        let missing = detail.tracks.map(\.streamURL).filter { durations[$0] == nil }
+        if !missing.isEmpty {
+            durations.merge(await Self.probeDurations(for: missing)) { existing, _ in existing }
+        }
+        // If an individual probe still fails, keep the site's total book
+        // duration useful by distributing the remainder across the remaining
+        // tracks rather than leaving every total/remaining label blank.
+        let stillMissing = detail.tracks.map(\.streamURL).filter { durations[$0] == nil }
+        if let total = detail.totalDuration ?? catalogBook.durationSeconds,
+           total > 0,
+           !stillMissing.isEmpty {
+            let known = durations.values.reduce(0, +)
+            let remainder = max(total - known, 0)
+            if remainder > 0 {
+                let fallback = remainder / TimeInterval(stillMissing.count)
+                for url in stillMissing { durations[url] = fallback }
+            }
+        }
+
+        let chapters = detail.tracks.enumerated().map { index, track in
+            Chapter(
+                bookID: book.id,
+                title: track.title,
+                sortKey: String(format: "%04d", index),
+                index: index,
+                duration: durations[track.streamURL],
+                remoteURL: track.streamURL,
+                narrators: track.narrator.map { [$0] } ?? []
+            )
+        }
+        guard !chapters.isEmpty else {
+            throw LitteratureAudioError.noPlayableAudio
+        }
+
+        try await insert(
+            book: book,
+            chapters: chapters,
+            bookContentKey: ContentKey.book(forSourceURL: catalogBook.detailsURL, kind: .litteratureAudio)
         )
         return BookWithChapters(book: book, chapters: chapters)
     }

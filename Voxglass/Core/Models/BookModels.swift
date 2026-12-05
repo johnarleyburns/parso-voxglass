@@ -174,6 +174,8 @@ public enum SourceKind: String, Codable, CaseIterable, Sendable {
     case wolneLektury
     /// A directly imported Liber Liber audio or text book.
     case liberLiber
+    /// A directly imported French Litteratureaudio audiobook.
+    case litteratureAudio
 }
 
 public struct BookWithChapters: Identifiable, Codable, Equatable, Sendable {
