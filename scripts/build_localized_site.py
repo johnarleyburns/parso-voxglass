@@ -736,7 +736,7 @@ def strip_book_count_qualifiers(soup: BeautifulSoup) -> None:
         value.get("libriVoxClaim")
         for value in CATALOG_COUNTS.get("languages", {}).values()
         if value.get("libriVoxClaim")
-    ]
+    ] + ["(19,065 books in English)"]
     for meta in soup.select('meta[name="description"], meta[property="og:description"]'):
         content = meta.get("content", "")
         for label in all_labels:
@@ -784,7 +784,7 @@ def add_book_count_qualifiers(soup: BeautifulSoup, locale: str) -> None:
         value.get("libriVoxClaim")
         for value in CATALOG_COUNTS.get("languages", {}).values()
         if value.get("libriVoxClaim")
-    ]
+    ] + ["(19,065 books in English)"]
     for meta in soup.select('meta[name="description"], meta[property="og:description"]'):
         content = meta.get("content", "")
         for old_label in all_labels:

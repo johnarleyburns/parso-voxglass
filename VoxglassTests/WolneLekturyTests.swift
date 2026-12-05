@@ -129,6 +129,58 @@ import Testing
         #expect(MergedSearchRanker.promotingWolne(in: results).first?.primary.isWolneLektury == true)
     }
 
+    @Test func wolneCatalogURLsAreAbsoluteAndUnambiguous() throws {
+        let base = URL(string: "https://wolnelektury.pl/api/")!
+        #expect(
+            try WolneLekturyClient.endpointURL(path: "audiobooks/", baseURL: base).absoluteString
+                == "https://wolnelektury.pl/api/audiobooks/?format=json"
+        )
+        #expect(
+            try WolneLekturyClient.endpointURL(path: "books/lalka/", baseURL: base).absoluteString
+                == "https://wolnelektury.pl/api/books/lalka/?format=json"
+        )
+    }
+
+    @Test func wolneOnlyAudioAndTextDoNotNeedAnotherCatalogue() {
+        // Real catalogue examples: this recording is not a LibriVox Polish
+        // title, and this text is not a Gutenberg or LibriVox title either.
+        let audio = WolneLekturyBook(
+            slug: "lalbergo-delle-tre-rose-audiolibro",
+            title: "L'albergo delle tre rose",
+            author: "Augusto De Angelis",
+            hasAudio: true,
+            detailsURL: URL(string: "https://wolnelektury.pl/katalog/lektura/lalbergo-delle-tre-rose-audiolibro/")!
+        )
+        let text = WolneLekturyBook(
+            slug: "obrachunki-fredrowskie",
+            title: "Obrachunki fredrowskie",
+            author: "Bolesław Prus",
+            hasAudio: false,
+            detailsURL: URL(string: "https://wolnelektury.pl/katalog/lektura/obrachunki-fredrowskie/")!
+        )
+
+        #expect(WolneLekturySearch.rank("albergo", in: [audio]).first?.hasAudio == true)
+        #expect(WolneLekturySearch.rank("Obrachunki", in: [text]).first?.hasAudio == false)
+
+        let audioResults = MergedSearchRanker().rank(
+            query: "L'albergo delle tre rose",
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [audio],
+            preferredLanguages: ["pol"]
+        )
+        #expect(audioResults.first?.primary.isWolneLektury == true)
+
+        let textResults = MergedSearchRanker().rank(
+            query: "Obrachunki fredrowskie",
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [text],
+            preferredLanguages: ["pol"]
+        )
+        #expect(textResults.first?.primary.isWolneLektury == true)
+    }
+
     @Test func localSearchMatchesPolishDiacriticsAndAuthors() {
         let lalka = WolneLekturyBook(
             slug: "lalka",
