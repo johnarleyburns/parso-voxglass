@@ -167,7 +167,7 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | Shipped |
 | 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
 | 4 | Hebrew | Project Ben-Yehuda | — | 10,078 public-domain works | Next text-only candidate |
-| 5 | Japanese | Aozora Bunko | — | 17,352 public-domain works (of 17,840) | Researching |
+| 5 | Japanese | Aozora Bunko | — | 12,409 worldwide-safe text works (17,352 Japan-PD) | **Researched — text-only** (`design/aozora-bunko-japanese-research.md`) |
 | 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Needs API/permission |
 
 ### 1. French — Litteratureaudio (shipped, audio-only)
@@ -213,14 +213,23 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 - Impact: Hebrew AI narration grows from 6 Gutenberg EPUBs to roughly 10,084 works before dedupe. No
   native audio is added.
 
-### 5. Japanese — Aozora Bunko
+### 5. Japanese — Aozora Bunko (researched, text-only)
 
-- 17,352 public-domain works out of 17,840 total. The official CSV and XHTML files are available in
-  bulk.
-- Integration: convert XHTML to EPUB and handle ruby text, vertical writing, and older orthography.
-  Verify Japanese public-domain status for worldwide distribution.
-- Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 17,373 works before dedupe.
-  No native audio is added.
+Full report: `design/aozora-bunko-japanese-research.md`.
+
+- Aozora has **17,840 works**: **17,352** with copyright expired in Japan and **488** still
+  copyright/permission-only. It has **no audio** and no official EPUB/API.
+- Japanese public domain is not automatically worldwide public domain. **12,409** non-translation
+  works have every listed contributor dead by 1955 and are worldwide-safe; **4,456** works with
+  contributors who died in 1956–1967 remain in copyright in life+70 countries until 2027–2038, and
+  **479** translations need separate review. V1 should bundle only the 12,409 worldwide-safe works.
+- Do not build an Aozora audio stream. LibriVox Japanese (37 items, 97.7 hours) is already available
+  through the LibriVox source.
+- Integration: official CSV index plus live 図書カード/XHTML, decoded from Shift_JIS, parsed for ruby,
+  gaiji images, headings, and notes, then written directly as `.voxtext` for Read with AI. Gate on
+  `jpn`; the speech language is `ja`. Aozora is a **Books-only** exception to the two-stream contract.
+- Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 12,430 works. No native audio
+  is added.
 
 ### 6. Chinese — Chinese Text Project
 
