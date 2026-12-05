@@ -36,4 +36,20 @@ struct ReadWithAIVoicePreferencesTests {
 
         #expect(ReadWithAIVoicePreferences.defaultPreference(in: defaults).identifier == "com.apple.voice.ava")
     }
+
+    @Test func eachBookRemembersItsSourceLanguage() throws {
+        let defaults = InMemoryDefaultsStore()
+        let first = UUID()
+        let second = UUID()
+
+        ReadWithAIVoicePreferences.setLanguage("pl", for: first, in: defaults)
+        ReadWithAIVoicePreferences.setLanguage("it-IT", for: second, in: defaults)
+
+        #expect(ReadWithAIVoicePreferences.language(for: first, in: defaults) == "pl")
+        #expect(ReadWithAIVoicePreferences.language(for: second, in: defaults) == "it-IT")
+        #expect(ReadWithAIVoicePreferences.language(for: UUID(), in: defaults) == nil)
+
+        ReadWithAIVoicePreferences.setLanguage(nil, for: first, in: defaults)
+        #expect(ReadWithAIVoicePreferences.language(for: first, in: defaults) == nil)
+    }
 }

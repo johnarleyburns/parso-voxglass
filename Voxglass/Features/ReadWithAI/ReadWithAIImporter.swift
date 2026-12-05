@@ -79,6 +79,7 @@ enum ReadWithAIImporter {
             sourceTitle: sourceTitle,
             sourceURL: sourceURL,
             stableIdentifier: stableIdentifier,
+            language: document.language,
             isPending: isPending,
             chapters: chapters
         )

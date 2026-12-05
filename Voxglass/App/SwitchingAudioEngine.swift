@@ -35,6 +35,9 @@ final class SwitchingAudioEngine: AudioEngine {
     func setReadWithAIVoicePreference(_ preference: ReadWithAIVoicePreference) {
         speech.setReadWithAIVoicePreference(preference)
     }
+    func setReadWithAILanguage(_ language: String?) {
+        speech.setReadWithAILanguage(language)
+    }
     @discardableResult func restartReadWithAIVoice() -> Bool {
         active.restartReadWithAIVoice()
     }

@@ -195,6 +195,43 @@ import Foundation
         }
     }
 
+    @Test func selectedPolishLanguageExcludesEnglishLibriVoxAndGutenberg() {
+        let results = ranker.rank(
+            query: "dante",
+            libriVox: [
+                recording(
+                    id: "dante_english",
+                    title: "Dante's Inferno",
+                    creator: "Dante Alighieri",
+                    languages: ["English"]
+                ),
+                recording(
+                    id: "dante_polish",
+                    title: "Boska komedia",
+                    creator: "Dante Alighieri",
+                    languages: ["Polish"]
+                )
+            ],
+            gutenberg: [
+                book(id: 1001, title: "Dante's Inferno", author: "Dante Alighieri", languages: ["en"]),
+                book(id: 1002, title: "Boska komedia", author: "Dante Alighieri", languages: ["pl"])
+            ],
+            preferredLanguages: ["pol"]
+        )
+
+        #expect(results.count == 1)
+        #expect(results[0].primary.languages.contains("Polish")
+                || results[0].primary.languages.contains("pl"))
+        #expect(results.allSatisfy { result in
+            result.primary.languages.contains("Polish")
+                || result.primary.languages.contains("pl")
+        })
+        #expect(!results.contains { result in
+            result.primary.languages.contains("English")
+                || result.primary.languages.contains("en")
+        })
+    }
+
     @Test func nonLibriVoxAudioIsIgnored() {
         let results = ranker.rank(
             query: "frankenstein",

@@ -194,6 +194,7 @@ struct SettingsView: View {
     }
 }
 
+@MainActor
 private struct ReadWithAIVoiceRow: View {
     // Observe the legacy mirror so this row refreshes immediately after the
     // picker updates the structured preference.
@@ -220,6 +221,7 @@ private struct ReadWithAIVoiceRow: View {
     }
 }
 
+@MainActor
 struct ReadWithAIVoicePicker: View {
     let bookID: UUID?
     let onSelection: ((ReadWithAIVoicePreference) -> Void)?
@@ -235,46 +237,147 @@ struct ReadWithAIVoicePicker: View {
         return ReadWithAIVoicePreferences.defaultPreference()
     }
 
+    private var bookLanguage: String? {
+        guard let bookID else { return nil }
+        return ReadWithAIVoicePreferences.language(for: bookID)
+    }
+
+    /// Per-book pickers only offer voices that can actually pronounce the
+    /// book. The global default picker lists every installed voice so a reader
+    /// can make Zosia (or any non-interface-language voice) the default.
     private var voices: [AVSpeechSynthesisVoice] {
-        let languageCode = Locale.autoupdatingCurrent.language.languageCode?.identifier
-        return AVSpeechSynthesisVoice.speechVoices()
-            .filter { Locale(identifier: $0.language).language.languageCode?.identifier == languageCode }
-            .sorted { lhs, rhs in
-                if qualityScore(lhs) != qualityScore(rhs) { return qualityScore(lhs) > qualityScore(rhs) }
-                return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+        if bookID != nil {
+            return ReadWithAIVoiceCatalog.voices(for: bookLanguage)
+        }
+        return AVSpeechSynthesisVoice.speechVoices().sorted { lhs, rhs in
+            let lhsLanguage = ReadWithAILanguage.displayName(for: lhs.language)
+            let rhsLanguage = ReadWithAILanguage.displayName(for: rhs.language)
+            if lhsLanguage != rhsLanguage {
+                return lhsLanguage.localizedStandardCompare(rhsLanguage) == .orderedAscending
             }
+            if qualityScore(lhs) != qualityScore(rhs) { return qualityScore(lhs) > qualityScore(rhs) }
+            return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+        }
+    }
+
+    private var languageLabel: String? {
+        guard let bookLanguage,
+              ReadWithAILanguage.canonicalCode(bookLanguage) != nil else { return nil }
+        return ReadWithAILanguage.displayName(for: bookLanguage)
+    }
+
+    private var effectiveSelectionIdentifier: String {
+        let preferred = selectedPreference.identifier
+        guard !preferred.isEmpty else { return "" }
+        return voices.contains(where: { $0.identifier == preferred }) ? preferred : ""
     }
 
     var body: some View {
         VoxglassScreen(title: "Read with AI Voice") {
             VStack(alignment: .leading, spacing: 16) {
-                Text(bookID == nil
-                    ? "Choose the default installed voice for new Read with AI books. Best available automatically uses the highest-quality Premium or Enhanced voice for your language."
-                    : "Choose this book's voice. The book pauses, saves your choice, then resumes at the same spot with the new voice.")
+                Text(descriptionText)
                     .voxFont(.footnote)
                     .foregroundStyle(Palette.ink2)
 
-                VoxglassGroupedSection(title: "Voice") {
-                    voiceButton(preference: .automatic, name: "Best available", detail: "Automatically chooses Premium or Enhanced")
-                    ForEach(voices, id: \.identifier) { voice in
-                        VoxglassListDivider()
+                if bookID != nil, voices.isEmpty, let languageLabel {
+                    missingVoicePanel(language: languageLabel)
+                } else {
+                    VoxglassGroupedSection(title: "Voice") {
                         voiceButton(
-                            preference: ReadWithAIVoicePreference(identifier: voice.identifier, name: voice.name, language: voice.language),
-                            name: voice.name,
-                            detail: "\(languageName(voice.language)) · \(qualityName(voice.quality))"
+                            preference: .automatic,
+                            name: automaticTitle,
+                            detail: automaticDetail
                         )
+                        ForEach(voices, id: \.identifier) { voice in
+                            VoxglassListDivider()
+                            voiceButton(
+                                preference: ReadWithAIVoicePreference(
+                                    identifier: voice.identifier,
+                                    name: voice.name,
+                                    language: voice.language
+                                ),
+                                name: voice.name,
+                                detail: "\(languageName(voice.language)) · \(qualityName(voice.quality))"
+                            )
+                        }
                     }
-                }
 
-                Text("Download more voices in iPhone Settings > Accessibility > Read & Speak > System Voice, then return here.")
-                    .voxFont(.caption)
-                    .foregroundStyle(Palette.ink3)
+                    Text(installInstructions)
+                        .voxFont(.caption)
+                        .foregroundStyle(Palette.ink3)
+                }
             }
             .padding(.top, 12)
         }
     }
 
-    private func voiceButton(preference: ReadWithAIVoicePreference, name: String, detail: String) -> some View {
+    private var descriptionText: LocalizedStringKey {
+        if let languageLabel {
+            return "Choose the installed \(languageLabel) voice for this book. Best available automatically uses the highest-quality installed voice for the book's language."
+        }
+        if bookID != nil {
+            return "Choose this book's voice. The book pauses, saves your choice, then resumes at the same spot with the new voice."
+        }
+        return "Choose the default installed voice for new Read with AI books. Each book still automatically uses its own language when no matching default is installed."
+    }
+
+    private var automaticTitle: LocalizedStringKey {
+        if let languageLabel {
+            return "Best available \(languageLabel)"
+        }
+        return "Best available"
+    }
+
+    private var automaticDetail: LocalizedStringKey {
+        if let languageLabel {
+            return "Uses the best installed \(languageLabel) voice"
+        }
+        return "Automatically chooses Premium or Enhanced"
+    }
+
+    private var installInstructions: LocalizedStringKey {
+        if let languageLabel {
+            return "Download more \(languageLabel) voices in iPhone Settings > Accessibility > Read & Speak > System Voice > \(languageLabel), then return here."
+        }
+        return "Download more voices in iPhone Settings > Accessibility > Read & Speak > System Voice, then return here."
+    }
+
+    private func missingVoicePanel(language: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("No \(language) Voice Installed", systemImage: "waveform.slash")
+                .voxFont(.body, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text("Read with AI needs a \(language) voice to pronounce this book. Open iPhone Settings > Accessibility > Read & Speak > System Voice, choose \(language), download a voice, then return to Voxglass.")
+                .voxFont(.footnote)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .raisedSurface()
+        .accessibilityIdentifier("settings.readWithAIVoice.missingLanguageVoice")
+    }
+
+    private func voiceButton(
+        preference: ReadWithAIVoicePreference,
+        name: LocalizedStringKey,
+        detail: LocalizedStringKey
+    ) -> some View {
+        voiceButton(preference: preference, name: Text(name), detail: Text(detail))
+    }
+
+    private func voiceButton(
+        preference: ReadWithAIVoicePreference,
+        name: String,
+        detail: String
+    ) -> some View {
+        voiceButton(preference: preference, name: Text(verbatim: name), detail: Text(verbatim: detail))
+    }
+
+    private func voiceButton(
+        preference: ReadWithAIVoicePreference,
+        name: Text,
+        detail: Text
+    ) -> some View {
         Button {
             if bookID != nil {
                 onSelection?(preference)
@@ -285,11 +388,11 @@ struct ReadWithAIVoicePicker: View {
         } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(name).voxFont(.body, weight: .semibold).foregroundStyle(Palette.ink)
-                    Text(detail).voxFont(.caption).foregroundStyle(Palette.ink2)
+                    name.voxFont(.body, weight: .semibold).foregroundStyle(Palette.ink)
+                    detail.voxFont(.caption).foregroundStyle(Palette.ink2)
                 }
                 Spacer()
-                if selectedPreference.identifier == preference.identifier {
+                if effectiveSelectionIdentifier == preference.identifier {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.brass)
                 }
             }
@@ -317,7 +420,7 @@ struct ReadWithAIVoicePicker: View {
     }
 
     private func languageName(_ identifier: String) -> String {
-        Locale.autoupdatingCurrent.localizedString(forIdentifier: identifier) ?? identifier
+        ReadWithAILanguage.displayName(for: identifier)
     }
 }
 

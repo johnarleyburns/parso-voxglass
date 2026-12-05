@@ -63,6 +63,9 @@ struct ChaptersView: View {
         }
         .navigationTitle("Chapters")
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            await libraryStore.hydrateDurationsIfNeeded(for: book.book.id)
+        }
     }
 }
 

@@ -153,7 +153,7 @@ public struct GutenbergCatalogClient: Sendable {
         request.setValue("Voxglass/1.1 (iOS; Read with AI)", forHTTPHeaderField: "User-Agent")
         let data = try await data(for: request)
         return try JSONDecoder().decode(GutenbergSearchResponse.self, from: data).results.filter {
-            $0.epubURL != nil && $0.languages.contains("en") && $0.copyright != true
+            $0.epubURL != nil && $0.copyright != true
         }
     }
 

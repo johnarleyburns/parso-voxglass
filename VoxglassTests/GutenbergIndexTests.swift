@@ -136,35 +136,34 @@ import Foundation
         #expect(makeIndex().search("   ", baseURL: baseURL).isEmpty)
     }
 
-    @Test func preferredLanguageMovesATiedEditionFirst() {
+    @Test func selectedLanguageKeepsOnlyMatchingEditions() {
         let index = makeLanguageIndex()
         #expect(index.search("frankenstein", baseURL: baseURL).map(\.id) == [2, 1])
-        #expect(index.search("frankenstein", baseURL: baseURL, preferredLanguages: ["eng"]).map(\.id) == [1, 2])
-        #expect(index.search("frankenstein", baseURL: baseURL, preferredLanguages: ["en"]).map(\.id) == [1, 2])
+        #expect(index.search("frankenstein", baseURL: baseURL, preferredLanguages: ["eng"]).map(\.id) == [1])
+        #expect(index.search("frankenstein", baseURL: baseURL, preferredLanguages: ["en"]).map(\.id) == [1])
     }
 
-    @Test func languagePreferenceNeverHidesForeignOnlyResults() {
+    @Test func selectedLanguageExcludesForeignOnlyResults() {
         let results = makeLanguageIndex().search(
             "miserables",
             baseURL: baseURL,
             preferredLanguages: ["eng"]
         )
-        #expect(results.map(\.id) == [5])
+        #expect(results.isEmpty)
     }
 
-    @Test func tightForeignResultStillBeatsAPreferredLanguagePartialMatch() {
+    @Test func selectedLanguageExcludesATighterForeignMatch() {
         let results = makeLanguageIndex().search(
             "kalevala",
             baseURL: baseURL,
             preferredLanguages: ["eng"]
         )
-        // Exact Finnish title scores higher than the preferred English
-        // translation's prefix match, so preference must not override a
-        // materially tighter result.
-        #expect(results.map(\.id) == [3, 4])
+        // Only the English translation may appear even though the exact
+        // Finnish title would otherwise score higher.
+        #expect(results.map(\.id) == [4])
     }
 
-    @Test func preparedIndexProducesTheSameRankingWithLanguagePreference() {
+    @Test func preparedIndexAppliesTheSameHardLanguageFilter() {
         let index = makeLanguageIndex()
         let direct = index.search("frankenstein", baseURL: baseURL, preferredLanguages: ["eng"])
         let prepared = index.preparedForSearch().search(
@@ -173,7 +172,7 @@ import Foundation
             preferredLanguages: ["eng"]
         )
         #expect(direct.map(\.id) == prepared.map(\.id))
-        #expect(direct.map(\.id) == [1, 2])
+        #expect(direct.map(\.id) == [1])
     }
 
     @Test @MainActor func storeLoadsACompressedIndexFromDisk() async throws {

@@ -23,6 +23,9 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     /// Supplied by PlaybackCoordinator for the current book.  Keeping this on
     /// the engine means every newly-loaded chapter keeps that book's voice.
     private var preferredVoice = ReadWithAIVoicePreference.automatic
+    /// The book's source language, used to choose an installed voice instead
+    /// of falling back to the interface language.
+    private var preferredLanguage: String?
     /// Delegate callbacks can arrive after `stopSpeaking(at: .immediate)`.
     /// Keep the exact utterance identity so a canceled voice never completes
     /// the newly-created voice's chapter.
@@ -86,6 +89,10 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         preferredVoice = preference
     }
 
+    func setReadWithAILanguage(_ language: String?) {
+        preferredLanguage = language
+    }
+
     /// A voice belongs to an utterance and cannot be altered in place. Pause
     /// first, discard that utterance, then create its remainder with the newly
     /// selected voice.  `position` is maintained from word callbacks, so the
@@ -101,7 +108,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     }
 
     func play() {
-        let selectedVoice = Self.resolvedVoice(for: preferredVoice)
+        let selectedVoice = Self.resolvedVoice(for: preferredVoice, language: preferredLanguage)
         if synthesizer.isPaused {
             guard activeVoiceIdentifier == selectedVoice?.identifier else {
                 // Resuming preserves AVSpeechSynthesizer's original utterance
@@ -150,7 +157,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         let utterance = AVSpeechUtterance(string: String(text[range]))
         utterance.rate = Self.appleRate(for: activeRate)
         utterance.volume = activeVolume
-        let resolvedVoice = voice ?? Self.resolvedVoice(for: preferredVoice)
+        let resolvedVoice = voice ?? Self.resolvedVoice(for: preferredVoice, language: preferredLanguage)
         utterance.voice = resolvedVoice
         activeVoiceIdentifier = resolvedVoice?.identifier
         activeUtterance = utterance
@@ -195,27 +202,14 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         AVSpeechUtteranceDefaultSpeechRate * min(max(rate, 0.5), 2.0)
     }
 
-    /// Prefer an installed Premium or Enhanced system voice before falling
-    /// back to the device default. These voices remain entirely on-device;
-    /// iOS only exposes qualities that are already installed by the user.
-    static func resolvedVoice(for preference: ReadWithAIVoicePreference) -> AVSpeechSynthesisVoice? {
-        let voices = AVSpeechSynthesisVoice.speechVoices()
-        if !preference.identifier.isEmpty,
-           let selected = voices.first(where: { $0.identifier == preference.identifier }) {
-            return selected
-        }
-        // Voice identifiers normally persist, but iOS can replace a
-        // downloaded voice package during an update.  A matching localized
-        // name and BCP-47 language is a much safer restoration than silently
-        // taking whichever default voice happens to sort first.
-        if let name = preference.name,
-           let selected = voices.first(where: {
-               $0.name.caseInsensitiveCompare(name) == .orderedSame
-                   && (preference.language == nil || $0.language == preference.language)
-           }) {
-            return selected
-        }
-        return preferredOnDeviceVoice()
+    /// Resolves the installed voice for the book's language. `Read with AI`
+    /// must never silently read a Polish book with an English voice merely
+    /// because English is the interface language.
+    static func resolvedVoice(
+        for preference: ReadWithAIVoicePreference,
+        language: String? = nil
+    ) -> AVSpeechSynthesisVoice? {
+        ReadWithAIVoiceCatalog.bestVoice(for: language, preference: preference)
     }
 
     /// Displayed in Now Playing beside the selector. Keep this on the engine
@@ -224,53 +218,11 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         voiceDisplayName(for: ReadWithAIVoicePreferences.defaultPreference())
     }
 
-    static func voiceDisplayName(for preference: ReadWithAIVoicePreference) -> String {
-        resolvedVoice(for: preference)?.name ?? "System Default"
-    }
-
-    private static func preferredOnDeviceVoice() -> AVSpeechSynthesisVoice? {
-        let locale = Locale.autoupdatingCurrent
-        let languageCode = locale.language.languageCode?.identifier
-        let voices = AVSpeechSynthesisVoice.speechVoices()
-        let sameLanguage = voices.filter {
-            Locale(identifier: $0.language).language.languageCode?.identifier == languageCode
-        }
-        let candidates = sameLanguage.isEmpty ? voices : sameLanguage
-
-        // Ava is the established natural-sounding English default in
-        // Voxglass.  Keep this preference stable across OS/package ordering
-        // changes.  A reader can always explicitly select any other voice.
-        if let ava = candidates.first(where: { $0.name.caseInsensitiveCompare("Ava") == .orderedSame }) {
-            return ava
-        }
-        // Arthur must never become the automatic fallback merely because its
-        // opaque system identifier sorts first.  It remains selectable if a
-        // reader explicitly wants it.
-        let automaticCandidates = candidates.filter {
-            $0.name.caseInsensitiveCompare("Arthur") != .orderedSame
-        }
-        let rankedCandidates = automaticCandidates.isEmpty ? candidates : automaticCandidates
-
-        return rankedCandidates.max { lhs, rhs in
-            let lhsScore = voiceScore(lhs, preferredLocale: locale)
-            let rhsScore = voiceScore(rhs, preferredLocale: locale)
-            if lhsScore != rhsScore { return lhsScore < rhsScore }
-            // Never use an opaque identifier as a preference signal.  The
-            // human-facing name is deterministic across launches and avoids
-            // a package ordering change selecting a different basic voice.
-            return lhs.name.localizedStandardCompare(rhs.name) == .orderedDescending
-        } ?? AVSpeechSynthesisVoice(language: locale.identifier)
-    }
-
-    private static func voiceScore(_ voice: AVSpeechSynthesisVoice, preferredLocale: Locale) -> Int {
-        let quality: Int
-        switch voice.quality {
-        case .premium: quality = 3
-        case .enhanced: quality = 2
-        default: quality = 1
-        }
-        let localeBonus = voice.language == preferredLocale.identifier ? 1 : 0
-        return quality * 10 + localeBonus
+    static func voiceDisplayName(
+        for preference: ReadWithAIVoicePreference,
+        language: String? = nil
+    ) -> String {
+        ReadWithAIVoiceCatalog.displayName(for: preference, language: language)
     }
     private static func characterOffset(in text: String, at time: TimeInterval, rate: Float) -> Int {
         min(text.count, max(0, Int((time * ReadWithAIDurationEstimate.charactersPerSecond(rate: rate)).rounded())))
@@ -280,3 +232,106 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     }
 }
 
+
+/// Installed-voice selection for Read with AI. The book's own language is the
+/// filter; the interface language is only a fallback when the book language is
+/// unknown (for example a Files import with no `dc:language`).
+@MainActor
+enum ReadWithAIVoiceCatalog {
+    static func voices(for language: String?) -> [AVSpeechSynthesisVoice] {
+        let all = AVSpeechSynthesisVoice.speechVoices()
+        if let language,
+           ReadWithAILanguage.canonicalCode(language) != nil {
+            return all
+                .filter {
+                    ReadWithAILanguage.matches(
+                        bookLanguage: language,
+                        voiceLanguage: $0.language
+                    )
+                }
+                .sorted(by: ranked)
+        }
+
+        let interfaceCode = Locale.autoupdatingCurrent.language.languageCode?.identifier
+        return all
+            .filter {
+                ReadWithAILanguage.canonicalCode($0.language) == interfaceCode
+            }
+            .sorted(by: ranked)
+    }
+
+    /// The exact installed voice a new utterance should use. An explicit
+    /// preference wins only when it belongs to the book's language; otherwise
+    /// the best installed voice for that language takes over automatically.
+    static func bestVoice(
+        for language: String?,
+        preference: ReadWithAIVoicePreference
+    ) -> AVSpeechSynthesisVoice? {
+        let candidates = voices(for: language)
+        guard !candidates.isEmpty else { return nil }
+
+        if !preference.identifier.isEmpty,
+           let selected = candidates.first(where: { $0.identifier == preference.identifier }) {
+            return selected
+        }
+        if let name = preference.name,
+           let selected = candidates.first(where: {
+               $0.name.caseInsensitiveCompare(name) == .orderedSame
+           }) {
+            return selected
+        }
+
+        let code = ReadWithAILanguage.canonicalCode(language)
+        let isEnglishDefault = code == nil || code == "en"
+        if isEnglishDefault,
+           let ava = candidates.first(where: {
+               $0.name.caseInsensitiveCompare("Ava") == .orderedSame
+           }) {
+            return ava
+        }
+        // Arthur must never become the automatic fallback merely because its
+        // opaque identifier sorts first. It remains selectable explicitly.
+        if let first = candidates.first(where: {
+            $0.name.caseInsensitiveCompare("Arthur") != .orderedSame
+        }) {
+            return first
+        }
+        return candidates.first
+    }
+
+    static func hasInstalledVoice(for language: String?) -> Bool {
+        guard let language,
+              ReadWithAILanguage.canonicalCode(language) != nil else {
+            return true
+        }
+        return !voices(for: language).isEmpty
+    }
+
+    static func displayName(
+        for preference: ReadWithAIVoicePreference,
+        language: String?
+    ) -> String {
+        bestVoice(for: language, preference: preference)?.name ?? "System Default"
+    }
+
+    private static func ranked(_ lhs: AVSpeechSynthesisVoice, _ rhs: AVSpeechSynthesisVoice) -> Bool {
+        let lhsQuality = qualityScore(lhs)
+        let rhsQuality = qualityScore(rhs)
+        if lhsQuality != rhsQuality { return lhsQuality > rhsQuality }
+
+        let currentLocale = Locale.autoupdatingCurrent.identifier
+        let lhsExact = lhs.language == currentLocale
+        let rhsExact = rhs.language == currentLocale
+        if lhsExact != rhsExact { return lhsExact }
+
+        return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+    }
+
+    private static func qualityScore(_ voice: AVSpeechSynthesisVoice) -> Int {
+        switch voice.quality {
+        case .premium: 3
+        case .enhanced: 2
+        default: 1
+        }
+    }
+}

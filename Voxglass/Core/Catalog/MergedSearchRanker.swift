@@ -147,6 +147,7 @@ public struct MergedSearchRanker: Sendable {
 
         var scored: [ScoredCandidate] = []
         for result in libriVox where result.isStrictLibriVoxCatalogCandidate {
+            guard languageAllowed(result.languages, preferredCodes: preferredCodes) else { continue }
             guard seen.insert("librivox:\(result.identifier)").inserted else { continue }
             let candidate = MergedSearchCandidate.libriVox(result)
             let relevance = relevance(
@@ -164,6 +165,7 @@ public struct MergedSearchRanker: Sendable {
             ))
         }
         for book in gutenberg {
+            guard languageAllowed(book.languages, preferredCodes: preferredCodes) else { continue }
             guard seen.insert("gutenberg:\(book.id)").inserted else { continue }
             let candidate = MergedSearchCandidate.readByAI(book)
             let relevance = relevance(
@@ -273,6 +275,12 @@ public struct MergedSearchRanker: Sendable {
                 relevance: result.relevance
             )
         }
+    }
+
+    private func languageAllowed(_ languages: [String], preferredCodes: Set<String>) -> Bool {
+        guard !preferredCodes.isEmpty else { return true }
+        let codes = Set(languages.map(GutenbergLanguagePreference.normalize))
+        return !codes.isDisjoint(with: preferredCodes)
     }
 
     private struct ScoredCandidate {

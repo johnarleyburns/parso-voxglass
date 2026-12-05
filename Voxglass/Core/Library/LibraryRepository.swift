@@ -1100,6 +1100,7 @@ public final class LibraryRepository: @unchecked Sendable {
            let row = try await database.query("SELECT id FROM books WHERE content_key = ? LIMIT 1", [.string(contentKey)]).first,
            let id = row.string("id").flatMap(UUID.init(uuidString:)),
            let existing = try await bookWithChapters(forBookID: id) {
+            Self.persistReadWithAILanguage(request.language, for: existing.book.id)
             // A book imported before chapter splitting existed can still hold
             // the old single "Project Gutenberg eBook" section. Re-preparing
             // the same stable book must replace those stale chapters, not
@@ -1127,6 +1128,7 @@ public final class LibraryRepository: @unchecked Sendable {
         )
         let chapters = Self.readWithAIChapters(from: request, bookID: book.id)
         try await insert(book: book, chapters: chapters, bookContentKey: contentKey)
+        Self.persistReadWithAILanguage(request.language, for: book.id)
         // Gutenberg's source URL is portable. Local EPUB imports deliberately
         // leave this unsynced because their Files URL is device-local.
         if let url = request.sourceURL,
@@ -1134,6 +1136,14 @@ public final class LibraryRepository: @unchecked Sendable {
            scheme == "https" || scheme == "http" {
         }
         return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    /// Stores the EPUB source language next to the device-local voice choice.
+    /// A missing language on a re-import must not erase a previously known one.
+    private static func persistReadWithAILanguage(_ language: String?, for bookID: UUID) {
+        guard let language = language?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !language.isEmpty else { return }
+        ReadWithAIVoicePreferences.setLanguage(language, for: bookID)
     }
 
     private static func uniqueAuthors(_ authors: [String]) -> [String] {
@@ -1276,6 +1286,68 @@ public final class LibraryRepository: @unchecked Sendable {
             updated += 1
         }
         return updated
+    }
+
+    /// Persists a duration discovered by the playback engine without
+    /// overwriting a known value.
+    public func updateChapterDuration(
+        bookID: UUID,
+        chapterID: UUID,
+        seconds: TimeInterval
+    ) async throws {
+        guard seconds.isFinite, seconds > 0 else { return }
+        try await database.execute(
+            "UPDATE chapters SET duration_seconds = ? WHERE id = ? AND book_id = ? AND duration_seconds IS NULL",
+            [.double(seconds), ModelMapping.databaseValue(chapterID), ModelMapping.databaseValue(bookID)]
+        )
+    }
+
+    /// Fills missing chapter durations for one direct-library audiobook. This
+    /// runs when the book is opened, so an import that raced a slow duration
+    /// probe (or an older build that never probed) still shows chapter times
+    /// and a total book length.
+    public func hydrateRemoteChapterDurations(for bookID: UUID) async throws -> BookWithChapters? {
+        try await database.prepare()
+        let rows = try await database.query("""
+        SELECT c.id AS chapter_id, c.remote_url AS remote_url
+        FROM chapters c
+        JOIN books b ON b.id = c.book_id
+        JOIN sources s ON s.id = b.source_id
+        WHERE c.book_id = ?
+          AND c.duration_seconds IS NULL
+          AND c.remote_url IS NOT NULL
+          AND s.kind IN (?, ?)
+        """, [
+            ModelMapping.databaseValue(bookID),
+            .string(SourceKind.wolneLektury.rawValue),
+            .string(SourceKind.liberLiber.rawValue)
+        ])
+        guard !rows.isEmpty else { return try await bookWithChapters(forBookID: bookID) }
+
+        var entries: [(chapterID: String, url: URL)] = []
+        for row in rows {
+            guard let chapterID = row.string("chapter_id"),
+                  let rawURL = row.string("remote_url"),
+                  let url = URL(string: rawURL) else { continue }
+            entries.append((chapterID, url))
+        }
+        guard !entries.isEmpty else { return try await bookWithChapters(forBookID: bookID) }
+
+        let durations = await RemoteAudioDurationProbe.durations(
+            for: Array(Set(entries.map(\.url)))
+        )
+        var statements: [(sql: String, bindings: [DatabaseValue])] = []
+        for entry in entries {
+            guard let seconds = durations[entry.url] else { continue }
+            statements.append((
+                "UPDATE chapters SET duration_seconds = ? WHERE id = ? AND duration_seconds IS NULL",
+                [.double(seconds), .string(entry.chapterID)]
+            ))
+        }
+        if !statements.isEmpty {
+            try await database.executeBatch(statements)
+        }
+        return try await bookWithChapters(forBookID: bookID)
     }
 
     // MARK: - Local folder import (Folder Watch, §4)
@@ -1543,17 +1615,28 @@ public final class LibraryRepository: @unchecked Sendable {
             updatedAt: now
         )
 
-        let chapters = audioFiles.enumerated().compactMap { index, media -> Chapter? in
-            guard let url = URL(string: media.url) else { return nil }
+        let audioURLs = audioFiles.compactMap { URL(string: $0.url) }
+        var durations: [URL: TimeInterval] = [:]
+        for (url, seconds) in detail.chapterDurations ?? [:] {
+            if let url = URL(string: url) { durations[url] = seconds }
+        }
+        let missing = audioURLs.filter { durations[$0] == nil }
+        if !missing.isEmpty {
+            durations.merge(await Self.probeDurations(for: missing)) { existing, _ in existing }
+        }
+        var chapters: [Chapter] = []
+        for (index, media) in audioFiles.enumerated() {
+            guard let url = URL(string: media.url) else { continue }
             let narrator = media.artist.map { [$0] } ?? []
-            return Chapter(
+            chapters.append(Chapter(
                 bookID: book.id,
                 title: Self.wolneChapterTitle(media.name ?? "", bookTitle: catalogBook.title, index: index),
                 sortKey: String(format: "%04d", index),
                 index: index,
+                duration: durations[url],
                 remoteURL: url,
                 narrators: narrator
-            )
+            ))
         }
         guard !chapters.isEmpty else {
             throw WolneLekturyError.noPlayableAudio
@@ -1602,12 +1685,15 @@ public final class LibraryRepository: @unchecked Sendable {
             updatedAt: now
         )
 
+        let audioURLs = detail.audioFiles.map(\.url)
+        let durations = await Self.probeDurations(for: audioURLs)
         let chapters = detail.audioFiles.enumerated().map { index, file in
             Chapter(
                 bookID: book.id,
                 title: file.title,
                 sortKey: String(format: "%04d", index),
                 index: index,
+                duration: durations[file.url],
                 remoteURL: file.url,
                 narrators: []
             )
@@ -1622,6 +1708,10 @@ public final class LibraryRepository: @unchecked Sendable {
             bookContentKey: ContentKey.book(forSourceURL: catalogBook.url, kind: .liberLiber)
         )
         return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    private static func probeDurations(for urls: [URL]) async -> [URL: TimeInterval] {
+        await RemoteAudioDurationProbe.durations(for: urls)
     }
 
     private static func wolneChapterTitle(_ raw: String, bookTitle: String, index: Int) -> String {

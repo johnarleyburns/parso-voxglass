@@ -45,7 +45,7 @@ public struct GutenbergCatalogIndex: Codable, Equatable, Sendable {
 /// Maps the user's LibriVox language selection (e.g. `eng`) onto the language
 /// codes used by `pg_catalog.csv` (e.g. `en`) and accepts either form when the
 /// caller already has an ISO code.
-enum GutenbergLanguagePreference {
+public enum GutenbergLanguagePreference {
     /// Enough to lift a preferred-language edition over an equally relevant
     /// foreign edition without overriding a materially tighter match.
     static let bonus = 500
@@ -65,6 +65,12 @@ enum GutenbergLanguagePreference {
             }
         }
         return codes
+    }
+
+    public static func matches(languages: [String], selection: Set<String>) -> Bool {
+        let codes = codes(for: selection)
+        guard !codes.isEmpty else { return true }
+        return !Set(languages.map(normalize)).isDisjoint(with: codes)
     }
 
     static func normalize(_ value: String) -> String {
@@ -154,6 +160,10 @@ struct GutenbergPreparedSearchIndex: Sendable {
                 }
             }
 
+            if !preferredCodes.isEmpty,
+               record.languageCodes.isDisjoint(with: preferredCodes) {
+                continue
+            }
             if languageBonus != 0,
                !record.languageCodes.isDisjoint(with: preferredCodes) {
                 score += languageBonus

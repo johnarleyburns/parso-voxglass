@@ -50,6 +50,7 @@ struct BrowseView: View {
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
     @State private var showingHistory = false
+    @State private var showingFindLanguages = false
     @State private var showingCollectionInfo: IACollection?
     @State private var loadingCollectionID: String?
     @State private var lastCollectionLoadKey: String?
@@ -66,6 +67,11 @@ struct BrowseView: View {
         .sheet(isPresented: $showingHistory) {
             HistoryView(showingNowPlaying: $showingNowPlaying)
                 .environmentObject(libraryStore)
+        }
+        .sheet(isPresented: $showingFindLanguages) {
+            FindLanguagesSheet(current: selectedLanguages) { languages in
+                selectedLanguagesRaw = AppPreferencesStore.encodeLanguages(languages)
+            }
         }
         .sheet(item: $showingCollectionInfo, content: collectionInfoSheet)
         .sheet(item: $selectedGutenbergBook) { book in
@@ -94,8 +100,24 @@ struct BrowseView: View {
         }
         .toolbar { discoverKeyboardToolbar }
         .onDisappear {
+            // Results and the submitted query deliberately survive a tab
+            // switch: Find is a place the reader returns to, not a transient
+            // search sheet. In-flight searches are allowed to finish so
+            // returning to Find restores the same result set instead of an
+            // empty state that then has to be re-fetched.
             preflightTask?.cancel()
-            cancelSearchRequests()
+        }
+        .onAppear {
+            // A recreated view (memory pressure, fresh tab) still has the
+            // store-level query but loses local results. Re-run once so the
+            // submitted text and its results stay in sync.
+            let hasResults = !combinedResults.isEmpty
+                || !gutenbergResults.isEmpty
+                || !catalogStore.results.isEmpty
+            guard !catalogStore.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  !hasResults,
+                  !isSearchingCurrentSource else { return }
+            Task { await runSearch() }
         }
         .task {
             catalogStore.selectedLanguages = selectedLanguages
@@ -291,6 +313,28 @@ struct BrowseView: View {
             }
             .accessibilityLabel("Filter and sort")
             .accessibilityIdentifier("discover.filterButton")
+
+            Button {
+                showingFindLanguages = true
+            } label: {
+                Image(systemName: "globe")
+                    .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                    .foregroundStyle(Palette.brass)
+                    .frame(width: 36, height: 36)
+                    .overlay(alignment: .topTrailing) {
+                        if !selectedLanguages.isEmpty {
+                            Text(verbatim: "\(selectedLanguages.count)")
+                                .voxFont(.caption2, weight: .bold)
+                                .foregroundStyle(Palette.onBrass)
+                                .frame(minWidth: 15, minHeight: 15)
+                                .background(Palette.brass, in: Circle())
+                                .offset(x: 3, y: -2)
+                        }
+                    }
+            }
+            .accessibilityLabel("Search Languages")
+            .accessibilityHint("Choose which book languages appear in Find")
+            .accessibilityIdentifier("discover.languagesButton")
 
             Button {
                 showingHistory = true
@@ -1085,7 +1129,7 @@ struct BrowseView: View {
             let results = await gutenbergIndex.search(term, preferredLanguages: selectedLanguages)
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
             if !results.isEmpty {
-                gutenbergResults = results
+                gutenbergResults = filteredGutenberg(results)
                 return
             }
             // The mirror returned no result; keep the legacy client as a
@@ -1097,9 +1141,9 @@ struct BrowseView: View {
             // off the main actor; only the assignment below touches view state.
             let results = try await GutenbergCatalogClient().search(term)
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
-            gutenbergResults = results.map {
+            gutenbergResults = filteredGutenberg(results.map {
                 $0.withMirrorURLs(gutenbergIndex.mirrorBaseURL)
-            }
+            })
         } catch {
             guard gutenbergSearchID == searchID, !Task.isCancelled else { return }
             gutenbergResults = []
@@ -1121,6 +1165,13 @@ struct BrowseView: View {
             return String(localized: "Project Gutenberg returned an unexpected response. Please try again.")
         case .httpStatus(let status):
             return String(localized: "Project Gutenberg search failed (HTTP \(status)).")
+        }
+    }
+
+    private func filteredGutenberg(_ books: [GutenbergBook]) -> [GutenbergBook] {
+        guard !selectedLanguages.isEmpty else { return books }
+        return books.filter {
+            GutenbergLanguagePreference.matches(languages: $0.languages, selection: selectedLanguages)
         }
     }
 
@@ -1768,6 +1819,58 @@ private struct ExploreCollectionCard: View {
         let digits = Int(floor(log10(Double(value)))) + 1
         let factor = Int(pow(10.0, Double(digits - 2)))
         return Int((Double(value) / Double(factor)).rounded()) * factor
+    }
+}
+
+/// Quick access to the same book-language selection used by Settings. The
+/// draft is committed on Done so toggling several languages does not fire a
+/// network search for every chip.
+private struct FindLanguagesSheet: View {
+    let onApply: (Set<String>) -> Void
+    @State private var selection: Set<String>
+    @Environment(\.dismiss) private var dismiss
+
+    init(current: Set<String>, onApply: @escaping (Set<String>) -> Void) {
+        self.onApply = onApply
+        _selection = State(initialValue: current)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Choose the book languages Find may search. This is the same saved language setting as Settings > Languages; leaving every language off searches all of them.")
+                        .voxFont(.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    LanguageFilterPicker(selection: $selection)
+
+                    Text("Read with AI still uses each book's own language for its voice, even when that language is not enabled here.")
+                        .voxFont(.caption)
+                        .foregroundStyle(Palette.ink3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(20)
+            }
+            .background(VoxglassBackground())
+            .navigationTitle("Find Languages")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        onApply(selection)
+                        dismiss()
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .accessibilityIdentifier("discover.languagesSheet")
     }
 }
 

@@ -11,11 +11,24 @@ public struct ZipEntry: Sendable {
     public let isDirectory: Bool
 }
 
-public enum ZipReaderError: Error {
+public enum ZipReaderError: Error, LocalizedError {
     case notAZipFile
     case unsupportedCompression(UInt16)
     case fileTooLarge
     case dataCorrupt(String)
+
+    public var errorDescription: String? {
+        switch self {
+        case .notAZipFile:
+            return "This file is not a valid EPUB archive."
+        case .unsupportedCompression(let method):
+            return "This EPUB uses an unsupported ZIP compression method (\(method))."
+        case .fileTooLarge:
+            return "This EPUB contains a file that is too large to import."
+        case .dataCorrupt(let detail):
+            return "This EPUB is damaged or incomplete: \(detail)."
+        }
+    }
 }
 
 // MARK: - implementation-determinism-exempt: uses system randomness (Compression) and filesystem reads
@@ -24,10 +37,17 @@ public struct ZipReader: Sendable {
     /// EPUB/DOCX are user-selected documents, so archive metadata is not
     /// trusted merely because the file came from the Files picker.
     public static let maxArchiveSize = 512 * 1024 * 1024
-    public static let maxEntryCount = 4_096
+    /// Illustrated EPUBs can contain thousands of page images. The text
+    /// importer still reads only the container/OPF/spine entries; the total
+    /// uncompressed budget remains the zip-bomb guard.
+    public static let maxEntryCount = 16_384
     public static let maxEntryUncompressedSize = 128 * 1024 * 1024
     public static let maxTotalUncompressedSize = 1 * 1024 * 1024 * 1024
     public static let maxCompressionRatio = 1_000.0
+    /// Tiny XML/HTML files can legitimately compress far beyond 1000:1 without
+    /// being a zip bomb. Only apply the amplification guard to entries large
+    /// enough to threaten memory; the absolute per-entry cap still applies.
+    private static let compressionRatioGuardThreshold = 16 * 1024 * 1024
 
     private let data: Data
     private let entries: [ZipEntry]
@@ -129,10 +149,11 @@ public struct ZipReader: Sendable {
                 ?? ""
             let isDirectory = filename.hasSuffix("/")
 
-            if !isDirectory {
-                try validateEntrySize(compressedSize: compressedSize, uncompressedSize: uncompressedSize)
-            }
-
+            // Do not reject the whole archive merely because an entry we never
+            // read is large. Some EPUBs bundle high-resolution scans or other
+            // unneeded media beyond the per-entry import limit; the text spine
+            // is still perfectly readable. Extraction of an oversized entry is
+            // still rejected by `extractFile` / `inflate`.
             entries.append(ZipEntry(
                 filename: filename,
                 compressedSize: compressedSize,
@@ -149,7 +170,10 @@ public struct ZipReader: Sendable {
         guard entries.count == Int(endRecord.entryCount), offset == limit else {
             throw ZipReaderError.dataCorrupt("central directory entry count mismatch")
         }
-        let totalUncompressedSize = entries.reduce(into: 0) { total, entry in
+        // Only count entries that are actually extractable. A giant bundled
+        // asset the EPUB importer will never touch must not block its text.
+        let totalUncompressedSize = entries.reduce(into: Int64(0)) { total, entry in
+            guard Int(entry.uncompressedSize) <= Self.maxEntryUncompressedSize else { return }
             total += Int64(entry.uncompressedSize)
         }
         guard totalUncompressedSize <= Int64(Self.maxTotalUncompressedSize) else {
@@ -204,9 +228,11 @@ public struct ZipReader: Sendable {
             throw ZipReaderError.fileTooLarge
         }
         if expectedSize == 0 { return Data() }
-        guard !compressed.isEmpty,
-              Double(expectedSize) / Double(max(compressed.count, 1)) <= Self.maxCompressionRatio else {
-            throw ZipReaderError.fileTooLarge
+        if expectedSize >= Self.compressionRatioGuardThreshold {
+            guard !compressed.isEmpty,
+                  Double(expectedSize) / Double(max(compressed.count, 1)) <= Self.maxCompressionRatio else {
+                throw ZipReaderError.fileTooLarge
+            }
         }
 
         var result = Data(count: expectedSize)
@@ -231,7 +257,8 @@ public struct ZipReader: Sendable {
         guard Int(uncompressedSize) <= Self.maxEntryUncompressedSize else {
             throw ZipReaderError.fileTooLarge
         }
-        guard Double(uncompressedSize) / Double(max(Int(compressedSize), 1)) <= Self.maxCompressionRatio else {
+        guard Int(uncompressedSize) < Self.compressionRatioGuardThreshold
+                || Double(uncompressedSize) / Double(max(Int(compressedSize), 1)) <= Self.maxCompressionRatio else {
             throw ZipReaderError.fileTooLarge
         }
     }

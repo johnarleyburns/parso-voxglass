@@ -21,6 +21,9 @@ public struct AppPreferencesStore: DynamicProperty {
         /// Book-specific Read with AI voice choices.  This is deliberately a
         /// local preference: it describes voices installed on this device.
         public static let readWithAIVoiceByBook = "voxglass.readWithAI.voice.byBook.v1"
+        /// The source language of an imported Read with AI book, used to
+        /// choose a matching installed voice automatically.
+        public static let readWithAILanguageByBook = "voxglass.readWithAI.language.byBook.v1"
         /// Set once a "Contribute to Development" purchase succeeds. Never
         /// reset by a later purchase failing or being skipped — this is a
         /// one-way supporter badge, not a re-checked entitlement.
@@ -135,6 +138,28 @@ public enum ReadWithAIVoicePreferences {
         preferences[bookID.uuidString] = preference
         defaults.set(try? JSONEncoder().encode(preferences), forKey: AppPreferencesStore.Keys.readWithAIVoiceByBook)
         if alsoMakeDefault { setDefault(preference, in: defaults) }
+    }
+
+    public static func language(for bookID: UUID, in defaults: any DefaultsStoring = UserDefaults.standard) -> String? {
+        guard let data = defaults.data(forKey: AppPreferencesStore.Keys.readWithAILanguageByBook),
+              let languages = try? JSONDecoder().decode([String: String].self, from: data) else {
+            return nil
+        }
+        return languages[bookID.uuidString]
+    }
+
+    public static func setLanguage(_ language: String?, for bookID: UUID, in defaults: any DefaultsStoring = UserDefaults.standard) {
+        var languages: [String: String] = [:]
+        if let data = defaults.data(forKey: AppPreferencesStore.Keys.readWithAILanguageByBook),
+           let decoded = try? JSONDecoder().decode([String: String].self, from: data) {
+            languages = decoded
+        }
+        if let language, !language.isEmpty {
+            languages[bookID.uuidString] = language
+        } else {
+            languages.removeValue(forKey: bookID.uuidString)
+        }
+        defaults.set(try? JSONEncoder().encode(languages), forKey: AppPreferencesStore.Keys.readWithAILanguageByBook)
     }
 
     private static func preferencesByBook(in defaults: any DefaultsStoring) -> [String: ReadWithAIVoicePreference] {

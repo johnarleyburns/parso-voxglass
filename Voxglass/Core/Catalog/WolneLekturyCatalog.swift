@@ -85,6 +85,10 @@ public struct WolneLekturyDetail: Decodable, Equatable, Sendable {
     public var epub: String?
     public var cover: String?
     public var simpleCover: String?
+    /// Per-chapter durations parsed from the work's HTML page. The JSON media
+    /// objects omit them, but the player page exposes `data-duration` for every
+    /// track. Keys are absolute MP3 URL strings.
+    public var chapterDurations: [String: TimeInterval]? = nil
 
     private enum CodingKeys: String, CodingKey {
         case title
@@ -93,6 +97,7 @@ public struct WolneLekturyDetail: Decodable, Equatable, Sendable {
         case epub
         case cover
         case simpleCover = "simple_cover"
+        case chapterDurations
     }
 
     public var audioFiles: [Media] {
@@ -186,13 +191,57 @@ public struct WolneLekturyClient: @unchecked Sendable {
         }
     }
 
-    public func fetchDetail(slug: String) async throws -> WolneLekturyDetail {
+    public func fetchDetail(slug: String, detailsURL: URL? = nil) async throws -> WolneLekturyDetail {
         let url = try endpoint(path: "books/\(slug)/")
         let (data, response) = try await session.data(for: request(for: url))
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw WolneLekturyError.invalidResponse
         }
-        return try JSONDecoder().decode(WolneLekturyDetail.self, from: data)
+        var detail = try JSONDecoder().decode(WolneLekturyDetail.self, from: data)
+        guard !detail.audioFiles.isEmpty else { return detail }
+        let pageURL = detailsURL ?? URL(string: "https://wolnelektury.pl/katalog/lektura/\(slug)/")
+        if let pageURL,
+           let durations = try? await fetchChapterDurations(from: pageURL) {
+            detail.chapterDurations = durations
+        }
+        return detail
+    }
+
+    /// The JSON media list omits durations, but the public player page carries
+    /// them as `data-duration` on each playlist entry. This is exact and avoids
+    /// one network probe per chapter.
+    public func fetchChapterDurations(from pageURL: URL) async throws -> [String: TimeInterval] {
+        let (data, response) = try await session.data(for: htmlRequest(for: pageURL))
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw WolneLekturyError.invalidResponse
+        }
+        return Self.parseChapterDurationsHTML(String(decoding: data, as: UTF8.self))
+    }
+
+    static func parseChapterDurationsHTML(_ html: String) -> [String: TimeInterval] {
+        let itemPattern = #"(?is)<li\b([^>]*\bdata-mp3\s*=\s*['"][^'"]+['"][^>]*)>"#
+        let mp3Pattern = #"(?is)\bdata-mp3\s*=\s*['"]([^'"]+)['"]"#
+        let durationPattern = #"(?is)\bdata-duration\s*=\s*['"]([0-9]+(?:\.[0-9]+)?)['"]"#
+        guard let itemRegex = try? NSRegularExpression(pattern: itemPattern),
+              let mp3Regex = try? NSRegularExpression(pattern: mp3Pattern),
+              let durationRegex = try? NSRegularExpression(pattern: durationPattern) else {
+            return [:]
+        }
+        let range = NSRange(html.startIndex..<html.endIndex, in: html)
+        var result: [String: TimeInterval] = [:]
+        for item in itemRegex.matches(in: html, range: range) {
+            guard let attrRange = Range(item.range(at: 1), in: html) else { continue }
+            let attributes = String(html[attrRange])
+            let attrNSRange = NSRange(attributes.startIndex..<attributes.endIndex, in: attributes)
+            guard let mp3 = mp3Regex.firstMatch(in: attributes, range: attrNSRange),
+                  let mp3Range = Range(mp3.range(at: 1), in: attributes),
+                  let duration = durationRegex.firstMatch(in: attributes, range: attrNSRange),
+                  let durationRange = Range(duration.range(at: 1), in: attributes),
+                  let seconds = TimeInterval(attributes[durationRange]),
+                  seconds > 0 else { continue }
+            result[String(attributes[mp3Range])] = seconds
+        }
+        return result
     }
 
     private func fetchList(path: String) async throws -> [WolneLekturyBook] {
@@ -208,6 +257,13 @@ public struct WolneLekturyClient: @unchecked Sendable {
     private func request(for url: URL) -> URLRequest {
         var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Voxglass/1.1 (iOS; Wolne Lektury)", forHTTPHeaderField: "User-Agent")
+        return request
+    }
+
+    private func htmlRequest(for url: URL) -> URLRequest {
+        var request = URLRequest(url: url)
+        request.setValue("text/html", forHTTPHeaderField: "Accept")
         request.setValue("Voxglass/1.1 (iOS; Wolne Lektury)", forHTTPHeaderField: "User-Agent")
         return request
     }
@@ -409,7 +465,7 @@ public final class WolneLekturyStore {
     }
 
     public func detail(for book: WolneLekturyBook) async throws -> WolneLekturyDetail {
-        try await client.fetchDetail(slug: book.slug)
+        try await client.fetchDetail(slug: book.slug, detailsURL: book.detailsURL)
     }
 
     private func loadCacheIfPresent() {

@@ -38,6 +38,10 @@ public final class PlaybackCoordinator {
     /// finished save — never a bare seek/skip). The recommendation layer uses
     /// the completion context to apply thresholded, delta-based profile updates.
     @ObservationIgnored public var onTasteSignal: ((PlaybackTasteSignal) -> Void)?
+    /// Persists a duration the engine discovers while playing. Direct-library
+    /// imports probe durations up front, but this repairs any chapter whose
+    /// probe was unavailable and keeps the Chapters sheet filling in.
+    @ObservationIgnored public var onChapterDurationResolved: (@MainActor (UUID, UUID, TimeInterval) async -> Void)?
 
     @ObservationIgnored public var bookmarkStore: BookmarkStore?
 
@@ -320,7 +324,7 @@ public final class PlaybackCoordinator {
         }
         guard !Task.isCancelled, owns(generation) else { return false }
         do {
-            engine.setReadWithAIVoicePreference(ReadWithAIVoicePreferences.preference(for: session.book.id))
+            configureReadWithAIVoice(for: session.book.id)
             // `session.position` is chapter-relative; for a single-file,
             // multi-chapter local book every chapter shares one URL, so the
             // real seek target within that file is the chapter's own
@@ -595,7 +599,7 @@ public final class PlaybackCoordinator {
         }
 
         do {
-            engine.setReadWithAIVoicePreference(ReadWithAIVoicePreferences.preference(for: book.book.id))
+            configureReadWithAIVoice(for: book.book.id)
             try await engine.load(url: source.url, startTime: targetChapter.startTime + startTime, lease: source.lease)
             guard !Task.isCancelled, owns(generation) else { return }
             guard decodeRecoveryTask == nil else { return }
@@ -812,7 +816,7 @@ public final class PlaybackCoordinator {
         }
 
         do {
-            engine.setReadWithAIVoicePreference(ReadWithAIVoicePreferences.preference(for: book.book.id))
+            configureReadWithAIVoice(for: book.book.id)
             // `startTime` here is chapter-relative (see the identical
             // comment in `loadEngineForPresentedSession`) — this call site
             // (direct chapter-tap, `ChaptersView`) was missing the
@@ -1089,10 +1093,14 @@ public final class PlaybackCoordinator {
         updateNowPlayingInfo()
     }
 
-    /// Applies a voice choice to this Read with AI book without losing the
-    /// listener's place.  Speech voices are fixed when an utterance is made,
-    /// so the speech engine pauses, replaces the remainder, and resumes only
-    /// after the new preference is durable.
+    /// Applies both halves of a book's Read with AI voice choice. The
+    /// preference is device-local; the language ensures an automatic choice
+    /// matches the book instead of the interface language.
+    private func configureReadWithAIVoice(for bookID: UUID) {
+        engine.setReadWithAIVoicePreference(ReadWithAIVoicePreferences.preference(for: bookID))
+        engine.setReadWithAILanguage(ReadWithAIVoicePreferences.language(for: bookID))
+    }
+
     public func selectReadWithAIVoice(_ preference: ReadWithAIVoicePreference, for bookID: UUID) {
         ReadWithAIVoicePreferences.set(preference, for: bookID)
         guard currentSession?.book.id == bookID else { return }
@@ -1100,6 +1108,7 @@ public final class PlaybackCoordinator {
         let wasPlaying = engine.isPlaying
         if wasPlaying { pause() }
         engine.setReadWithAIVoicePreference(preference)
+        engine.setReadWithAILanguage(ReadWithAIVoicePreferences.language(for: bookID))
         guard wasPlaying, engine.restartReadWithAIVoice() else { return }
 
         mutateSession {
@@ -1610,7 +1619,7 @@ public final class PlaybackCoordinator {
         isEngineLoaded = false
         do {
             resetSilenceBoost()
-            engine.setReadWithAIVoicePreference(ReadWithAIVoicePreferences.preference(for: session.book.id))
+            configureReadWithAIVoice(for: session.book.id)
             try await engine.load(url: source.url, startTime: chapter.startTime + startTime, lease: source.lease)
             guard owns(generation), decodeRecoveryTask == nil else { return }
             isEngineLoaded = true
@@ -1883,6 +1892,18 @@ public final class PlaybackCoordinator {
         }
 
         let engineDuration = validTime(engine.duration)
+        if let engineDuration, session.duration == nil,
+           !usesSharedAudioAsset(
+               in: BookWithChapters(book: session.book, chapters: session.chapters),
+               for: session.chapter
+           ) {
+            mutateSession { $0.duration = engineDuration }
+            await onChapterDurationResolved?(
+                session.book.id,
+                session.chapter.id,
+                engineDuration
+            )
+        }
         let liveDuration = validTime(session.duration) ?? engineDuration
 
         if playhead != livePosition {
@@ -2281,7 +2302,7 @@ public final class PlaybackCoordinator {
                     throw AudioEngineError.missingPlayableURL
                 }
                 guard !Task.isCancelled, self.decodeRecoveryGeneration == generation else { return }
-                self.engine.setReadWithAIVoicePreference(ReadWithAIVoicePreferences.preference(for: session.book.id))
+                self.configureReadWithAIVoice(for: session.book.id)
                 try await self.engine.load(url: source.url, startTime: session.chapter.startTime + position, lease: source.lease)
                 guard !Task.isCancelled, self.decodeRecoveryGeneration == generation else { return }
                 self.decodeRecoveryTask = nil

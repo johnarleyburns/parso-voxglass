@@ -71,4 +71,29 @@ struct EPUBImporterFixtureTests {
 
         #expect(document.sections.compactMap(\.heading) == ["Chapter 1", "Chapter 2", "Chapter 3"])
     }
+
+    /// Liber Liber EPUBs sometimes bundle a print-resolution scan or other
+    /// media larger than the per-entry import cap. The text spine must remain
+    /// importable, and only an attempt to read the oversized entry should fail.
+    @Test func oversizedUnusedEntryDoesNotBlockTheTextSpine() async throws {
+        let url = try #require(Bundle.module.url(
+            forResource: "liber-liber-style-oversized-asset",
+            withExtension: "epub",
+            subdirectory: "EPUB"
+        ))
+        let zip = try ZipReader(contentsOf: url)
+        let huge = try #require(zip.entry(named: "OEBPS/huge.bin"))
+
+        do {
+            _ = try zip.read(huge)
+            Issue.record("Reading the oversized entry should still be rejected")
+        } catch {
+            #expect(error is ZipReaderError)
+        }
+
+        let document = try await EPUBImporter().extract(from: url)
+        #expect(document.language == "it")
+        #expect(document.plainText.contains("enorme"))
+        #expect(document.plainText.contains("si legge"))
+    }
 }
