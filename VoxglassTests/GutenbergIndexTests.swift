@@ -285,7 +285,7 @@ import Foundation
         await store.load()
 
         let preferred = await store.search("frankenstein", preferredLanguages: ["eng"])
-        #expect(preferred.map(\.id) == [1, 2])
+        #expect(preferred.map(\.id) == [1])
     }
 }
 

@@ -50,7 +50,7 @@ struct GutenbergCatalogTests {
 
     @Test func searchUsesTrailingSlashEndpointAndReturnsOnlyEPUBBooks() async throws {
         let books = try await client().search("  law  ")
-        #expect(books.map(\.id) == [123])
+        #expect(books.map(\.id) == [123, 789])
         #expect(books.first?.authorLine == "Doe, Jane")
         #expect(books.first?.epubURL?.absoluteString == "https://mock.gutenberg/123.epub")
         #expect(books.first?.coverURL?.absoluteString == "https://mock.gutenberg/123.jpg")
@@ -61,9 +61,13 @@ struct GutenbergCatalogTests {
         #expect(components.queryItems?.first(where: { $0.name == "search" })?.value == "law")
     }
 
-    @Test func fallbackFiltersLanguagesAndCopyrightedBooksClientSide() async throws {
+    @Test func gutendexKeepsEveryEPUBAvailableForTheFindLanguageFilter() async throws {
         let books = try await client().search("law")
-        #expect(books.map(\.id) == [123])
+        // Language filtering belongs to Find/Discover (hard filter), not the
+        // transport client: a French EPUB must reach the caller so it can be
+        // shown when French is selected.
+        #expect(books.map(\.id) == [123, 789])
+        #expect(books.contains { $0.languages.contains("fr") })
     }
 
     @Test func parserNeverBorrowsAnAuthorFromTheNextResult() {

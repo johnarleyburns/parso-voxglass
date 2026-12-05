@@ -184,24 +184,27 @@ public final class LibraryStore: ObservableObject {
         let snapshot = books
         let sourceByID = self.sourceByID
         Task { @MainActor in
-            var changed = false
-            for book in snapshot {
-                guard sourceByID[book.book.sourceID]?.kind == .readWithAI,
-                      ReadWithAIVoicePreferences.language(for: book.book.id) == nil,
-                      let textURL = book.chapters
-                          .lazy
-                          .compactMap(\.localURL)
-                          .first(where: { $0.pathExtension == "voxtext" }),
-                      let text = try? String(contentsOf: textURL, encoding: .utf8),
-                      let detected = ReadWithAILanguage.detect(in: text) else {
-                    continue
+            let detected = await Task.detached(priority: .utility) {
+                snapshot.compactMap { book -> (UUID, String)? in
+                    guard sourceByID[book.book.sourceID]?.kind == .readWithAI,
+                          ReadWithAIVoicePreferences.language(for: book.book.id) == nil,
+                          let textURL = book.chapters
+                              .lazy
+                              .compactMap(\.localURL)
+                              .first(where: { $0.pathExtension == "voxtext" }),
+                          let text = try? String(contentsOf: textURL, encoding: .utf8),
+                          let language = ReadWithAILanguage.detect(in: text) else {
+                        return nil
+                    }
+                    return (book.book.id, language)
                 }
-                ReadWithAIVoicePreferences.setLanguage(detected, for: book.book.id)
-                changed = true
+            }.value
+            for (bookID, language) in detected {
+                ReadWithAIVoicePreferences.setLanguage(language, for: bookID)
             }
             // Voice labels read the preference registry, not the book rows;
             // republishing the snapshot refreshes any visible Read by AI label.
-            if changed { books = books }
+            if !detected.isEmpty { books = books }
         }
     }
 

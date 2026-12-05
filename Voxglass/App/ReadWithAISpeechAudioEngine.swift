@@ -267,6 +267,25 @@ enum ReadWithAIVoiceCatalog {
         for language: String?,
         preference: ReadWithAIVoicePreference
     ) -> AVSpeechSynthesisVoice? {
+        let code = ReadWithAILanguage.canonicalCode(language)
+
+        // Unknown-language books keep the old behavior: an installed explicit
+        // choice wins even when it is not in the interface language.
+        if code == nil {
+            let all = AVSpeechSynthesisVoice.speechVoices()
+            if !preference.identifier.isEmpty,
+               let selected = all.first(where: { $0.identifier == preference.identifier }) {
+                return selected
+            }
+            if let name = preference.name,
+               let selected = all.first(where: {
+                   $0.name.caseInsensitiveCompare(name) == .orderedSame
+                       && (preference.language == nil || $0.language == preference.language)
+               }) {
+                return selected
+            }
+        }
+
         let candidates = voices(for: language)
         guard !candidates.isEmpty else { return nil }
 
@@ -277,11 +296,11 @@ enum ReadWithAIVoiceCatalog {
         if let name = preference.name,
            let selected = candidates.first(where: {
                $0.name.caseInsensitiveCompare(name) == .orderedSame
+                   && (preference.language == nil || $0.language == preference.language)
            }) {
             return selected
         }
 
-        let code = ReadWithAILanguage.canonicalCode(language)
         let isEnglishDefault = code == nil || code == "en"
         if isEnglishDefault,
            let ava = candidates.first(where: {
