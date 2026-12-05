@@ -683,8 +683,14 @@ struct BookPageView: View {
         let elapsedBeforeChapter: TimeInterval
 
         if let session, session.book.id == resolved.book.id {
+            let libraryDuration = resolved.chapters
+                .first(where: { $0.id == session.chapter.id })?
+                .duration
             chapterFallbackPosition = session.position
-            chapterFallbackDuration = session.chapter.duration ?? session.duration ?? 1
+            chapterFallbackDuration = session.chapter.duration
+                ?? session.duration
+                ?? libraryDuration
+                ?? 1
             elapsedBeforeChapter = session.elapsedBeforeCurrentChapter
         } else {
             // For inactive books, derive chapter-relative values from saved progress
