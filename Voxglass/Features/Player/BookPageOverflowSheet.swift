@@ -205,6 +205,8 @@ struct BookPageOverflowSheet: View {
             if let source = libraryStore.source(for: book.book) {
                 if source.kind == .litteratureAudio {
                     Text("Licensed recording")
+                } else if source.title == "Aozora Bunko" {
+                    Text("Public domain in Japan")
                 } else if source.kind == .librivox || source.kind == .readWithAI || source.kind == .wolneLektury || source.kind == .liberLiber {
                     Text("Public domain")
                 }

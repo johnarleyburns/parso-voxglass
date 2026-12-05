@@ -1,0 +1,16 @@
+{
+  "language": "ja",
+  "locale": "ja",
+  "slug": "ja",
+  "name": "Voxglass",
+  "subtitle": "LibriVoxを、静かに聴く",
+  "description": "70,000冊以上のLibriVoxパブリックドメイン・オーディオブックを、Internet Archive経由で配信。アカウントなし、広告なし、追跡なし。\n\n• LibriVoxカタログ全体をストリーミングまたはダウンロード\n• 章と再生位置を正確に復元\n• 速度変更、スリープタイマー、しおり、スキップ操作\n• オフライン再生、Apple Watch、CarPlay\n• AI音声で読む：Project Gutenbergと青空文庫の本を朗読\n• ダークモード優先、ライトモード完全対応\n\n本棚、履歴、再生位置は端末内に保存されます。VoxglassがLibriVox、Project Gutenberg、Internet Archive、Wolne Lektury、Liber Liber、Litteratureaudio、青空文庫に接続するのは、検索または再生・ダウンロードを選んだときだけです。",
+  "keywords": "オーディオブック,朗読,LibriVox,パブリックドメイン,オフライン,CarPlay,Apple Watch,スリープタイマー,しおり,青空文庫",
+  "promotionalText": "ダークモード優先、ライトモード完全対応。70,000冊以上のLibriVoxオーディオブック、広告なし、アカウントなし、追跡なし。",
+  "whatsNew": "青空文庫の日本語テキストをAI音声で読めるようになりました。日本語のWebサイトとスクリーンショットも追加。",
+  "supportUrl": "https://johnarleyburns.github.io/parso-voxglass/ja/",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-voxglass/ja/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-voxglass/ja/privacy.html",
+  "search": "坊っちゃん",
+  "nowPlaying": "坊っちゃん"
+}

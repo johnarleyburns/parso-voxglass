@@ -13,6 +13,7 @@ final class AppServices: ObservableObject {
     let wolneLekturyStore: WolneLekturyStore
     let liberLiberStore: LiberLiberStore
     let litteratureAudioStore: LitteratureAudioStore
+    let aozoraBunkoStore: AozoraBunkoStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -49,6 +50,7 @@ final class AppServices: ObservableObject {
         self.wolneLekturyStore = WolneLekturyStore()
         self.liberLiberStore = LiberLiberStore()
         self.litteratureAudioStore = LitteratureAudioStore()
+        self.aozoraBunkoStore = AozoraBunkoStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,

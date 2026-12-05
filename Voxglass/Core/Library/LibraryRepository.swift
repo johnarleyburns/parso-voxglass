@@ -1177,7 +1177,7 @@ public final class LibraryRepository: @unchecked Sendable {
         )
         return request.chapters.enumerated().map { index, item in
             let estimated = item.estimatedDuration ?? (try? String(contentsOf: item.textURL, encoding: .utf8))
-                .map { ReadWithAIDurationEstimate.duration(for: $0) }
+                .map { ReadWithAIDurationEstimate.duration(for: $0, language: request.language) }
             return Chapter(
                 id: reusable[item.title]?.id ?? UUID(),
                 bookID: bookID,

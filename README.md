@@ -74,19 +74,25 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
-**Direct libraries:** Polish, Italian, and French have optional direct libraries. When Polish is enabled, the Find
-catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne Lektury Books** as independent
-sources; when Italian is enabled it exposes **Liber Liber Audiobooks** and **Liber Liber Books**;
-when French is enabled it exposes **Litteratureaudio Audiobooks**. Every source is included in **All**
-by default. Native recordings import as audiobooks; text editions use the EPUB → Read with AI path.
-Each stream loads, caches, searches, and reports errors independently — one endpoint being unavailable
-must never empty another — and only loads when its language is enabled (an empty selection means all
-languages). Each new direct library must follow the same contract: independent audio and text streams,
-included in All, a catalogue-menu entry, and a same-PR privacy-policy update naming the provider and
-what it serves. **Litteratureaudio is the first explicit audio-only exception:** it has no text or EPUB
+**Direct libraries:** Polish, Italian, French, and Japanese have optional direct libraries. When
+Polish is enabled, the Find catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne Lektury
+Books** as independent sources; when Italian is enabled it exposes **Liber Liber Audiobooks** and
+**Liber Liber Books**; when French is enabled it exposes **Litteratureaudio Audiobooks**; when
+Japanese is enabled it exposes **Aozora Bunko Books**. Every source is included in **All** by default.
+Native recordings import as audiobooks; text editions use the Read with AI path. Each stream loads,
+caches, searches, and reports errors independently — one endpoint being unavailable must never empty
+another — and only loads when its language is enabled (an empty selection means all languages). Each
+new direct library must follow the same contract: independent streams, included in All, a
+catalogue-menu entry, and a same-PR privacy-policy update naming the provider and what it serves.
+
+Two provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
 catalogue, so it adds one menu entry, not a fake Books stream. Its bundled index contains **only the
 740 works with an explicit Creative Commons or public-domain term**; the 9,167 works whose site terms
-require prior narrator permission are deliberately excluded.
+require prior narrator permission are deliberately excluded. **Aozora Bunko is text-only:** it has no
+native audio, so it adds one Books entry, not a fake audiobook stream. Its bundled index contains
+**17,345 works that Aozora marks as public domain in Japan** and hosts on its main server, including
+translations and the Japan-only life+50 cohort, per the owner's legal decision. The 488
+copyright/permission-only works are excluded.
 
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
@@ -138,6 +144,9 @@ The opening is: *the same catalog in a player that respects you*.
 - [x] **Litteratureaudio (French)** — a bundled 740-work native-audiobook index containing only works
       with an explicit CC/public-domain term, shown in Find's catalogue menu and in All when French is
       enabled. Audio-only: Litteratureaudio has no text or EPUB catalogue.
+- [x] **Aozora Bunko (Japanese)** — a bundled 17,345-work text-only index of works Aozora marks as
+      public domain in Japan, with live XHTML → `.voxtext` import and a Japanese Read with AI voice.
+      Shown in Find's catalogue menu and in All when Japanese is enabled. No native Aozora audio.
 
 ### Future (not yet planned)
 
@@ -167,7 +176,7 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | Shipped |
 | 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
 | 4 | Hebrew | Project Ben-Yehuda | — | 10,078 public-domain works | Next text-only candidate |
-| 5 | Japanese | Aozora Bunko | — | 12,409 worldwide-safe text works (17,352 Japan-PD) | **Researched — text-only** (`design/aozora-bunko-japanese-research.md`) |
+| 5 | Japanese | Aozora Bunko | — | 17,345 Japan-PD text works (all Aozora-hosted) | **Shipped text-only** |
 | 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Needs API/permission |
 
 ### 1. French — Litteratureaudio (shipped, audio-only)
@@ -213,22 +222,26 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 - Impact: Hebrew AI narration grows from 6 Gutenberg EPUBs to roughly 10,084 works before dedupe. No
   native audio is added.
 
-### 5. Japanese — Aozora Bunko (researched, text-only)
+### 5. Japanese — Aozora Bunko (shipped, text-only)
 
-Full report: `design/aozora-bunko-japanese-research.md`.
+Full research: `design/aozora-bunko-japanese-research.md`.
 
 - Aozora has **17,840 works**: **17,352** with copyright expired in Japan and **488** still
-  copyright/permission-only. It has **no audio** and no official EPUB/API.
-- Japanese public domain is not automatically worldwide public domain. **12,409** non-translation
-  works have every listed contributor dead by 1955 and are worldwide-safe; **4,456** works with
-  contributors who died in 1956–1967 remain in copyright in life+70 countries until 2027–2038, and
-  **479** translations need separate review. V1 should bundle only the 12,409 worldwide-safe works.
+  copyright/permission-only. It has **no native audio**, no official EPUB, and no official API.
+- Voxglass bundles **17,345 works** with Aozora’s `作品著作権フラグ == なし` flag and an
+  Aozora-hosted XHTML file on the main server. The 488 copyright/permission works are excluded. The
+  index includes **741 translations** and the Japan-only life+50 cohort, per the owner’s legal
+  decision. Four external-link-only and three no-file works are not importable.
+- Public-domain status is a Japanese-law determination, not a worldwide claim; the app labels these
+  works **“Public domain in Japan.”** Re-run `scripts/build_aozora_bunko_index.py` as the catalogue
+  and legal position evolve.
+- Integration: official CSV index plus live 図書カード/XHTML, decoded from Shift_JIS/CP932, parsed for
+  ruby, gaiji, headings, and notes, then written directly as `.voxtext` for Read with AI. Gate on
+  `jpn`; the speech language is `ja`, with a Japanese-specific 7 characters/second duration clock.
+  Aozora is a **Books-only** exception to the two-stream contract.
 - Do not build an Aozora audio stream. LibriVox Japanese (37 items, 97.7 hours) is already available
   through the LibriVox source.
-- Integration: official CSV index plus live 図書カード/XHTML, decoded from Shift_JIS, parsed for ruby,
-  gaiji images, headings, and notes, then written directly as `.voxtext` for Read with AI. Gate on
-  `jpn`; the speech language is `ja`. Aozora is a **Books-only** exception to the two-stream contract.
-- Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 12,430 works. No native audio
+- Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 17,350 works. No native audio
   is added.
 
 ### 6. Chinese — Chinese Text Project
