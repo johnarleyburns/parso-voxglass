@@ -77,9 +77,9 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         text = try String(contentsOf: url, encoding: .utf8)
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AudioEngineError.unplayableAudio }
         activeVoiceIdentifier = nil
-        estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, rate: activeRate)
+        estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, rate: activeRate, language: preferredLanguage)
         position = min(max(0, startTime), estimatedDuration ?? startTime)
-        utteranceStart = Self.characterOffset(in: text, at: position, rate: activeRate)
+        utteranceStart = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
         lastEndPosition = 0
         lastEndDuration = estimatedDuration
         lastEndWasVerified = false
@@ -100,7 +100,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     @discardableResult
     func restartReadWithAIVoice() -> Bool {
         guard !text.isEmpty, synthesizer.isSpeaking else { return false }
-        let offset = Self.characterOffset(in: text, at: position, rate: activeRate)
+        let offset = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
         _ = synthesizer.pauseSpeaking(at: .immediate)
         stopImmediately()
         speak(from: offset)
@@ -115,7 +115,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
                 // (and thus its original voice). Recreate the remainder at the
                 // current word boundary so a newly chosen voice takes effect
                 // on the very next Play press.
-                let offset = Self.characterOffset(in: text, at: position, rate: activeRate)
+                let offset = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
                 stopImmediately()
                 speak(from: offset, voice: selectedVoice)
                 return
@@ -132,7 +132,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     }
     func seek(to position: TimeInterval) async {
         self.position = min(max(0, position), estimatedDuration ?? position)
-        utteranceStart = Self.characterOffset(in: text, at: self.position, rate: activeRate)
+        utteranceStart = Self.characterOffset(in: text, at: self.position, rate: activeRate, language: preferredLanguage)
         let resume = speaking
         stopImmediately()
         if resume { speak(from: utteranceStart) }
@@ -176,7 +176,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange, utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }
         let offset = utteranceStart + characterRange.location
-        position = Self.time(forCharacterOffset: offset, rate: activeRate)
+        position = Self.time(forCharacterOffset: offset, rate: activeRate, language: preferredLanguage)
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) {
@@ -224,11 +224,23 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     ) -> String {
         ReadWithAIVoiceCatalog.displayName(for: preference, language: language)
     }
-    private static func characterOffset(in text: String, at time: TimeInterval, rate: Float) -> Int {
-        min(text.count, max(0, Int((time * ReadWithAIDurationEstimate.charactersPerSecond(rate: rate)).rounded())))
+    private static func characterOffset(
+        in text: String,
+        at time: TimeInterval,
+        rate: Float,
+        language: String?
+    ) -> Int {
+        let cps = ReadWithAIDurationEstimate.charactersPerSecond(rate: rate, language: language)
+        return min(text.count, max(0, Int((time * cps).rounded())))
     }
-    private static func time(forCharacterOffset offset: Int, rate: Float) -> TimeInterval {
-        Double(offset) / ReadWithAIDurationEstimate.charactersPerSecond(rate: rate)
+
+    private static func time(
+        forCharacterOffset offset: Int,
+        rate: Float,
+        language: String?
+    ) -> TimeInterval {
+        let cps = ReadWithAIDurationEstimate.charactersPerSecond(rate: rate, language: language)
+        return Double(offset) / cps
     }
 }
 

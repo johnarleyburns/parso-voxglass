@@ -249,3 +249,114 @@ struct LitteratureAudioBookPreview: View {
         }
     }
 }
+
+/// Preview/import sheet for an Aozora Bunko Japanese text work. The source is
+/// text-only, so the action creates local `.voxtext` chapters for Read with AI.
+struct AozoraBunkoBookPreview: View {
+    let work: AozoraBunkoWork
+    @Binding var showingNowPlaying: Bool
+
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @Environment(AozoraBunkoStore.self) private var aozoraBunko
+    @Environment(PlaybackCoordinator.self) private var playback
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var isPreparing = false
+    @State private var error: String?
+
+    var body: some View {
+        ZStack {
+            VoxglassBackground()
+            NavigationStack {
+                VStack(alignment: .leading, spacing: 18) {
+                    Image(systemName: "text.book.closed.fill")
+                        .font(.system(.largeTitle))
+                        .foregroundStyle(Palette.brass)
+                    Text(work.displayTitle)
+                        .voxFont(.title, weight: .bold)
+                        .foregroundStyle(Palette.ink)
+                    Text(work.authorLine)
+                        .voxFont(.body)
+                        .foregroundStyle(Palette.ink2)
+                    if !work.translatorLine.isEmpty {
+                        Text("Translator: \(work.translatorLine)")
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink2)
+                    }
+                    Label("Aozora Bunko (青空文庫) · Japanese text", systemImage: "text.book.closed")
+                        .voxFont(.caption, weight: .bold)
+                        .foregroundStyle(Palette.brass)
+
+                    Text("Voxglass will download this public-domain Japanese text once, keep it on this iPhone, and read it aloud with a Japanese system voice.")
+                        .voxFont(.body)
+                        .foregroundStyle(Palette.ink2)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        if !work.writingStyle.isEmpty {
+                            Text(work.writingStyle)
+                                .voxFont(.caption, weight: .bold)
+                                .foregroundStyle(Palette.brass)
+                        }
+                        Text("Public domain in Japan. Aozora Bunko is a text library, so this is a Books-only source with no native audio.")
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink3)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("Source: \(work.cardURL.absoluteString)")
+                            .voxFont(.caption2)
+                            .foregroundStyle(Palette.ink3)
+                            .textSelection(.enabled)
+                    }
+
+                    Spacer()
+
+                    Button {
+                        Task { await addAndPreview() }
+                    } label: {
+                        HStack {
+                            if isPreparing { ProgressView() }
+                            Text(isPreparing ? "Preparing…" : "Preview with Read with AI")
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Palette.brass)
+                    .disabled(isPreparing)
+                }
+                .padding(24)
+                .navigationTitle("Book Preview")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+                .alert("Couldn't Prepare Book", isPresented: Binding(
+                    get: { error != nil },
+                    set: { if !$0 { error = nil } }
+                )) {
+                    Button("OK", role: .cancel) { error = nil }
+                } message: {
+                    Text(error ?? "")
+                }
+            }
+        }
+    }
+
+    private func addAndPreview() async {
+        isPreparing = true
+        defer { isPreparing = false }
+        do {
+            let request = try await AozoraTextImporter.downloadAndPrepare(work: work)
+            guard let imported = await libraryStore.importReadWithAI(request) else {
+                throw AozoraBunkoError.noReadableText
+            }
+            await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw AozoraBunkoError.noReadableText
+            }
+            showingNowPlaying = true
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}

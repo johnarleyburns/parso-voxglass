@@ -70,10 +70,13 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
     case liberLiberAudiobooks, liberLiberText
     /// French Litteratureaudio audiobooks (explicit CC/public-domain works).
     case litteratureAudioAudiobooks
+    /// Japanese Aozora Bunko books (Aozora Japan-public-domain works).
+    case aozoraBunkoBooks
 
     public enum SearchDestination: Equatable, Sendable {
         case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText,
-             liberLiberAudiobooks, liberLiberText, litteratureAudioAudiobooks, none
+             liberLiberAudiobooks, liberLiberText, litteratureAudioAudiobooks,
+             aozoraBunkoBooks, none
     }
 
     public func searchDestination(hasSelectedCollection: Bool) -> SearchDestination {
@@ -87,6 +90,7 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
         case .liberLiberAudiobooks: .liberLiberAudiobooks
         case .liberLiberText: .liberLiberText
         case .litteratureAudioAudiobooks: .litteratureAudioAudiobooks
+        case .aozoraBunkoBooks: .aozoraBunkoBooks
         }
     }
 }

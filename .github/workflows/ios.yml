@@ -150,7 +150,7 @@ jobs:
           # github.com hosts the GPLv3 source link, and this repository's
           # GitHub Pages site hosts the public privacy policy. Neither is a
           # runtime API endpoint the app calls.
-          disallowed="$(printf '%s\n' "$matches" | grep -Ev 'archive\.org|librivox\.org|wolnelektury\.pl|liberliber\.it|liberliber\.eu|litteratureaudio\.com|creativecommons\.org|parso\.guru|wikipedia\.org|greaterbooks\.com|gutendex\.com|poetrydb\.org|wikisource\.org|gutenberg\.org|github\.com/johnarleyburns/parso-voxglass|johnarleyburns\.github\.io/parso-voxglass' || true)"
+          disallowed="$(printf '%s\n' "$matches" | grep -Ev 'archive\.org|librivox\.org|wolnelektury\.pl|liberliber\.it|liberliber\.eu|litteratureaudio\.com|aozora\.gr\.jp|creativecommons\.org|parso\.guru|wikipedia\.org|greaterbooks\.com|gutendex\.com|poetrydb\.org|wikisource\.org|gutenberg\.org|github\.com/johnarleyburns/parso-voxglass|johnarleyburns\.github\.io/parso-voxglass' || true)"
           if [ -n "$disallowed" ]; then
             echo "::error title=Network endpoint guard::Only approved content providers, the project's source URL, and its GitHub Pages privacy-policy URL are allowed."
             printf '%s\n' "$disallowed"

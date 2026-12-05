@@ -43,7 +43,9 @@ import Testing
         #expect(text.contains("Text(\"Liber Liber Audiobooks\").tag(FindSourceFilter.liberLiberAudiobooks)"))
         #expect(text.contains("Text(\"Liber Liber Books\").tag(FindSourceFilter.liberLiberText)"))
         #expect(text.contains("Text(\"Litteratureaudio Audiobooks\").tag(FindSourceFilter.litteratureAudioAudiobooks)"))
+        #expect(text.contains("Text(\"Aozora Bunko Books\").tag(FindSourceFilter.aozoraBunkoBooks)"))
         #expect(!text.contains("Litteratureaudio Books"))
+        #expect(!text.contains("Aozora Bunko Audiobooks"))
         #expect(!text.contains("sourcePill"))
 
         let catalogMenu = try #require(text.range(of: "private var discoverCatalogMenu"))
@@ -76,6 +78,7 @@ import Testing
         #expect(text.contains("await store.searchLibriVox(term)"))
         #expect(text.contains("await searchGutenberg(term, searchID: searchID)"))
         #expect(text.contains("await searchLitteratureAudio(term, searchID: litteratureID)"))
+        #expect(text.contains("await searchAozora(term, searchID: aozoraID)"))
     }
 
     @Test func litteratureaudioIsDocumentedAndDisclosed() throws {
@@ -83,10 +86,14 @@ import Testing
         #expect(readme.contains("Litteratureaudio"))
         #expect(readme.contains("explicit CC/public-domain"))
         #expect(readme.contains("740"))
+        #expect(readme.contains("Aozora Bunko"))
+        #expect(readme.contains("17,345"))
         let privacy = try source("docs/privacy.html")
         #expect(privacy.contains("Litteratureaudio"))
+        #expect(privacy.contains("Aozora Bunko"))
         let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
         #expect(settings.contains("Litteratureaudio"))
+        #expect(settings.contains("Aozora Bunko"))
     }
 
     private func source(_ relativePath: String) throws -> String {
