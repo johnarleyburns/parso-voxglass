@@ -661,6 +661,13 @@ struct BookPageView: View {
                     .padding(.horizontal, 9)
                     .padding(.vertical, 3)
                     .background(Capsule().fill(Palette.hairline))
+            } else if libraryStore.source(for: resolved.book)?.title == "Aozora Bunko" {
+                Text("Public domain in Japan")
+                    .voxFont(.caption2, weight: .semibold)
+                    .foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Palette.hairline))
             } else {
                 Text("Public domain")
                     .voxFont(.caption2, weight: .semibold)

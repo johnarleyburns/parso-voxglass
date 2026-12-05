@@ -156,17 +156,31 @@ enum AozoraHTMLParser {
             throw AozoraBunkoError.noReadableText
         }
         html = html.replacingOccurrences(of: "\u{FEFF}", with: "")
+        html = html.replacingOccurrences(
+            of: "<!--.*?-->",
+            with: "",
+            options: .regularExpression
+        )
         html = removeElement(named: "head", from: html)
         html = removeElement(named: "script", from: html)
         html = removeElement(named: "style", from: html)
 
-        let bibliography = extractBalancedDiv(
+        let bibliography = extractSection(
             className: "bibliographical_information",
-            from: html
+            from: html,
+            endMarkers: ["</body>"]
         ).map(plainText)
-        let main = extractBalancedDiv(className: "main_text", from: html)
-            ?? extractElement(named: "body", from: html)
-            ?? html
+        let main = extractSection(
+            className: "main_text",
+            from: html,
+            endMarkers: [
+                "<div class=\"bibliographical_information\"",
+                "<div class='bibliographical_information'",
+                "<div class=\"after_text\"",
+                "<div class='after_text'",
+                "</body>"
+            ]
+        ) ?? extractElement(named: "body", from: html) ?? html
 
         let (events, imagesOmitted, gaijiReplaced) = tokenize(main)
         let sections = makeSections(events, fallbackTitle: fallbackTitle)
@@ -212,7 +226,11 @@ enum AozoraHTMLParser {
         return String(html[range])
     }
 
-    private static func extractBalancedDiv(className: String, from html: String) -> String? {
+    private static func extractSection(
+        className: String,
+        from html: String,
+        endMarkers: [String]
+    ) -> String? {
         let pattern = #"(?is)<div\b[^>]*class\s*=\s*["'][^"']*\b\#(className)\b[^"']*["'][^>]*>"#
         guard let regex = try? NSRegularExpression(pattern: pattern),
               let match = regex.firstMatch(
@@ -222,24 +240,17 @@ enum AozoraHTMLParser {
               let openRange = Range(match.range, in: html) else {
             return nil
         }
-        var depth = 1
-        var cursor = openRange.upperBound
-        while cursor < html.endIndex {
-            let open = html.range(of: "<div", options: .caseInsensitive, range: cursor..<html.endIndex)
-            let close = html.range(of: "</div", options: .caseInsensitive, range: cursor..<html.endIndex)
-            guard let close else { return nil }
-            if let open, open.lowerBound < close.lowerBound {
-                depth += 1
-                cursor = open.upperBound
-            } else {
-                depth -= 1
-                if depth == 0 {
-                    return String(html[openRange.upperBound..<close.lowerBound])
-                }
-                cursor = close.upperBound
+        var end = html.endIndex
+        for marker in endMarkers {
+            if let range = html.range(
+                of: marker,
+                options: [.caseInsensitive],
+                range: openRange.upperBound..<html.endIndex
+            ), range.lowerBound < end {
+                end = range.lowerBound
             }
         }
-        return nil
+        return String(html[openRange.upperBound..<end])
     }
 
     private static func tokenize(_ html: String) -> ([Event], Int, Int) {
