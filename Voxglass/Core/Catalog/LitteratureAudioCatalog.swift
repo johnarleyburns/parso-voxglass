@@ -290,7 +290,8 @@ public struct LitteratureAudioClient: @unchecked Sendable {
         } else {
             return nil
         }
-        guard let index = try? JSONDecoder().decode(LitteratureAudioIndex.self, from: data),
+        guard let data,
+              let index = try? JSONDecoder().decode(LitteratureAudioIndex.self, from: data),
               index.schema == 1,
               index.licencePolicy == "explicit-cc-or-public-domain-only",
               index.count == index.books.count,
