@@ -368,6 +368,24 @@ public final class LibraryStore: ObservableObject {
         }
     }
 
+    public func importLitteratureAudio(
+        _ book: LitteratureAudioBook,
+        detail: LitteratureAudioDetail
+    ) async -> BookWithChapters? {
+        isImporting = true
+        defer { isImporting = false }
+
+        do {
+            let imported = try await repository.importLitteratureAudio(book, detail: detail)
+            await refresh()
+            await onBookImported?(imported.book.id)
+            return imported
+        } catch {
+            importError = error.localizedDescription
+            return nil
+        }
+    }
+
     public func importWolneLekturyAudio(
         _ book: WolneLekturyBook,
         detail: WolneLekturyDetail

@@ -7,6 +7,7 @@ struct BrowseView: View {
     @Environment(GutenbergIndexStore.self) private var gutenbergIndex
     @Environment(WolneLekturyStore.self) private var wolneLektury
     @Environment(LiberLiberStore.self) private var liberLiber
+    @Environment(LitteratureAudioStore.self) private var litteratureAudio
     @Environment(PlaybackCoordinator.self) private var playback
     @Binding var showingNowPlaying: Bool
     @State private var selectedCollection: IACollection?
@@ -31,21 +32,26 @@ struct BrowseView: View {
     @State private var combinedResults: [MergedSearchResult] = []
     @State private var wolneResults: [WolneLekturyBook] = []
     @State private var liberLiberResults: [LiberLiberBook] = []
+    @State private var litteratureAudioResults: [LitteratureAudioBook] = []
     @State private var isSearchingGutenberg = false
     @State private var isSearchingWolne = false
     @State private var isSearchingLiberLiber = false
+    @State private var isSearchingLitteratureAudio = false
     @State private var gutenbergSearchID = UUID()
     @State private var wolneSearchID = UUID()
     @State private var liberLiberSearchID = UUID()
+    @State private var litteratureAudioSearchID = UUID()
     @State private var combinedSearchID = UUID()
     @State private var gutenbergTask: Task<Void, Never>?
     @State private var wolneTask: Task<Void, Never>?
     @State private var liberLiberTask: Task<Void, Never>?
+    @State private var litteratureAudioTask: Task<Void, Never>?
     @State private var librivoxTask: Task<Void, Never>?
     @State private var collectionLoadTask: Task<Void, Never>?
     @State private var selectedGutenbergBook: GutenbergBook?
     @State private var selectedWolneBook: WolneLekturyBook?
     @State private var selectedLiberLiberBook: LiberLiberBook?
+    @State private var selectedLitteratureAudioBook: LitteratureAudioBook?
     @State private var searchLifecycle = FindSearchLifecycle()
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
@@ -89,6 +95,12 @@ struct BrowseView: View {
             LiberLiberBookPreview(book: book, showingNowPlaying: $showingNowPlaying)
                 .environmentObject(libraryStore)
                 .environment(liberLiber)
+                .environment(playback)
+        }
+        .sheet(item: $selectedLitteratureAudioBook) { book in
+            LitteratureAudioBookPreview(book: book, showingNowPlaying: $showingNowPlaying)
+                .environmentObject(libraryStore)
+                .environment(litteratureAudio)
                 .environment(playback)
         }
         .alert(isPresented: errorBinding) {
@@ -154,7 +166,16 @@ struct BrowseView: View {
                 if sourceFilter == .wolneAudiobooks || sourceFilter == .wolneText {
                     sourceFilter = .all
                 }
+            }
+            if !liberLiberEnabled {
+                liberLiberResults = []
                 if sourceFilter == .liberLiberAudiobooks || sourceFilter == .liberLiberText {
+                    sourceFilter = .all
+                }
+            }
+            if !litteratureAudioEnabled {
+                litteratureAudioResults = []
+                if sourceFilter == .litteratureAudioAudiobooks {
                     sourceFilter = .all
                 }
             }
@@ -267,6 +288,9 @@ struct BrowseView: View {
                 if liberLiberEnabled {
                     Text("Liber Liber Audiobooks").tag(FindSourceFilter.liberLiberAudiobooks)
                     Text("Liber Liber Books").tag(FindSourceFilter.liberLiberText)
+                }
+                if litteratureAudioEnabled {
+                    Text("Litteratureaudio Audiobooks").tag(FindSourceFilter.litteratureAudioAudiobooks)
                 }
             }
             .pickerStyle(.inline)
@@ -503,6 +527,21 @@ struct BrowseView: View {
                     } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
                         EmptyStatePanel(title: wolneEmptyTitle, message: wolneEmptyMessage, systemImage: "books.vertical", usesThreeSizeTypography: true)
                     }
+                } else if sourceFilter == .litteratureAudioAudiobooks {
+                    if !combinedResults.isEmpty {
+                        combinedResultSection
+                    } else if isSearchingLitteratureAudio {
+                        combinedLoadingSection
+                    } else if let error = litteratureAudio.error {
+                        litteratureAudioUnavailablePanel(error)
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                        EmptyStatePanel(
+                            title: litteratureAudioEmptyTitle,
+                            message: litteratureAudioEmptyMessage,
+                            systemImage: "books.vertical",
+                            usesThreeSizeTypography: true
+                        )
+                    }
                 } else if sourceFilter == .liberLiberAudiobooks || sourceFilter == .liberLiberText {
                     if !combinedResults.isEmpty {
                         combinedResultSection
@@ -649,10 +688,11 @@ struct BrowseView: View {
 
     private var isSearchingCurrentSource: Bool {
         switch sourceFilter {
-        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne
+        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio
         case .gutenberg: isSearchingGutenberg
         case .wolneAudiobooks, .wolneText: isSearchingWolne
         case .liberLiberAudiobooks, .liberLiberText: isSearchingLiberLiber
+        case .litteratureAudioAudiobooks: isSearchingLitteratureAudio
         case .librivox, .collections: catalogStore.isSearching
         }
     }
@@ -667,6 +707,7 @@ struct BrowseView: View {
                 case .all: !combinedResults.isEmpty
                 case .wolneAudiobooks, .wolneText: !combinedResults.isEmpty
                 case .liberLiberAudiobooks, .liberLiberText: !combinedResults.isEmpty
+                case .litteratureAudioAudiobooks: !combinedResults.isEmpty
                 case .gutenberg: !gutenbergResults.isEmpty
                 case .librivox, .collections: !catalogStore.results.isEmpty
                 }
@@ -897,6 +938,12 @@ struct BrowseView: View {
                 await searchLiberLiber(term, searchID: liberID, mode: .all)
                 await refreshCombinedResults(term: term, searchID: combinedID)
             }
+            let litteratureID = litteratureAudioSearchID
+            litteratureAudioTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchLitteratureAudio(term, searchID: litteratureID)
+                await refreshCombinedResults(term: term, searchID: combinedID)
+            }
         case .wolneAudiobooks, .wolneText:
             let wolneID = wolneSearchID
             let combinedID = UUID()
@@ -920,6 +967,17 @@ struct BrowseView: View {
                 guard !Task.isCancelled else { return }
                 await searchLiberLiber(term, searchID: liberID, mode: mode)
                 await refreshLiberLiberOnlyResults(term: term, searchID: combinedID)
+            }
+        case .litteratureAudioAudiobooks:
+            let litteratureID = litteratureAudioSearchID
+            let combinedID = UUID()
+            combinedSearchID = combinedID
+            combinedResults = []
+            litteratureAudioResults = []
+            litteratureAudioTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchLitteratureAudio(term, searchID: litteratureID)
+                await refreshLitteratureAudioOnlyResults(term: term, searchID: combinedID)
             }
         case .collection:
             guard let selectedCollection else { return }
@@ -954,20 +1012,23 @@ struct BrowseView: View {
             let gutenberg = gutenbergTask
             let wolne = wolneTask
             let liber = liberLiberTask
+            let litterature = litteratureAudioTask
             await withTaskCancellationHandler {
                 await libriVox?.value
                 await gutenberg?.value
                 await wolne?.value
                 await liber?.value
+                await litterature?.value
             } onCancel: {
                 libriVox?.cancel()
                 gutenberg?.cancel()
                 wolne?.cancel()
                 liber?.cancel()
+                litterature?.cancel()
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
-            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask
+            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask
             await withTaskCancellationHandler {
                 await request?.value
             } onCancel: {
@@ -986,6 +1047,7 @@ struct BrowseView: View {
             gutenberg: gutenbergResults,
             wolneLektury: wolneResults,
             liberLiber: liberLiberResults,
+            litteratureAudio: litteratureAudioResults,
             preferredLanguages: selectedLanguages
         )
     }
@@ -1009,6 +1071,11 @@ struct BrowseView: View {
         liberLiberSearchID = UUID()
         liberLiberResults = []
         isSearchingLiberLiber = false
+        litteratureAudioTask?.cancel()
+        litteratureAudioTask = nil
+        litteratureAudioSearchID = UUID()
+        litteratureAudioResults = []
+        isSearchingLitteratureAudio = false
         combinedSearchID = UUID()
         combinedResults = []
         invalidateGutenbergSearch()
@@ -1106,6 +1173,35 @@ struct BrowseView: View {
         )
     }
 
+    private func searchLitteratureAudio(_ term: String, searchID: UUID) async {
+        guard litteratureAudioSearchID == searchID,
+              litteratureAudioEnabled,
+              !term.isEmpty,
+              !Task.isCancelled else { return }
+        isSearchingLitteratureAudio = true
+        defer {
+            if litteratureAudioSearchID == searchID { isSearchingLitteratureAudio = false }
+        }
+        let results = litteratureAudio.search(term)
+        guard litteratureAudioSearchID == searchID, !Task.isCancelled else { return }
+        litteratureAudioResults = results
+    }
+
+    private func refreshLitteratureAudioOnlyResults(term: String, searchID: UUID) async {
+        guard sourceFilter == .litteratureAudioAudiobooks,
+              combinedSearchID == searchID,
+              !Task.isCancelled else { return }
+        combinedResults = MergedSearchRanker().rank(
+            query: term,
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [],
+            liberLiber: [],
+            litteratureAudio: litteratureAudioResults,
+            preferredLanguages: selectedLanguages
+        )
+    }
+
     private func searchGutenberg(_ term: String, searchID: UUID) async {
         guard sourceFilter == .gutenberg || sourceFilter == .all,
               gutenbergSearchID == searchID, !term.isEmpty, !Task.isCancelled else {
@@ -1191,6 +1287,7 @@ struct BrowseView: View {
         case .wolneText: "Searching Wolne Lektury books"
         case .liberLiberAudiobooks: "Searching Liber Liber audiobooks"
         case .liberLiberText: "Searching Liber Liber books"
+        case .litteratureAudioAudiobooks: "Searching Litteratureaudio audiobooks"
         case .librivox: "Searching LibriVox"
         case .collections: "Loading collection"
         }
@@ -1208,6 +1305,30 @@ struct BrowseView: View {
             return "Try an Italian audiobook title or author, like I promessi sposi."
         }
         return "Try an Italian book title or author, like I promessi sposi or Pinocchio."
+    }
+
+    private var litteratureAudioEmptyTitle: LocalizedStringKey {
+        "No Litteratureaudio Audiobooks"
+    }
+
+    private var litteratureAudioEmptyMessage: LocalizedStringKey {
+        "Try a French audiobook title or author, like Les Misérables."
+    }
+
+    private func litteratureAudioUnavailablePanel(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Litteratureaudio catalog unavailable")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text(error)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.litteratureaudio.unavailable")
     }
 
     private var activeWolneError: String? {
@@ -1424,6 +1545,41 @@ struct BrowseView: View {
                 }
                 .padding(14)
             }
+        case .litteratureAudio(let book):
+            let metadata = "LITTERATUREAUDIO · \(book.licence.displayName.uppercased())"
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: book.title,
+                    author: book.authorLine,
+                    description: book.attributionText,
+                    coverURL: nil,
+                    metadata: metadata,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(
+                        title: book.title,
+                        author: book.authorLine,
+                        coverURL: nil,
+                        size: 48,
+                        shape: .portrait
+                    )
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(book.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(book.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text(metadata)
+                            .voxFont(LibraryScreenTypography.card, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }
+                .padding(14)
+            }
         }
     }
 
@@ -1437,6 +1593,8 @@ struct BrowseView: View {
             "Wolne Lektury"
         case .liberLiber:
             "Liber Liber"
+        case .litteratureAudio:
+            "Litteratureaudio"
         }
     }
 
@@ -1450,6 +1608,8 @@ struct BrowseView: View {
             selectedWolneBook = book
         case .liberLiber(let book):
             selectedLiberLiberBook = book
+        case .litteratureAudio(let book):
+            selectedLitteratureAudioBook = book
         }
     }
 
@@ -1674,6 +1834,10 @@ struct BrowseView: View {
 
     private var liberLiberEnabled: Bool {
         LiberLiberSource.isEnabled(for: selectedLanguages)
+    }
+
+    private var litteratureAudioEnabled: Bool {
+        LitteratureAudioSource.isEnabled(for: selectedLanguages)
     }
 
     private var discoverErrorMessage: String {

@@ -1098,7 +1098,7 @@ struct AboutView: View {
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text("Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled and Liber Liber when Italian is enabled, only when you search or choose something to play or download. Those providers receive the ordinary network information needed to answer your request.")
+            Text("Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled, Liber Liber when Italian is enabled, and Litteratureaudio when French is enabled, only when you search or choose something to play or download. Those providers receive the ordinary network information needed to answer your request.")
                 .voxFont(.footnote)
                 .foregroundStyle(Palette.ink2)
                 .padding(.horizontal, 14)

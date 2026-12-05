@@ -74,15 +74,19 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
-**Direct libraries:** Polish and Italian are the first optional direct libraries. When Polish is enabled, the Find
+**Direct libraries:** Polish, Italian, and French have optional direct libraries. When Polish is enabled, the Find
 catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne Lektury Books** as independent
-sources; when Italian is enabled it exposes **Liber Liber Audiobooks** and **Liber Liber Books**.
-Both streams are included in **All** by default. Native recordings import as audiobooks; text
-editions use the EPUB → Read with AI path. Each stream loads, caches, searches, and reports errors
-independently — one endpoint being unavailable must never empty the other — and only loads when its
-language is enabled (an empty selection means all languages). Each new direct library must follow the
-same contract: independent audio and text streams, included in All, a catalogue-menu entry, and a
-same-PR privacy-policy update naming the provider and what it serves.
+sources; when Italian is enabled it exposes **Liber Liber Audiobooks** and **Liber Liber Books**;
+when French is enabled it exposes **Litteratureaudio Audiobooks**. Every source is included in **All**
+by default. Native recordings import as audiobooks; text editions use the EPUB → Read with AI path.
+Each stream loads, caches, searches, and reports errors independently — one endpoint being unavailable
+must never empty another — and only loads when its language is enabled (an empty selection means all
+languages). Each new direct library must follow the same contract: independent audio and text streams,
+included in All, a catalogue-menu entry, and a same-PR privacy-policy update naming the provider and
+what it serves. **Litteratureaudio is the first explicit audio-only exception:** it has no text or EPUB
+catalogue, so it adds one menu entry, not a fake Books stream. Its bundled index contains **only the
+740 works with an explicit Creative Commons or public-domain term**; the 9,167 works whose site terms
+require prior narrator permission are deliberately excluded.
 
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
@@ -131,6 +135,9 @@ The opening is: *the same catalog in a player that respects you*.
       catalogue menu and in All when Polish is enabled.
 - [x] **Liber Liber (Italian)** — a bundled 103-title native-audiobook index plus independent live
       book/EPUB search in Find's catalogue menu and in All when Italian is enabled.
+- [x] **Litteratureaudio (French)** — a bundled 740-work native-audiobook index containing only works
+      with an explicit CC/public-domain term, shown in Find's catalogue menu and in All when French is
+      enabled. Audio-only: Litteratureaudio has no text or EPUB catalogue.
 
 ### Future (not yet planned)
 
@@ -154,23 +161,30 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 
 ### Priority order
 
-| Priority | Language | Direct library | Native audio | EPUB / text | Why it matters |
+| Priority | Language | Direct library | Native audio | EPUB / text | Status |
 |---:|---|---|---:|---|---|
-| 1 | French | Litteratureaudio | 9,906 audio posts | — | Takes French native audio from 316 LibriVox titles to roughly 10,200 |
-| 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | API-backed; takes Polish native audio from 31 to roughly 1,600 |
-| 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Free licences; native audio from 88 to roughly 200; text from 1,113 to roughly 6,200 |
-| 4 | Hebrew | Project Ben-Yehuda | — | 10,078 public-domain works | Public-domain dump; fills Hebrew AI narration |
-| 5 | Japanese | Aozora Bunko | — | 17,352 public-domain works (of 17,840) | Fills Japanese AI narration; convert XHTML to EPUB |
-| 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Fills Chinese AI narration; classical Chinese; API/permission needed |
+| 1 | French | Litteratureaudio | 740 licensed works (9,907 total; 9,167 need permission) | — | **Shipped audio-only** with an explicit CC/public-domain filter |
+| 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | Shipped |
+| 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
+| 4 | Hebrew | Project Ben-Yehuda | — | 10,078 public-domain works | Next text-only candidate |
+| 5 | Japanese | Aozora Bunko | — | 17,352 public-domain works (of 17,840) | Researching |
+| 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Needs API/permission |
 
-### 1. French — Litteratureaudio
+### 1. French — Litteratureaudio (shipped, audio-only)
 
-- 9,906 French audio posts. 749 carry explicit CC licences; the rest are presented as public-domain
-  readings.
-- Includes poems and short works, so not all 9,906 are full-length books.
-- Integration: stream or download MP3, preserve narrator and recording metadata, and check the licence
-  per recording because some CC variants are non-commercial or no-derivatives.
-- Impact: French native audio grows from 316 LibriVox titles to roughly 10,222 raw records.
+- **9,907** audio-catalogue posts and **62,887** tracks, but only **740** works carry an explicit
+  Creative Commons or public-domain term. The remaining **9,167** have no licence term and require
+  prior narrator permission on the site's own terms.
+- Voxglass bundles only the **740 licensed works** (`domainepublic`, `by`, `by-sa`, `by-nd`,
+  `by-nc`, `by-nc-sa`, `by-nc-nd`) in
+  `Voxglass/Core/Resources/CuratedLists/litteratureaudio-audiobooks.json`. The index is built by
+  `scripts/build_litteratureaudio_index.py`; no unlicensed work can enter the catalogue.
+- Audio-only: Litteratureaudio hosts no text or EPUB catalogue. This is an explicit exception to the
+  usual two-stream contract. French text still comes from Project Gutenberg and Read with AI.
+- Integration: stream or download the original MP3, preserve narrator and licence metadata, and show
+  the licence deed and Litteratureaudio source in the book details. NC/ND terms remain visible; do not
+  transcode, remix, or use the recordings for TTS training.
+- Includes poems and short works, so not all 740 are full-length books.
 
 ### 2. Polish — Wolne Lektury
 

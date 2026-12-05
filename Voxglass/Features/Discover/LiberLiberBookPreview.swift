@@ -139,3 +139,113 @@ struct LiberLiberBookPreview: View {
         }
     }
 }
+import SwiftUI
+import VoxglassCore
+
+/// Preview/import sheet for a Litteratureaudio French audiobook. The bundled
+/// index contains only works with an explicit Creative Commons or
+/// public-domain term; this sheet preserves the narrator and licence credit.
+struct LitteratureAudioBookPreview: View {
+    let book: LitteratureAudioBook
+    @Binding var showingNowPlaying: Bool
+
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @Environment(LitteratureAudioStore.self) private var litteratureAudio
+    @Environment(PlaybackCoordinator.self) private var playback
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var isPreparing = false
+    @State private var error: String?
+
+    var body: some View {
+        ZStack {
+            VoxglassBackground()
+            NavigationStack {
+                VStack(alignment: .leading, spacing: 18) {
+                    Image(systemName: "waveform")
+                        .font(.system(.largeTitle))
+                        .foregroundStyle(Palette.brass)
+                    Text(book.title)
+                        .voxFont(.title, weight: .bold)
+                        .foregroundStyle(Palette.ink)
+                    Text(book.authorLine)
+                        .voxFont(.body)
+                        .foregroundStyle(Palette.ink2)
+                    Label("Litteratureaudio audiobook", systemImage: "waveform")
+                        .voxFont(.caption, weight: .bold)
+                        .foregroundStyle(Palette.brass)
+
+                    Text("Voxglass will stream this native French recording and keep your position in My Books.")
+                        .voxFont(.body)
+                        .foregroundStyle(Palette.ink2)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(book.licence.displayName)
+                            .voxFont(.caption, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                        Text(book.attributionText)
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink3)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("This catalog includes only works with an explicit Creative Commons or public-domain term.")
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink3)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer()
+
+                    Button {
+                        Task { await addAndPreview() }
+                    } label: {
+                        HStack {
+                            if isPreparing { ProgressView() }
+                            Text(isPreparing ? "Preparing…" : "Preview audiobook")
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Palette.brass)
+                    .disabled(isPreparing)
+                }
+                .padding(24)
+                .navigationTitle("Book Preview")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+                .alert("Couldn't Prepare Book", isPresented: Binding(
+                    get: { error != nil },
+                    set: { if !$0 { error = nil } }
+                )) {
+                    Button("OK", role: .cancel) { error = nil }
+                } message: {
+                    Text(error ?? "")
+                }
+            }
+        }
+    }
+
+    private func addAndPreview() async {
+        isPreparing = true
+        defer { isPreparing = false }
+        do {
+            let detail = try await litteratureAudio.detail(for: book)
+            guard !detail.tracks.isEmpty else {
+                throw LitteratureAudioError.noPlayableAudio
+            }
+            guard let imported = await libraryStore.importLitteratureAudio(book, detail: detail) else {
+                throw LitteratureAudioError.noPlayableAudio
+            }
+            await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw LitteratureAudioError.noPlayableAudio
+            }
+            showingNowPlaying = true
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}
