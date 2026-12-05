@@ -267,6 +267,20 @@ struct WolneLekturyStreamTests {
         #expect(store.search("Lalka").first?.hasAudio == true)
     }
 
+    @Test func playerPageDurationsAreParsedForEachTrack() {
+        let html = """
+        <ul class="jp-playlist">
+          <li data-mp3='https://example.test/001.mp3' data-ogg='https://example.test/001.ogg' data-duration="455.0">
+            <span class="title">Pieśń pierwsza</span>
+          </li>
+          <li data-mp3='https://example.test/002.mp3' data-duration="444.5"></li>
+        </ul>
+        """
+        let durations = WolneLekturyClient.parseChapterDurationsHTML(html)
+        #expect(durations["https://example.test/001.mp3"] == 455.0)
+        #expect(durations["https://example.test/002.mp3"] == 444.5)
+    }
+
     @Test func sourceDestinationsKeepAudiobooksAndBooksSeparate() {
         #expect(FindSourceFilter.wolneAudiobooks.searchDestination(hasSelectedCollection: false) == .wolneAudiobooks)
         #expect(FindSourceFilter.wolneText.searchDestination(hasSelectedCollection: false) == .wolneText)

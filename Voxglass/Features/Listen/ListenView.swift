@@ -388,7 +388,9 @@ struct ListenView: View {
         _ = selectedReadWithAIVoiceIdentifier
         if libraryStore.source(for: book.book)?.kind == .readWithAI {
             let voice = ReadWithAISpeechAudioEngine.voiceDisplayName(
-                for: ReadWithAIVoicePreferences.preference(for: book.book.id))
+                for: ReadWithAIVoicePreferences.preference(for: book.book.id),
+                language: ReadWithAIVoicePreferences.language(for: book.book.id)
+            )
             return String(localized: "Read by AI ‘\(voice)’")
         }
         return book.book.narratorLine

@@ -78,6 +78,13 @@ final class AppServices: ObservableObject {
         self.playbackCoordinator.bookmarkStore = bookmarkStore
         homeRecommendationStore.configure(profileStore: tasteProfileStore, libraryStore: libraryStore)
         libraryStore.configure(playback: playbackCoordinator, offlineManager: offlineDownloadManager)
+        playbackCoordinator.onChapterDurationResolved = { [weak self] bookID, chapterID, duration in
+            await self?.libraryStore.recordResolvedChapterDuration(
+                bookID: bookID,
+                chapterID: chapterID,
+                duration: duration
+            )
+        }
         libraryStore.onBookImported = { [weak self] _ in
             await self?.phoneAudioRelay.publishLibrarySnapshot()
         }

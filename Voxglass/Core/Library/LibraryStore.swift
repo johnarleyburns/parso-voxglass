@@ -134,6 +134,9 @@ public final class LibraryStore: ObservableObject {
     private let defaults: any DefaultsStoring
     private weak var playback: PlaybackCoordinator?
     private weak var offlineManager: OfflineDownloadManager?
+    /// Best-effort, once-per-launch language detection for books imported
+    /// before Read with AI persisted the EPUB language.
+    private var didBackfillReadWithAILanguages = false
 
     /// Invoked after a book is imported so the cloud-sync layer can adopt any
     /// stored playback position for it (the delete-and-reinstall path, Phase 3).
@@ -166,9 +169,86 @@ public final class LibraryStore: ObservableObject {
             recentlyPlayed = try await repository.fetchRecentlyPlayed(from: fetchedBooks)
             progressByBook = try await repository.fetchBookProgress()
             listenedWorkExclusionKeys = try await repository.fetchListenedWorkExclusionKeys()
+            backfillReadWithAILanguagesIfNeeded()
         } catch let fetchError {
             importError = fetchError.localizedDescription
         }
+    }
+
+    /// Existing Read with AI books imported before `ReadWithAIImport.language`
+    /// existed still need a per-book language so their voice is chosen for the
+    /// book, not the interface. Detect from the first local chapter once.
+    private func backfillReadWithAILanguagesIfNeeded() {
+        guard !didBackfillReadWithAILanguages else { return }
+        didBackfillReadWithAILanguages = true
+        let snapshot = books
+        let sourceByID = self.sourceByID
+        Task { @MainActor in
+            let detected = await Task.detached(priority: .utility) {
+                snapshot.compactMap { book -> (UUID, String)? in
+                    guard sourceByID[book.book.sourceID]?.kind == .readWithAI,
+                          ReadWithAIVoicePreferences.language(for: book.book.id) == nil,
+                          let textURL = book.chapters
+                              .lazy
+                              .compactMap(\.localURL)
+                              .first(where: { $0.pathExtension == "voxtext" }),
+                          let text = try? String(contentsOf: textURL, encoding: .utf8),
+                          let language = ReadWithAILanguage.detect(in: text) else {
+                        return nil
+                    }
+                    return (book.book.id, language)
+                }
+            }.value
+            for (bookID, language) in detected {
+                ReadWithAIVoicePreferences.setLanguage(language, for: bookID)
+            }
+            // Voice labels read the preference registry, not the book rows;
+            // republishing the snapshot refreshes any visible Read by AI label.
+            if !detected.isEmpty { books = books }
+        }
+    }
+
+    /// Lazily fills chapter durations for a direct-library audiobook. The
+    /// import path already probes, but this repairs older imports and any
+    /// chapters whose probe was unavailable at import time.
+    public func hydrateDurationsIfNeeded(for bookID: UUID) async {
+        guard let current = books.first(where: { $0.book.id == bookID }),
+              current.chapters.contains(where: {
+                  $0.duration == nil && $0.remoteURL != nil
+              }) else { return }
+        guard let fresh = try? await repository.hydrateRemoteChapterDurations(for: bookID) else {
+            return
+        }
+        if let index = books.firstIndex(where: { $0.book.id == bookID }) {
+            books[index] = fresh
+        }
+        if let index = recentlyPlayed.firstIndex(where: { $0.book.id == bookID }) {
+            recentlyPlayed[index] = fresh
+        }
+        playback?.applyHydratedDurations(fresh)
+    }
+
+    /// Records a duration the playback engine measured, updating both the
+    /// durable row and the in-memory library snapshot so Chapters and the
+    /// remaining-time label fill in immediately.
+    public func recordResolvedChapterDuration(
+        bookID: UUID,
+        chapterID: UUID,
+        duration: TimeInterval
+    ) async {
+        guard duration.isFinite, duration > 0 else { return }
+        if let bookIndex = books.firstIndex(where: { $0.book.id == bookID }),
+           let chapterIndex = books[bookIndex].chapters.firstIndex(where: { $0.id == chapterID }),
+           books[bookIndex].chapters[chapterIndex].duration == nil {
+            var updated = books
+            updated[bookIndex].chapters[chapterIndex].duration = duration
+            books = updated
+        }
+        try? await repository.updateChapterDuration(
+            bookID: bookID,
+            chapterID: chapterID,
+            seconds: duration
+        )
     }
 
     public func refreshRecentlyPlayed() async {

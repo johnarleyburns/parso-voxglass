@@ -37,6 +37,7 @@ struct BookPageView: View {
     /// scroll-driven body update.
     @State private var displayTitles: [UUID: ChapterDisplayTitle] = [:]
     @State private var readWithAIVoiceLabel = ""
+    @State private var missingReadWithAIVoiceLanguage: String?
     @State private var toastMessage: String?
     @State private var toastTask: Task<Void, Never>?
     @State private var showingReselect = false
@@ -155,6 +156,9 @@ struct BookPageView: View {
                     await loadGenre(for: resolved)
                 }
                 .task(id: resolved.book.id) {
+                    await libraryStore.hydrateDurationsIfNeeded(for: resolved.book.id)
+                }
+                .task(id: resolved.book.id) {
                     let chapters = resolved.chapters
                     let parsed = await Task.detached(priority: .utility) {
                         ChapterDisplayTitles.make(for: chapters)
@@ -269,6 +273,11 @@ struct BookPageView: View {
             }
         } message: {
             Text(playback.playbackError ?? "")
+        }
+        .alert("Install a Voice", isPresented: missingReadWithAIVoiceBinding) {
+            Button("OK", role: .cancel) { missingReadWithAIVoiceLanguage = nil }
+        } message: {
+            Text("Read with AI needs an installed \(missingVoiceLanguageName) voice. Open iPhone Settings > Accessibility > Read & Speak > System Voice, choose \(missingVoiceLanguageName), download a voice, then return to Voxglass.")
         }
         .sheet(isPresented: $showingReconnect) {
             if let resolved {
@@ -494,9 +503,14 @@ struct BookPageView: View {
     /// Remaining time for the book this page is showing — never another
     /// book's session. Mirrors `progressFor`'s per-book source of truth.
     private func bookRemaining(for resolved: BookWithChapters) -> TimeInterval? {
-        if let session = playback.currentSession, session.book.id == resolved.book.id {
-            return session.bookRemaining
+        if let session = playback.currentSession,
+           session.book.id == resolved.book.id,
+           let remaining = session.bookRemaining {
+            return remaining
         }
+        // Durations can arrive after playback.present() (duration hydration
+        // updates the library copy). Fall back to that copy instead of keeping
+        // "remaining" blank forever.
         guard let total = resolved.totalDuration else { return nil }
         let saved = libraryStore.progressByBook[resolved.book.id]?.lastPosition ?? 0
         return max(total - saved, 0)
@@ -854,24 +868,67 @@ struct BookPageView: View {
         .presentationDragIndicator(.visible)
     }
 
+    private var missingReadWithAIVoiceBinding: Binding<Bool> {
+        Binding(
+            get: { missingReadWithAIVoiceLanguage != nil },
+            set: { if !$0 { missingReadWithAIVoiceLanguage = nil } }
+        )
+    }
+
+    private var missingVoiceLanguageName: String {
+        guard let language = missingReadWithAIVoiceLanguage else { return "" }
+        return ReadWithAILanguage.displayName(for: language)
+    }
+
     private func readWithAIVoiceDisplayName(for bookID: UUID) -> String {
         // `readWithAIVoiceLabel` is refreshed once per book or voice change.
         // Calling AVSpeechSynthesisVoice.speechVoices() from every body pass
         // made preview scrolling stutter while narration was active.
         guard readWithAIVoiceLabel.isEmpty else { return readWithAIVoiceLabel }
         return ReadWithAISpeechAudioEngine.voiceDisplayName(
-            for: ReadWithAIVoicePreferences.preference(for: bookID)
+            for: ReadWithAIVoicePreferences.preference(for: bookID),
+            language: resolvedReadWithAILanguage(for: bookID)
         )
+    }
+
+    /// Books imported before the language preference existed still get the
+    /// right voice on first open. Detect from their own text instead of
+    /// silently using the interface language.
+    private func resolvedReadWithAILanguage(for bookID: UUID) -> String? {
+        if let stored = ReadWithAIVoicePreferences.language(for: bookID) {
+            return stored
+        }
+        guard let book = libraryStore.book(withID: bookID),
+              let textURL = book.chapters
+                  .lazy
+                  .compactMap(\.localURL)
+                  .first(where: { $0.pathExtension == "voxtext" }),
+              let text = try? String(contentsOf: textURL, encoding: .utf8),
+              let detected = ReadWithAILanguage.detect(in: text) else {
+            return nil
+        }
+        ReadWithAIVoicePreferences.setLanguage(detected, for: bookID)
+        return detected
     }
 
     private func refreshReadWithAIVoiceLabel(for resolved: BookWithChapters) {
         guard libraryStore.source(for: resolved.book)?.kind == .readWithAI else {
             readWithAIVoiceLabel = ""
+            missingReadWithAIVoiceLanguage = nil
             return
         }
+        let language = resolvedReadWithAILanguage(for: resolved.book.id)
         readWithAIVoiceLabel = ReadWithAISpeechAudioEngine.voiceDisplayName(
-            for: ReadWithAIVoicePreferences.preference(for: resolved.book.id)
+            for: ReadWithAIVoicePreferences.preference(for: resolved.book.id),
+            language: language
         )
+        if let language,
+           ReadWithAILanguage.canonicalCode(language) != nil,
+           !ReadWithAIVoiceCatalog.hasInstalledVoice(for: language) {
+            missingReadWithAIVoiceLanguage = language
+        } else {
+            missingReadWithAIVoiceLanguage = nil
+        }
     }
 
     @ViewBuilder

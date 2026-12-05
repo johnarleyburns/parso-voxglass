@@ -23,6 +23,8 @@ public struct ReadWithAIImport: Sendable {
     public var sourceTitle: String
     public var sourceURL: URL?
     public var stableIdentifier: String?
+    /// BCP-47/EPUB language, used to choose a matching Read with AI voice.
+    public var language: String?
     /// Files imports are explicit user additions and belong in My Books.
     /// Gutenberg's preview flow opts in to pending status until confirmation.
     public var isPending: Bool
@@ -35,6 +37,7 @@ public struct ReadWithAIImport: Sendable {
         sourceTitle: String,
         sourceURL: URL? = nil,
         stableIdentifier: String? = nil,
+        language: String? = nil,
         isPending: Bool = false,
         chapters: [ReadWithAIChapterImport]
     ) {
@@ -44,6 +47,7 @@ public struct ReadWithAIImport: Sendable {
         self.sourceTitle = sourceTitle
         self.sourceURL = sourceURL
         self.stableIdentifier = stableIdentifier
+        self.language = language
         self.isPending = isPending
         self.chapters = chapters
     }
