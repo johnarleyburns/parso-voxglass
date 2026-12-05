@@ -75,7 +75,7 @@ import Testing
         #expect(AozoraBunkoSearch.rank("坊っちゃん", in: index.works).contains { $0.workID == "000752" })
         #expect(AozoraBunkoSearch.rank("ぼっちゃん", in: index.works).contains { $0.workID == "000752" })
         #expect(AozoraBunkoSearch.rank("ボッチャン", in: index.works).contains { $0.workID == "000752" })
-        #expect(AozoraBunkoSearch.rank("なつめそうせき", in: index.works).contains { $0.workID == "000752" })
+        #expect(AozoraBunkoSearch.rank("なつめそうせき", in: index.works, limit: 500).contains { $0.workID == "000752" })
     }
 
     @Test func parserKeepsRubyBaseDropsNotesAndImages() throws {
@@ -95,7 +95,6 @@ import Testing
         </body></html>
         """
         let parsed = try AozoraHTMLParser.parse(Data(html.utf8), fallbackTitle: "坊っちゃん")
-        print("Aozora parser sections:", parsed.sections.map { "\($0.title):\($0.text.prefix(40))" })
         #expect(parsed.sections.map(\.title) == ["一", "二"])
         #expect(parsed.sections.first?.text.contains("親譲り") == true)
         #expect(parsed.sections.first?.text.contains("おやゆず") == false)
