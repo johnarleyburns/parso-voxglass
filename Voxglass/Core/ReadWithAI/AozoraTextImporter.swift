@@ -279,6 +279,12 @@ enum AozoraHTMLParser {
             }
         }
 
+        func flushPending() {
+            guard !pending.isEmpty else { return }
+            events.append(.text(pending))
+            pending = ""
+        }
+
         var cursor = html.startIndex
         while let open = html[cursor...].firstIndex(of: "<") {
             appendText(String(html[cursor..<open]))
@@ -329,6 +335,7 @@ enum AozoraHTMLParser {
                         headingText = ""
                     }
                 } else if headingLevel == nil {
+                    flushPending()
                     headingLevel = Int(name.dropFirst())
                     headingText = ""
                 }
@@ -360,9 +367,7 @@ enum AozoraHTMLParser {
                 events.append(.heading(level: level, text: text))
             }
         }
-        if !pending.isEmpty {
-            events.append(.text(pending))
-        }
+        flushPending()
         return (events, imagesOmitted, gaijiReplaced)
     }
 
