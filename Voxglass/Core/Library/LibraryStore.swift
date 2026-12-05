@@ -225,6 +225,7 @@ public final class LibraryStore: ObservableObject {
         if let index = recentlyPlayed.firstIndex(where: { $0.book.id == bookID }) {
             recentlyPlayed[index] = fresh
         }
+        playback?.applyHydratedDurations(fresh)
     }
 
     /// Records a duration the playback engine measured, updating both the

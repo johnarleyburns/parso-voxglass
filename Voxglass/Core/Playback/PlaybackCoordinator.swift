@@ -415,6 +415,30 @@ public final class PlaybackCoordinator {
         return context.isLocalImport
     }
 
+    /// Copies newly hydrated chapter durations into the live session without
+    /// touching the engine or the current position. The remaining-time label
+    /// and chapter list update in place.
+    public func applyHydratedDurations(_ fresh: BookWithChapters) {
+        guard let session = currentSession, session.book.id == fresh.book.id else { return }
+        let durations = Dictionary(
+            uniqueKeysWithValues: fresh.chapters.compactMap { chapter in
+                chapter.duration.map { (chapter.id, $0) }
+            }
+        )
+        guard !durations.isEmpty else { return }
+        mutateSession { live in
+            for index in live.chapters.indices {
+                if live.chapters[index].duration == nil,
+                   let duration = durations[live.chapters[index].id] {
+                    live.chapters[index].duration = duration
+                }
+            }
+            if live.duration == nil, let duration = durations[live.chapter.id] {
+                live.duration = duration
+            }
+        }
+    }
+
     /// Re-seats the active session on freshly repaired chapters. Only a
     /// not-yet-loaded session for the same book is touched, at the same
     /// chapter ID and chapter-relative position; playback stays paused until
