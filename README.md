@@ -175,7 +175,7 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 1 | French | Litteratureaudio | 740 licensed works (9,907 total; 9,167 need permission) | — | **Shipped audio-only** with an explicit CC/public-domain filter |
 | 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | Shipped |
 | 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
-| 4 | Hebrew | Project Ben-Yehuda | — | 10,078 public-domain works | Next text-only candidate |
+| 4 | Hebrew | Project Ben-Yehuda | — | 22,970 rights-cleared text works | **Researched — text-only** (`design/project-ben-yehuda-hebrew-research.md`) |
 | 5 | Japanese | Aozora Bunko | — | 17,345 Japan-PD text works (all Aozora-hosted) | **Shipped text-only** |
 | 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Needs API/permission |
 
@@ -213,14 +213,22 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 - Impact: Italian native audio grows from 88 LibriVox titles to roughly 194; Italian text grows from
   1,113 Gutenberg EPUBs to roughly 6,206 before dedupe.
 
-### 4. Hebrew — Project Ben-Yehuda
+### 4. Hebrew — Project Ben-Yehuda (researched, text-only)
 
-- 10,078 public-domain works in the project's public-domain dump (MIT/public domain). The site's
-  67,504 total includes permission-only works and must not be imported wholesale.
-- Integration: use the GitHub/Hugging Face dump, convert the plaintext or HTML to EPUB, and preserve
-  RTL layout and niqqud. Keep the dump's attribution notice.
-- Impact: Hebrew AI narration grows from 6 Gutenberg EPUBs to roughly 10,084 works before dedupe. No
-  native audio is added.
+Full report: `design/project-ben-yehuda-hebrew-research.md`.
+
+- The official GitHub `public_domain_dump` release `2026-03` contains **26,455 works**. The site has
+  26,766 public-domain works and 38,131 permission-only works; the README's old 10,078 figure is stale.
+- The dump's licence is a blanket public-domain statement with requested attribution to Project
+  Ben-Yehuda volunteers, not MIT. It has no per-work rights field. The dump still contains 11 works
+  now served only by permission and 15 unopenable/unverified works.
+- Recommended v1: **22,970 works** where every credited author/translator is known dead by 1955,
+  minus the 11 permission-only and 11 otherwise-safe unverified records. A stricter US-oriented core
+  is 10,691 works (all contributors dead ≤1929).
+- No native audio. LibriVox Hebrew (24 items, 129.1 hours) already exists through the LibriVox source.
+- Integration: pinned GitHub raw HTML → `.voxtext`, `heb` gate, `he` speech language, Hebrew-specific
+  duration clock (~12 cps), RTL/niqqud preservation, and a Books-only contract exception. Do not
+  bundle Hugging Face/Internet Archive derivatives as rights sources.
 
 ### 5. Japanese — Aozora Bunko (shipped, text-only)
 
