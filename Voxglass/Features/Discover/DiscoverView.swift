@@ -228,7 +228,7 @@ struct BrowseView: View {
         }
     }
 
-    /// The catalogue selector lives in the leading navigation slot, outside
+    /// The catalog selector lives in the leading navigation slot, outside
     /// the trailing filter/history group, so it is a single large top-left
     /// target instead of one control in a crowded glass group.
     private var discoverCatalogMenu: some View {
@@ -1445,7 +1445,7 @@ struct BrowseView: View {
 
     private func wolneUnavailablePanel(_ error: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(sourceFilter == .wolneAudiobooks ? "Wolne audiobook catalogue unavailable" : "Wolne book catalogue unavailable")
+            Text(sourceFilter == .wolneAudiobooks ? "Wolne audiobook catalog unavailable" : "Wolne book catalog unavailable")
                 .voxFont(LibraryScreenTypography.controls, weight: .semibold)
                 .foregroundStyle(Palette.ink)
             Text(error)
@@ -1455,7 +1455,7 @@ struct BrowseView: View {
             Button {
                 Task { await retryWolneCatalog() }
             } label: {
-                Label("Retry catalogue", systemImage: "arrow.clockwise")
+                Label("Retry catalog", systemImage: "arrow.clockwise")
                     .voxFont(LibraryScreenTypography.controls, weight: .semibold)
                     .foregroundStyle(Palette.brass)
             }

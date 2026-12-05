@@ -213,8 +213,14 @@ public struct WolneLekturyClient: @unchecked Sendable {
     }
 
     private func endpoint(path: String) throws -> URL {
-        guard let url = URL(string: path, relativeTo: baseURL),
-              var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+        try Self.endpointURL(path: path, baseURL: baseURL)
+    }
+
+    static func endpointURL(path: String, baseURL: URL) throws -> URL {
+        let base = baseURL.absoluteString.hasSuffix("/")
+            ? baseURL.absoluteString
+            : baseURL.absoluteString + "/"
+        guard var components = URLComponents(string: base + path) else {
             throw WolneLekturyError.invalidResponse
         }
         components.queryItems = [URLQueryItem(name: "format", value: "json")]
