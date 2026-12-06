@@ -16,6 +16,8 @@ final class AppServices: ObservableObject {
     let aozoraBunkoStore: AozoraBunkoStore
     let projectBenYehudaStore: ProjectBenYehudaStore
     let kanripoStore: KanripoStore
+    let ganjoorStore: GanjoorStore
+    let perseusStore: PerseusStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -55,6 +57,8 @@ final class AppServices: ObservableObject {
         self.aozoraBunkoStore = AozoraBunkoStore()
         self.projectBenYehudaStore = ProjectBenYehudaStore()
         self.kanripoStore = KanripoStore()
+        self.ganjoorStore = GanjoorStore()
+        self.perseusStore = PerseusStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,
@@ -393,6 +397,19 @@ extension AppServices {
 
             // Also import a vetted Project Ben-Yehuda work so Find and the
             // library can show the new Hebrew Read with AI source.
+        }
+        if language.id == "fas" {
+            do {
+                let metadata = try await client.metadata(for: "rubaiyat_bilingual_1207_librivox")
+                _ = await libraryStore.importInternetArchiveItem(metadata, sourceKind: .librivox)
+            } catch {
+                print("Screenshot seed: Persian LibriVox rubaiyat failed: \(error)")
+            }
+            await ganjoorStore.loadIfNeeded()
+            if let poem = ganjoorStore.search("حافظ").first
+                ?? ganjoorStore.poems.first {
+                _ = await libraryStore.importGanjoorAudio(poem)
+            }
         }
         if language.id == "zho" {
             // Chinese marketing screenshots need a deterministic LibriVox

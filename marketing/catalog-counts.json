@@ -1,5 +1,5 @@
 {
-  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03); Aozora Bunko 2026-03 index; Project Ben-Yehuda 2026-03 rights-vetted index; Kanripo KR-Catalog 2026-10-06 Tier A WYG index. Totals include LibriVox, Project Gutenberg, and the shipped direct libraries.",
+  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03); Aozora Bunko 2026-03 index; Project Ben-Yehuda 2026-03 rights-vetted index; Kanripo KR-Catalog 2026-10-06 Tier A WYG index; Ganjoor published-recitation snapshot 2026-12-06. Totals include LibriVox, Project Gutenberg, and the shipped direct libraries.",
   "languages": {
     "en": {
       "libriVox": 19065,
@@ -104,6 +104,13 @@
       "total": 23023,
       "claim": "(23,023 ספרים בעברית)",
       "libriVoxClaim": "(24 ספרי שמע בעברית)"
+    },
+    "fa": {
+      "libriVox": 1,
+      "ganjoor": 13758,
+      "total": 13759,
+      "claim": "(13,759 کتاب فارسی)",
+      "libriVoxClaim": "(1 کتاب صوتی فارسی)"
     }
   }
 }

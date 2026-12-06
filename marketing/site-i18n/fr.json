@@ -10,9 +10,9 @@
     "Privacy": "Confidentialité",
     "Free on the App Store": "Gratuit sur le App Store",
     "Public-domain audiobooks, beautifully played": "Livres audio du domaine public, magnifiquement joués",
-    "Seventy thousand books.": "Soixante-dix mille livres.",
+    "Twenty-two thousand books.": "Soixante-dix mille livres.",
     "One quiet player.": "Un lecteur silencieux.",
-    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "Diffusez et téléchargez plus de 70 000 livres audio LibriVox provenant du Internet Archive. Le mode sombre d’abord, avec une prise en charge complète du mode lumière. Aucun compte. Aucune publicité. Aucun suivi. Juste les livres.",
+    "Stream and download 22,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "Diffusez et téléchargez plus de 70 000 livres audio LibriVox provenant du Internet Archive. Le mode sombre d’abord, avec une prise en charge complète du mode lumière. Aucun compte. Aucune publicité. Aucun suivi. Juste les livres.",
     "Download on the": "Télécharger sur le",
     "App Store": "App Store",
     "See the screenshots": "Voir les captures d'écran",
@@ -28,7 +28,7 @@
     "Everything LibriVox,": "Tout LibriVox,",
     "none of the noise.": "aucun bruit.",
     "Voxglass turns the LibriVox catalog into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.": "Voxglass transforme le catalogue LibriVox en un véritable lecteur de livres audio : reprenez n'importe où, gardez votre place, écoutez hors ligne et emmenez-le dans la voiture.",
-    "70,000+ books": "70 000+ livres",
+    "22,000+ books": "22 000+ livres",
     "Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.": "Diffusez ou téléchargez le catalogue complet LibriVox de livres audio du domaine public, provenant du Internet Archive.",
     "Never lose your place": "Ne perdez jamais votre place",
     "Resume at the exact chapter and offset across restart, force-quit, upgrade, and even delete-and-reinstall.": "Reprenez au chapitre exact et décalez le redémarrage, la fermeture forcée, la mise à niveau et même la suppression et la réinstallation.",
@@ -99,10 +99,10 @@
     "© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.": "© 2026 Parso Consulting. Voxglass est open source sous GPLv3 avec une exception App Store.",
     "Made for iPhone, iPad, Apple Watch and CarPlay.": "Conçu pour iPhone, iPad, Apple Watch et CarPlay.",
     "width=device-width, initial-scale=1": "largeur = largeur de l'appareil, échelle initiale = 1",
-    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "Diffusez et téléchargez plus de 70 000 livres audio LibriVox provenant du Internet Archive. Le mode sombre d’abord avec la prise en charge complète du mode lumière. Pas de compte, pas de publicité, pas de suivi. Sur iPhone, iPad, Apple Watch et CarPlay.",
+    "Stream and download 22,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "Diffusez et téléchargez plus de 70 000 livres audio LibriVox provenant du Internet Archive. Le mode sombre d’abord avec la prise en charge complète du mode lumière. Pas de compte, pas de publicité, pas de suivi. Sur iPhone, iPad, Apple Watch et CarPlay.",
     "#f5efe6": "#f5efe6",
     "website": "site internet",
-    "70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "Plus de 70 000 livres audio LibriVox, un lecteur silencieux, un mode sombre d'abord avec prise en charge complète du mode clair, et aucun compte ni suivi. Gratuit sur le App Store.",
+    "22,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "Plus de 22 000 livres audio LibriVox, un lecteur silencieux, un mode sombre d'abord avec prise en charge complète du mode clair, et aucun compte ni suivi. Gratuit sur le App Store.",
     "summary_large_image": "résumé_large_image",
     "Voxglass home": "Voxglass maison",
     "Primary": "Primaire",
@@ -129,9 +129,9 @@
     "Footer": "Pied de page",
     "Now Playing": "Lecture en cours",
     "This is a convenience translation. The English version controls.": "Ceci est une traduction de commodité. La version anglaise contrôle.",
-    "One hundred and fifty thousand books.": "Cent cinquante mille livres.",
+    "One hundred and seventy thousand books.": "Cent soixante-dix mille livres.",
     "books across every library": "livres de toutes les bibliothèques",
-    "150,000+ books": "150 000+ livres",
+    "170,000+ books": "170 000+ livres",
     "Project Gutenberg, Aozora Bunko, Project Ben-Yehuda, and Kanripo books can be read alongside or aloud with AI voice, with the same library and player controls.": "Les livres du Projet Gutenberg, d'Aozora Bunko, du Projet Ben-Yehuda et de Kanripo peuvent être lus parallèlement ou à haute voix avec la voix de l'IA, avec la même bibliothèque et les mêmes commandes de lecteur."
   },
   "privacy": {
@@ -175,10 +175,10 @@
     "This is a convenience translation. The English version controls.": "Ceci est une traduction de commodité. La version anglaise contrôle.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Lorsque le polonais est activé, Voxglass contacte également Wolne Lektury pour des livres audio polonais natifs et des textes EPUB. Wolne Lektury reçoit les mêmes informations réseau ordinaires que celles décrites ci-dessus.",
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Dernière mise à jour le 5 décembre 2026",
-    "One hundred and fifty thousand books.": "Cent cinquante mille livres.",
+    "One hundred and seventy thousand books.": "Cent soixante-dix mille livres.",
     "books across every library": "livres de toutes les bibliothèques",
-    "150,000+ books": "150 000+ livres",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above.": "Bibliothèques directes : lorsque le polonais est activé, Voxglass contacte également Wolne Lektury ; lorsque l’italien est activé, il contacte aussi Liber Liber pour des livres audio italiens natifs et des textes EPUB ; lorsque le français est activé, il contacte aussi Litteratureaudio (litteratureaudio.com), exploité par Des Livres à Lire et à Entendre, pour des livres audio français natifs ; lorsque le japonais est activé, il contacte aussi Aozora Bunko pour des textes japonais du domaine public. Ces fournisseurs reçoivent les mêmes informations réseau ordinaires décrites ci-dessus; lorsque l’hébreu est activé, il contacte aussi Project Ben-Yehuda pour des textes hébreux vérifiés.Kanripo est fourni par Kanseki Repository sur GitHub ; lorsque vous prévisualisez ou importez une œuvre Kanripo, GitHub reçoit les informations réseau ordinaires décrites ci-dessus."
+    "170,000+ books": "170 000+ livres",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above. When Persian is enabled, Voxglass uses published Ganjoor recitations from api.ganjoor.net and i.ganjoor.net; reciters permit free reuse with attribution. When Latin or Ancient Greek is enabled, Voxglass uses CC BY-SA editions from Perseus and First1KGreek on GitHub, which receive the ordinary network information described above.": "Bibliothèques directes : lorsque le polonais est activé, Voxglass contacte également Wolne Lektury ; lorsque l’italien est activé, il contacte aussi Liber Liber pour des livres audio italiens natifs et des textes EPUB ; lorsque le français est activé, il contacte aussi Litteratureaudio (litteratureaudio.com), exploité par Des Livres à Lire et à Entendre, pour des livres audio français natifs ; lorsque le japonais est activé, il contacte aussi Aozora Bunko pour des textes japonais du domaine public. Ces fournisseurs reçoivent les mêmes informations réseau ordinaires décrites ci-dessus; lorsque l’hébreu est activé, il contacte aussi Project Ben-Yehuda pour des textes hébreux vérifiés.Kanripo est fourni par Kanseki Repository sur GitHub ; lorsque vous prévisualisez ou importez une œuvre Kanripo, GitHub reçoit les informations réseau ordinaires décrites ci-dessus.Lorsque le persan est activé, Voxglass utilise les récitations Ganjoor publiées sur api.ganjoor.net et i.ganjoor.net ; les récitants permettent une réutilisation gratuite avec attribution. Lorsque le latin ou le grec ancien est activé, Voxglass utilise les éditions CC BY-SA de Perseus et First1KGreek sur GitHub, qui reçoivent les informations réseau ordinaires décrites ci-dessus."
   },
   "terms": {
     "html": "HTML",
@@ -220,8 +220,8 @@
     "Language": "Langue",
     "Now Playing": "Lecture en cours",
     "This is a convenience translation. The English version controls.": "Ceci est une traduction de commodité. La version anglaise contrôle.",
-    "One hundred and fifty thousand books.": "Cent cinquante mille livres.",
+    "One hundred and seventy thousand books.": "Cent soixante-dix mille livres.",
     "books across every library": "livres de toutes les bibliothèques",
-    "150,000+ books": "150 000+ livres"
+    "170,000+ books": "170 000+ livres"
   }
 }

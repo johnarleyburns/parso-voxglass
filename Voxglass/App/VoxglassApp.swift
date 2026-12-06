@@ -29,6 +29,8 @@ struct VoxglassApp: App {
                 .environment(services.aozoraBunkoStore)
                 .environment(services.projectBenYehudaStore)
                 .environment(services.kanripoStore)
+                .environment(services.ganjoorStore)
+                .environment(services.perseusStore)
                 .environment(services.playbackCoordinator)
                 .environmentObject(services.homeRecommendationStore)
                 .environmentObject(services.offlineDownloadManager)
@@ -203,6 +205,7 @@ enum ScreenshotAutomation {
         case "ru": return "rus"
         case "pl": return "pol"
         case "he": return "heb"
+        case "fa": return "fas"
         case "fi": return "fin"
         case "el": return "ell"
         default: return nil

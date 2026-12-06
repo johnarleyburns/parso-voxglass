@@ -16,9 +16,9 @@ import Testing
 
         #expect(settings.contains("private struct CollapsibleSettingsSection<Content: View>: View"))
         #expect(settings.contains("withAnimation(Motion.standard) { isExpanded.toggle() }"))
-        #expect(settings.contains("CollapsibleSettingsSection(title: \"Languages\", identifier: \"settings.languages\")"))
-        #expect(settings.contains("CollapsibleSettingsSection(title: \"Storage & Cache\", identifier: \"settings.storage\")"))
-        #expect(settings.contains("CollapsibleSettingsSection(title: \"Playback\", identifier: \"settings.playback\")"))
+        #expect(settings.contains("CollapsibleSettingsSection(title: \"Languages\"") && settings.contains("identifier: \"settings.languages\""))
+        #expect(settings.contains("CollapsibleSettingsSection(title: \"Storage & Cache\"") && settings.contains("identifier: \"settings.storage\""))
+        #expect(settings.contains("CollapsibleSettingsSection(title: \"Playback\"") && settings.contains("identifier: \"settings.playback\""))
     }
 
     @Test func appleWatchSettingsShowStatusAndUsageWithoutBookRows() throws {

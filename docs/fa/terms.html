@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>شرایط خدمات - Voxglass</title>
+<meta content="شرایط خدمات Voxglass، اولین پخش کننده کتاب صوتی برای کاتالوگ دامنه عمومی LibriVox." name="description"/>
+<meta content="#f5efe6" name="theme-color"/>
+<link href="../assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5efe6;
+    --ink: #171310;
+    --ink-secondary: #6f6255;
+    --accent: #9a642e;
+    --hairline: rgba(23, 19, 16, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15110e;
+      --ink: #f8f2e8;
+      --ink-secondary: #c7bbad;
+      --accent: #d2a05f;
+      --hairline: rgba(248, 242, 232, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%), var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .site-nav { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(16px) saturate(1.2); }
+  .site-nav-inner { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -0.02em; }
+  .brand img { border-radius: 7px; display: block; }
+  .site-nav nav { display: flex; gap: 18px; }
+  .site-nav nav a { color: var(--ink-secondary); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .site-nav nav a:hover, .site-nav nav a[aria-current="page"] { color: var(--ink); }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .subtitle { color: var(--ink-secondary); margin: 0 0 36px; font-size: 15px; }
+  h2 { font-size: 19px; margin: 40px 0 10px; color: var(--accent); }
+  p, li { color: var(--ink-secondary); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .lede { font-size: 19px; color: var(--ink); font-weight: 600; margin: 0 0 24px; }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--hairline); margin: 40px 0; }
+  footer { color: var(--ink-secondary); font-size: 13px; }
+  code { font-size: 0.92em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 5px; border-radius: 4px; }
+
+  .lang-switch { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
+  .lang-switch a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 750; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; }
+  .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+  @media (max-width: 720px) { .nav .lang-switch { display: none; } .footer .lang-switch { margin-left: 0; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  @media (max-width: 720px) { .nav .lang-select { display: none; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  .catalog-claim { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.35; }
+  .libriVox-count { color: var(--muted); font-weight: 650; }
+  .lede .libriVox-count { display: inline; font-size: inherit; }
+  .stats .libriVox-count, .card .libriVox-count { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
+  html[lang="zh-Hans"] .hero h1, html[lang="zh-Hant"] .hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
+  html[dir="rtl"] .nav .lang-select { margin-left: 0; margin-right: 10px; }
+  html[dir="rtl"] .stats > div { border-left: 0; border-right: 1px solid var(--line); }
+  html[dir="rtl"] .stats > div:first-child { border-right: 0; padding-right: 0; padding-left: 26px; }
+  @media (max-width: 720px) {
+    .nav .lang-select { display: none; }
+    html[dir="rtl"] .stats > div:nth-child(odd) { border-right: 0; padding-right: 0; }
+  }
+</style>
+<link href="https://johnarleyburns.github.io/parso-voxglass/faterms.html" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/terms.html" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/en-gb/terms.html" hreflang="en-GB" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/terms.html" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fr/terms.html" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/es/terms.html" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/it/terms.html" hreflang="it" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pt-br/terms.html" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/nl/terms.html" hreflang="nl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pl/terms.html" hreflang="pl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fi/terms.html" hreflang="fi" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/ja/terms.html" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hans/terms.html" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hant/terms.html" hreflang="zh-Hant" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/he/terms.html" hreflang="he" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fa/terms.html" hreflang="fa" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/terms.html" hreflang="x-default" rel="alternate"/><meta content="fa_IR" property="og:locale"/></head>
+<body>
+<header class="site-nav">
+<div class="site-nav-inner">
+<a class="brand" href="./"><img alt="" height="28" src="../assets/icon-32.png" width="28"/><span>Voxglass</span></a>
+<nav aria-label="سایت"><a href="./">صفحه اصلی</a><a href="privacy.html">حریم خصوصی</a><a aria-current="page" href="terms.html">شرایط</a></nav>
+<select aria-label="Language" class="lang-select" data-lang="fa"><option data-lang="en" value="/parso-voxglass/terms.html">English (US)</option><option data-lang="en-GB" value="/parso-voxglass/en-gb/terms.html">English (UK)</option><option data-lang="de" value="/parso-voxglass/de/terms.html">Deutsch</option><option data-lang="fr" value="/parso-voxglass/fr/terms.html">Français</option><option data-lang="es" value="/parso-voxglass/es/terms.html">Español</option><option data-lang="it" value="/parso-voxglass/it/terms.html">Italiano</option><option data-lang="pt-BR" value="/parso-voxglass/pt-br/terms.html">Português (Brasil)</option><option data-lang="nl" value="/parso-voxglass/nl/terms.html">Nederlands</option><option data-lang="pl" value="/parso-voxglass/pl/terms.html">Polski</option><option data-lang="fi" value="/parso-voxglass/fi/terms.html">Suomi</option><option data-lang="ja" value="/parso-voxglass/ja/terms.html">日本語</option><option data-lang="he" value="/parso-voxglass/he/terms.html">עברית</option><option data-lang="fa" selected="selected" value="/parso-voxglass/fa/terms.html">فارسی</option><option data-lang="zh-Hans" value="/parso-voxglass/zh-hans/terms.html">简体中文</option><option data-lang="zh-Hant" value="/parso-voxglass/zh-hant/terms.html">繁體中文</option></select></div>
+</header>
+<main>
+<h1>شرایط خدمات</h1>
+<p class="subtitle">Voxglass (شناسه بسته <code>guru.parso.voxglass</code>) · Parso Consulting · آخرین به‌روزرسانی ۲ دسامبر ۲۰۲۶</p><p class="translation-note">این ترجمه فقط برای اطلاع است. نسخه انگلیسی معتبر است.</p>
+<p class="lede">این شرایط بر استفاده شما از Voxglass و این وب سایت حاکم است. با استفاده از برنامه، با آنها موافقت می کنید.</p>
+<h2>Voxglass چیست</h2>
+<p>Voxglass یک پخش کننده رایگان کتاب صوتی برای iPhone، iPad، Apple Watch و CarPlay است. این به شما کمک می‌کند کتاب‌های صوتی با دامنه عمومی را از کاتالوگ LibriVox، که از طریق آرشیو اینترنت تهیه شده است، پیدا کنید، جریان دهید و دانلود کنید، و کتاب‌های خواندنی از پروژه گوتنبرگ.</p>
+<h2>مجوز منبع باز</h2>
+<p>Voxglass یک نرم‌افزار رایگان و منبع باز است که تحت مجوز GNU General Public License نسخه 3.0 یا جدیدتر با استثناء توزیع فروشگاه App خود مجوز دارد. این مجوز، کپی، اصلاح و توزیع نرم افزار را کنترل می کند. هیچ چیز در این شرایط حقوقی را که تحت آن مجوز دارید محدود نمی کند.</p>
+<h2>محتوای دامنه عمومی</h2>
+<p>Voxglass دسترسی به کتاب‌های صوتی و متن را از منابع دامنه عمومی از جمله LibriVox، Internet Archive و Project Gutenberg فراهم می‌کند. این آثار متعلق به Voxglass نیستند. در دسترس بودن و فراداده آنها توسط کاتالوگ های زیربنایی کنترل می شود. Voxglass ادعای مالکیت ضبط‌ها، کتاب‌ها یا آثار هنری را ندارد.</p>
+<h2>کتابخانه شما</h2>
+<p>کتابخانه، سابقه گوش دادن، نشانک‌ها، موارد دلخواه، موقعیت پخش، فایل‌های وارد شده و حافظه پنهان به صورت محلی در دستگاه شما ذخیره می‌شوند. Voxglass سرویس حساب یا سروری را که کتابخانه شما را ذخیره می کند، اجرا نمی کند. شما مسئول مدیریت دانلودها و نسخه های پشتیبان خود هستید.</p>
+<h2>خدمات و خریدهای اپل</h2>
+<p>Voxglass از چارچوب های ارائه شده توسط اپل و فروشگاه App استفاده می کند. شرایط و سیاست حفظ حریم خصوصی خود اپل بر این خدمات حاکم است. اگر سهم اختیاری یک‌باره را انتخاب کنید، اپل تراکنش را پردازش می‌کند و شرایط آن اعمال می‌شود. مشارکت هیچ چیز را باز نمی کند. هر ویژگی در حال حاضر رایگان است.</p>
+<h2>استفاده قابل قبول</h2>
+<p>از Voxglass برای نقض قانون یا حقوق دیگران یا برای دسترسی به محتوایی که مجاز به دسترسی به آن نیستید استفاده نکنید. به وضعیت دامنه عمومی و الزامات انتساب کاتالوگ های زیربنایی احترام بگذارید.</p>
+<h2>بدون گارانتی</h2>
+<p>Voxglass "همانطور که هست" و "در صورت موجود" بدون هیچ گونه ضمانت نامه ای، صریح یا ضمنی، تا حداکثر میزان مجاز توسط قانون ارائه می شود. نویسندگان مسئولیتی در قبال ضرر و زیان ناشی از استفاده شما از برنامه یا این وب سایت ندارند.</p>
+<h2>حریم خصوصی</h2>
+<p>را ببینید <a href="privacy.html">سیاست حفظ حریم خصوصی</a> برای توضیحی به زبان ساده از آنچه در دستگاه شما باقی می ماند و Voxglass با کدام ارائه دهندگان کاتالوگ تماس می گیرد.</p>
+<h2>تغییرات در این شرایط</h2>
+<p>ممکن است این شرایط را به روز کنیم. نسخه فعلی همیشه در این URL با تاریخ جدید "آخرین به روز رسانی" پست می شود.</p>
+<hr/>
+<footer>
+    سوالات در مورد این اصطلاحات: <a href="mailto:info@parso.guru">info@parso.guru</a> · مشاوره پارسو<br/>
+<a href="./">صفحه اصلی</a> · <a href="privacy.html">حریم خصوصی</a> · <a href="terms.html">شرایط</a> · <a href="https://github.com/johnarleyburns/parso-voxglass/issues">پشتیبانی کنید</a>
+<div aria-label="Languages" class="lang-links"><a data-lang="en" href="/parso-voxglass/terms.html" hreflang="en">English (US)</a><a data-lang="en-GB" href="/parso-voxglass/en-gb/terms.html" hreflang="en-GB">English (UK)</a><a data-lang="de" href="/parso-voxglass/de/terms.html" hreflang="de">Deutsch</a><a data-lang="fr" href="/parso-voxglass/fr/terms.html" hreflang="fr">Français</a><a data-lang="es" href="/parso-voxglass/es/terms.html" hreflang="es">Español</a><a data-lang="it" href="/parso-voxglass/it/terms.html" hreflang="it">Italiano</a><a data-lang="pt-BR" href="/parso-voxglass/pt-br/terms.html" hreflang="pt-BR">Português (Brasil)</a><a data-lang="nl" href="/parso-voxglass/nl/terms.html" hreflang="nl">Nederlands</a><a data-lang="pl" href="/parso-voxglass/pl/terms.html" hreflang="pl">Polski</a><a data-lang="fi" href="/parso-voxglass/fi/terms.html" hreflang="fi">Suomi</a><a data-lang="ja" href="/parso-voxglass/ja/terms.html" hreflang="ja">日本語</a><a data-lang="he" href="/parso-voxglass/he/terms.html" hreflang="he">עברית</a><a aria-current="true" data-lang="fa" href="/parso-voxglass/fa/terms.html" hreflang="fa">فارسی</a><a data-lang="zh-Hans" href="/parso-voxglass/zh-hans/terms.html" hreflang="zh-Hans">简体中文</a><a data-lang="zh-Hant" href="/parso-voxglass/zh-hant/terms.html" hreflang="zh-Hant">繁體中文</a></div></footer>
+</main>
+<script defer="defer" src="../lang.js"></script></body>
+</html>

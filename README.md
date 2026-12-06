@@ -24,7 +24,7 @@ pass/fail on the issue. Only the human owner closes issues.
 
 ## Highlights
 
-- Stream or download the full LibriVox catalog (70,000+ public-domain audiobooks) sourced through the
+- Stream or download the full LibriVox catalog (22,000+ public-domain audiobooks) sourced through the
   Internet Archive. Multi-format audio: FLAC, Opus, Vorbis, MP3.
 - **Never lose your place**: resume at the exact chapter and offset across restart, force-quit, crash,
   upgrade, and delete-and-reinstall. Positions persist redundantly (SQLite + UserDefaults snapshots),
@@ -79,21 +79,22 @@ French, Spanish, Italian, Portuguese, Dutch, Polish, Finnish, Japanese, Chinese 
 standards), and Hebrew, plus the device language. The full collection stays available behind
 **All Languages**, so Russian, Latin, Ancient Greek, and the long tail are never removed.
 
-**Direct libraries:** Polish, Italian, French, Japanese, Hebrew, and Chinese have optional direct
-libraries.
+**Direct libraries:** Polish, Italian, French, Japanese, Hebrew, Chinese, Persian, Latin, and
+Ancient Greek have optional direct libraries.
 When Polish is enabled, the Find catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne
 Lektury Books** as independent sources; when Italian is enabled it exposes **Liber Liber Audiobooks**
 and **Liber Liber Books**; when French is enabled it exposes **Litteratureaudio Audiobooks**; when
 Japanese is enabled it exposes **Aozora Bunko Books**; when Hebrew is enabled it exposes **Project
-Ben-Yehuda Books**; when Chinese is enabled it exposes **Kanripo Books**. Every source is included in
-**All** by default.
+Ben-Yehuda Books**; when Chinese is enabled it exposes **Kanripo Books**; when Persian is enabled it exposes
+**Ganjoor Audiobooks**; when Latin or Ancient Greek is enabled it exposes **Perseus Books**. Every
+source is included in **All** by default.
 Native recordings import as audiobooks; text editions use the Read with AI path. Each stream loads,
 caches, searches, and reports errors independently — one endpoint being unavailable must never empty
 another — and only loads when its language is enabled (an empty selection means all languages). Each
 new direct library must follow the same contract: independent streams, included in All, a
 catalogue-menu entry, and a same-PR privacy-policy update naming the provider and what it serves.
 
-Four provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
+Six provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
 catalogue, so it adds one menu entry, not a fake Books stream. Its bundled index contains **only the
 740 works with an explicit Creative Commons or public-domain term**; the 9,167 works whose site terms
 require prior narrator permission are deliberately excluded. **Aozora Bunko is text-only:** it has no
@@ -110,7 +111,11 @@ entry. It bundles the Tier A **Wenyuange Siku Quanshu (1782)** set from KR1–KR
 work's actual repository branch and chapter `BASEEDITION`; KR6, ZHDZ, SJB, SBCK, HFL, CK-KZ, DZJY,
 `tls`, and `CHANT` editions are excluded. The Kanripo transcription is **CC BY-SA 4.0**, not public
 domain, and the app labels it accordingly. WYG text is unpunctuated; the app warns rather than
-inserting punctuation.
+inserting punctuation. **Ganjoor is audio-only:** the 13,758 bundled poems carry 31,296 published
+recitations whose reciters permit free reuse with attribution. Ganjoor's poem *text* editions have an
+unresolved rights caveat, so the app ships no Ganjoor text or AI translations. **Perseus and
+First1KGreek are text-only:** they add 2,081 original-language CC BY-SA editions (1,938 Ancient Greek,
+143 Latin) from the GitHub TEI repositories, with no modern translations and no native audio.
 
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
@@ -172,6 +177,12 @@ The opening is: *the same catalog in a player that respects you*.
       ZIP/raw Mandoku → `.voxtext` import, script-aware Simplified/Traditional voices, and a
       Books-only preview. Shown in Find's catalogue menu and in All when Chinese is enabled. No
       native Kanripo audio.
+- [x] **Ganjoor (Persian)** — a bundled 13,758-poem / 31,296-recitation native-audio index from
+      Ganjoor, with reciter attribution and free-commercial-reuse terms. Audio-only; no Ganjoor text
+      or AI translations.
+- [x] **Perseus & First1KGreek (Latin, Ancient Greek)** — a bundled 2,081-edition CC BY-SA text index
+      from the GitHub TEI repositories, with TEI → `.voxtext` import and no modern translations.
+      Shown in Find and All when Latin or Ancient Greek is enabled.
 
 ### Future (not yet planned)
 
@@ -203,6 +214,8 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 4 | Hebrew | Project Ben-Yehuda | — | 22,993 rights-vetted text works | **Shipped text-only** |
 | 5 | Japanese | Aozora Bunko | — | 17,345 Japan-PD text works (all Aozora-hosted) | **Shipped text-only** |
 | 6 | Chinese | Kanripo Books | — | 3,305 validated WYG text works | **Shipped text-only** |
+| 7 | Persian | Ganjoor | 31,296 recitations | 13,758 poems | **Shipped audio-only** |
+| 8 | Latin / Ancient Greek | Perseus & First1KGreek | — | 2,081 CC BY-SA editions | **Shipped text-only** |
 
 ### 1. French — Litteratureaudio (shipped, audio-only)
 

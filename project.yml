@@ -61,7 +61,6 @@ targets:
       - path: Voxglass/Resources/PrivacyInfo.xcprivacy
       - path: Voxglass/Resources/Assets.xcassets
       - path: Voxglass/Resources/Localizable.xcstrings
-      - path: Voxglass/Resources/Kanripo.xcstrings
       - path: Voxglass/Resources/AppShortcuts.xcstrings
       - path: Voxglass/Resources/InfoPlist.xcstrings
     dependencies:

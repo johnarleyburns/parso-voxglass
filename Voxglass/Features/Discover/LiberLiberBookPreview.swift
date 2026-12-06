@@ -3,7 +3,7 @@ import VoxglassCore
 
 enum KanripoCopy {
     static func text(_ key: String) -> String {
-        NSLocalizedString(key, tableName: "Kanripo", bundle: .main, comment: "")
+        NSLocalizedString(key, bundle: .main, comment: "")
     }
 }
 
@@ -661,6 +661,227 @@ struct KanripoBookPreview: View {
             await playback.present(imported)
             guard playback.currentSession?.book.id == imported.book.id else {
                 throw KanripoError.noReadableText
+            }
+            showingNowPlaying = true
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}
+
+/// Preview/import sheet for a Ganjoor Persian poetry recitation.
+struct GanjoorPoemPreview: View {
+    let poem: GanjoorPoem
+    @Binding var showingNowPlaying: Bool
+
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @Environment(GanjoorStore.self) private var ganjoor
+    @Environment(PlaybackCoordinator.self) private var playback
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var isPreparing = false
+    @State private var error: String?
+
+    var body: some View {
+        ZStack {
+            VoxglassBackground()
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Image(systemName: "waveform")
+                            .font(.system(.largeTitle))
+                            .foregroundStyle(Palette.brass)
+                        Text(poem.title)
+                            .voxFont(.title, weight: .bold)
+                            .foregroundStyle(Palette.ink)
+                        Text(poem.poet)
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+                        Label("Ganjoor Persian recitation", systemImage: "waveform")
+                            .voxFont(.caption, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+
+                        Text(poem.attributionText)
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("\(poem.recitationCount) recitation(s)")
+                                .voxFont(.caption, weight: .bold)
+                                .foregroundStyle(Palette.brass)
+                            Text("Reciters permit free reuse, including commercial use, with attribution to the reciter and the original source.")
+                                .voxFont(.caption)
+                                .foregroundStyle(Palette.ink3)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text("Ganjoor is an audio-only source here; poem text and AI translations are not shipped because the site's text editions have unresolved rights.")
+                                .voxFont(.caption)
+                                .foregroundStyle(Palette.ink3)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text("Source: \(poem.sourceURL.absoluteString)")
+                                .voxFont(.caption2)
+                                .foregroundStyle(Palette.ink3)
+                                .textSelection(.enabled)
+                        }
+
+                        Button {
+                            Task { await addAndPreview() }
+                        } label: {
+                            HStack {
+                                if isPreparing { ProgressView() }
+                                Text(isPreparing ? "Preparing…" : "Preview audiobook")
+                                    .frame(maxWidth: .infinity)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Palette.brass)
+                        .disabled(isPreparing)
+                    }
+                    .padding(24)
+                }
+                .navigationTitle("Book Preview")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+                .alert("Couldn't Prepare Book", isPresented: Binding(
+                    get: { error != nil },
+                    set: { if !$0 { error = nil } }
+                )) {
+                    Button("OK", role: .cancel) { error = nil }
+                } message: {
+                    Text(error ?? "")
+                }
+            }
+        }
+    }
+
+    private func addAndPreview() async {
+        isPreparing = true
+        defer { isPreparing = false }
+        do {
+            guard let imported = await libraryStore.importGanjoorAudio(poem) else {
+                throw GanjoorError.noPlayableAudio
+            }
+            await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw GanjoorError.noPlayableAudio
+            }
+            showingNowPlaying = true
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}
+
+/// Preview/import sheet for a Perseus or First1KGreek edition.
+struct PerseusBookPreview: View {
+    let work: PerseusWork
+    @Binding var showingNowPlaying: Bool
+
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @Environment(PerseusStore.self) private var perseus
+    @Environment(PlaybackCoordinator.self) private var playback
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var isPreparing = false
+    @State private var error: String?
+
+    var body: some View {
+        ZStack {
+            VoxglassBackground()
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Image(systemName: "text.book.closed.fill")
+                            .font(.system(.largeTitle))
+                            .foregroundStyle(Palette.brass)
+                        Text(work.title)
+                            .voxFont(.title, weight: .bold)
+                            .foregroundStyle(Palette.ink)
+                        Text(work.author)
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+                        Label(
+                            work.isGreek ? "Perseus Ancient Greek edition" : "Perseus Latin edition",
+                            systemImage: "text.book.closed"
+                        )
+                        .voxFont(.caption, weight: .bold)
+                        .foregroundStyle(Palette.brass)
+
+                        Text("Voxglass will download this CC BY-SA edition from GitHub and read it aloud with the matching system voice. The underlying classical text is public domain.")
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(work.source)
+                                .voxFont(.caption, weight: .bold)
+                                .foregroundStyle(Palette.brass)
+                            if !work.editionLabel.isEmpty {
+                                Text("Edition: \(work.editionLabel)")
+                                    .voxFont(.caption)
+                                    .foregroundStyle(Palette.ink3)
+                            }
+                            if let wordCount = work.wordCount {
+                                Text("About \(wordCount) words.")
+                                    .voxFont(.caption)
+                                    .foregroundStyle(Palette.ink3)
+                            }
+                            Text("CC BY-SA 4.0 edition from \(work.repo).")
+                                .voxFont(.caption)
+                                .foregroundStyle(Palette.ink3)
+                            Text(work.scaifeURL.absoluteString)
+                                .voxFont(.caption2)
+                                .foregroundStyle(Palette.ink3)
+                                .textSelection(.enabled)
+                        }
+
+                        Button {
+                            Task { await addAndPreview() }
+                        } label: {
+                            HStack {
+                                if isPreparing { ProgressView() }
+                                Text(isPreparing ? "Preparing…" : "Preview with Read with AI")
+                                    .frame(maxWidth: .infinity)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Palette.brass)
+                        .disabled(isPreparing)
+                    }
+                    .padding(24)
+                }
+                .navigationTitle("Book Preview")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+                .alert("Couldn't Prepare Book", isPresented: Binding(
+                    get: { error != nil },
+                    set: { if !$0 { error = nil } }
+                )) {
+                    Button("OK", role: .cancel) { error = nil }
+                } message: {
+                    Text(error ?? "")
+                }
+            }
+        }
+    }
+
+    private func addAndPreview() async {
+        isPreparing = true
+        defer { isPreparing = false }
+        do {
+            let request = try await PerseusTextImporter.downloadAndPrepare(work: work)
+            guard let imported = await libraryStore.importReadWithAI(request) else {
+                throw PerseusError.noReadableText
+            }
+            await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw PerseusError.noReadableText
             }
             showingNowPlaying = true
             dismiss()
