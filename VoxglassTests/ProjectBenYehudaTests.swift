@@ -59,6 +59,14 @@ import Testing
         #expect(index.works.contains { !$0.translators.isEmpty })
     }
 
+    @Test func bundledIndexFindsHalfComfort() throws {
+        let index = try #require(ProjectBenYehudaClient.loadIndex())
+        let results = ProjectBenYehudaSearch.rank("חצי", in: index.works)
+        #expect(results.contains { $0.workID == "10" })
+        #expect(ProjectBenYehudaSearch.rank("חצי-נחמה", in: index.works).first?.workID == "10")
+        #expect(ProjectBenYehudaSearch.rank("אחד העם", in: index.works, limit: 500).contains { $0.workID == "10" })
+    }
+
     @Test func searchFoldsNiqqudAuthorAndWorkID() {
         let works = [
             work(id: "10", title: "חצי-נחמה"),

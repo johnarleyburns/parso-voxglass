@@ -277,7 +277,11 @@ public final class ProjectBenYehudaStore {
     public func loadIfNeeded() async {
         if isLoaded { return }
         if let loadTask {
-            await loadTask.value
+            // Every waiter must apply the shared result. Returning after only
+            // awaiting the task left `prepared` nil for the second caller
+            // (Discover and the screenshot seed load concurrently), so a
+            // search could run before the index was searchable.
+            apply(await loadTask.value)
             return
         }
         isLoading = true
@@ -290,6 +294,12 @@ public final class ProjectBenYehudaStore {
         let result = await task.value
         loadTask = nil
         isLoading = false
+        apply(result)
+    }
+
+    private func apply(
+        _ result: (ProjectBenYehudaIndex, ProjectBenYehudaPreparedSearchIndex)?
+    ) {
         guard let (index, prepared) = result else {
             error = ProjectBenYehudaError.indexUnavailable.localizedDescription
             return
