@@ -285,7 +285,7 @@ enum ReadWithAIVoiceCatalog {
             .filter {
                 ReadWithAILanguage.canonicalCode($0.language) == interfaceCode
             }
-            .sorted(by: ranked)
+            .sorted { ranked($0, $1) }
     }
 
     /// The exact installed voice a new utterance should use. An explicit
