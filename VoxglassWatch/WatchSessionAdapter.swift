@@ -528,10 +528,10 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
         }
         var listened: [String: WatchListenedRecord] = [:]
         let progress: [(book: Int, chapter: Int, position: TimeInterval, minutesAgo: Int)] = [
-            (1, 0, 240, 15),
-            (2, 1, 520, 60),
-            (3, 2, 380, 120),
-            (4, 3, 640, 180)
+            (0, 0, 240, 15),
+            (1, 1, 520, 60),
+            (2, 2, 380, 120),
+            (3, 3, 640, 180)
         ]
         for item in progress {
             let book = books[item.book]
