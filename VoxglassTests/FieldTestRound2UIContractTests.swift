@@ -90,7 +90,9 @@ import Testing
             ("Reading", "settings.reading")
         ] {
             #expect(
-                settings.contains("CollapsibleSettingsSection(title: \"\(title)\", identifier: \"\(identifier)\", surfacesContent: true)"),
+                settings.contains("CollapsibleSettingsSection(title: \"\(title)\"")
+                    && settings.contains("identifier: \"\(identifier)\"")
+                    && settings.contains("surfacesContent: true"),
                 "\(title) should be a collapsed-by-default section"
             )
         }

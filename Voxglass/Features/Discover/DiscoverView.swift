@@ -1358,7 +1358,12 @@ struct BrowseView: View {
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
-            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask ?? projectBenYehudaTask ?? kanripoTask ?? ganjoorTask ?? perseusTask
+            let candidates: [Task<Void, Never>?] = [
+                gutenbergTask, librivoxTask, wolneTask, liberLiberTask,
+                litteratureAudioTask, aozoraTask, projectBenYehudaTask,
+                kanripoTask, ganjoorTask, perseusTask
+            ]
+            let request = candidates.compactMap { $0 }.first
             await withTaskCancellationHandler {
                 await request?.value
             } onCancel: {

@@ -142,6 +142,7 @@ private final class PerseusXMLDelegate: NSObject, XMLParserDelegate {
     private var inHead = false
     private var headBuffer = ""
     private var chapterTitle = ""
+    private var chapterNumber = ""
     private var current = ""
     private var sections: [PerseusParsedText.Section] = []
     private var sectionCounter = 0
@@ -179,7 +180,8 @@ private final class PerseusXMLDelegate: NSObject, XMLParserDelegate {
             if type == "textpart", divDepth == 2 {
                 flush()
                 chapterDepth = divDepth
-                chapterTitle = attributeDict["n"] ?? ""
+                chapterTitle = ""
+                chapterNumber = attributeDict["n"] ?? ""
                 current = ""
                 pendingChapter = true
             }
@@ -274,11 +276,14 @@ private final class PerseusXMLDelegate: NSObject, XMLParserDelegate {
         guard !text.isEmpty else { return }
         sectionCounter += 1
         let title = chapterTitle.trimmingCharacters(in: .whitespacesAndNewlines)
-        let resolved = title.isEmpty ? "\(fallbackTitle) \(sectionCounter)" : title
+        let resolved = title.isEmpty
+            ? (chapterNumber.isEmpty ? "\(fallbackTitle) \(sectionCounter)" : chapterNumber)
+            : title
         for section in splitOversized(title: resolved, text: text) {
             sections.append(section)
         }
         chapterTitle = ""
+        chapterNumber = ""
         pendingChapter = false
     }
 
