@@ -380,7 +380,7 @@ struct BookPageView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
-                        .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                        .stroke(Palette.ink.opacity(0.14), lineWidth: 1)
                 )
                 .shadow(color: .black.opacity(0.18), radius: 8, y: 3)
         }

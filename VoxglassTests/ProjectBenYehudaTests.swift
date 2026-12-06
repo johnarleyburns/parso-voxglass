@@ -66,8 +66,9 @@ import Testing
         ]
         #expect(ProjectBenYehudaSearch.rank("חצי", in: works).first?.workID == "10")
         #expect(ProjectBenYehudaSearch.rank("חצי-נחמה", in: works).first?.workID == "10")
-        #expect(ProjectBenYehudaSearch.rank("אחד העם", in: works).count == 2)
-        #expect(ProjectBenYehudaSearch.rank("אחדהעם", in: works).count == 2)
+        #expect(ProjectBenYehudaSearch.rank("אחד העם", in: works).first?.workID == "10")
+        #expect(ProjectBenYehudaSearch.rank("אחדהעם", in: works).first?.workID == "10")
+        #expect(ProjectBenYehudaSearch.rank("הנס כריסטיאן אנדרסן", in: works).first?.workID == "37328")
         #expect(ProjectBenYehudaSearch.rank("אכן נבדלנו", in: works).first?.workID == "37328")
         #expect(ProjectBenYehudaSearch.rank("דוד פרישמן", in: works).first?.workID == "37328")
         #expect(ProjectBenYehudaSearch.rank("10", in: works).first?.workID == "10")
