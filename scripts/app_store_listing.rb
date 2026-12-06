@@ -272,10 +272,11 @@ def ensure_app_info_localization(api, app, locale, metadata)
   }).fetch("data", [])
   existing = localizations.find { |item| item.dig("attributes", "locale") == locale }
   if existing
+    current = existing["attributes"] || {}
     attributes = {}
-    attributes[:name] = metadata["name"] if metadata["name"]
-    attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"]
-    attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"]
+    attributes[:name] = metadata["name"] if metadata["name"] && metadata["name"] != current["name"]
+    attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"] && metadata["subtitle"] != current["subtitle"]
+    attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"] && metadata["privacyPolicyUrl"] != current["privacyPolicyUrl"]
     unless attributes.empty?
       api.patch("/appInfoLocalizations/#{existing.fetch('id')}", {
         data: {
