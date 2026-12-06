@@ -188,7 +188,7 @@ set_language_args() {
   # Hebrew's marketing Find screen should show the new Project Ben-Yehuda
   # library. Every other localized capture stays LibriVox-only so an English
   # Gutenberg result cannot leak into the shot.
-  if [ "$language" != "he" ]; then
+  if [ "$language" != "he" ] && [ "$language" != "zh-Hans" ] && [ "$language" != "zh-Hant" ]; then
     LAUNCH_LANGUAGE_ARGS+=( -VoxglassScreenshotFindLibriVoxOnly 1 )
   fi
 }
