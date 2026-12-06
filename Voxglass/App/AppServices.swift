@@ -382,6 +382,13 @@ extension AppServices {
             // Also import a vetted Project Ben-Yehuda work so Find and the
             // library can show the new Hebrew Read with AI source.
         }
+        if language.id == "fas" {
+            await ganjoorStore.loadIfNeeded()
+            if let poem = ganjoorStore.search("حافظ").first
+                ?? ganjoorStore.poems.first {
+                _ = await libraryStore.importGanjoorAudio(poem)
+            }
+        }
         if language.id == "zho" {
             // Chinese marketing screenshots need a deterministic LibriVox
             // title, plus a Kanripo work in My Books to show the new source.

@@ -205,6 +205,7 @@ enum ScreenshotAutomation {
         case "ru": return "rus"
         case "pl": return "pol"
         case "he": return "heb"
+        case "fa": return "fas"
         case "fi": return "fin"
         case "el": return "ell"
         default: return nil
