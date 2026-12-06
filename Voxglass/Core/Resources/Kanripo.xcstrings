@@ -2,7 +2,7 @@
   "sourceLanguage": "en",
   "strings": {
     "Simplified": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -21,11 +21,89 @@
             "state": "translated",
             "value": "簡體"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simplified"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vereinfacht"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simplifié"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simplificado"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semplificato"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simplificado"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vereenvoudigd"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簡略化"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Упрощенный"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uproszczony"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מְפוּשָׁט"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksinkertaistettu"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απλοποιημένη"
+          }
         }
       }
     },
     "Traditional": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -44,11 +122,89 @@
             "state": "translated",
             "value": "繁體"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traditional"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traditionell"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traditionnel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradicional"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradizionale"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradicional"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traditioneel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伝統的"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Традиционный"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradycyjny"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מָסוֹרתִי"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perinteinen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παραδοσιακός"
+          }
         }
       }
     },
     "Kanripo returned an unexpected response.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -67,11 +223,89 @@
             "state": "translated",
             "value": "Kanripo 傳回了意外回應。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo returned an unexpected response."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo antwortete mit einer unerwarteten Antwort."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo répondit de manière inattendue."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo devolvió una respuesta inesperada."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo ha restituito una risposta inaspettata."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo retornou uma resposta inesperada."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo antwoordde met een onverwacht antwoord."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カンリポさんは予想外の返答を返した。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Канрипо дал неожиданный ответ."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo odpowiedział nieoczekiwaną odpowiedzią."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קאנריפו השיב תגובה בלתי צפויה."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo vastasi odottamattomaan vastaukseen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο Κανρίπο ανταπέδωσε μια απρόσμενη απάντηση."
+          }
         }
       }
     },
     "This Kanripo work has no readable text.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -90,11 +324,89 @@
             "state": "translated",
             "value": "這部 Kanripo 作品沒有可讀文字。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Kanripo work has no readable text."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Kanripo-Werk hat keinen lesbaren Text."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette œuvre Kanripo ne comporte pas de texte lisible."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta obra Kanripo no tiene texto legible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo lavoro Kanripo non ha testo leggibile."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este trabalho de Kanripo não possui texto legível."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit Kanripo-werk heeft geen leesbare tekst."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このKanripo作品には読めるテキストはありません。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этой работе Канрипо нет читаемого текста."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta praca Kanripo nie ma czytelnego tekstu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לעבודה זו של Kanripo אין טקסט קריא."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tässä Kanripo-teoksessa ei ole luettavaa tekstiä."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το έργο Kanripo δεν έχει αναγνώσιμο κείμενο."
+          }
         }
       }
     },
     "The bundled Kanripo catalog is unavailable.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -113,11 +425,89 @@
             "state": "translated",
             "value": "內建 Kanripo 目錄無法使用。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bundled Kanripo catalog is unavailable."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der gebündelte Kanripo-Katalog ist nicht verfügbar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le catalogue groupé Kanripo n'est pas disponible."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El catálogo Kanripo incluido no está disponible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il catalogo Kanripo in bundle non è disponibile."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O catálogo Kanripo incluído não está disponível."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gebundelde Kanripo-catalogus is niet beschikbaar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同梱のKanripoカタログはご利用いただけません。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Входящий в комплект каталог Kanripo недоступен."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołączony katalog Kanripo jest niedostępny."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטלוג המצורף של Kanripo אינו זמין."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mukana oleva Kanripo-luettelo ei ole saatavilla."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο ομαδοποιημένος κατάλογος Kanripo δεν είναι διαθέσιμος."
+          }
         }
       }
     },
     "This Kanripo text archive is too large to import.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -136,11 +526,89 @@
             "state": "translated",
             "value": "這個 Kanripo 文字壓縮檔過大，無法匯入。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Kanripo text archive is too large to import."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Kanripo-Textarchiv ist zu groß zum Importieren."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette archive de texte Kanripo est trop volumineuse pour être importée."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo de texto Kanripo es demasiado grande para importarlo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo archivio di testo Kanripo è troppo grande per essere importato."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este arquivo de texto Kanripo é muito grande para importar."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit Kanripo-tekstarchief is te groot om te importeren."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Kanripo テキスト アーカイブは大きすぎるためインポートできません。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот текстовый архив Kanripo слишком велик для импорта."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To archiwum tekstowe Kanripo jest zbyt duże, aby je zaimportować."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ארכיון הטקסט הזה של Kanripo גדול מכדי לייבא."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä Kanripo-tekstiarkisto on liian suuri tuotavaksi."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το αρχείο κειμένου Kanripo είναι πολύ μεγάλο για εισαγωγή."
+          }
         }
       }
     },
     "This Kanripo work has no table of contents.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -159,11 +627,89 @@
             "state": "translated",
             "value": "這部 Kanripo 作品沒有目錄。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Kanripo work has no table of contents."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Kanripo-Werk hat kein Inhaltsverzeichnis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette œuvre de Kanripo n'a pas de table des matières."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta obra de Kanripo no tiene índice."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo lavoro Kanripo non ha indice."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este trabalho do Kanripo não possui índice."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit Kanripo-werk heeft geen inhoudsopgave."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このカンリポ作品には目次がありません。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта работа Канрипо не имеет оглавления."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta praca Kanripo nie ma spisu treści."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לעבודה זו של Kanripo אין תוכן עניינים."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tällä Kanripo-teoksella ei ole sisällysluetteloa."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το έργο Kanripo δεν έχει πίνακα περιεχομένων."
+          }
         }
       }
     },
     "Kanseki Repository (Kanripo) — work %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -182,11 +728,89 @@
             "state": "translated",
             "value": "Kanseki Repository（Kanripo）— 作品 %@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository (Kanripo) — work %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki-Repository (Kanripo) – Werk %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référentiel Kanseki (Kanripo) — travail %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repositorio Kanseki (Kanripo) — trabajo %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repository Kanseki (Kanripo) - opera %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repositório Kanseki (Kanripo) — trabalho %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository (Kanripo) — werk %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository (Kanripo) — 作業 %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Репозиторий Кансеки (Канрипо) — работа %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repozytorium Kanseki (Kanripo) — praca %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאגר קנסקי (קנריפו) - עבודה %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki-arkisto (Kanripo) — työ %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository (Kanripo) — εργασία %@"
+          }
         }
       }
     },
     "Source title: %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -205,11 +829,89 @@
             "state": "translated",
             "value": "原書名：%@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source title: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellentitel: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titre source : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título fuente: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titolo della fonte: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título da fonte: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brontitel: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソースタイトル: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Название источника: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tytuł źródłowy: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כותרת המקור: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähteen otsikko: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τίτλος πηγής: %@"
+          }
         }
       }
     },
     "Author: %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -228,11 +930,89 @@
             "state": "translated",
             "value": "作者：%@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Author: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autor: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auteur : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autor: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autore: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autor: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auteur: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "著者: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автор: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autor: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחבר: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekijä: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συγγραφέας: %@"
+          }
         }
       }
     },
     "Dynasty: %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -251,11 +1031,89 @@
             "state": "translated",
             "value": "朝代：%@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynasty: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynastie: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynastie : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinastía: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinastia: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinastia: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynastie: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "王朝: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Династия: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynastia: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שושלת: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynastia: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δυναστεία: %@"
+          }
         }
       }
     },
     "Edition: %@ — %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -274,11 +1132,89 @@
             "state": "translated",
             "value": "版本：%@ — %@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edition: %@ — %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgabe: %@ — %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Édition : %@ — %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edición: %@ — %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edizione: %@ — %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edição: %@ — %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editie: %@ — %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版: %@ — %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Издание: %@ — %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wydanie: %@ — %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהדורה: %@ — %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Painos: %@ — %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έκδοση: %@ — %@"
+          }
         }
       }
     },
     "Category: %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -297,11 +1233,89 @@
             "state": "translated",
             "value": "分類：%@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategorie: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catégorie : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoria: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoria: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categorie: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリ: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Категория: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategoria: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luokka: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κατηγορία: %@"
+          }
         }
       }
     },
     "Extent: %@": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -320,11 +1334,89 @@
             "state": "translated",
             "value": "篇幅：%@"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extent: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umfang: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etendue : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensión: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estensione: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensão: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omvang: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Объем: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakres: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היקף: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laajuus: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έκταση: %@"
+          }
         }
       }
     },
     "Premodern Chinese text. The Kanripo transcription is licensed CC BY-SA 4.0.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -343,11 +1435,89 @@
             "state": "translated",
             "value": "中文古籍。Kanripo 轉錄文本採用 CC BY-SA 4.0 授權。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premodern Chinese text. The Kanripo transcription is licensed CC BY-SA 4.0."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vormoderner chinesischer Text. Die Kanripo-Transkription ist CC BY-SA 4.0 lizenziert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte chinois prémoderne. La transcription Kanripo est sous licence CC BY-SA 4.0."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto chino premoderno. La transcripción Kanripo tiene licencia CC BY-SA 4.0."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo cinese premoderno. La trascrizione Kanripo è concessa in licenza CC BY-SA 4.0."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto chinês pré-moderno. A transcrição Kanripo é licenciada CC BY-SA 4.0."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premoderne Chinese tekst. De Kanripo-transcriptie heeft een CC BY-SA 4.0-licentie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前近代的な中国語のテキスト。 Kanripo の転写は CC BY-SA 4.0 でライセンスされています。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Домодернистский китайский текст. Транскрипция Kanripo имеет лицензию CC BY-SA 4.0."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przednowoczesny tekst chiński. Transkrypcja Kanripo objęta jest licencją CC BY-SA 4.0."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט סיני פרה-מודרני. התמלול של Kanripo הוא ברישיון CC BY-SA 4.0."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premoderni kiinalainen teksti. Kanripo-transkriptio on lisensoitu CC BY-SA 4.0."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προμοντέρνο κινέζικο κείμενο. Η μεταγραφή Kanripo έχει άδεια CC BY-SA 4.0."
+          }
         }
       }
     },
     "Main text only; interlinear commentary omitted where present.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -366,11 +1536,89 @@
             "state": "translated",
             "value": "僅保留正文；如有夾註已省略。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main text only; interlinear commentary omitted where present."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Haupttext; Wo vorhanden, wurde der interlineare Kommentar weggelassen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte principal uniquement ; commentaire interlinéaire omis là où il est présent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sólo texto principal; comentario interlineal omitido cuando esté presente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo testo principale; commento interlineare omesso dove presente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somente texto principal; comentário interlinear omitido quando presente."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen hoofdtekst; interlineair commentaar weggelaten waar aanwezig."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本文のみ。行間の解説は省略されています。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только основной текст; подстрочный комментарий там, где он присутствует, опущен."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko tekst główny; komentarz interlinearny pominięto tam, gdzie występuje."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט ראשי בלבד; פרשנות בין-ליניארית הושמטה כאשר היא קיימת."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain pääteksti; interlineaariset kommentit jätetty pois, jos niitä on."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μόνο κύριο κείμενο. ο διαγραμμικός σχολιασμός παραλείφθηκε όπου υπάρχει."
+          }
         }
       }
     },
     "This is an unpunctuated WYG edition; Read with AI may pause less naturally.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -389,11 +1637,89 @@
             "state": "translated",
             "value": "這是未加標點的文淵閣版本；AI 朗讀的停頓可能不夠自然。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is an unpunctuated WYG edition; Read with AI may pause less naturally."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist eine unpunktierte WYG-Ausgabe; Beim Lesen mit KI kommt es möglicherweise zu weniger natürlichen Pausen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s'agit d'une édition WYG non ponctuée ; La lecture avec l'IA peut s'arrêter moins naturellement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta es una edición WYG sin puntuación; La lectura con IA puede pausarse de forma menos natural."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa è un'edizione WYG senza punteggiatura; Leggere con l'intelligenza artificiale potrebbe fare pause meno naturali."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta é uma edição WYG sem pontuação; A leitura com IA pode fazer uma pausa menos natural."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is een ononderbroken WYG-editie; Lezen met AI pauzeert mogelijk minder natuurlijk."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは中断のない WYG エディションです。 AI を使用して読むと、自然な一時停止が少なくなる可能性があります。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это издание WYG без пунктуации; Чтение с помощью ИИ может приостанавливаться менее естественно."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To jest wydanie WYG bez interpunkcji; Czytaj z AI może pauzować mniej naturalnie."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זוהי מהדורת WYG ללא פיסוק; קריאה עם AI עשויה להשהות באופן פחות טבעי."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä on välimerkkejä sisältämätön WYG-painos; Tekoälyllä lukeminen voi pysähtyä vähemmän luonnollisesti."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτή είναι μια χωρίς στίξη έκδοση WYG. Η ανάγνωση με τεχνητή νοημοσύνη μπορεί να σταματήσει λιγότερο φυσικά."
+          }
         }
       }
     },
     "This WYG edition contains some secondary SBCK witness markers.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -412,11 +1738,89 @@
             "state": "translated",
             "value": "此文淵閣版本包含部分 SBCK 次要版本標記。"
           }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This WYG edition contains some secondary SBCK witness markers."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese WYG-Ausgabe enthält einige sekundäre SBCK-Zeugenmarkierungen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette édition WYG contient quelques marqueurs témoins SBCK secondaires."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta edición WYG contiene algunos marcadores de testigos SBCK secundarios."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa edizione WYG contiene alcuni indicatori di testimone SBCK secondari."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta edição WYG contém alguns marcadores secundários de testemunhas SBCK."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze WYG-editie bevat enkele secundaire SBCK-getuigenmarkeringen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この WYG エディションには、いくつかの二次 SBCK 証人マーカーが含まれています。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это издание WYG содержит некоторые второстепенные маркеры-свидетели SBCK."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To wydanie WYG zawiera kilka wtórnych znaczników świadków SBCK."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהדורת WYG זו מכילה כמה סמני עדים משניים של SBCK."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä WYG-painos sisältää joitain toissijaisia ​​SBCK-todistajia."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτή η έκδοση WYG περιέχει μερικούς δευτερεύοντες δείκτες μάρτυρα SBCK."
+          }
         }
       }
     },
     "%ld commentary blocks were omitted for narration.": {
-      "comment": "",
+      "comment": "Kanripo Chinese source text.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -434,6 +1838,84 @@
           "stringUnit": {
             "state": "translated",
             "value": "已省略 %ld 個註釋塊以便朗讀。"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld commentary blocks were omitted for narration."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld Kommentarblöcke wurden für die Erzählung weggelassen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les blocs de commentaires %ld ont été omis pour la narration."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se omitieron los bloques de comentarios de %ld para la narración."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld I blocchi di commento sono stati omessi per la narrazione."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld blocos de comentários foram omitidos para narração."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor de vertelling zijn %ld commentaarblokken weggelaten."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld の解説ブロックはナレーションのために省略されました。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блоки комментариев %ld для повествования были опущены."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld bloki komentarzy zostały pominięte w narracji."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld גושי פרשנות הושמטו לקריינות."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld-kommenttilohkot jätettiin kertomatta."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld τα μπλοκ σχολίων παραλείφθηκαν για αφήγηση."
           }
         }
       }
