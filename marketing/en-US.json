@@ -1,0 +1,16 @@
+{
+  "language": "en",
+  "locale": "en-US",
+  "slug": "en",
+  "name": "Voxglass Audiobooks",
+  "subtitle": "LibriVox, quietly played",
+  "description": "70,000+ public-domain audiobooks from LibriVox, sourced through the Internet Archive. No account, no ads, no tracking.\n\n• Stream or download the full LibriVox catalog\n• Resume at the exact chapter and playback position\n• Variable speed, sleep timer, bookmarks and skip controls\n• Offline listening, Apple Watch and CarPlay\n• Read with AI: listen to Project Gutenberg books\n• Dark mode first, with full light mode support\n\nYour library, history and playback position stay on your device. Voxglass contacts LibriVox, Project Gutenberg and the Internet Archive only when you search or choose content to play or download.\n\nScreenshots: https://johnarleyburns.github.io/parso-voxglass/#screens · Website: https://johnarleyburns.github.io/parso-voxglass/ · Source: https://github.com/johnarleyburns/parso-voxglass",
+  "keywords": "audiobook,audiobooks,librivox,public domain,player,offline,carplay,watch,sleep timer,bookmarks,gutenberg",
+  "promotionalText": "Dark mode first, with full light mode support. 70,000+ LibriVox audiobooks, no ads, no account, no tracking.",
+  "whatsNew": "New screenshots for iPhone, iPad and Apple Watch, now in English and German. Browse 70,000+ LibriVox audiobooks, read with AI, and listen offline.",
+  "supportUrl": "https://johnarleyburns.github.io/parso-voxglass/",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-voxglass/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-voxglass/privacy.html",
+  "search": "Alice in Wonderland",
+  "nowPlaying": "Art of War"
+}

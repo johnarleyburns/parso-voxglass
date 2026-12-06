@@ -72,6 +72,7 @@ LOCALIZED_SCREENSHOT_FILES = {
     ipad-dark-my-books.png
     ipad-dark-find.png
     ipad-dark-settings.png
+    ipad-now-playing.png
     ipad-my-books.png
     ipad-find.png
     ipad-settings.png

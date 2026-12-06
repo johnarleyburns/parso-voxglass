@@ -244,15 +244,16 @@ extension AppServices {
                 languageID,
                 forKey: AppPreferencesStore.Keys.selectedLanguages
             )
-            // The generated "Your reading" blurb is a long English fallback
-            // when the on-device model is unavailable. Localized marketing
-            // screenshots omit that section so an English paragraph cannot
-            // leak into the background of the Now Playing sheet.
-            UserDefaults.standard.set(
-                false,
-                forKey: AppPreferencesStore.Keys.showYourReading
-            )
         }
+        // The generated "Your reading" blurb is a long fallback paragraph when
+        // the on-device model is unavailable, and the Listen card truncates it
+        // mid-word. Every App Store/marketing capture omits that section so the
+        // shot stays clean and no English paragraph can leak into a localized
+        // capture or the Now Playing background.
+        UserDefaults.standard.set(
+            false,
+            forKey: AppPreferencesStore.Keys.showYourReading
+        )
         let marker = ScreenshotAutomation.seedMarkerURL
         try? FileManager.default.removeItem(at: marker)
         await seedScreenshotLibrary()
@@ -359,6 +360,21 @@ extension AppServices {
             }
         } catch {
             print("Screenshot seed: localized search for \(language.id) failed: \(error)")
+        }
+
+        // The Now Playing capture needs a deterministic title even when the
+        // popularity search omits it. Import the known LibriVox recording used
+        // by the German marketing listing.
+        if language.id == "deu" {
+            do {
+                let metadata = try await client.metadata(for: "leiden_werther_librivox")
+                _ = await libraryStore.importInternetArchiveItem(
+                    metadata,
+                    sourceKind: .librivox
+                )
+            } catch {
+                print("Screenshot seed: German LibriVox leiden_werther failed: \(error)")
+            }
         }
 
         // The Now Playing capture needs a deterministic Hebrew title even when
