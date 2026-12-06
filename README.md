@@ -79,19 +79,21 @@ French, Spanish, Italian, Portuguese, Dutch, Polish, Finnish, Japanese, Chinese 
 standards), and Hebrew, plus the device language. The full collection stays available behind
 **All Languages**, so Russian, Latin, Ancient Greek, and the long tail are never removed.
 
-**Direct libraries:** Polish, Italian, French, Japanese, and Hebrew have optional direct libraries.
+**Direct libraries:** Polish, Italian, French, Japanese, Hebrew, and Chinese have optional direct
+libraries.
 When Polish is enabled, the Find catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne
 Lektury Books** as independent sources; when Italian is enabled it exposes **Liber Liber Audiobooks**
 and **Liber Liber Books**; when French is enabled it exposes **Litteratureaudio Audiobooks**; when
 Japanese is enabled it exposes **Aozora Bunko Books**; when Hebrew is enabled it exposes **Project
-Ben-Yehuda Books**. Every source is included in **All** by default.
+Ben-Yehuda Books**; when Chinese is enabled it exposes **Kanripo Books**. Every source is included in
+**All** by default.
 Native recordings import as audiobooks; text editions use the Read with AI path. Each stream loads,
 caches, searches, and reports errors independently — one endpoint being unavailable must never empty
 another — and only loads when its language is enabled (an empty selection means all languages). Each
 new direct library must follow the same contract: independent streams, included in All, a
 catalogue-menu entry, and a same-PR privacy-policy update naming the provider and what it serves.
 
-Three provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
+Four provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
 catalogue, so it adds one menu entry, not a fake Books stream. Its bundled index contains **only the
 740 works with an explicit Creative Commons or public-domain term**; the 9,167 works whose site terms
 require prior narrator permission are deliberately excluded. **Aozora Bunko is text-only:** it has no
@@ -103,7 +105,12 @@ audio catalogue, so it adds one Books entry. Its bundled index contains **22,993
 Wikidata-linked authors and translators are known dead by 1955, minus the 11 works PBY now serves only
 by permission and all 15 unverified/unopenable records. The dump's blanket public-domain statement is
 not treated as a per-work licence; the 2,503 works with no verified contributor and 933 with an
-unsafe contributor are excluded. The app labels these works **“Public domain in Israel.”**
+unsafe contributor are excluded. The app labels these works **“Public domain in Israel.”** **Kanripo is text-only:** it adds one Books
+entry. It bundles the Tier A **Wenyuange Siku Quanshu (1782)** set from KR1–KR5 after validating each
+work's actual repository branch and chapter `BASEEDITION`; KR6, ZHDZ, SJB, SBCK, HFL, CK-KZ, DZJY,
+`tls`, and `CHANT` editions are excluded. The Kanripo transcription is **CC BY-SA 4.0**, not public
+domain, and the app labels it accordingly. WYG text is unpunctuated; the app warns rather than
+inserting punctuation.
 
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
@@ -161,6 +168,10 @@ The opening is: *the same catalog in a player that respects you*.
 - [x] **Project Ben-Yehuda (Hebrew)** — a bundled 22,993-work rights-vetted Hebrew text index with
       live dump HTML → `.voxtext` import, niqqud/RTL preservation, and a Hebrew Read with AI voice.
       Shown in Find's catalogue menu and in All when Hebrew is enabled. No native PBY audio.
+- [x] **Kanripo (Chinese)** — a bundled Tier A WYG text index from Kanseki Repository, with
+      ZIP/raw Mandoku → `.voxtext` import, script-aware Simplified/Traditional voices, and a
+      Books-only preview. Shown in Find's catalogue menu and in All when Chinese is enabled. No
+      native Kanripo audio.
 
 ### Future (not yet planned)
 
@@ -191,7 +202,7 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
 | 4 | Hebrew | Project Ben-Yehuda | — | 22,993 rights-vetted text works | **Shipped text-only** |
 | 5 | Japanese | Aozora Bunko | — | 17,345 Japan-PD text works (all Aozora-hosted) | **Shipped text-only** |
-| 6 | Chinese | Kanripo Books | — | ~3,300–3,400 WYG text works (upper bound) | **Researched — text-only** (`design/chinese-text-project-research.md`) |
+| 6 | Chinese | Kanripo Books | — | 3,305 validated WYG text works | **Shipped text-only** |
 
 ### 1. French — Litteratureaudio (shipped, audio-only)
 
@@ -271,23 +282,22 @@ Full research: `design/aozora-bunko-japanese-research.md`.
 - Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 17,350 works. No native audio
   is added.
 
-### 6. Chinese — Kanripo Books (researched, text-only)
+### 6. Chinese — Kanripo Books (shipped, text-only)
 
-Full report: `design/chinese-text-project-research.md`.
+Full integration report: `design/kanripo-books-integration.md`.
 
-- Chinese Text Project is **not viable**: its terms reserve rights in non-public-domain content,
-  prohibit automated bulk downloads, sit behind a Cloudflare challenge, and require an API key or
-  registered institutional IP for full text. Its “46,000+ texts” are mostly Wiki OCR; the live API
-  exposes 139 curated books and 46,085 Wiki items.
-- Ship **Kanripo Books (Kanseki Repository)** instead: a static GitHub corpus under **CC BY-SA 4.0**,
-  with 9,349 text repositories and 5,176 core KR1–KR5 repositories. Tier A is the 1782 Wenyuange Siku
-  Quanshu subset, with an upper planning bound of **~3,300–3,400** works after verifying each
-  repository's actual `BASEEDITION`.
-- Exclude modern editions (`tls`), the 2004 Zhonghua daozang, KR6 Buddhist canon, translations, and
-  unpunctuated/commentary-heavy works unless a narration-quality gate passes.
-- Integration: bundled index, per-work ZIP (`Readme.org` + chapter `.txt`) → `.voxtext`, `zho` gate,
-  script-aware Chinese voice matching, Chinese-specific duration clock (~4.5 cps), and a Books-only
-  contract exception. No native audio. LibriVox Chinese is 26 items / 82.6 hours.
+- Chinese Text Project is **not viable** for Voxglass (rights, anti-scraping, and API restrictions).
+- Kanripo Books (Kanseki Repository) is a static GitHub corpus under **CC BY-SA 4.0**, with 9,349 text
+  repositories and 5,176 core KR1–KR5 repositories. Voxglass bundles the Tier A **Wenyuange Siku
+  Quanshu (1782)** set after validating each work's actual repository branch and chapter
+  `BASEEDITION`: **3,305 works**.
+- Excluded: KR6/CBETA, ZHDZ (2004), SJB (1988 Sanjia ben), SBCK (pending counsel), HFL, CK-KZ,
+  DZJY, `tls`, `CHANT`, and missing/empty repositories. Strict WYG also excludes the canonical
+  `tls` editions of the Analects, Mencius, and Shiji; those need a separate rights decision.
+- Integration: bundled index, ZIP-first import via `ZipReader` with raw `Readme.org` fallback,
+  Mandoku/Org cleaning, commentary omission, 45,000-character chapter splitting, `.voxtext` output,
+  `zho` gate, script-aware `zh-Hans`/`zh-Hant` voices, and a Chinese **4.5 characters/second**
+  duration clock. Books-only, no native audio. LibriVox Chinese remains 26 items / 82.6 hours.
 
 ### Secondary EPUB-only candidates
 

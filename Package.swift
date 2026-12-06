@@ -67,7 +67,8 @@ let package = Package(
             exclude: ["Encoders"],
             resources: [
                 .process("Resources/CuratedLists"),
-                .process("Resources/Localizable.xcstrings")
+                .process("Resources/Localizable.xcstrings"),
+                .process("Resources/Kanripo.xcstrings")
             ],
             swiftSettings: [
                 .swiftLanguageMode(.v6)

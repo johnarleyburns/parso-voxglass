@@ -277,7 +277,7 @@ enum ReadWithAIVoiceCatalog {
                         voiceLanguage: $0.language
                     )
                 }
-                .sorted(by: ranked)
+                .sorted { ranked($0, $1, bookLanguage: language) }
         }
 
         let interfaceCode = Locale.autoupdatingCurrent.language.languageCode?.identifier
@@ -285,7 +285,7 @@ enum ReadWithAIVoiceCatalog {
             .filter {
                 ReadWithAILanguage.canonicalCode($0.language) == interfaceCode
             }
-            .sorted(by: ranked)
+            .sorted { ranked($0, $1) }
     }
 
     /// The exact installed voice a new utterance should use. An explicit
@@ -361,10 +361,21 @@ enum ReadWithAIVoiceCatalog {
         bestVoice(for: language, preference: preference)?.name ?? "System Default"
     }
 
-    private static func ranked(_ lhs: AVSpeechSynthesisVoice, _ rhs: AVSpeechSynthesisVoice) -> Bool {
+    private static func ranked(
+        _ lhs: AVSpeechSynthesisVoice,
+        _ rhs: AVSpeechSynthesisVoice,
+        bookLanguage: String? = nil
+    ) -> Bool {
         let lhsQuality = qualityScore(lhs)
         let rhsQuality = qualityScore(rhs)
         if lhsQuality != rhsQuality { return lhsQuality > rhsQuality }
+
+        if let bookLanguage,
+           let script = ReadWithAILanguage.chineseScript(for: bookLanguage) {
+            let lhsScore = chineseVoiceScore(lhs.language, script: script)
+            let rhsScore = chineseVoiceScore(rhs.language, script: script)
+            if lhsScore != rhsScore { return lhsScore > rhsScore }
+        }
 
         let currentLocale = Locale.autoupdatingCurrent.identifier
         let lhsExact = lhs.language == currentLocale
@@ -372,6 +383,23 @@ enum ReadWithAIVoiceCatalog {
         if lhsExact != rhsExact { return lhsExact }
 
         return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+    }
+
+    private static func chineseVoiceScore(
+        _ language: String,
+        script: ReadWithAILanguage.ChineseScript
+    ) -> Int {
+        let value = language.lowercased()
+        switch script {
+        case .hans:
+            if value == "zh-cn" || value == "zh_cn" { return 4 }
+            if value == "zh-sg" || value == "zh_sg" { return 3 }
+        case .hant:
+            if value == "zh-tw" || value == "zh_tw" { return 4 }
+            if value == "zh-hk" || value == "zh_hk" { return 3 }
+        }
+        if value == "zh" { return 1 }
+        return 0
     }
 
     private static func qualityScore(_ voice: AVSpeechSynthesisVoice) -> Int {

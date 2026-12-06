@@ -1,5 +1,5 @@
 {
-  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03); Aozora Bunko 2026-03 index; Project Ben-Yehuda 2026-03 rights-vetted index. Totals include LibriVox, Project Gutenberg, and the shipped direct libraries.",
+  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03); Aozora Bunko 2026-03 index; Project Ben-Yehuda 2026-03 rights-vetted index; Kanripo KR-Catalog 2026-10-06 Tier A WYG index. Totals include LibriVox, Project Gutenberg, and the shipped direct libraries.",
   "languages": {
     "en": {
       "libriVox": 19065,
@@ -69,16 +69,18 @@
     "zh-Hans": {
       "libriVox": 26,
       "gutenberg": 443,
-      "total": 469,
-      "claim": "(469 本中文书籍)",
-      "libriVoxClaim": "(26 本中文有声书)"
+      "total": 3774,
+      "claim": "(3,774 本中文书籍)",
+      "libriVoxClaim": "(26 本中文有声书)",
+      "kanripo": 3305
     },
     "zh-Hant": {
       "libriVox": 26,
       "gutenberg": 443,
-      "total": 469,
-      "claim": "(469 本中文書籍)",
-      "libriVoxClaim": "(26 本中文有聲書)"
+      "total": 3774,
+      "claim": "(3,774 本中文書籍)",
+      "libriVoxClaim": "(26 本中文有聲書)",
+      "kanripo": 3305
     },
     "pl": {
       "libriVox": 31,

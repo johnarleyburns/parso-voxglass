@@ -9,6 +9,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
     case litteratureAudio(LitteratureAudioBook)
     case aozoraBunko(AozoraBunkoWork)
     case projectBenYehuda(ProjectBenYehudaWork)
+    case kanripo(KanripoWork)
 
     public var id: String {
         switch self {
@@ -19,6 +20,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .litteratureAudio(let book): book.id
         case .aozoraBunko(let work): work.id
         case .projectBenYehuda(let work): work.id
+        case .kanripo(let work): work.id
         }
     }
 
@@ -31,6 +33,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .litteratureAudio(let book): book.title
         case .aozoraBunko(let work): work.displayTitle
         case .projectBenYehuda(let work): work.displayTitle
+        case .kanripo(let work): work.title
         }
     }
 
@@ -43,6 +46,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .litteratureAudio(let book): book.authorLine
         case .aozoraBunko(let work): work.authorLine
         case .projectBenYehuda(let work): work.authorLine
+        case .kanripo(let work): work.authorLine()
         }
     }
 
@@ -55,6 +59,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .litteratureAudio(let book): book.languages
         case .aozoraBunko(let work): work.languages
         case .projectBenYehuda(let work): work.languages
+        case .kanripo(let work): work.languages
         }
     }
 
@@ -67,6 +72,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .litteratureAudio: true
         case .aozoraBunko: false
         case .projectBenYehuda: false
+        case .kanripo: false
         }
     }
 
@@ -95,6 +101,11 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         return false
     }
 
+    public var isKanripo: Bool {
+        if case .kanripo = self { return true }
+        return false
+    }
+
     var downloads: Int {
         switch self {
         case .libriVox(let result): result.downloads ?? 0
@@ -104,6 +115,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .litteratureAudio: 0
         case .aozoraBunko: 0
         case .projectBenYehuda: 0
+        case .kanripo: 0
         }
     }
 }
@@ -171,6 +183,7 @@ public struct MergedSearchRanker: Sendable {
         litteratureAudio: [LitteratureAudioBook] = [],
         aozoraBunko: [AozoraBunkoWork] = [],
         projectBenYehuda: [ProjectBenYehudaWork] = [],
+        kanripo: [KanripoWork] = [],
         preferredLanguages: Set<String> = [],
         limit: Int = 50
     ) -> [MergedSearchResult] {
@@ -315,6 +328,25 @@ public struct MergedSearchRanker: Sendable {
             ))
         }
 
+        for work in kanripo {
+            guard languageAllowed(work.languages, preferredCodes: preferredCodes) else { continue }
+            guard seen.insert(work.id).inserted else { continue }
+            let candidate = MergedSearchCandidate.kanripo(work)
+            let relevance = relevance(
+                query: foldedQuery,
+                tokens: queryTokens,
+                title: work.title,
+                author: work.authorLine(),
+                subjects: [work.dynasty ?? "", work.category, work.subcategory].filter { !$0.isEmpty },
+                shelves: []
+            )
+            scored.append(makeScored(
+                candidate,
+                relevance: relevance,
+                preferredCodes: preferredCodes
+            ))
+        }
+
         let grouped = Dictionary(grouping: scored, by: \.workKey)
         var merged: [MergedSearchResult] = []
         for (workKey, candidates) in grouped {
@@ -431,6 +463,9 @@ public struct MergedSearchRanker: Sendable {
     }
 
     private func workKey(for candidate: MergedSearchCandidate) -> String {
+        if case .kanripo(let work) = candidate {
+            return "kanripo:\(work.workID)"
+        }
         let core = Self.titleCore(candidate.title)
         let author = Self.authorKey(candidate.authorLine)
         return "\(core)|\(author)"

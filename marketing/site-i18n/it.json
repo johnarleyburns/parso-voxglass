@@ -131,7 +131,8 @@
     "This is a convenience translation. The English version controls.": "Questa è una traduzione di convenienza. La versione inglese controlla.",
     "One hundred and fifty thousand books.": "Centocinquantamila libri.",
     "books across every library": "libri da tutte le biblioteche",
-    "150,000+ books": "150.000+ libri"
+    "150,000+ books": "150.000+ libri",
+    "Project Gutenberg, Aozora Bunko, Project Ben-Yehuda, and Kanripo books can be read alongside or aloud with AI voice, with the same library and player controls.": "I libri di Project Gutenberg, Aozora Bunko, Project Ben-Yehuda e Kanripo possono essere letti insieme o ad alta voce con la voce AI, con la stessa libreria e gli stessi controlli del lettore."
   },
   "privacy": {
     "html": "html",
@@ -174,10 +175,10 @@
     "This is a convenience translation. The English version controls.": "Questa è una traduzione di convenienza. La versione inglese controlla.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Quando il polacco è attivato, Voxglass contatta anche Wolne Lektury per audiolibri polacchi nativi e testi EPUB. Wolne Lektury riceve le stesse informazioni di rete ordinarie descritte sopra.",
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Ultimo aggiornamento 5 dicembre 2026",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "Biblioteche dirette: quando il polacco è attivato, Voxglass contatta anche Wolne Lektury; quando l’italiano è attivato, contatta anche Liber Liber per audiolibri italiani nativi e testi EPUB; quando il francese è attivato, contatta anche Litteratureaudio (litteratureaudio.com), gestito da Des Livres à Lire et à Entendre, per audiolibri francesi nativi; quando il giapponese è attivato, contatta anche Aozora Bunko per testi giapponesi di pubblico dominio. Questi fornitori ricevono le stesse informazioni di rete ordinarie descritte sopra; quando l’ebraico è attivato, contatta anche Project Ben-Yehuda per testi ebraici verificati.",
     "One hundred and fifty thousand books.": "Centocinquantamila libri.",
     "books across every library": "libri da tutte le biblioteche",
-    "150,000+ books": "150.000+ libri"
+    "150,000+ books": "150.000+ libri",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above.": "Biblioteche dirette: quando il polacco è attivato, Voxglass contatta anche Wolne Lektury; quando l’italiano è attivato, contatta anche Liber Liber per audiolibri italiani nativi e testi EPUB; quando il francese è attivato, contatta anche Litteratureaudio (litteratureaudio.com), gestito da Des Livres à Lire et à Entendre, per audiolibri francesi nativi; quando il giapponese è attivato, contatta anche Aozora Bunko per testi giapponesi di pubblico dominio. Questi fornitori ricevono le stesse informazioni di rete ordinarie descritte sopra; quando l’ebraico è attivato, contatta anche Project Ben-Yehuda per testi ebraici verificati.Kanripo è fornito dal repository Kanseki su GitHub; quando visualizzi in anteprima o importi un'opera Kanripo, GitHub riceve le normali informazioni di rete descritte sopra."
   },
   "terms": {
     "html": "html",
