@@ -124,6 +124,7 @@ apple_locale_for_language() {
     ru) echo ru_RU ;;
     pl) echo pl_PL ;;
     he) echo he_IL ;;
+    fa) echo fa_IR ;;
     fi) echo fi_FI ;;
     el) echo el_GR ;;
     *) echo "" ;;
@@ -188,7 +189,7 @@ set_language_args() {
   # Hebrew's marketing Find screen should show the new Project Ben-Yehuda
   # library. Every other localized capture stays LibriVox-only so an English
   # Gutenberg result cannot leak into the shot.
-  if [ "$language" != "he" ] && [ "$language" != "zh-Hans" ] && [ "$language" != "zh-Hant" ]; then
+  if [ "$language" != "he" ] && [ "$language" != "zh-Hans" ] && [ "$language" != "zh-Hant" ] && [ "$language" != "fa" ]; then
     LAUNCH_LANGUAGE_ARGS+=( -VoxglassScreenshotFindLibriVoxOnly 1 )
   fi
 }

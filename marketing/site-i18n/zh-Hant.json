@@ -19,9 +19,9 @@
     "Suomi": "Suomi",
     "Free on the App Store": "在App Store上免費",
     "Public-domain audiobooks, beautifully played": "精彩演繹的公有領域有聲讀物",
-    "Seventy thousand books.": "七萬冊書籍。",
+    "Twenty-two thousand books.": "七萬冊書籍。",
     "One quiet player.": "靜心聆聽。",
-    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "通過Internet Archive在線收聽和下載70,000多本LibriVox有聲讀物。優先使用深色模式，同時完全支持淺色模式。無需帳號。無廣告。無跟蹤。只有書籍。",
+    "Stream and download 22,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "通過Internet Archive在線收聽和下載22,000多本LibriVox有聲讀物。優先使用深色模式，同時完全支持淺色模式。無需帳號。無廣告。無跟蹤。只有書籍。",
     "Download on the": "從",
     "App Store": "App Store",
     "See the screenshots": "查看屏幕截圖",
@@ -37,7 +37,7 @@
     "Everything LibriVox,": "所有LibriVox，",
     "none of the noise.": "沒有噪音。",
     "Voxglass turns the LibriVox catalog into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.": "Voxglass 將 LibriVox 目錄轉變為正規的有聲讀物播放器：隨時隨地繼續收聽、記住收聽位置、離線收聽，並帶到車上。",
-    "70,000+ books": "70,000 多冊圖書",
+    "22,000+ books": "22,000 多冊圖書",
     "Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.": "通過Internet Archive流式播放或下載完整的公共領域有聲讀物LibriVox目錄。",
     "Never lose your place": "不丟失收聽進度",
     "Resume at the exact chapter and offset across restart, force-quit, upgrade, and even delete-and-reinstall.": "在重啟、強制退出、升級，甚至卸載並重新安裝後，從確切的章節和偏移位置繼續。",
@@ -108,10 +108,10 @@
     "© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.": "© 2026 Parso Consulting。Voxglass是開源軟體，採用GPLv3許可，並附有App Store例外條款。",
     "Made for iPhone, iPad, Apple Watch and CarPlay.": "專為iPhone、iPad、Apple Watch和CarPlay打造。",
     "width=device-width, initial-scale=1": "width = device-width，initial-scale = 1",
-    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "通過Internet Archive在線收聽和下載超過70,000本LibriVox有聲讀物。優先使用深色模式，同時完全支持淺色模式。無需帳號，無廣告，無跟蹤。適用於iPhone、iPad、Apple Watch和CarPlay。",
+    "Stream and download 22,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "通過Internet Archive在線收聽和下載超過22,000本LibriVox有聲讀物。優先使用深色模式，同時完全支持淺色模式。無需帳號，無廣告，無跟蹤。適用於iPhone、iPad、Apple Watch和CarPlay。",
     "#f5efe6": "#f5efe6",
     "website": "網站",
-    "70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "70,000 多本LibriVox有聲讀物，安靜的播放器，默認深色模式，同時完全支持淺色模式，無需帳號，無跟蹤。在App Store上免費。",
+    "22,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "22,000 多本LibriVox有聲讀物，安靜的播放器，默認深色模式，同時完全支持淺色模式，無需帳號，無跟蹤。在App Store上免費。",
     "summary_large_image": "summary_large_image",
     "en_US": "英文",
     "Voxglass home": "Voxglass主頁",
@@ -140,9 +140,9 @@
     "Languages": "語言",
     "Now Playing": "正在播放",
     "This is a convenience translation. The English version controls.": "本翻譯僅供參考。以英文版本為準。",
-    "One hundred and fifty thousand books.": "十五萬本書。",
+    "One hundred and seventy thousand books.": "十五萬本書。",
     "books across every library": "來自所有書庫的書籍",
-    "150,000+ books": "150,000+ 本書",
+    "170,000+ books": "170,000+ 本書",
     "Project Gutenberg, Aozora Bunko, Project Ben-Yehuda, and Kanripo books can be read alongside or aloud with AI voice, with the same library and player controls.": "Project Gutenberg、Aozora Bunko、Project Ben-Yehuda 和 Kanripo 的書籍都可以用 AI 語音朗讀，並共用書庫和播放器控制。"
   },
   "privacy": {
@@ -197,10 +197,10 @@
     "This is a convenience translation. The English version controls.": "本翻譯僅供參考。以英文版本為準。",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "啟用波蘭語後，Voxglass 還會聯絡 Wolne Lektury 以取得波蘭語原生有聲書和 EPUB 文字。Wolne Lektury 會收到上述相同的常規網路資訊。",
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最後更新日期：2026 年 12 月 5 日",
-    "One hundred and fifty thousand books.": "十五萬本書。",
+    "One hundred and seventy thousand books.": "十五萬本書。",
     "books across every library": "來自所有書庫的書籍",
-    "150,000+ books": "150,000+ 本書",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above.": "直接圖書館：啟用波蘭語時，Voxglass 還會聯絡 Wolne Lektury；啟用義大利語時，還會聯絡 Liber Liber 以取得義大利語原生有聲書和 EPUB 文字；啟用法語時，還會聯絡由 Des Livres à Lire et à Entendre 營運的 Litteratureaudio（litteratureaudio.com）以取得法語原生有聲書；啟用日語時，還會聯絡 Aozora Bunko 以取得日本公共領域文本；啟用希伯來語時，還會聯絡 Project Ben-Yehuda 以取得經過權利審核的希伯來語文本。這些提供者會收到上述相同的常規網路資訊。 Kanripo 由 GitHub 上的 Kanseki Repository 提供；當您預覽或匯入 Kanripo 作品時，GitHub 會收到上文所述的常規網路資訊。"
+    "170,000+ books": "170,000+ 本書",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above. When Persian is enabled, Voxglass uses published Ganjoor recitations from api.ganjoor.net and i.ganjoor.net; reciters permit free reuse with attribution. When Latin or Ancient Greek is enabled, Voxglass uses CC BY-SA editions from Perseus and First1KGreek on GitHub, which receive the ordinary network information described above.": "直接圖書館：啟用波蘭語時，Voxglass 還會聯絡 Wolne Lektury；啟用義大利語時，還會聯絡 Liber Liber 以取得義大利語原生有聲書和 EPUB 文字；啟用法語時，還會聯絡由 Des Livres à Lire et à Entendre 營運的 Litteratureaudio（litteratureaudio.com）以取得法語原生有聲書；啟用日語時，還會聯絡 Aozora Bunko 以取得日本公共領域文本；啟用希伯來語時，還會聯絡 Project Ben-Yehuda 以取得經過權利審核的希伯來語文本。這些提供者會收到上述相同的常規網路資訊。 Kanripo 由 GitHub 上的 Kanseki Repository 提供；當您預覽或匯入 Kanripo 作品時，GitHub 會收到上文所述的常規網路資訊。 啟用波斯語時，Voxglass 使用來自 api.ganjoor.net 和 i.ganjoor.net 的 Ganjoor 已發布朗誦；朗誦者允許署名後免費使用。啟用拉丁語或古希臘語時，Voxglass 使用 GitHub 上 Perseus 和 First1KGreek 的 CC BY-SA 版本，這些服務會收到上文所述的常規網路資訊。"
   },
   "terms": {
     "html": "html",
@@ -253,8 +253,8 @@
     "Languages": "語言",
     "Now Playing": "正在播放",
     "This is a convenience translation. The English version controls.": "本翻譯僅供參考。以英文版本為準。",
-    "One hundred and fifty thousand books.": "十五萬本書。",
+    "One hundred and seventy thousand books.": "十五萬本書。",
     "books across every library": "來自所有書庫的書籍",
-    "150,000+ books": "150,000+ 本書"
+    "170,000+ books": "170,000+ 本書"
   }
 }

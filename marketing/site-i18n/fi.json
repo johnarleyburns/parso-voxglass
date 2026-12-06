@@ -10,9 +10,9 @@
     "Privacy": "Yksityisyys",
     "Free on the App Store": "Ilmainen App Store",
     "Public-domain audiobooks, beautifully played": "Julkisia äänikirjoja, kauniisti soitettuja",
-    "Seventy thousand books.": "Seitsemänkymmentä tuhatta kirjaa.",
+    "Twenty-two thousand books.": "Seitsemänkymmentä tuhatta kirjaa.",
     "One quiet player.": "Yksi hiljainen soitin.",
-    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "Suoratoista ja lataa yli 70 000 LibriVox-äänikirjaa, jotka on hankittu Internet Archive:n kautta. Ensin tumma tila täyden valotilan tuella. Ei tiliä. Ei mainoksia. Ei seurantaa. Vain kirjat.",
+    "Stream and download 22,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "Suoratoista ja lataa yli 22 000 LibriVox-äänikirjaa, jotka on hankittu Internet Archive:n kautta. Ensin tumma tila täyden valotilan tuella. Ei tiliä. Ei mainoksia. Ei seurantaa. Vain kirjat.",
     "Download on the": "Lataa osoitteesta",
     "App Store": "App Store",
     "See the screenshots": "Katso kuvakaappaukset",
@@ -28,7 +28,7 @@
     "Everything LibriVox,": "Kaikki LibriVox,",
     "none of the noise.": "ilman hälyä.",
     "Voxglass turns the LibriVox catalog into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.": "Voxglass tekee LibriVox-luettelosta oikean äänikirjasoittimen: jatka missä tahansa, pysy paikkasi, kuuntele offline-tilassa ja ota se autoon.",
-    "70,000+ books": "Yli 70 000 kirjaa",
+    "22,000+ books": "Yli 22 000 kirjaa",
     "Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.": "Suoratoista tai lataa koko LibriVox julkisten äänikirjojen luettelo, joka on hankittu Internet Archive:n kautta.",
     "Never lose your place": "Älä koskaan menetä paikkaasi",
     "Resume at the exact chapter and offset across restart, force-quit, upgrade, and even delete-and-reinstall.": "Jatka täsmälleen samasta luvusta ja siirry uudelleenkäynnistyksen, pakotetun lopetuksen, päivityksen ja jopa poistamisen ja uudelleenasennuksen välillä.",
@@ -99,10 +99,10 @@
     "© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.": "© 2026 Parso Consulting. Voxglass on avoin lähdekoodi kohdassa GPLv3 App Store poikkeuksella.",
     "Made for iPhone, iPad, Apple Watch and CarPlay.": "Tehty kohteille iPhone, iPad, Apple Watch ja CarPlay.",
     "width=device-width, initial-scale=1": "leveys = laitteen leveys, alkumittakaava = 1",
-    "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "Suoratoista ja lataa yli 70 000 LibriVox-äänikirjaa, jotka on hankittu Internet Archive:n kautta. Tumma tila ensin täyden valotilan tuella. Ei tiliä, ei mainoksia, ei seurantaa. Sivuilla iPhone, iPad, Apple Watch ja CarPlay.",
+    "Stream and download 22,000+ LibriVox audiobooks sourced through the Internet Archive. Dark-mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "Suoratoista ja lataa yli 22 000 LibriVox-äänikirjaa, jotka on hankittu Internet Archive:n kautta. Tumma tila ensin täyden valotilan tuella. Ei tiliä, ei mainoksia, ei seurantaa. Sivuilla iPhone, iPad, Apple Watch ja CarPlay.",
     "#f5efe6": "#f5efe6",
     "website": "verkkosivuilla",
-    "70,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "Yli 70 000 LibriVox äänikirjaa, hiljainen soitin, ensin tumma tila täysin valotilan tuella, ilman tiliä tai seurantaa. Ilmainen App Store.",
+    "22,000+ LibriVox audiobooks, a quiet player, dark mode first with full light mode support, and no account or tracking. Free on the App Store.": "Yli 22 000 LibriVox äänikirjaa, hiljainen soitin, ensin tumma tila täysin valotilan tuella, ilman tiliä tai seurantaa. Ilmainen App Store.",
     "summary_large_image": "yhteenveto_suuri_kuva",
     "Voxglass home": "Voxglass kotiin",
     "Primary": "Ensisijainen",
@@ -129,9 +129,9 @@
     "Footer": "Alatunniste",
     "Now Playing": "Nyt pelaa",
     "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa.",
-    "One hundred and fifty thousand books.": "Sataviisikymmentätuhatta kirjaa.",
+    "One hundred and seventy thousand books.": "Sataseitsemänkymmentätuhatta kirjaa.",
     "books across every library": "kirjoja jokaisesta kirjastosta",
-    "150,000+ books": "150 000+ kirjaa",
+    "170,000+ books": "170 000+ kirjaa",
     "Project Gutenberg, Aozora Bunko, Project Ben-Yehuda, and Kanripo books can be read alongside or aloud with AI voice, with the same library and player controls.": "Project Gutenberg-, Aozora Bunko-, Project Ben-Yehuda- ja Kanripo-kirjoja voidaan lukea rinnakkain tai ääneen tekoälyäänellä samoilla kirjasto- ja soittimen säätimillä."
   },
   "privacy": {
@@ -175,10 +175,10 @@
     "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Kun puola on käytössä, Voxglass ottaa yhteyttä myös Wolne Lekturyyn alkuperäisten puolalaisten äänikirjojen ja EPUB-tekstien osalta. Wolne Lektury vastaanottaa samat edellä kuvatut tavalliset verkkotiedot.",
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Päivitetty viimeksi 5. joulukuuta 2026",
-    "One hundred and fifty thousand books.": "Sataviisikymmentätuhatta kirjaa.",
+    "One hundred and seventy thousand books.": "Sataseitsemänkymmentätuhatta kirjaa.",
     "books across every library": "kirjoja jokaisesta kirjastosta",
-    "150,000+ books": "150 000+ kirjaa",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above.": "Suorat kirjastot: kun puola on käytössä, Voxglass ottaa yhteyttä myös Wolne Lekturyyn; kun italia on käytössä, myös Liber Liberiin alkuperäisten italialaisten äänikirjojen ja EPUB-tekstien osalta; kun ranska on käytössä, myös Litteratureaudioon (litteratureaudio.com), jota ylläpitää Des Livres à Lire et à Entendre, alkuperäisten ranskalaisten äänikirjojen osalta; kun japani on käytössä, myös Aozora Bunkoon japaninkielisten julkisten tekstien osalta. Nämä palveluntarjoajat vastaanottavat samat edellä kuvatut tavalliset verkkotiedot; kun heprea on käytössä, myös Project Ben-Yehudaan oikeuksiltaan varmistettujen hepreankielisten tekstien osalta.Kanripon tarjoaa Kanseki Repository GitHubissa; kun esikatselet tai tuot Kanripo-teoksen, GitHub vastaanottaa yllä kuvatut tavalliset verkkotiedot."
+    "170,000+ books": "170 000+ kirjaa",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above. When Persian is enabled, Voxglass uses published Ganjoor recitations from api.ganjoor.net and i.ganjoor.net; reciters permit free reuse with attribution. When Latin or Ancient Greek is enabled, Voxglass uses CC BY-SA editions from Perseus and First1KGreek on GitHub, which receive the ordinary network information described above.": "Suorat kirjastot: kun puola on käytössä, Voxglass ottaa yhteyttä myös Wolne Lekturyyn; kun italia on käytössä, myös Liber Liberiin alkuperäisten italialaisten äänikirjojen ja EPUB-tekstien osalta; kun ranska on käytössä, myös Litteratureaudioon (litteratureaudio.com), jota ylläpitää Des Livres à Lire et à Entendre, alkuperäisten ranskalaisten äänikirjojen osalta; kun japani on käytössä, myös Aozora Bunkoon japaninkielisten julkisten tekstien osalta. Nämä palveluntarjoajat vastaanottavat samat edellä kuvatut tavalliset verkkotiedot; kun heprea on käytössä, myös Project Ben-Yehudaan oikeuksiltaan varmistettujen hepreankielisten tekstien osalta.Kanripon tarjoaa Kanseki Repository GitHubissa; kun esikatselet tai tuot Kanripo-teoksen, GitHub vastaanottaa yllä kuvatut tavalliset verkkotiedot.Kun persia on käytössä, Voxglass käyttää julkaistuja Ganjoor-lauseita api.ganjoor.net- ja i.ganjoor.net-sivustoista; reciters sallii ilmaisen uudelleenkäytön merkinnällä. Kun latina tai muinainen kreikka on käytössä, Voxglass käyttää Perseuksen ja First1KGreekin CC BY-SA -versioita GitHubissa, jotka vastaanottavat yllä kuvatut tavalliset verkkotiedot."
   },
   "terms": {
     "html": "html",
@@ -220,8 +220,8 @@
     "Language": "Kieli",
     "Now Playing": "Nyt pelaa",
     "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa.",
-    "One hundred and fifty thousand books.": "Sataviisikymmentätuhatta kirjaa.",
+    "One hundred and seventy thousand books.": "Sataseitsemänkymmentätuhatta kirjaa.",
     "books across every library": "kirjoja jokaisesta kirjastosta",
-    "150,000+ books": "150 000+ kirjaa"
+    "170,000+ books": "170 000+ kirjaa"
   }
 }

@@ -46,10 +46,13 @@ import Testing
         #expect(text.contains("Text(\"Aozora Bunko Books\").tag(FindSourceFilter.aozoraBunkoBooks)"))
         #expect(text.contains("Text(\"Project Ben-Yehuda Books\").tag(FindSourceFilter.projectBenYehudaBooks)"))
         #expect(text.contains("KanripoCopy.text(\"Kanripo Books\")"))
+        #expect(text.contains("Text(\"Ganjoor Audiobooks\").tag(FindSourceFilter.ganjoorAudiobooks)"))
+        #expect(text.contains("Text(\"Perseus Books\").tag(FindSourceFilter.perseusBooks)"))
         #expect(!text.contains("Litteratureaudio Books"))
         #expect(!text.contains("Aozora Bunko Audiobooks"))
         #expect(!text.contains("Project Ben-Yehuda Audiobooks"))
         #expect(!text.contains("Kanripo Audiobooks"))
+        #expect(!text.contains("Perseus Audiobooks"))
         #expect(!text.contains("sourcePill"))
 
         let catalogMenu = try #require(text.range(of: "private var discoverCatalogMenu"))
@@ -85,6 +88,8 @@ import Testing
         #expect(text.contains("await searchAozora(term, searchID: aozoraID)"))
         #expect(text.contains("await searchProjectBenYehuda(term, searchID: benYehudaID)"))
         #expect(text.contains("await searchKanripo(term, searchID: kanripoID)"))
+        #expect(text.contains("await searchGanjoor(term, searchID: ganjoorID)"))
+        #expect(text.contains("await searchPerseus(term, searchID: perseusID)"))
     }
 
     @Test func litteratureaudioIsDocumentedAndDisclosed() throws {
@@ -97,16 +102,22 @@ import Testing
         #expect(readme.contains("Project Ben-Yehuda"))
         #expect(readme.contains("22,993"))
         #expect(readme.contains("Kanripo"))
+        #expect(readme.contains("Ganjoor"))
+        #expect(readme.contains("Perseus"))
         let privacy = try source("docs/privacy.html")
         #expect(privacy.contains("Litteratureaudio"))
         #expect(privacy.contains("Aozora Bunko"))
         #expect(privacy.contains("Project Ben-Yehuda"))
         #expect(privacy.contains("Kanripo"))
+        #expect(privacy.contains("Ganjoor"))
+        #expect(privacy.contains("Perseus"))
         let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
         #expect(settings.contains("Litteratureaudio"))
         #expect(settings.contains("Aozora Bunko"))
         #expect(settings.contains("Project Ben-Yehuda"))
         #expect(settings.contains("Kanripo"))
+        #expect(settings.contains("Ganjoor"))
+        #expect(settings.contains("Perseus"))
     }
 
     private func source(_ relativePath: String) throws -> String {

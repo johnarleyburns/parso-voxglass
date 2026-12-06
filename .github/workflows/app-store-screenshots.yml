@@ -73,6 +73,11 @@ on:
         required: false
         type: boolean
         default: false
+      publish_metadata_only:
+        description: Update metadata without touching screenshots
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -216,7 +221,7 @@ jobs:
         run: ruby scripts/app_store_listing.rb inspect
 
       - name: Download screenshots
-        if: inputs.publish == 'apply'
+        if: inputs.publish == 'apply' && !inputs.publish_metadata_only
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_IDS: ${{ inputs.publish_run_ids }}
@@ -243,6 +248,7 @@ jobs:
           CREATE_VERSION: ${{ inputs.publish_create_version }}
           METADATA: ${{ inputs.publish_metadata }}
           LOCALIZED: ${{ inputs.publish_localized }}
+          METADATA_ONLY: ${{ inputs.publish_metadata_only }}
         run: |
           set -Eeuo pipefail
           test "$CONFIRM" = "UPDATE" || { echo "Type UPDATE in publish_confirm to apply" >&2; exit 2; }
@@ -250,6 +256,7 @@ jobs:
           if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
           if [ -n "$METADATA" ]; then args+=(--metadata "$METADATA"); fi
           if [ "$LOCALIZED" = "true" ]; then args+=(--localized); fi
+          if [ "$METADATA_ONLY" = "true" ]; then args+=(--metadata-only); fi
           ruby scripts/app_store_listing.rb "${args[@]}"
 
       - name: Remove App Store localization

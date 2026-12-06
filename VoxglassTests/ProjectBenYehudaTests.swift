@@ -170,9 +170,11 @@ import Testing
 
     @Test func primaryLanguageListIncludesCoreLanguages() {
         let ids = LibriVoxLanguage.primary(preferredLanguages: ["en-US"]).map(\.id)
-        #expect(ids == ["eng", "deu", "fre", "spa", "ita", "por", "nld", "pol", "fin", "jpn", "zho", "heb"])
+        #expect(ids == ["eng", "deu", "fre", "spa", "ita", "por", "nld", "pol", "fin", "jpn", "zho", "heb", "fas", "lat", "grc"])
         #expect(!ids.contains("rus"))
-        #expect(!ids.contains("grc"))
+        #expect(ids.contains("fas"))
+        #expect(ids.contains("lat"))
+        #expect(ids.contains("grc"))
         #expect(LibriVoxLanguage.primary(preferredLanguages: ["he-IL"]).map(\.id).contains("heb"))
         #expect(LibriVoxLanguage.primary(preferredLanguages: ["ru-RU"]).map(\.id).contains("rus"))
     }

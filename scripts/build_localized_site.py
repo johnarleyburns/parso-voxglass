@@ -35,6 +35,7 @@ LANGUAGES = {
     "ru": "/ru/",
     "pl": "/pl/",
     "he": "/he/",
+    "fa": "/fa/",
     "fi": "/fi/",
     "el": "/el/",
 }
@@ -184,7 +185,7 @@ DE_PRIVACY = {
     "Network access": "Netzwerkzugriff",
     "Voxglass contacts LibriVox, Project Gutenberg, and Internet Archive only when you search their catalogs or choose content to download or play. Internet Archive serves the LibriVox audio and associated artwork. These providers receive the ordinary network information necessary to answer your request, such as your IP address and request details, under their own privacy policies.": "Voxglass kontaktiert LibriVox, Project Gutenberg und das Internet Archive nur, wenn du deren Kataloge durchsuchst oder Inhalte zum Herunterladen oder Abspielen auswählst. Das Internet Archive liefert die LibriVox-Audiodateien und zugehörige Cover. Diese Anbieter erhalten die üblichen Netzwerkinformationen, die zur Beantwortung deiner Anfrage nötig sind, etwa deine IP-Adresse und Anfragedetails, gemäß ihren eigenen Datenschutzrichtlinien.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Wenn Polnisch aktiviert ist, kontaktiert Voxglass außerdem Wolne Lektury für native polnische Hörbücher und EPUB-Texte. Wolne Lektury erhält dieselben oben beschriebenen gewöhnlichen Netzwerkinformationen.",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above.": "Direkte Bibliotheken: Wenn Polnisch aktiviert ist, kontaktiert Voxglass außerdem Wolne Lektury; wenn Italienisch aktiviert ist, außerdem Liber Liber für native italienische Hörbücher und EPUB-Texte; wenn Französisch aktiviert ist, außerdem Litteratureaudio (litteratureaudio.com), betrieben von Des Livres à Lire et à Entendre, für native französische Hörbücher; wenn Japanisch aktiviert ist, außerdem Aozora Bunko für gemeinfreie japanische Texte; wenn Hebräisch aktiviert ist, außerdem Project Ben-Yehuda für geprüfte hebräische Texte. Kanripo wird von Kanseki Repository auf GitHub bereitgestellt; wenn du ein Kanripo-Werk vorzeigst oder importierst, erhält GitHub die oben beschriebenen gewöhnlichen Netzwerkinformationen.",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above. When Persian is enabled, Voxglass uses published Ganjoor recitations from api.ganjoor.net and i.ganjoor.net; reciters permit free reuse with attribution. When Latin or Ancient Greek is enabled, Voxglass uses CC BY-SA editions from Perseus and First1KGreek on GitHub, which receive the ordinary network information described above.": "Direkte Bibliotheken: Wenn Polnisch aktiviert ist, kontaktiert Voxglass außerdem Wolne Lektury; wenn Italienisch aktiviert ist, außerdem Liber Liber für native italienische Hörbücher und EPUB-Texte; wenn Französisch aktiviert ist, außerdem Litteratureaudio (litteratureaudio.com), betrieben von Des Livres à Lire et à Entendre, für native französische Hörbücher; wenn Japanisch aktiviert ist, außerdem Aozora Bunko für gemeinfreie japanische Texte; wenn Hebräisch aktiviert ist, außerdem Project Ben-Yehuda für geprüfte hebräische Texte. Kanripo wird von Kanseki Repository auf GitHub bereitgestellt; wenn du ein Kanripo-Werk vorzeigst oder importierst, erhält GitHub die oben beschriebenen gewöhnlichen Netzwerkinformationen. Wenn Persisch aktiviert ist, nutzt Voxglass veröffentlichte Ganjoor-Rezitationen von api.ganjoor.net und i.ganjoor.net; die Rezitatoren erlauben die freie Nutzung mit Namensnennung. Wenn Latein oder Altgriechisch aktiviert ist, nutzt Voxglass CC-BY-SA-Ausgaben von Perseus und First1KGreek auf GitHub, die die oben beschriebenen gewöhnlichen Netzwerkinformationen erhalten.",
     "Voxglass also uses Apple-provided services such as StoreKit and the App Store. Apple's own terms and privacy policy govern those services.": "Voxglass nutzt außerdem von Apple bereitgestellte Dienste wie StoreKit und den App Store. Für diese Dienste gelten Apples eigene Bedingungen und Datenschutzrichtlinie.",
     "Retention and your choices": "Aufbewahrung und deine Wahlmöglichkeiten",
     "Local data remains on your device until you delete it, remove the app, or clear the relevant content. To remove your data, delete the relevant library items or remove the app from your device.": "Lokale Daten bleiben auf deinem Gerät, bis du sie löschst, die App entfernst oder die entsprechenden Inhalte bereinigst. Um deine Daten zu entfernen, lösche die entsprechenden Bibliothekseinträge oder entferne die App von deinem Gerät.",
@@ -324,6 +325,7 @@ LANGUAGE_PATHS = {
     "zh-Hant": "/zh-hant/",
     "ru": "/ru/",
     "he": "/he/",
+    "fa": "/fa/",
     "el": "/el/",
 }
 
@@ -340,6 +342,7 @@ LANGUAGE_LABELS = {
     "fi": "Suomi",
     "ja": "日本語",
     "he": "עברית",
+    "fa": "فارسی",
     "zh-Hans": "简体中文",
     "zh-Hant": "繁體中文",
 }
@@ -357,6 +360,7 @@ BOOK_TITLES = {
     "fi": "Helsinkiin",
     "ja": "坊っちゃん",
     "he": "חצי-נחמה",
+    "fa": "دیوان حافظ",
     "zh-Hans": "《孙子兵法》",
     "zh-Hant": "《孫子兵法》",
 }
@@ -372,6 +376,7 @@ LEGAL_NOTE = {
     "fi": "Tämä käännös on vain tiedoksi. Englanninkielinen versio on ratkaiseva.",
     "ja": "この翻訳は参考情報です。英語版が正式です。",
     "he": "תרגום זה הוא למטרות מידע בלבד. הנוסח האנגלי הוא המחייב.",
+    "fa": "این ترجمه فقط برای اطلاع است. نسخه انگلیسی معتبر است.",
     "zh-Hans": "本文仅为方便阅读提供翻译，以英文版本为准。",
     "zh-Hant": "本文僅為方便閱讀提供翻譯，以英文版本為準。",
 }
@@ -405,11 +410,11 @@ def load_translations(locale: str) -> dict[str, dict[str, str]]:
 
 LOCALE_TRANSLATIONS = {
     locale: load_translations(locale)
-    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "zh-Hans", "zh-Hant")
+    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "fa", "zh-Hans", "zh-Hant")
 }
 def available_locales() -> tuple[str, ...]:
     locales = ["en"]
-    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "zh-Hans", "zh-Hant"):
+    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "fa", "zh-Hans", "zh-Hant"):
         slug = LANGUAGE_PATHS[locale].strip("/")
         if (DOCS / "assets" / slug / "iphone-dark-now-playing.webp").exists():
             locales.append(locale)
@@ -495,6 +500,7 @@ def add_head_metadata(
         "fi": "fi_FI",
         "ja": "ja_JP",
         "he": "he_IL",
+        "fa": "fa_IR",
     }
     if locale in og_locale_values:
         og_locale = soup.new_tag("meta", property="og:locale", content=og_locale_values[locale])
@@ -505,7 +511,7 @@ def add_head_metadata(
     html_tag = soup.find("html")
     if html_tag:
         html_tag["lang"] = locale
-        html_tag["dir"] = "rtl" if locale == "he" else "ltr"
+        html_tag["dir"] = "rtl" if locale in {"he", "fa"} else "ltr"
 
 
 def make_lang_select(soup: BeautifulSoup, current: str, suffix: str = "") -> Tag:
@@ -893,7 +899,7 @@ def main() -> None:
     (DOCS / "index.html").write_text(build_home("en"), encoding="utf-8")
     (DOCS / "privacy.html").write_text(build_legal("en", "privacy"), encoding="utf-8")
     (DOCS / "terms.html").write_text(build_legal("en", "terms"), encoding="utf-8")
-    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "zh-Hans", "zh-Hant")
+    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "fa", "zh-Hans", "zh-Hant")
     for locale in all_locales:
         directory = DOCS / locale_path(locale)
         if locale not in AVAILABLE:

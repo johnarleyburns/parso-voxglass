@@ -4,7 +4,7 @@ import Foundation
 
 @Suite struct FindSearchLifecycleTests {
     @Test func allIsFirstAndRoutesToCombinedSearch() {
-        #expect(FindSourceFilter.allCases == [.all, .librivox, .collections, .gutenberg, .wolneAudiobooks, .wolneText, .liberLiberAudiobooks, .liberLiberText, .litteratureAudioAudiobooks, .aozoraBunkoBooks, .projectBenYehudaBooks, .kanripoBooks])
+        #expect(FindSourceFilter.allCases == [.all, .librivox, .collections, .gutenberg, .wolneAudiobooks, .wolneText, .liberLiberAudiobooks, .liberLiberText, .litteratureAudioAudiobooks, .aozoraBunkoBooks, .projectBenYehudaBooks, .kanripoBooks, .ganjoorAudiobooks, .perseusBooks])
         #expect(FindSourceFilter.all.searchDestination(hasSelectedCollection: false) == .combined)
         #expect(FindSourceFilter.all.searchDestination(hasSelectedCollection: true) == .combined)
     }
@@ -21,6 +21,8 @@ import Foundation
             #expect(FindSourceFilter.aozoraBunkoBooks.searchDestination(hasSelectedCollection: hasCollection) == .aozoraBunkoBooks)
             #expect(FindSourceFilter.projectBenYehudaBooks.searchDestination(hasSelectedCollection: hasCollection) == .projectBenYehudaBooks)
             #expect(FindSourceFilter.kanripoBooks.searchDestination(hasSelectedCollection: hasCollection) == .kanripoBooks)
+            #expect(FindSourceFilter.ganjoorAudiobooks.searchDestination(hasSelectedCollection: hasCollection) == .ganjoorAudiobooks)
+            #expect(FindSourceFilter.perseusBooks.searchDestination(hasSelectedCollection: hasCollection) == .perseusBooks)
         }
         #expect(FindSourceFilter.collections.searchDestination(hasSelectedCollection: false) == .none)
         #expect(FindSourceFilter.collections.searchDestination(hasSelectedCollection: true) == .collection)
