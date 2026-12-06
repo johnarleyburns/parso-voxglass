@@ -91,7 +91,7 @@ The website assets are the PNG captures resized to the existing webp dimensions:
 | Locale | Device | Run |
 | --- | --- | --- |
 | en | iPhone | 47707172873 |
-| en | iPad | 47707175087 |
+| en | iPad | 47710240925 |
 | en | Watch | 47707177558 |
 | de | iPhone | 47707180228 |
 | de | iPad | 47707182794 |
