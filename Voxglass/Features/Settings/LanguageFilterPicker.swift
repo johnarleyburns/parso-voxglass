@@ -3,10 +3,10 @@ import VoxglassCore
 
 /// Book-language filter used by Settings.
 ///
-/// Shows chips for the largest LibriVox languages (plus the device language and
-/// anything already selected), and an "All Languages" sheet that lists every
-/// language in the collection with search and item counts. An empty selection
-/// means every language.
+/// Shows the curated core languages Voxglass supports (plus the device language
+/// and anything already selected), and an "All Languages" sheet that lists
+/// every language in the collection with search and item counts. An empty
+/// selection means every language.
 struct LanguageFilterPicker: View {
     @Binding var selection: Set<String>
     @State private var showAll = false
@@ -14,7 +14,7 @@ struct LanguageFilterPicker: View {
     private let columns = [GridItem(.adaptive(minimum: 104), spacing: 8)]
 
     private var chipLanguages: [LibriVoxLanguage] {
-        var languages = LibriVoxLanguage.popular()
+        var languages = LibriVoxLanguage.primary()
         let extra = LibriVoxLanguage.sortedByName()
             .filter { selection.contains($0.id) && !languages.contains($0) }
         languages.append(contentsOf: extra)

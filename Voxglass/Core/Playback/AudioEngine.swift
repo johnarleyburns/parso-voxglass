@@ -61,6 +61,7 @@ public protocol AudioEngine: AnyObject {
     func setReadWithAIVoicePreference(_ preference: ReadWithAIVoicePreference)
     /// The book's source language so speech can choose an installed voice for
     /// that language rather than the interface language.
+    var readWithAILanguage: String? { get }
     func setReadWithAILanguage(_ language: String?)
     /// Replaces an active Read with AI utterance at its current position after
     /// a voice change. Returns false for non-speech engines.
@@ -85,6 +86,7 @@ public extension AudioEngine {
     }
     func preloadNext(url: URL) { preloadNext(url: url, lease: nil) }
     func setReadWithAIVoicePreference(_ preference: ReadWithAIVoicePreference) {}
+    var readWithAILanguage: String? { nil }
     func setReadWithAILanguage(_ language: String?) {}
     @discardableResult func restartReadWithAIVoice() -> Bool { false }
 }

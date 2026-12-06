@@ -8,6 +8,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
     case liberLiber(LiberLiberBook)
     case litteratureAudio(LitteratureAudioBook)
     case aozoraBunko(AozoraBunkoWork)
+    case projectBenYehuda(ProjectBenYehudaWork)
 
     public var id: String {
         switch self {
@@ -17,6 +18,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .liberLiber(let book): "liberliber:\(book.id)"
         case .litteratureAudio(let book): book.id
         case .aozoraBunko(let work): work.id
+        case .projectBenYehuda(let work): work.id
         }
     }
 
@@ -28,6 +30,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .liberLiber(let book): book.title
         case .litteratureAudio(let book): book.title
         case .aozoraBunko(let work): work.displayTitle
+        case .projectBenYehuda(let work): work.displayTitle
         }
     }
 
@@ -39,6 +42,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .liberLiber(let book): book.authorLine
         case .litteratureAudio(let book): book.authorLine
         case .aozoraBunko(let work): work.authorLine
+        case .projectBenYehuda(let work): work.authorLine
         }
     }
 
@@ -50,6 +54,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .liberLiber(let book): book.languages
         case .litteratureAudio(let book): book.languages
         case .aozoraBunko(let work): work.languages
+        case .projectBenYehuda(let work): work.languages
         }
     }
 
@@ -61,6 +66,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .liberLiber(let book): book.hasAudio
         case .litteratureAudio: true
         case .aozoraBunko: false
+        case .projectBenYehuda: false
         }
     }
 
@@ -84,6 +90,11 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         return false
     }
 
+    public var isProjectBenYehuda: Bool {
+        if case .projectBenYehuda = self { return true }
+        return false
+    }
+
     var downloads: Int {
         switch self {
         case .libriVox(let result): result.downloads ?? 0
@@ -92,6 +103,7 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .liberLiber: 0
         case .litteratureAudio: 0
         case .aozoraBunko: 0
+        case .projectBenYehuda: 0
         }
     }
 }
@@ -158,6 +170,7 @@ public struct MergedSearchRanker: Sendable {
         liberLiber: [LiberLiberBook] = [],
         litteratureAudio: [LitteratureAudioBook] = [],
         aozoraBunko: [AozoraBunkoWork] = [],
+        projectBenYehuda: [ProjectBenYehudaWork] = [],
         preferredLanguages: Set<String> = [],
         limit: Int = 50
     ) -> [MergedSearchResult] {
@@ -274,6 +287,25 @@ public struct MergedSearchRanker: Sendable {
                 title: work.displayTitle,
                 author: work.authorLine,
                 subjects: [],
+                shelves: []
+            )
+            scored.append(makeScored(
+                candidate,
+                relevance: relevance,
+                preferredCodes: preferredCodes
+            ))
+        }
+
+        for work in projectBenYehuda {
+            guard languageAllowed(work.languages, preferredCodes: preferredCodes) else { continue }
+            guard seen.insert(work.id).inserted else { continue }
+            let candidate = MergedSearchCandidate.projectBenYehuda(work)
+            let relevance = relevance(
+                query: foldedQuery,
+                tokens: queryTokens,
+                title: work.displayTitle,
+                author: work.authorLine,
+                subjects: [work.genre, work.sourceEdition].filter { !$0.isEmpty },
                 shelves: []
             )
             scored.append(makeScored(

@@ -360,3 +360,141 @@ struct AozoraBunkoBookPreview: View {
         }
     }
 }
+
+/// Preview/import sheet for a Project Ben-Yehuda Hebrew text work. The source
+/// is text-only, so the action creates local `.voxtext` chapters for Read with
+/// AI and lets the Hebrew voice be selected independently of the interface.
+struct ProjectBenYehudaBookPreview: View {
+    let work: ProjectBenYehudaWork
+    @Binding var showingNowPlaying: Bool
+
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @Environment(ProjectBenYehudaStore.self) private var projectBenYehuda
+    @Environment(PlaybackCoordinator.self) private var playback
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var isPreparing = false
+    @State private var error: String?
+
+    var body: some View {
+        ZStack {
+            VoxglassBackground()
+            NavigationStack {
+                VStack(alignment: .leading, spacing: 18) {
+                    Image(systemName: "text.book.closed.fill")
+                        .font(.system(.largeTitle))
+                        .foregroundStyle(Palette.brass)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(work.displayTitle)
+                            .voxFont(.title, weight: .bold)
+                            .foregroundStyle(Palette.ink)
+                            .multilineTextAlignment(.leading)
+                            .environment(\.layoutDirection, .rightToLeft)
+                        Text(work.authorLine)
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+                            .multilineTextAlignment(.leading)
+                            .environment(\.layoutDirection, .rightToLeft)
+                    }
+
+                    if !work.translators.isEmpty {
+                        Text("Translator: \(work.translatorLine)")
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink2)
+                    }
+
+                    Label("Project Ben-Yehuda (פרויקט בן־יהודה) · Hebrew text", systemImage: "text.book.closed")
+                        .voxFont(.caption, weight: .bold)
+                        .foregroundStyle(Palette.brass)
+
+                    Text("Voxglass will download this public-domain Hebrew text once, keep it on this iPhone, and read it aloud with a Hebrew system voice. Niqqud and right-to-left text are preserved.")
+                        .voxFont(.body)
+                        .foregroundStyle(Palette.ink2)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 6) {
+                            if !work.genre.isEmpty {
+                                Text(work.genre.capitalized)
+                                    .voxFont(.caption2, weight: .bold)
+                                    .foregroundStyle(Palette.brass)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(Capsule().fill(Palette.hairline))
+                            }
+                            Text("Death-years ≤ 1955")
+                                .voxFont(.caption2, weight: .bold)
+                                .foregroundStyle(Palette.ink2)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Capsule().fill(Palette.hairline))
+                        }
+                        Text("Public domain in Israel. This edition is limited to works whose known contributors died by 1955. Project Ben-Yehuda is a text library, so this is a Books-only source with no native audio.")
+                            .voxFont(.caption)
+                            .foregroundStyle(Palette.ink3)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !work.sourceEdition.isEmpty {
+                            Text("Source edition: \(work.sourceEdition)")
+                                .voxFont(.caption2)
+                                .foregroundStyle(Palette.ink3)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Text("Source: \(work.sourceURL.absoluteString)")
+                            .voxFont(.caption2)
+                            .foregroundStyle(Palette.ink3)
+                            .textSelection(.enabled)
+                    }
+
+                    Spacer()
+
+                    Button {
+                        Task { await addAndPreview() }
+                    } label: {
+                        HStack {
+                            if isPreparing { ProgressView() }
+                            Text(isPreparing ? "Preparing…" : "Preview with Read with AI")
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Palette.brass)
+                    .disabled(isPreparing)
+                }
+                .padding(24)
+                .navigationTitle("Book Preview")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+                .alert("Couldn't Prepare Book", isPresented: Binding(
+                    get: { error != nil },
+                    set: { if !$0 { error = nil } }
+                )) {
+                    Button("OK", role: .cancel) { error = nil }
+                } message: {
+                    Text(error ?? "")
+                }
+            }
+        }
+    }
+
+    private func addAndPreview() async {
+        isPreparing = true
+        defer { isPreparing = false }
+        do {
+            let request = try await ProjectBenYehudaTextImporter.downloadAndPrepare(work: work)
+            guard let imported = await libraryStore.importReadWithAI(request) else {
+                throw ProjectBenYehudaError.noReadableText
+            }
+            await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw ProjectBenYehudaError.noReadableText
+            }
+            showingNowPlaying = true
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}

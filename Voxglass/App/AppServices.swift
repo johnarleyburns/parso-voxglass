@@ -14,6 +14,7 @@ final class AppServices: ObservableObject {
     let liberLiberStore: LiberLiberStore
     let litteratureAudioStore: LitteratureAudioStore
     let aozoraBunkoStore: AozoraBunkoStore
+    let projectBenYehudaStore: ProjectBenYehudaStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -51,6 +52,7 @@ final class AppServices: ObservableObject {
         self.liberLiberStore = LiberLiberStore()
         self.litteratureAudioStore = LitteratureAudioStore()
         self.aozoraBunkoStore = AozoraBunkoStore()
+        self.projectBenYehudaStore = ProjectBenYehudaStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,
@@ -355,6 +357,37 @@ extension AppServices {
             }
         } catch {
             print("Screenshot seed: localized search for \(language.id) failed: \(error)")
+        }
+
+        // The Now Playing capture needs a deterministic Hebrew title even when
+        // the popularity search omits it. Import the known LibriVox recording
+        // used by the Hebrew marketing listing.
+        if language.id == ProjectBenYehudaSource.languageID {
+            do {
+                let metadata = try await client.metadata(for: "loveofzion_1105_librivox")
+                _ = await libraryStore.importInternetArchiveItem(
+                    metadata,
+                    sourceKind: .librivox
+                )
+            } catch {
+                print("Screenshot seed: Hebrew LibriVox loveofzion failed: \(error)")
+            }
+
+            // Also import a vetted Project Ben-Yehuda work so Find and the
+            // library can show the new Hebrew Read with AI source.
+        }
+        if language.id == ProjectBenYehudaSource.languageID {
+            await projectBenYehudaStore.loadIfNeeded()
+            if let work = projectBenYehudaStore.search("חצי-נחמה").first
+                ?? projectBenYehudaStore.works.first {
+                do {
+                    var request = try await ProjectBenYehudaTextImporter.downloadAndPrepare(work: work)
+                    request.isPending = false
+                    _ = await libraryStore.importReadWithAI(request)
+                } catch {
+                    print("Screenshot seed: Project Ben-Yehuda \(work.workID) failed: \(error)")
+                }
+            }
         }
     }
 

@@ -9,6 +9,7 @@ struct BrowseView: View {
     @Environment(LiberLiberStore.self) private var liberLiber
     @Environment(LitteratureAudioStore.self) private var litteratureAudio
     @Environment(AozoraBunkoStore.self) private var aozoraBunko
+    @Environment(ProjectBenYehudaStore.self) private var projectBenYehuda
     @Environment(PlaybackCoordinator.self) private var playback
     @Binding var showingNowPlaying: Bool
     @State private var selectedCollection: IACollection?
@@ -25,6 +26,7 @@ struct BrowseView: View {
     @State private var searchScope: DiscoverSearchScope = .all
     @State private var sourceFilter: FindSourceFilter = {
         #if DEBUG
+        if ScreenshotAutomation.language == "he" { return .projectBenYehudaBooks }
         if ScreenshotAutomation.findLibriVoxOnly { return .librivox }
         #endif
         return .all
@@ -35,22 +37,26 @@ struct BrowseView: View {
     @State private var liberLiberResults: [LiberLiberBook] = []
     @State private var litteratureAudioResults: [LitteratureAudioBook] = []
     @State private var aozoraResults: [AozoraBunkoWork] = []
+    @State private var projectBenYehudaResults: [ProjectBenYehudaWork] = []
     @State private var isSearchingGutenberg = false
     @State private var isSearchingWolne = false
     @State private var isSearchingLiberLiber = false
     @State private var isSearchingLitteratureAudio = false
     @State private var isSearchingAozora = false
+    @State private var isSearchingProjectBenYehuda = false
     @State private var gutenbergSearchID = UUID()
     @State private var wolneSearchID = UUID()
     @State private var liberLiberSearchID = UUID()
     @State private var litteratureAudioSearchID = UUID()
     @State private var aozoraSearchID = UUID()
+    @State private var projectBenYehudaSearchID = UUID()
     @State private var combinedSearchID = UUID()
     @State private var gutenbergTask: Task<Void, Never>?
     @State private var wolneTask: Task<Void, Never>?
     @State private var liberLiberTask: Task<Void, Never>?
     @State private var litteratureAudioTask: Task<Void, Never>?
     @State private var aozoraTask: Task<Void, Never>?
+    @State private var projectBenYehudaTask: Task<Void, Never>?
     @State private var librivoxTask: Task<Void, Never>?
     @State private var collectionLoadTask: Task<Void, Never>?
     @State private var selectedGutenbergBook: GutenbergBook?
@@ -58,6 +64,7 @@ struct BrowseView: View {
     @State private var selectedLiberLiberBook: LiberLiberBook?
     @State private var selectedLitteratureAudioBook: LitteratureAudioBook?
     @State private var selectedAozoraWork: AozoraBunkoWork?
+    @State private var selectedProjectBenYehudaWork: ProjectBenYehudaWork?
     @State private var searchLifecycle = FindSearchLifecycle()
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
@@ -115,6 +122,12 @@ struct BrowseView: View {
                 .environment(aozoraBunko)
                 .environment(playback)
         }
+        .sheet(item: $selectedProjectBenYehudaWork) { work in
+            ProjectBenYehudaBookPreview(work: work, showingNowPlaying: $showingNowPlaying)
+                .environmentObject(libraryStore)
+                .environment(projectBenYehuda)
+                .environment(playback)
+        }
         .alert(isPresented: errorBinding) {
             Alert(
                 title: Text("Find Failed"),
@@ -160,6 +173,11 @@ struct BrowseView: View {
                     await aozoraBunko.loadIfNeeded()
                 }
             }
+            if projectBenYehudaEnabled {
+                Task { @MainActor in
+                    await projectBenYehuda.loadIfNeeded()
+                }
+            }
             let collections = IACollectionStore.collections(for: selectedCollectionIDs, languages: selectedLanguages)
             async let covers: Void = coverStore.resolveCovers(for: collections, languages: selectedLanguages)
             async let counts: Void = coverStore.resolveCounts(for: collections, languages: selectedLanguages)
@@ -201,6 +219,14 @@ struct BrowseView: View {
             } else {
                 aozoraResults = []
                 if sourceFilter == .aozoraBunkoBooks {
+                    sourceFilter = .all
+                }
+            }
+            if projectBenYehudaEnabled {
+                Task { await projectBenYehuda.loadIfNeeded() }
+            } else {
+                projectBenYehudaResults = []
+                if sourceFilter == .projectBenYehudaBooks {
                     sourceFilter = .all
                 }
             }
@@ -319,6 +345,9 @@ struct BrowseView: View {
                 }
                 if aozoraEnabled {
                     Text("Aozora Bunko Books").tag(FindSourceFilter.aozoraBunkoBooks)
+                }
+                if projectBenYehudaEnabled {
+                    Text("Project Ben-Yehuda Books").tag(FindSourceFilter.projectBenYehudaBooks)
                 }
             }
             .pickerStyle(.inline)
@@ -585,6 +614,21 @@ struct BrowseView: View {
                             usesThreeSizeTypography: true
                         )
                     }
+                } else if sourceFilter == .projectBenYehudaBooks {
+                    if !combinedResults.isEmpty {
+                        combinedResultSection
+                    } else if isSearchingProjectBenYehuda {
+                        combinedLoadingSection
+                    } else if let error = projectBenYehuda.error {
+                        projectBenYehudaUnavailablePanel(error)
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                        EmptyStatePanel(
+                            title: projectBenYehudaEmptyTitle,
+                            message: projectBenYehudaEmptyMessage,
+                            systemImage: "books.vertical",
+                            usesThreeSizeTypography: true
+                        )
+                    }
                 } else if sourceFilter == .liberLiberAudiobooks || sourceFilter == .liberLiberText {
                     if !combinedResults.isEmpty {
                         combinedResultSection
@@ -731,12 +775,13 @@ struct BrowseView: View {
 
     private var isSearchingCurrentSource: Bool {
         switch sourceFilter {
-        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora
+        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora || isSearchingProjectBenYehuda
         case .gutenberg: isSearchingGutenberg
         case .wolneAudiobooks, .wolneText: isSearchingWolne
         case .liberLiberAudiobooks, .liberLiberText: isSearchingLiberLiber
         case .litteratureAudioAudiobooks: isSearchingLitteratureAudio
         case .aozoraBunkoBooks: isSearchingAozora
+        case .projectBenYehudaBooks: isSearchingProjectBenYehuda
         case .librivox, .collections: catalogStore.isSearching
         }
     }
@@ -753,6 +798,7 @@ struct BrowseView: View {
                 case .liberLiberAudiobooks, .liberLiberText: !combinedResults.isEmpty
                 case .litteratureAudioAudiobooks: !combinedResults.isEmpty
                 case .aozoraBunkoBooks: !combinedResults.isEmpty
+                case .projectBenYehudaBooks: !combinedResults.isEmpty
                 case .gutenberg: !gutenbergResults.isEmpty
                 case .librivox, .collections: !catalogStore.results.isEmpty
                 }
@@ -995,6 +1041,12 @@ struct BrowseView: View {
                 await searchAozora(term, searchID: aozoraID)
                 await refreshCombinedResults(term: term, searchID: combinedID)
             }
+            let benYehudaID = projectBenYehudaSearchID
+            projectBenYehudaTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchProjectBenYehuda(term, searchID: benYehudaID)
+                await refreshCombinedResults(term: term, searchID: combinedID)
+            }
         case .wolneAudiobooks, .wolneText:
             let wolneID = wolneSearchID
             let combinedID = UUID()
@@ -1041,6 +1093,17 @@ struct BrowseView: View {
                 await searchAozora(term, searchID: aozoraID)
                 await refreshAozoraOnlyResults(term: term, searchID: combinedID)
             }
+        case .projectBenYehudaBooks:
+            let benYehudaID = projectBenYehudaSearchID
+            let combinedID = UUID()
+            combinedSearchID = combinedID
+            combinedResults = []
+            projectBenYehudaResults = []
+            projectBenYehudaTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchProjectBenYehuda(term, searchID: benYehudaID)
+                await refreshProjectBenYehudaOnlyResults(term: term, searchID: combinedID)
+            }
         case .collection:
             guard let selectedCollection else { return }
             let collectionQuery = term.isEmpty
@@ -1076,6 +1139,7 @@ struct BrowseView: View {
             let liber = liberLiberTask
             let litterature = litteratureAudioTask
             let aozora = aozoraTask
+            let benYehuda = projectBenYehudaTask
             await withTaskCancellationHandler {
                 await libriVox?.value
                 await gutenberg?.value
@@ -1083,6 +1147,7 @@ struct BrowseView: View {
                 await liber?.value
                 await litterature?.value
                 await aozora?.value
+                await benYehuda?.value
             } onCancel: {
                 libriVox?.cancel()
                 gutenberg?.cancel()
@@ -1090,10 +1155,11 @@ struct BrowseView: View {
                 liber?.cancel()
                 litterature?.cancel()
                 aozora?.cancel()
+                benYehuda?.cancel()
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
-            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask
+            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask ?? projectBenYehudaTask
             await withTaskCancellationHandler {
                 await request?.value
             } onCancel: {
@@ -1114,6 +1180,7 @@ struct BrowseView: View {
             liberLiber: liberLiberResults,
             litteratureAudio: litteratureAudioResults,
             aozoraBunko: aozoraResults,
+            projectBenYehuda: projectBenYehudaResults,
             preferredLanguages: selectedLanguages
         )
     }
@@ -1147,6 +1214,11 @@ struct BrowseView: View {
         aozoraSearchID = UUID()
         aozoraResults = []
         isSearchingAozora = false
+        projectBenYehudaTask?.cancel()
+        projectBenYehudaTask = nil
+        projectBenYehudaSearchID = UUID()
+        projectBenYehudaResults = []
+        isSearchingProjectBenYehuda = false
         combinedSearchID = UUID()
         combinedResults = []
         invalidateGutenbergSearch()
@@ -1302,6 +1374,35 @@ struct BrowseView: View {
         )
     }
 
+    private func searchProjectBenYehuda(_ term: String, searchID: UUID) async {
+        guard projectBenYehudaSearchID == searchID,
+              projectBenYehudaEnabled,
+              !term.isEmpty,
+              !Task.isCancelled else { return }
+        isSearchingProjectBenYehuda = true
+        defer {
+            if projectBenYehudaSearchID == searchID { isSearchingProjectBenYehuda = false }
+        }
+        await projectBenYehuda.loadIfNeeded()
+        guard projectBenYehudaSearchID == searchID, !Task.isCancelled else { return }
+        projectBenYehudaResults = projectBenYehuda.search(term)
+    }
+
+    private func refreshProjectBenYehudaOnlyResults(term: String, searchID: UUID) async {
+        guard sourceFilter == .projectBenYehudaBooks,
+              combinedSearchID == searchID,
+              !Task.isCancelled else { return }
+        combinedResults = MergedSearchRanker().rank(
+            query: term,
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [],
+            liberLiber: [],
+            projectBenYehuda: projectBenYehudaResults,
+            preferredLanguages: selectedLanguages
+        )
+    }
+
     private func searchGutenberg(_ term: String, searchID: UUID) async {
         guard sourceFilter == .gutenberg || sourceFilter == .all,
               gutenbergSearchID == searchID, !term.isEmpty, !Task.isCancelled else {
@@ -1389,6 +1490,7 @@ struct BrowseView: View {
         case .liberLiberText: "Searching Liber Liber books"
         case .litteratureAudioAudiobooks: "Searching Litteratureaudio audiobooks"
         case .aozoraBunkoBooks: "Searching Aozora Bunko books"
+        case .projectBenYehudaBooks: "Searching Project Ben-Yehuda books"
         case .librivox: "Searching LibriVox"
         case .collections: "Loading collection"
         }
@@ -1454,6 +1556,30 @@ struct BrowseView: View {
         .padding(16)
         .raisedSurface()
         .accessibilityIdentifier("discover.aozora.unavailable")
+    }
+
+    private var projectBenYehudaEmptyTitle: LocalizedStringKey {
+        "No Project Ben-Yehuda Books"
+    }
+
+    private var projectBenYehudaEmptyMessage: LocalizedStringKey {
+        "Try a Hebrew title or author, like חצי-נחמה or אחד העם."
+    }
+
+    private func projectBenYehudaUnavailablePanel(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Project Ben-Yehuda catalog unavailable")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text(error)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.benyehuda.unavailable")
     }
 
     private var activeWolneError: String? {
@@ -1705,6 +1831,41 @@ struct BrowseView: View {
                 }
                 .padding(14)
             }
+        case .projectBenYehuda(let work):
+            let metadata = "PROJECT BEN-YEHUDA · HEBREW TEXT"
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: work.displayTitle,
+                    author: work.authorLine,
+                    description: work.sourceEdition.isEmpty ? nil : work.sourceEdition,
+                    coverURL: nil,
+                    metadata: metadata,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(
+                        title: work.title,
+                        author: work.authorLine,
+                        coverURL: nil,
+                        size: 48,
+                        shape: .portrait
+                    )
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(work.displayTitle).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(work.authorLine).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text(metadata)
+                            .voxFont(LibraryScreenTypography.card, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }
+                .padding(14)
+            }
         case .aozoraBunko(let work):
             let metadata = "AOZORA BUNKO · JAPANESE TEXT"
             if LayoutMetrics.isPad {
@@ -1757,6 +1918,8 @@ struct BrowseView: View {
             "Litteratureaudio"
         case .aozoraBunko:
             "Aozora Bunko"
+        case .projectBenYehuda:
+            "Project Ben-Yehuda"
         }
     }
 
@@ -1774,6 +1937,8 @@ struct BrowseView: View {
             selectedLitteratureAudioBook = book
         case .aozoraBunko(let work):
             selectedAozoraWork = work
+        case .projectBenYehuda(let work):
+            selectedProjectBenYehudaWork = work
         }
     }
 
@@ -2006,6 +2171,10 @@ struct BrowseView: View {
 
     private var aozoraEnabled: Bool {
         AozoraBunkoSource.isEnabled(for: selectedLanguages)
+    }
+
+    private var projectBenYehudaEnabled: Bool {
+        ProjectBenYehudaSource.isEnabled(for: selectedLanguages)
     }
 
     private var discoverErrorMessage: String {

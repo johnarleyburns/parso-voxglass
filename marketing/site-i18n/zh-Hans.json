@@ -139,7 +139,10 @@
     "Footer": "页脚",
     "Languages": "语言",
     "Now Playing": "正在播放",
-    "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。"
+    "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。",
+    "One hundred and fifty thousand books.": "十五万本书。",
+    "books across every library": "来自所有书库的书籍",
+    "150,000+ books": "150,000+ 本书"
   },
   "privacy": {
     "html": "html",
@@ -192,8 +195,11 @@
     "Now Playing": "正在播放",
     "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "启用波兰语后，Voxglass 还会联系 Wolne Lektury 以获取波兰语原生有声书和 EPUB 文本。Wolne Lektury 会收到上述相同的常规网络信息。",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "直接图书馆：启用波兰语时，Voxglass 还会联系 Wolne Lektury；启用意大利语时，还会联系 Liber Liber 以获取意大利语原生有声书和 EPUB 文本；启用法语时，还会联系由 Des Livres à Lire et à Entendre 运营的 Litteratureaudio（litteratureaudio.com）以获取法语原生有声书；启用日语时，还会联系 Aozora Bunko 以获取日本公有领域文本。这些提供商会收到上述相同的常规网络信息。",
-    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最后更新日期：2026 年 12 月 5 日"
+    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最后更新日期：2026 年 12 月 5 日",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "直接图书馆：启用波兰语时，Voxglass 还会联系 Wolne Lektury；启用意大利语时，还会联系 Liber Liber 以获取意大利语原生有声书和 EPUB 文本；启用法语时，还会联系由 Des Livres à Lire et à Entendre 运营的 Litteratureaudio（litteratureaudio.com）以获取法语原生有声书；启用日语时，还会联系 Aozora Bunko 以获取日本公有领域文本；启用希伯来语时，还会联系 Project Ben-Yehuda 以获取经过权利审核的希伯来语文本。这些提供商会收到上述相同的常规网络信息。",
+    "One hundred and fifty thousand books.": "十五万本书。",
+    "books across every library": "来自所有书库的书籍",
+    "150,000+ books": "150,000+ 本书"
   },
   "terms": {
     "html": "html",
@@ -245,6 +251,9 @@
     "Language": "语言",
     "Languages": "语言",
     "Now Playing": "正在播放",
-    "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。"
+    "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。",
+    "One hundred and fifty thousand books.": "十五万本书。",
+    "books across every library": "来自所有书库的书籍",
+    "150,000+ books": "150,000+ 本书"
   }
 }

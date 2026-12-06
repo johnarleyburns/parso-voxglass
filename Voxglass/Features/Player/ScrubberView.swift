@@ -9,6 +9,7 @@ struct ScrubberView: View {
     let chapterFallbackDuration: TimeInterval
     let elapsedBeforeChapter: TimeInterval
     let totalBookDuration: TimeInterval?
+    var topPadding: CGFloat = 20
     let onSeekChapterPosition: (TimeInterval) -> Void
 
     @State private var isScrubbing = false
@@ -123,6 +124,6 @@ struct ScrubberView: View {
             }
         }
         .padding(.horizontal, 2)
-        .padding(.top, 20)
+        .padding(.top, topPadding)
     }
 }

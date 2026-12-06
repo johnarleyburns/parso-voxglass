@@ -128,7 +128,10 @@
     "Privacy at a glance": "Yksityisyys yhdellä silmäyksellä",
     "Footer": "Alatunniste",
     "Now Playing": "Nyt pelaa",
-    "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa."
+    "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa.",
+    "One hundred and fifty thousand books.": "Sataviisikymmentätuhatta kirjaa.",
+    "books across every library": "kirjoja jokaisesta kirjastosta",
+    "150,000+ books": "150 000+ kirjaa"
   },
   "privacy": {
     "html": "html",
@@ -170,8 +173,11 @@
     "Now Playing": "Nyt pelaa",
     "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Kun puola on käytössä, Voxglass ottaa yhteyttä myös Wolne Lekturyyn alkuperäisten puolalaisten äänikirjojen ja EPUB-tekstien osalta. Wolne Lektury vastaanottaa samat edellä kuvatut tavalliset verkkotiedot.",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "Suorat kirjastot: kun puola on käytössä, Voxglass ottaa yhteyttä myös Wolne Lekturyyn; kun italia on käytössä, myös Liber Liberiin alkuperäisten italialaisten äänikirjojen ja EPUB-tekstien osalta; kun ranska on käytössä, myös Litteratureaudioon (litteratureaudio.com), jota ylläpitää Des Livres à Lire et à Entendre, alkuperäisten ranskalaisten äänikirjojen osalta; kun japani on käytössä, myös Aozora Bunkoon japaninkielisten julkisten tekstien osalta. Nämä palveluntarjoajat vastaanottavat samat edellä kuvatut tavalliset verkkotiedot.",
-    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Päivitetty viimeksi 5. joulukuuta 2026"
+    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Päivitetty viimeksi 5. joulukuuta 2026",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "Suorat kirjastot: kun puola on käytössä, Voxglass ottaa yhteyttä myös Wolne Lekturyyn; kun italia on käytössä, myös Liber Liberiin alkuperäisten italialaisten äänikirjojen ja EPUB-tekstien osalta; kun ranska on käytössä, myös Litteratureaudioon (litteratureaudio.com), jota ylläpitää Des Livres à Lire et à Entendre, alkuperäisten ranskalaisten äänikirjojen osalta; kun japani on käytössä, myös Aozora Bunkoon japaninkielisten julkisten tekstien osalta. Nämä palveluntarjoajat vastaanottavat samat edellä kuvatut tavalliset verkkotiedot; kun heprea on käytössä, myös Project Ben-Yehudaan oikeuksiltaan varmistettujen hepreankielisten tekstien osalta.",
+    "One hundred and fifty thousand books.": "Sataviisikymmentätuhatta kirjaa.",
+    "books across every library": "kirjoja jokaisesta kirjastosta",
+    "150,000+ books": "150 000+ kirjaa"
   },
   "terms": {
     "html": "html",
@@ -212,6 +218,9 @@
     "Site": "Sivusto",
     "Language": "Kieli",
     "Now Playing": "Nyt pelaa",
-    "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa."
+    "This is a convenience translation. The English version controls.": "Tämä on mukavuuskäännös. Englanninkielinen versio ohjaa.",
+    "One hundred and fifty thousand books.": "Sataviisikymmentätuhatta kirjaa.",
+    "books across every library": "kirjoja jokaisesta kirjastosta",
+    "150,000+ books": "150 000+ kirjaa"
   }
 }

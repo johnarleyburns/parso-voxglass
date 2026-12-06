@@ -74,25 +74,31 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
-**Direct libraries:** Polish, Italian, French, and Japanese have optional direct libraries. When
-Polish is enabled, the Find catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne Lektury
-Books** as independent sources; when Italian is enabled it exposes **Liber Liber Audiobooks** and
-**Liber Liber Books**; when French is enabled it exposes **Litteratureaudio Audiobooks**; when
-Japanese is enabled it exposes **Aozora Bunko Books**. Every source is included in **All** by default.
+**Direct libraries:** Polish, Italian, French, Japanese, and Hebrew have optional direct libraries.
+When Polish is enabled, the Find catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne
+Lektury Books** as independent sources; when Italian is enabled it exposes **Liber Liber Audiobooks**
+and **Liber Liber Books**; when French is enabled it exposes **Litteratureaudio Audiobooks**; when
+Japanese is enabled it exposes **Aozora Bunko Books**; when Hebrew is enabled it exposes **Project
+Ben-Yehuda Books**. Every source is included in **All** by default.
 Native recordings import as audiobooks; text editions use the Read with AI path. Each stream loads,
 caches, searches, and reports errors independently — one endpoint being unavailable must never empty
 another — and only loads when its language is enabled (an empty selection means all languages). Each
 new direct library must follow the same contract: independent streams, included in All, a
 catalogue-menu entry, and a same-PR privacy-policy update naming the provider and what it serves.
 
-Two provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
+Three provider exceptions are explicit. **Litteratureaudio is audio-only:** it has no text or EPUB
 catalogue, so it adds one menu entry, not a fake Books stream. Its bundled index contains **only the
 740 works with an explicit Creative Commons or public-domain term**; the 9,167 works whose site terms
 require prior narrator permission are deliberately excluded. **Aozora Bunko is text-only:** it has no
 native audio, so it adds one Books entry, not a fake audiobook stream. Its bundled index contains
 **17,345 works that Aozora marks as public domain in Japan** and hosts on its main server, including
 translations and the Japan-only life+50 cohort, per the owner's legal decision. The 488
-copyright/permission-only works are excluded.
+copyright/permission-only works are excluded. **Project Ben-Yehuda is text-only:** it has no native
+audio catalogue, so it adds one Books entry. Its bundled index contains **22,993 Hebrew works** whose
+Wikidata-linked authors and translators are known dead by 1955, minus the 11 works PBY now serves only
+by permission and all 15 unverified/unopenable records. The dump's blanket public-domain statement is
+not treated as a per-work licence; the 2,503 works with no verified contributor and 933 with an
+unsafe contributor are excluded. The app labels these works **“Public domain in Israel.”**
 
 **Translation status:** every string has a first-pass translation marked `needs_review` in the
 String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
@@ -147,6 +153,9 @@ The opening is: *the same catalog in a player that respects you*.
 - [x] **Aozora Bunko (Japanese)** — a bundled 17,345-work text-only index of works Aozora marks as
       public domain in Japan, with live XHTML → `.voxtext` import and a Japanese Read with AI voice.
       Shown in Find's catalogue menu and in All when Japanese is enabled. No native Aozora audio.
+- [x] **Project Ben-Yehuda (Hebrew)** — a bundled 22,993-work rights-vetted Hebrew text index with
+      live dump HTML → `.voxtext` import, niqqud/RTL preservation, and a Hebrew Read with AI voice.
+      Shown in Find's catalogue menu and in All when Hebrew is enabled. No native PBY audio.
 
 ### Future (not yet planned)
 
@@ -175,7 +184,7 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 1 | French | Litteratureaudio | 740 licensed works (9,907 total; 9,167 need permission) | — | **Shipped audio-only** with an explicit CC/public-domain filter |
 | 2 | Polish | Wolne Lektury | 1,565 audiobooks (1,526 unique titles) | 7,693 books | Shipped |
 | 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
-| 4 | Hebrew | Project Ben-Yehuda | — | 22,970 rights-cleared text works | **Researched — text-only** (`design/project-ben-yehuda-hebrew-research.md`) |
+| 4 | Hebrew | Project Ben-Yehuda | — | 22,993 rights-vetted text works | **Shipped text-only** |
 | 5 | Japanese | Aozora Bunko | — | 17,345 Japan-PD text works (all Aozora-hosted) | **Shipped text-only** |
 | 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Needs API/permission |
 
@@ -213,22 +222,27 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 - Impact: Italian native audio grows from 88 LibriVox titles to roughly 194; Italian text grows from
   1,113 Gutenberg EPUBs to roughly 6,206 before dedupe.
 
-### 4. Hebrew — Project Ben-Yehuda (researched, text-only)
+### 4. Hebrew — Project Ben-Yehuda (shipped, text-only)
 
-Full report: `design/project-ben-yehuda-hebrew-research.md`.
+Full research: `design/project-ben-yehuda-hebrew-research.md`.
 
 - The official GitHub `public_domain_dump` release `2026-03` contains **26,455 works**. The site has
   26,766 public-domain works and 38,131 permission-only works; the README's old 10,078 figure is stale.
 - The dump's licence is a blanket public-domain statement with requested attribution to Project
   Ben-Yehuda volunteers, not MIT. It has no per-work rights field. The dump still contains 11 works
   now served only by permission and 15 unopenable/unverified works.
-- Recommended v1: **22,970 works** where every credited author/translator is known dead by 1955,
-  minus the 11 permission-only and 11 otherwise-safe unverified records. A stricter US-oriented core
-  is 10,691 works (all contributors dead ≤1929).
+- Voxglass bundles **22,993 works** where every Wikidata-linked author/translator is known dead by
+  1955, minus the 11 permission-only and all 15 unverified/unopenable records. The 2,503 works with no
+  verified contributor and 933 with a known-unsafe contributor are excluded. A stricter US-oriented
+  core is 10,691 works (all contributors dead ≤1929).
 - No native audio. LibriVox Hebrew (24 items, 129.1 hours) already exists through the LibriVox source.
 - Integration: pinned GitHub raw HTML → `.voxtext`, `heb` gate, `he` speech language, Hebrew-specific
-  duration clock (~12 cps), RTL/niqqud preservation, and a Books-only contract exception. Do not
-  bundle Hugging Face/Internet Archive derivatives as rights sources.
+  12 characters/second duration clock, niqqud/RTL preservation, and a Books-only contract exception.
+  Generator: `scripts/build_project_ben_yehuda_index.py`; contributor snapshot:
+  `scripts/data/pby-contributor-deaths.json`. Do not bundle Hugging Face/Internet Archive derivatives
+  as rights sources.
+- Impact: Hebrew AI narration grows from 6 Gutenberg EPUBs to roughly 23,000 works. No native audio is
+  added.
 
 ### 5. Japanese — Aozora Bunko (shipped, text-only)
 

@@ -25,14 +25,14 @@ struct ChaptersView: View {
                         Button {
                             Task { await playback.skipToPreviousChapter() }
                         } label: {
-                            Label("Previous chapter", systemImage: "backward.end.fill")
+                            Label("Previous", systemImage: "backward.end.fill")
                         }
                         .accessibilityIdentifier("chapters.previousChapter")
                         Spacer()
                         Button {
                             Task { await playback.skipToNextChapter() }
                         } label: {
-                            Label("Next chapter", systemImage: "forward.end.fill")
+                            Label("Next", systemImage: "forward.end.fill")
                         }
                         .accessibilityIdentifier("chapters.nextChapter")
                     }

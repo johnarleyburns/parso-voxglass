@@ -1,84 +1,107 @@
 {
-  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03). Totals are LibriVox + Gutenberg books available through Read with AI.",
+  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03); Aozora Bunko 2026-03 index; Project Ben-Yehuda 2026-03 rights-vetted index. Totals include LibriVox, Project Gutenberg, and the shipped direct libraries.",
   "languages": {
     "en": {
       "libriVox": 19065,
       "gutenberg": 62060,
       "total": 81125,
-      "libriVoxClaim": "(19,065 audiobooks in English)"
+      "libriVoxClaim": "(19,065 audiobooks in English)",
+      "claim": "(81,125 English books across every library)"
     },
     "en-GB": {
       "libriVox": 19065,
       "gutenberg": 62060,
       "total": 81125,
-      "libriVoxClaim": "(19,065 audiobooks in English)"
+      "libriVoxClaim": "(19,065 audiobooks in English)",
+      "claim": "(81,125 English books across every library)"
     },
     "de": {
       "libriVox": 845,
       "gutenberg": 2431,
       "total": 3276,
-      "claim": "(3.276 Hörbücher auf Deutsch)",
+      "claim": "(3.276 Bücher auf Deutsch)",
       "libriVoxClaim": "(845 Hörbücher auf Deutsch)"
     },
     "fr": {
       "libriVox": 316,
       "gutenberg": 4234,
-      "total": 4550,
-      "claim": "(4 550 livres audio en français)",
-      "libriVoxClaim": "(316 livres audio en français)"
+      "total": 5290,
+      "claim": "(5 290 livres en français)",
+      "libriVoxClaim": "(316 livres audio en français)",
+      "litteratureAudio": 740
     },
     "es": {
       "libriVox": 562,
       "gutenberg": 914,
       "total": 1476,
-      "claim": "(1.476 audiolibros en español)",
+      "claim": "(1.476 libros en español)",
       "libriVoxClaim": "(562 audiolibros en español)"
     },
     "it": {
       "libriVox": 88,
       "gutenberg": 1113,
-      "total": 1201,
-      "claim": "(1.201 audiolibri in italiano)",
-      "libriVoxClaim": "(88 audiolibri in italiano)"
+      "total": 6294,
+      "claim": "(6.294 libri in italiano)",
+      "libriVoxClaim": "(88 audiolibri in italiano)",
+      "liberLiber": 5093
     },
     "pt-BR": {
       "libriVox": 106,
       "gutenberg": 656,
       "total": 762,
-      "claim": "(762 audiolivros em português)",
+      "claim": "(762 livros em português)",
       "libriVoxClaim": "(106 audiolivros em português)"
     },
     "nl": {
       "libriVox": 210,
       "gutenberg": 1123,
       "total": 1333,
-      "claim": "(1.333 audioboeken in het Nederlands)",
+      "claim": "(1.333 boeken in het Nederlands)",
       "libriVoxClaim": "(210 audioboeken in het Nederlands)"
     },
     "fi": {
       "libriVox": 16,
       "gutenberg": 3697,
       "total": 3713,
-      "claim": "(3 713 äänikirjaa suomeksi)",
+      "claim": "(3 713 kirjaa suomeksi)",
       "libriVoxClaim": "(16 äänikirjaa suomeksi)"
     },
     "zh-Hans": {
       "libriVox": 26,
       "gutenberg": 443,
       "total": 469,
-      "claim": "(469 本中文有声书)",
+      "claim": "(469 本中文书籍)",
       "libriVoxClaim": "(26 本中文有声书)"
     },
     "zh-Hant": {
       "libriVox": 26,
       "gutenberg": 443,
       "total": 469,
-      "claim": "(469 本中文有聲書)",
+      "claim": "(469 本中文書籍)",
       "libriVoxClaim": "(26 本中文有聲書)"
     },
     "pl": {
       "libriVox": 31,
+      "wolneBooks": 7693,
+      "total": 7724,
+      "claim": "(7 724 książki po polsku)",
       "libriVoxClaim": "(31 książek audio po polsku)"
+    },
+    "ja": {
+      "libriVox": 37,
+      "gutenberg": 22,
+      "aozoraBunko": 17345,
+      "total": 17404,
+      "claim": "(17,404冊の日本語の本)",
+      "libriVoxClaim": "(37冊の日本語オーディオブック)"
+    },
+    "he": {
+      "libriVox": 24,
+      "gutenberg": 6,
+      "projectBenYehuda": 22993,
+      "total": 23023,
+      "claim": "(23,023 ספרים בעברית)",
+      "libriVoxClaim": "(24 ספרי שמע בעברית)"
     }
   }
 }

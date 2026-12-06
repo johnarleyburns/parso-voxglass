@@ -8,11 +8,19 @@ public enum ReadWithAIDurationEstimate {
     /// Japanese system voices speak substantially slower than Latin-script
     /// voices. Keep import estimates and playback progress on the same clock.
     public static let japaneseCharactersPerSecondAtNormalRate = 7.0
+    /// Hebrew system voices speak more slowly than the English default.
+    /// Keep import estimates and playback progress on the same clock.
+    public static let hebrewCharactersPerSecondAtNormalRate = 12.0
 
     public static func charactersPerSecond(rate: Float = 1, language: String? = nil) -> Double {
-        let base = isJapanese(language)
-            ? japaneseCharactersPerSecondAtNormalRate
-            : charactersPerSecondAtNormalRate
+        let base: Double
+        if isJapanese(language) {
+            base = japaneseCharactersPerSecondAtNormalRate
+        } else if isHebrew(language) {
+            base = hebrewCharactersPerSecondAtNormalRate
+        } else {
+            base = charactersPerSecondAtNormalRate
+        }
         return base * Double(min(max(rate, 0.5), 2.0))
     }
 
@@ -25,6 +33,12 @@ public enum ReadWithAIDurationEstimate {
     }
 
     public static func isJapanese(_ language: String?) -> Bool {
-        language?.lowercased().hasPrefix("ja") == true
+        let code = language?.lowercased() ?? ""
+        return code == "jpn" || code.hasPrefix("ja")
+    }
+
+    public static func isHebrew(_ language: String?) -> Bool {
+        let code = language?.lowercased() ?? ""
+        return code.hasPrefix("he") || code.hasPrefix("iw") || code.hasPrefix("heb")
     }
 }
