@@ -11,6 +11,8 @@ struct BrowseView: View {
     @Environment(AozoraBunkoStore.self) private var aozoraBunko
     @Environment(ProjectBenYehudaStore.self) private var projectBenYehuda
     @Environment(KanripoStore.self) private var kanripo
+    @Environment(GanjoorStore.self) private var ganjoor
+    @Environment(PerseusStore.self) private var perseus
     @Environment(PlaybackCoordinator.self) private var playback
     @Binding var showingNowPlaying: Bool
     @State private var selectedCollection: IACollection?
@@ -31,6 +33,7 @@ struct BrowseView: View {
         if ScreenshotAutomation.language == "zh-Hans" || ScreenshotAutomation.language == "zh-Hant" {
             return .kanripoBooks
         }
+        if ScreenshotAutomation.language == "fa" { return .ganjoorAudiobooks }
         if ScreenshotAutomation.findLibriVoxOnly { return .librivox }
         #endif
         return .all
@@ -43,6 +46,8 @@ struct BrowseView: View {
     @State private var aozoraResults: [AozoraBunkoWork] = []
     @State private var projectBenYehudaResults: [ProjectBenYehudaWork] = []
     @State private var kanripoResults: [KanripoWork] = []
+    @State private var ganjoorResults: [GanjoorPoem] = []
+    @State private var perseusResults: [PerseusWork] = []
     @State private var isSearchingGutenberg = false
     @State private var isSearchingWolne = false
     @State private var isSearchingLiberLiber = false
@@ -50,6 +55,8 @@ struct BrowseView: View {
     @State private var isSearchingAozora = false
     @State private var isSearchingProjectBenYehuda = false
     @State private var isSearchingKanripo = false
+    @State private var isSearchingGanjoor = false
+    @State private var isSearchingPerseus = false
     @State private var gutenbergSearchID = UUID()
     @State private var wolneSearchID = UUID()
     @State private var liberLiberSearchID = UUID()
@@ -57,6 +64,8 @@ struct BrowseView: View {
     @State private var aozoraSearchID = UUID()
     @State private var projectBenYehudaSearchID = UUID()
     @State private var kanripoSearchID = UUID()
+    @State private var ganjoorSearchID = UUID()
+    @State private var perseusSearchID = UUID()
     @State private var combinedSearchID = UUID()
     @State private var gutenbergTask: Task<Void, Never>?
     @State private var wolneTask: Task<Void, Never>?
@@ -65,6 +74,8 @@ struct BrowseView: View {
     @State private var aozoraTask: Task<Void, Never>?
     @State private var projectBenYehudaTask: Task<Void, Never>?
     @State private var kanripoTask: Task<Void, Never>?
+    @State private var ganjoorTask: Task<Void, Never>?
+    @State private var perseusTask: Task<Void, Never>?
     @State private var librivoxTask: Task<Void, Never>?
     @State private var collectionLoadTask: Task<Void, Never>?
     @State private var selectedGutenbergBook: GutenbergBook?
@@ -74,6 +85,8 @@ struct BrowseView: View {
     @State private var selectedAozoraWork: AozoraBunkoWork?
     @State private var selectedProjectBenYehudaWork: ProjectBenYehudaWork?
     @State private var selectedKanripoWork: KanripoWork?
+    @State private var selectedGanjoorPoem: GanjoorPoem?
+    @State private var selectedPerseusWork: PerseusWork?
     @State private var searchLifecycle = FindSearchLifecycle()
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
@@ -143,6 +156,18 @@ struct BrowseView: View {
                 .environment(kanripo)
                 .environment(playback)
         }
+        .sheet(item: $selectedGanjoorPoem) { poem in
+            GanjoorPoemPreview(poem: poem, showingNowPlaying: $showingNowPlaying)
+                .environmentObject(libraryStore)
+                .environment(ganjoor)
+                .environment(playback)
+        }
+        .sheet(item: $selectedPerseusWork) { work in
+            PerseusBookPreview(work: work, showingNowPlaying: $showingNowPlaying)
+                .environmentObject(libraryStore)
+                .environment(perseus)
+                .environment(playback)
+        }
         .alert(isPresented: errorBinding) {
             Alert(
                 title: Text("Find Failed"),
@@ -196,6 +221,16 @@ struct BrowseView: View {
             if kanripoEnabled {
                 Task { @MainActor in
                     await kanripo.loadIfNeeded()
+                }
+            }
+            if ganjoorEnabled {
+                Task { @MainActor in
+                    await ganjoor.loadIfNeeded()
+                }
+            }
+            if perseusEnabled {
+                Task { @MainActor in
+                    await perseus.loadIfNeeded()
                 }
             }
             let collections = IACollectionStore.collections(for: selectedCollectionIDs, languages: selectedLanguages)
@@ -255,6 +290,22 @@ struct BrowseView: View {
             } else {
                 kanripoResults = []
                 if sourceFilter == .kanripoBooks {
+                    sourceFilter = .all
+                }
+            }
+            if ganjoorEnabled {
+                Task { await ganjoor.loadIfNeeded() }
+            } else {
+                ganjoorResults = []
+                if sourceFilter == .ganjoorAudiobooks {
+                    sourceFilter = .all
+                }
+            }
+            if perseusEnabled {
+                Task { await perseus.loadIfNeeded() }
+            } else {
+                perseusResults = []
+                if sourceFilter == .perseusBooks {
                     sourceFilter = .all
                 }
             }
@@ -379,6 +430,12 @@ struct BrowseView: View {
                 }
                 if kanripoEnabled {
                     Text(KanripoCopy.text("Kanripo Books")).tag(FindSourceFilter.kanripoBooks)
+                }
+                if ganjoorEnabled {
+                    Text("Ganjoor Audiobooks").tag(FindSourceFilter.ganjoorAudiobooks)
+                }
+                if perseusEnabled {
+                    Text("Perseus Books").tag(FindSourceFilter.perseusBooks)
                 }
             }
             .pickerStyle(.inline)
@@ -675,6 +732,36 @@ struct BrowseView: View {
                             usesThreeSizeTypography: true
                         )
                     }
+                } else if sourceFilter == .ganjoorAudiobooks {
+                    if !combinedResults.isEmpty {
+                        combinedResultSection
+                    } else if isSearchingGanjoor {
+                        combinedLoadingSection
+                    } else if let error = ganjoor.error {
+                        ganjoorUnavailablePanel(error)
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                        EmptyStatePanel(
+                            title: "No Ganjoor Recitations",
+                            message: "Try a Persian poet or poem, like حافظ or سعدی.",
+                            systemImage: "waveform",
+                            usesThreeSizeTypography: true
+                        )
+                    }
+                } else if sourceFilter == .perseusBooks {
+                    if !combinedResults.isEmpty {
+                        combinedResultSection
+                    } else if isSearchingPerseus {
+                        combinedLoadingSection
+                    } else if let error = perseus.error {
+                        perseusUnavailablePanel(error)
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                        EmptyStatePanel(
+                            title: "No Perseus Editions",
+                            message: "Try a Latin or Ancient Greek author, like Homer or Virgil.",
+                            systemImage: "books.vertical",
+                            usesThreeSizeTypography: true
+                        )
+                    }
                 } else if sourceFilter == .liberLiberAudiobooks || sourceFilter == .liberLiberText {
                     if !combinedResults.isEmpty {
                         combinedResultSection
@@ -821,7 +908,7 @@ struct BrowseView: View {
 
     private var isSearchingCurrentSource: Bool {
         switch sourceFilter {
-        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora || isSearchingProjectBenYehuda || isSearchingKanripo
+        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora || isSearchingProjectBenYehuda || isSearchingKanripo || isSearchingGanjoor || isSearchingPerseus
         case .gutenberg: isSearchingGutenberg
         case .wolneAudiobooks, .wolneText: isSearchingWolne
         case .liberLiberAudiobooks, .liberLiberText: isSearchingLiberLiber
@@ -829,6 +916,8 @@ struct BrowseView: View {
         case .aozoraBunkoBooks: isSearchingAozora
         case .projectBenYehudaBooks: isSearchingProjectBenYehuda
         case .kanripoBooks: isSearchingKanripo
+        case .ganjoorAudiobooks: isSearchingGanjoor
+        case .perseusBooks: isSearchingPerseus
         case .librivox, .collections: catalogStore.isSearching
         }
     }
@@ -847,6 +936,8 @@ struct BrowseView: View {
                 case .aozoraBunkoBooks: !combinedResults.isEmpty
                 case .projectBenYehudaBooks: !combinedResults.isEmpty
                 case .kanripoBooks: !combinedResults.isEmpty
+                case .ganjoorAudiobooks: !combinedResults.isEmpty
+                case .perseusBooks: !combinedResults.isEmpty
                 case .gutenberg: !gutenbergResults.isEmpty
                 case .librivox, .collections: !catalogStore.results.isEmpty
                 }
@@ -1101,6 +1192,18 @@ struct BrowseView: View {
                 await searchKanripo(term, searchID: kanripoID)
                 await refreshCombinedResults(term: term, searchID: combinedID)
             }
+            let ganjoorID = ganjoorSearchID
+            ganjoorTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchGanjoor(term, searchID: ganjoorID)
+                await refreshCombinedResults(term: term, searchID: combinedID)
+            }
+            let perseusID = perseusSearchID
+            perseusTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchPerseus(term, searchID: perseusID)
+                await refreshCombinedResults(term: term, searchID: combinedID)
+            }
         case .wolneAudiobooks, .wolneText:
             let wolneID = wolneSearchID
             let combinedID = UUID()
@@ -1169,6 +1272,28 @@ struct BrowseView: View {
                 await searchKanripo(term, searchID: kanripoID)
                 await refreshKanripoOnlyResults(term: term, searchID: combinedID)
             }
+        case .ganjoorAudiobooks:
+            let ganjoorID = ganjoorSearchID
+            let combinedID = UUID()
+            combinedSearchID = combinedID
+            combinedResults = []
+            ganjoorResults = []
+            ganjoorTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchGanjoor(term, searchID: ganjoorID)
+                await refreshGanjoorOnlyResults(term: term, searchID: combinedID)
+            }
+        case .perseusBooks:
+            let perseusID = perseusSearchID
+            let combinedID = UUID()
+            combinedSearchID = combinedID
+            combinedResults = []
+            perseusResults = []
+            perseusTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchPerseus(term, searchID: perseusID)
+                await refreshPerseusOnlyResults(term: term, searchID: combinedID)
+            }
         case .collection:
             guard let selectedCollection else { return }
             let collectionQuery = term.isEmpty
@@ -1206,6 +1331,8 @@ struct BrowseView: View {
             let aozora = aozoraTask
             let benYehuda = projectBenYehudaTask
             let kanripoRequest = kanripoTask
+            let ganjoorRequest = ganjoorTask
+            let perseusRequest = perseusTask
             await withTaskCancellationHandler {
                 await libriVox?.value
                 await gutenberg?.value
@@ -1215,6 +1342,8 @@ struct BrowseView: View {
                 await aozora?.value
                 await benYehuda?.value
                 await kanripoRequest?.value
+                await ganjoorRequest?.value
+                await perseusRequest?.value
             } onCancel: {
                 libriVox?.cancel()
                 gutenberg?.cancel()
@@ -1224,10 +1353,12 @@ struct BrowseView: View {
                 aozora?.cancel()
                 benYehuda?.cancel()
                 kanripoRequest?.cancel()
+                ganjoorRequest?.cancel()
+                perseusRequest?.cancel()
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
-            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask ?? projectBenYehudaTask ?? kanripoTask
+            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask ?? projectBenYehudaTask ?? kanripoTask ?? ganjoorTask ?? perseusTask
             await withTaskCancellationHandler {
                 await request?.value
             } onCancel: {
@@ -1250,6 +1381,8 @@ struct BrowseView: View {
             aozoraBunko: aozoraResults,
             projectBenYehuda: projectBenYehudaResults,
             kanripo: kanripoResults,
+            ganjoor: ganjoorResults,
+            perseus: perseusResults,
             preferredLanguages: selectedLanguages
         )
     }
@@ -1293,6 +1426,16 @@ struct BrowseView: View {
         kanripoSearchID = UUID()
         kanripoResults = []
         isSearchingKanripo = false
+        ganjoorTask?.cancel()
+        ganjoorTask = nil
+        ganjoorSearchID = UUID()
+        ganjoorResults = []
+        isSearchingGanjoor = false
+        perseusTask?.cancel()
+        perseusTask = nil
+        perseusSearchID = UUID()
+        perseusResults = []
+        isSearchingPerseus = false
         combinedSearchID = UUID()
         combinedResults = []
         invalidateGutenbergSearch()
@@ -1506,6 +1649,64 @@ struct BrowseView: View {
         )
     }
 
+    private func searchGanjoor(_ term: String, searchID: UUID) async {
+        guard ganjoorSearchID == searchID,
+              ganjoorEnabled,
+              !term.isEmpty,
+              !Task.isCancelled else { return }
+        isSearchingGanjoor = true
+        defer {
+            if ganjoorSearchID == searchID { isSearchingGanjoor = false }
+        }
+        await ganjoor.loadIfNeeded()
+        guard ganjoorSearchID == searchID, !Task.isCancelled else { return }
+        ganjoorResults = ganjoor.search(term)
+    }
+
+    private func refreshGanjoorOnlyResults(term: String, searchID: UUID) async {
+        guard sourceFilter == .ganjoorAudiobooks,
+              combinedSearchID == searchID,
+              !Task.isCancelled else { return }
+        combinedResults = MergedSearchRanker().rank(
+            query: term,
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [],
+            liberLiber: [],
+            ganjoor: ganjoorResults,
+            preferredLanguages: selectedLanguages
+        )
+    }
+
+    private func searchPerseus(_ term: String, searchID: UUID) async {
+        guard perseusSearchID == searchID,
+              perseusEnabled,
+              !term.isEmpty,
+              !Task.isCancelled else { return }
+        isSearchingPerseus = true
+        defer {
+            if perseusSearchID == searchID { isSearchingPerseus = false }
+        }
+        await perseus.loadIfNeeded()
+        guard perseusSearchID == searchID, !Task.isCancelled else { return }
+        perseusResults = perseus.search(term)
+    }
+
+    private func refreshPerseusOnlyResults(term: String, searchID: UUID) async {
+        guard sourceFilter == .perseusBooks,
+              combinedSearchID == searchID,
+              !Task.isCancelled else { return }
+        combinedResults = MergedSearchRanker().rank(
+            query: term,
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [],
+            liberLiber: [],
+            perseus: perseusResults,
+            preferredLanguages: selectedLanguages
+        )
+    }
+
     private func searchGutenberg(_ term: String, searchID: UUID) async {
         guard sourceFilter == .gutenberg || sourceFilter == .all,
               gutenbergSearchID == searchID, !term.isEmpty, !Task.isCancelled else {
@@ -1595,6 +1796,8 @@ struct BrowseView: View {
         case .aozoraBunkoBooks: "Searching Aozora Bunko books"
         case .projectBenYehudaBooks: "Searching Project Ben-Yehuda books"
         case .kanripoBooks: KanripoCopy.text("Searching Kanripo books")
+        case .ganjoorAudiobooks: "Searching Ganjoor recitations"
+        case .perseusBooks: "Searching Perseus editions"
         case .librivox: "Searching LibriVox"
         case .collections: "Loading collection"
         }
@@ -1700,6 +1903,38 @@ struct BrowseView: View {
         .padding(16)
         .raisedSurface()
         .accessibilityIdentifier("discover.kanripo.unavailable")
+    }
+
+    private func ganjoorUnavailablePanel(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Ganjoor catalog unavailable")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text(error)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.ganjoor.unavailable")
+    }
+
+    private func perseusUnavailablePanel(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Perseus catalog unavailable")
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text(error)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.perseus.unavailable")
     }
 
     private var activeWolneError: String? {
@@ -1951,6 +2186,60 @@ struct BrowseView: View {
                 }
                 .padding(14)
             }
+        case .ganjoor(let poem):
+            let metadata = "GANJOOR · PERSIAN RECITATION"
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: poem.title,
+                    author: poem.poet,
+                    description: poem.attributionText,
+                    coverURL: nil,
+                    metadata: metadata,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(title: poem.title, author: poem.poet, coverURL: nil, size: 48, shape: .portrait)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(poem.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(poem.poet).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text(metadata).voxFont(LibraryScreenTypography.card, weight: .bold).foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }
+                .padding(14)
+            }
+        case .perseus(let work):
+            let metadata = work.isGreek ? "PERSEUS · ANCIENT GREEK" : "PERSEUS · LATIN"
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: work.title,
+                    author: work.author,
+                    description: work.editionLabel,
+                    coverURL: nil,
+                    metadata: metadata,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(title: work.title, author: work.author, coverURL: nil, size: 48, shape: .portrait)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(work.title).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(work.author).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text(metadata).voxFont(LibraryScreenTypography.card, weight: .bold).foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }
+                .padding(14)
+            }
         case .kanripo(let work):
             let metadata = "KANRIPO · READ WITH AI"
             let script = KanripoScript.preferred()
@@ -2078,6 +2367,10 @@ struct BrowseView: View {
             "Project Ben-Yehuda"
         case .kanripo:
             "Kanripo"
+        case .ganjoor:
+            "Ganjoor"
+        case .perseus:
+            "Perseus"
         }
     }
 
@@ -2099,6 +2392,10 @@ struct BrowseView: View {
             selectedProjectBenYehudaWork = work
         case .kanripo(let work):
             selectedKanripoWork = work
+        case .ganjoor(let poem):
+            selectedGanjoorPoem = poem
+        case .perseus(let work):
+            selectedPerseusWork = work
         }
     }
 
@@ -2339,6 +2636,14 @@ struct BrowseView: View {
 
     private var kanripoEnabled: Bool {
         KanripoSource.isEnabled(for: selectedLanguages)
+    }
+
+    private var ganjoorEnabled: Bool {
+        GanjoorSource.isEnabled(for: selectedLanguages)
+    }
+
+    private var perseusEnabled: Bool {
+        PerseusSource.isEnabled(for: selectedLanguages)
     }
 
     private var discoverErrorMessage: String {

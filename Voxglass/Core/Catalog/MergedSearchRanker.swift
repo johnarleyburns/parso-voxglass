@@ -10,6 +10,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
     case aozoraBunko(AozoraBunkoWork)
     case projectBenYehuda(ProjectBenYehudaWork)
     case kanripo(KanripoWork)
+    case ganjoor(GanjoorPoem)
+    case perseus(PerseusWork)
 
     public var id: String {
         switch self {
@@ -21,6 +23,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .aozoraBunko(let work): work.id
         case .projectBenYehuda(let work): work.id
         case .kanripo(let work): work.id
+        case .ganjoor(let poem): poem.id
+        case .perseus(let work): work.id
         }
     }
 
@@ -34,6 +38,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .aozoraBunko(let work): work.displayTitle
         case .projectBenYehuda(let work): work.displayTitle
         case .kanripo(let work): work.title
+        case .ganjoor(let poem): poem.title
+        case .perseus(let work): work.title
         }
     }
 
@@ -47,6 +53,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .aozoraBunko(let work): work.authorLine
         case .projectBenYehuda(let work): work.authorLine
         case .kanripo(let work): work.authorLine()
+        case .ganjoor(let poem): poem.authorLine
+        case .perseus(let work): work.authorLine
         }
     }
 
@@ -60,6 +68,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .aozoraBunko(let work): work.languages
         case .projectBenYehuda(let work): work.languages
         case .kanripo(let work): work.languages
+        case .ganjoor(let poem): poem.languages
+        case .perseus(let work): work.languages
         }
     }
 
@@ -73,6 +83,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .aozoraBunko: false
         case .projectBenYehuda: false
         case .kanripo: false
+        case .ganjoor: true
+        case .perseus: false
         }
     }
 
@@ -106,6 +118,16 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         return false
     }
 
+    public var isGanjoor: Bool {
+        if case .ganjoor = self { return true }
+        return false
+    }
+
+    public var isPerseus: Bool {
+        if case .perseus = self { return true }
+        return false
+    }
+
     var downloads: Int {
         switch self {
         case .libriVox(let result): result.downloads ?? 0
@@ -116,6 +138,8 @@ public enum MergedSearchCandidate: Identifiable, Equatable, Sendable {
         case .aozoraBunko: 0
         case .projectBenYehuda: 0
         case .kanripo: 0
+        case .ganjoor: 0
+        case .perseus: 0
         }
     }
 }
@@ -184,6 +208,8 @@ public struct MergedSearchRanker: Sendable {
         aozoraBunko: [AozoraBunkoWork] = [],
         projectBenYehuda: [ProjectBenYehudaWork] = [],
         kanripo: [KanripoWork] = [],
+        ganjoor: [GanjoorPoem] = [],
+        perseus: [PerseusWork] = [],
         preferredLanguages: Set<String> = [],
         limit: Int = 50
     ) -> [MergedSearchResult] {
@@ -347,6 +373,44 @@ public struct MergedSearchRanker: Sendable {
             ))
         }
 
+        for poem in ganjoor {
+            guard languageAllowed(poem.languages, preferredCodes: preferredCodes) else { continue }
+            guard seen.insert(poem.id).inserted else { continue }
+            let candidate = MergedSearchCandidate.ganjoor(poem)
+            let relevance = relevance(
+                query: foldedQuery,
+                tokens: queryTokens,
+                title: poem.fullTitle,
+                author: poem.poet,
+                subjects: poem.recitations.map(\.artist),
+                shelves: []
+            )
+            scored.append(makeScored(
+                candidate,
+                relevance: relevance,
+                preferredCodes: preferredCodes
+            ))
+        }
+
+        for work in perseus {
+            guard languageAllowed(work.languages, preferredCodes: preferredCodes) else { continue }
+            guard seen.insert(work.id).inserted else { continue }
+            let candidate = MergedSearchCandidate.perseus(work)
+            let relevance = relevance(
+                query: foldedQuery,
+                tokens: queryTokens,
+                title: work.title,
+                author: work.author,
+                subjects: [work.editionLabel],
+                shelves: []
+            )
+            scored.append(makeScored(
+                candidate,
+                relevance: relevance,
+                preferredCodes: preferredCodes
+            ))
+        }
+
         let grouped = Dictionary(grouping: scored, by: \.workKey)
         var merged: [MergedSearchResult] = []
         for (workKey, candidates) in grouped {
@@ -465,6 +529,9 @@ public struct MergedSearchRanker: Sendable {
     private func workKey(for candidate: MergedSearchCandidate) -> String {
         if case .kanripo(let work) = candidate {
             return "kanripo:\(work.workID)"
+        }
+        if case .ganjoor(let poem) = candidate {
+            return "ganjoor:\(poem.poemID)"
         }
         let core = Self.titleCore(candidate.title)
         let author = Self.authorKey(candidate.authorLine)

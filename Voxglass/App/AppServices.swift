@@ -16,6 +16,8 @@ final class AppServices: ObservableObject {
     let aozoraBunkoStore: AozoraBunkoStore
     let projectBenYehudaStore: ProjectBenYehudaStore
     let kanripoStore: KanripoStore
+    let ganjoorStore: GanjoorStore
+    let perseusStore: PerseusStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -55,6 +57,8 @@ final class AppServices: ObservableObject {
         self.aozoraBunkoStore = AozoraBunkoStore()
         self.projectBenYehudaStore = ProjectBenYehudaStore()
         self.kanripoStore = KanripoStore()
+        self.ganjoorStore = GanjoorStore()
+        self.perseusStore = PerseusStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,

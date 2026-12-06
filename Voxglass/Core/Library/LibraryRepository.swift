@@ -1321,7 +1321,8 @@ public final class LibraryRepository: @unchecked Sendable {
             ModelMapping.databaseValue(bookID),
             .string(SourceKind.wolneLektury.rawValue),
             .string(SourceKind.liberLiber.rawValue),
-            .string(SourceKind.litteratureAudio.rawValue)
+            .string(SourceKind.litteratureAudio.rawValue),
+            .string(SourceKind.ganjoor.rawValue)
         ])
         guard !rows.isEmpty else { return try await bookWithChapters(forBookID: bookID) }
 
@@ -1802,6 +1803,62 @@ public final class LibraryRepository: @unchecked Sendable {
             book: book,
             chapters: chapters,
             bookContentKey: ContentKey.book(forSourceURL: catalogBook.detailsURL, kind: .litteratureAudio)
+        )
+        return BookWithChapters(book: book, chapters: chapters)
+    }
+
+    public func importGanjoorAudio(_ poem: GanjoorPoem) async throws -> BookWithChapters {
+        guard !poem.recitations.isEmpty else {
+            throw GanjoorError.noPlayableAudio
+        }
+
+        if let source = try await source(forURL: poem.sourceURL),
+           let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let source = try await ensureDirectSource(
+            kind: .ganjoor,
+            title: "Ganjoor",
+            url: poem.sourceURL
+        )
+        if let existing = try await bookWithChapters(forSourceID: source.id) {
+            return existing
+        }
+
+        let now = Date()
+        let narrators = Array(Set(poem.recitations.map(\.artist))).sorted()
+        let summary = poem.attributionText + "\n\(GanjoorClient.licenceURL)"
+        let book = Book(
+            title: poem.title,
+            authors: poem.poet.isEmpty ? [String(localized: "Unknown author", bundle: .module)] : [poem.poet],
+            narrators: narrators,
+            summary: summary,
+            sourceID: source.id,
+            coverURL: nil,
+            createdAt: now,
+            updatedAt: now
+        )
+
+        let chapters = poem.recitations.enumerated().map { index, recitation in
+            Chapter(
+                bookID: book.id,
+                title: "\(recitation.artist) — \(recitation.title)",
+                sortKey: String(format: "%04d", index),
+                index: index,
+                duration: recitation.estimatedDuration > 0 ? recitation.estimatedDuration : nil,
+                remoteURL: recitation.mp3URL,
+                narrators: [recitation.artist]
+            )
+        }
+        guard !chapters.isEmpty else {
+            throw GanjoorError.noPlayableAudio
+        }
+
+        try await insert(
+            book: book,
+            chapters: chapters,
+            bookContentKey: ContentKey.book(forSourceURL: poem.sourceURL, kind: .ganjoor)
         )
         return BookWithChapters(book: book, chapters: chapters)
     }

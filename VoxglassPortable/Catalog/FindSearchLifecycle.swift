@@ -76,11 +76,16 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
     case projectBenYehudaBooks
     /// Chinese Kanripo books (Tier A WYG premodern text works).
     case kanripoBooks
+    /// Persian Ganjoor poetry recitations.
+    case ganjoorAudiobooks
+    /// Latin and Ancient Greek Perseus/First1KGreek editions.
+    case perseusBooks
 
     public enum SearchDestination: Equatable, Sendable {
         case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText,
              liberLiberAudiobooks, liberLiberText, litteratureAudioAudiobooks,
-             aozoraBunkoBooks, projectBenYehudaBooks, kanripoBooks, none
+             aozoraBunkoBooks, projectBenYehudaBooks, kanripoBooks,
+             ganjoorAudiobooks, perseusBooks, none
     }
 
     public func searchDestination(hasSelectedCollection: Bool) -> SearchDestination {
@@ -97,6 +102,8 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
         case .aozoraBunkoBooks: .aozoraBunkoBooks
         case .projectBenYehudaBooks: .projectBenYehudaBooks
         case .kanripoBooks: .kanripoBooks
+        case .ganjoorAudiobooks: .ganjoorAudiobooks
+        case .perseusBooks: .perseusBooks
         }
     }
 }

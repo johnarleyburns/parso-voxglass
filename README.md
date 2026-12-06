@@ -24,7 +24,7 @@ pass/fail on the issue. Only the human owner closes issues.
 
 ## Highlights
 
-- Stream or download the full LibriVox catalog (70,000+ public-domain audiobooks) sourced through the
+- Stream or download the full LibriVox catalog (22,000+ public-domain audiobooks) sourced through the
   Internet Archive. Multi-format audio: FLAC, Opus, Vorbis, MP3.
 - **Never lose your place**: resume at the exact chapter and offset across restart, force-quit, crash,
   upgrade, and delete-and-reinstall. Positions persist redundantly (SQLite + UserDefaults snapshots),

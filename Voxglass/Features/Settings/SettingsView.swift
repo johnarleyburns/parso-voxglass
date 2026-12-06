@@ -19,6 +19,7 @@ struct ShareSheet: UIViewControllerRepresentable {
 /// endless. Expansion is transient and resets when Settings is reopened.
 private struct CollapsibleSettingsSection<Content: View>: View {
     let title: LocalizedStringKey
+    let icon: String
     let identifier: String
     /// Most sections already draw their own card (Languages, Storage, Playback);
     /// the plain grouped sections let this wrapper draw the shared surface.
@@ -28,12 +29,14 @@ private struct CollapsibleSettingsSection<Content: View>: View {
 
     init(
         title: LocalizedStringKey,
+        icon: String,
         identifier: String,
         initiallyExpanded: Bool = false,
         surfacesContent: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
+        self.icon = icon
         self.identifier = identifier
         self.surfacesContent = surfacesContent
         _isExpanded = State(initialValue: initiallyExpanded)
@@ -45,13 +48,33 @@ private struct CollapsibleSettingsSection<Content: View>: View {
             Button {
                 withAnimation(Motion.standard) { isExpanded.toggle() }
             } label: {
-                HStack(spacing: 8) {
-                    SectionTitle(title: title)
+                HStack(spacing: 12) {
+                    Image(systemName: icon)
+                        .voxFont(.body, weight: .semibold)
+                        .foregroundStyle(Palette.brass)
+                        .frame(width: 38, height: 38)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(Palette.brass.opacity(0.12))
+                        )
+                    Text(title)
+                        .voxFont(.headline, weight: .semibold)
+                        .foregroundStyle(Palette.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: "chevron.right")
                         .voxFont(.footnote, weight: .semibold)
                         .foregroundStyle(Palette.ink3)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                }
+                .padding(.horizontal, 15)
+                .padding(.vertical, 12)
+                .background(
+                    .regularMaterial,
+                    in: RoundedRectangle(cornerRadius: 22, style: .continuous)
+                )
+                .overlay {
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .stroke(Palette.hairline, lineWidth: 1)
                 }
                 .contentShape(Rectangle())
             }
@@ -68,6 +91,7 @@ private struct CollapsibleSettingsSection<Content: View>: View {
                         content
                     }
                 }
+                .padding(.horizontal, 4)
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
@@ -81,28 +105,26 @@ struct SettingsView: View {
     var body: some View {
         VoxglassScreen(title: "Settings", embedsNavigationStack: false) {
             VStack(alignment: .leading, spacing: 16) {
+                SettingsHeroCard(
+                    websiteURL: URL(string: "https://johnarleyburns.github.io/parso-voxglass/")!,
+                    appStoreURL: URL(string: "https://apps.apple.com/us/app/voxglass/id6788798079")!,
+                    sourceURL: URL(string: "https://github.com/johnarleyburns/parso-voxglass")!
+                )
+
                 settingsGroup("Support") {
                     SupportDevelopmentCard(showsPurchaseConfirmation: $showPurchaseConfirmation)
                 }
 
-                CollapsibleSettingsSection(title: "Apple Watch", identifier: "settings.watch", surfacesContent: true) {
-                    AppleWatchStatusSection()
-                }
-
-                CollapsibleSettingsSection(title: "Languages", identifier: "settings.languages") {
+                CollapsibleSettingsSection(title: "Languages", icon: "globe", identifier: "settings.languages", initiallyExpanded: true) {
                     LanguagesCard()
                 }
 
-                CollapsibleSettingsSection(title: "Storage & Cache", identifier: "settings.storage") {
-                    CacheSettingsCard()
-                }
-
-                CollapsibleSettingsSection(title: "Audio", identifier: "settings.audio", surfacesContent: true) {
+                CollapsibleSettingsSection(title: "Audio", icon: "waveform", identifier: "settings.audio", surfacesContent: true) {
                     ReadWithAIVoiceRow()
                     EQSettingsRow()
                 }
 
-                CollapsibleSettingsSection(title: "Playback", identifier: "settings.playback") {
+                CollapsibleSettingsSection(title: "Playback", icon: "play.circle", identifier: "settings.playback") {
                     VStack(spacing: 0) {
                         PrefetchDepthRow()
                         SkipIntervalRow()
@@ -114,21 +136,29 @@ struct SettingsView: View {
                     .raisedSurface()
                 }
 
+                CollapsibleSettingsSection(title: "Storage & Cache", icon: "internaldrive", identifier: "settings.storage") {
+                    CacheSettingsCard()
+                }
+
+                CollapsibleSettingsSection(title: "Apple Watch", icon: "applewatch", identifier: "settings.watch", surfacesContent: true) {
+                    AppleWatchStatusSection()
+                }
+
                 if #available(iOS 27.0, *) {
-                    CollapsibleSettingsSection(title: "Reading", identifier: "settings.reading", surfacesContent: true) {
+                    CollapsibleSettingsSection(title: "Reading", icon: "sparkles", identifier: "settings.reading", surfacesContent: true) {
                         YourReadingSettingsRow()
                     }
                 }
 
-                CollapsibleSettingsSection(title: "Insights", identifier: "settings.insights", surfacesContent: true) {
+                CollapsibleSettingsSection(title: "Insights", icon: "chart.bar.xaxis", identifier: "settings.insights", surfacesContent: true) {
                     ListeningStatsRow()
                 }
 
-                CollapsibleSettingsSection(title: "Local Files", identifier: "settings.localFiles", surfacesContent: true) {
+                CollapsibleSettingsSection(title: "Local Files", icon: "folder", identifier: "settings.localFiles", surfacesContent: true) {
                     FolderWatchRow()
                 }
 
-                CollapsibleSettingsSection(title: "Library", identifier: "settings.library", surfacesContent: true) {
+                CollapsibleSettingsSection(title: "Library", icon: "books.vertical", identifier: "settings.library", surfacesContent: true) {
                     NavigationLink {
                         SourcesView(showingNowPlaying: $showingNowPlaying)
                     } label: {
@@ -156,7 +186,7 @@ struct SettingsView: View {
                     LibraryBackupRow()
                 }
 
-                CollapsibleSettingsSection(title: "About", identifier: "settings.about", surfacesContent: true) {
+                CollapsibleSettingsSection(title: "About", icon: "info.circle", identifier: "settings.about", surfacesContent: true) {
                     NavigationLink {
                         AboutView()
                     } label: {
@@ -191,6 +221,74 @@ struct SettingsView: View {
         VoxglassGroupedSection(title: title) {
             content()
         }
+    }
+}
+
+private struct SettingsHeroCard: View {
+    let websiteURL: URL
+    let appStoreURL: URL
+    let sourceURL: URL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                Image(systemName: "headphones")
+                    .scaledFont(size: 30, weight: .semibold)
+                    .foregroundStyle(Palette.brass)
+                    .frame(width: 58, height: 58)
+                    .background(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(Palette.brass.opacity(0.14))
+                    )
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Voxglass")
+                        .voxFont(.title2, weight: .heavy)
+                        .foregroundStyle(Palette.ink)
+                    Text("Public-domain audiobooks with a private, local-first shelf.")
+                        .voxFont(.caption)
+                        .foregroundStyle(Palette.ink2)
+                }
+                Spacer(minLength: 0)
+            }
+
+            HStack(spacing: 8) {
+                heroLink("Website", icon: "safari.fill", url: websiteURL)
+                heroLink("App Store", icon: "arrow.down.circle.fill", url: appStoreURL)
+                heroLink("Source Code", icon: "chevron.left.forwardslash.chevron.right", url: sourceURL)
+            }
+        }
+        .padding(16)
+        .background(
+            .regularMaterial,
+            in: RoundedRectangle(cornerRadius: 26, style: .continuous)
+        )
+        .overlay {
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .stroke(Palette.hairline, lineWidth: 1)
+        }
+        .accessibilityIdentifier("settings.hero")
+    }
+
+    private func heroLink(_ title: LocalizedStringKey, icon: String, url: URL) -> some View {
+        Link(destination: url) {
+            VStack(spacing: 5) {
+                Image(systemName: icon)
+                    .voxFont(.body, weight: .semibold)
+                Text(title)
+                    .voxFont(.caption2, weight: .semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .foregroundStyle(Palette.ink)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(
+                Palette.hairline,
+                in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.hero.\(title)")
     }
 }
 
@@ -958,6 +1056,8 @@ struct SourcesView: View {
 struct AboutView: View {
     private let privacyURL = URL(string: "https://johnarleyburns.github.io/parso-voxglass/privacy.html")!
     private let sourceURL = URL(string: "https://github.com/johnarleyburns/parso-voxglass")!
+    private let websiteURL = URL(string: "https://johnarleyburns.github.io/parso-voxglass/")!
+    private let appStoreURL = URL(string: "https://apps.apple.com/us/app/voxglass/id6788798079")!
 
     var body: some View {
         ZStack {
@@ -965,6 +1065,11 @@ struct AboutView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
+                    HStack(spacing: 10) {
+                        aboutLink("Website", icon: "safari.fill", url: websiteURL)
+                        aboutLink("App Store", icon: "arrow.down.circle.fill", url: appStoreURL)
+                        aboutLink("Source Code", icon: "chevron.left.forwardslash.chevron.right", url: sourceURL)
+                    }
                     NavigationLink {
                         SyncDiagnosticsView()
                     } label: {
@@ -1026,6 +1131,24 @@ struct AboutView: View {
                 .voxFont(.subheadline)
                 .foregroundStyle(Palette.ink2)
         }
+    }
+
+    private func aboutLink(_ title: LocalizedStringKey, icon: String, url: URL) -> some View {
+        Link(destination: url) {
+            VStack(spacing: 5) {
+                Image(systemName: icon)
+                    .voxFont(.body, weight: .semibold)
+                Text(title)
+                    .voxFont(.caption2, weight: .semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .foregroundStyle(Palette.ink)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(Palette.hairline, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var aboutSection: some View {
@@ -1098,7 +1221,7 @@ struct AboutView: View {
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text("Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled, Liber Liber when Italian is enabled, Litteratureaudio when French is enabled, Aozora Bunko when Japanese is enabled, Project Ben-Yehuda when Hebrew is enabled, and Kanseki Repository (Kanripo) when Chinese is enabled, only when you search or choose something to read, play, or download. Kanripo search runs on-device; its text is downloaded from GitHub only when you preview or import a work. Those providers receive the ordinary network information needed to answer your request.")
+            Text("Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled, Liber Liber when Italian is enabled, Litteratureaudio when French is enabled, Aozora Bunko when Japanese is enabled, Project Ben-Yehuda when Hebrew is enabled, Kanseki Repository (Kanripo) when Chinese is enabled, Ganjoor when Persian is enabled, and Perseus/First1KGreek when Latin or Ancient Greek is enabled, only when you search or choose something to read, play, or download. Kanripo and Perseus search run on-device; their text is downloaded from GitHub only when you preview or import a work. Ganjoor recitations stream from i.ganjoor.net. Those providers receive the ordinary network information needed to answer your request.")
                 .voxFont(.footnote)
                 .foregroundStyle(Palette.ink2)
                 .padding(.horizontal, 14)

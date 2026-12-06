@@ -708,8 +708,17 @@ struct BookPageView: View {
                     .padding(.horizontal, 9)
                     .padding(.vertical, 3)
                     .background(Capsule().fill(Palette.hairline))
-            } else if libraryStore.source(for: resolved.book)?.title == "Kanripo" {
-                Text("CC BY-SA 4.0")
+            } else if libraryStore.source(for: resolved.book)?.title == "Kanripo"
+                || libraryStore.source(for: resolved.book)?.title == "Perseus"
+                || libraryStore.source(for: resolved.book)?.title == "First1KGreek" {
+                Text("CC BY-SA edition")
+                    .voxFont(.caption2, weight: .semibold)
+                    .foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Palette.hairline))
+            } else if libraryStore.source(for: resolved.book)?.title == "Ganjoor" {
+                Text("Free recitation")
                     .voxFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.ink2)
                     .padding(.horizontal, 9)

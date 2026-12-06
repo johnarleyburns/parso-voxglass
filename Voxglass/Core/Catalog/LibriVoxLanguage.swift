@@ -130,7 +130,7 @@ public struct LibriVoxLanguage: Identifiable, Equatable, Hashable, Sendable {
     /// Hebrew.
     public static let primaryIDs = [
         "eng", "deu", "fre", "spa", "ita", "por", "nld",
-        "pol", "fin", "jpn", "zho", "heb"
+        "pol", "fin", "jpn", "zho", "heb", "fas", "lat", "grc"
     ]
 
     /// How many of the largest languages the legacy `popular` helper shows.
