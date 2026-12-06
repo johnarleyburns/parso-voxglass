@@ -359,10 +359,23 @@ extension AppServices {
             print("Screenshot seed: localized search for \(language.id) failed: \(error)")
         }
 
-        // Hebrew marketing screenshots should show the new Read with AI
-        // library, not only the small LibriVox Hebrew catalogue. Import a
-        // vetted Project Ben-Yehuda work as an owned (non-pending) book so the
-        // Now Playing capture can open it and show its Hebrew title and voice.
+        // The Now Playing capture needs a deterministic Hebrew title even when
+        // the popularity search omits it. Import the known LibriVox recording
+        // used by the Hebrew marketing listing.
+        if language.id == ProjectBenYehudaSource.languageID {
+            do {
+                let metadata = try await client.metadata(for: "loveofzion_1105_librivox")
+                _ = await libraryStore.importInternetArchiveItem(
+                    metadata,
+                    sourceKind: .librivox
+                )
+            } catch {
+                print("Screenshot seed: Hebrew LibriVox loveofzion failed: \(error)")
+            }
+
+            // Also import a vetted Project Ben-Yehuda work so Find and the
+            // library can show the new Hebrew Read with AI source.
+        }
         if language.id == ProjectBenYehudaSource.languageID {
             await projectBenYehudaStore.loadIfNeeded()
             if let work = projectBenYehudaStore.search("חצי-נחמה").first

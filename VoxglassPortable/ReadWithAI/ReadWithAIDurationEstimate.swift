@@ -33,7 +33,8 @@ public enum ReadWithAIDurationEstimate {
     }
 
     public static func isJapanese(_ language: String?) -> Bool {
-        language?.lowercased().hasPrefix("ja") == true
+        let code = language?.lowercased() ?? ""
+        return code == "jpn" || code.hasPrefix("ja")
     }
 
     public static func isHebrew(_ language: String?) -> Bool {

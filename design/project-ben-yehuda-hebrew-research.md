@@ -285,6 +285,10 @@ The 15 unopenable/unverified works: 466, 4823, 4913, 23747, 23748, 23749, 23750,
 
 This is the crucial design consequence: **author-death filtering alone is not enough.** All 11 permission works are by authors who died ≤1947, so a life+70 filter would include them. A work can still be restricted for reasons the death year does not capture: a modern translator/editor or afterword, an archive/permission arrangement, a posthumous edition with separate editorial rights, or a PBY rights determination that is more conservative than statutory PD. The index generator must reconcile against the **current site `public_domain` status** (API `intellectual_property_types: ["public_domain"]`, or the public PD filter pages) and carry explicit exclusion lists.
 
+### Shipped implementation note (2026-12-05)
+
+Voxglass shipped **22,993 works**, not the 22,970 research estimate. The difference is the small anonymous-author translation set whose linked translator is verified; the generator's rule is explicit and reproducible. The index excludes the 11 permission-only works, all 15 unverified/unopenable works, 2,503 works with no Wikidata-linked contributor, and 933 works with a known-unsafe contributor. Contributor death years come from the checked-in Wikidata snapshot `scripts/data/pby-contributor-deaths.json`.
+
 ### Recommended v1 catalogue
 
 Start with 26,455, then:

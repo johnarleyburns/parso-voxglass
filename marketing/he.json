@@ -5,12 +5,12 @@
   "name": "Voxglass",
   "subtitle": "LibriVox, בקריאה שקטה",
   "description": "יותר מ-70,000 ספרי שמע של LibriVox בנחלת הכלל, דרך Internet Archive. בלי חשבון, בלי פרסומות, בלי מעקב.\n\n• האזנה או הורדה של כל קטלוג LibriVox\n• חזרה מדויקת לפרק ולמיקום\n• מהירות משתנה, טיימר שינה, סימניות ופקודות דילוג\n• האזנה offline, Apple Watch ו-CarPlay\n• קריאה עם AI: ספרים מ-Project Gutenberg, Aozora Bunko ו-Project Ben-Yehuda\n• מצב כהה תחילה, עם תמיכה מלאה במצב בהיר\n\nהספרייה, ההיסטוריה ומיקום ההשמעה נשארים במכשיר. Voxglass מתחבר ל-LibriVox, Project Gutenberg, Internet Archive, Wolne Lektury, Liber Liber, Litteratureaudio, Aozora Bunko ו-Project Ben-Yehuda רק כשאתם מחפשים או בוחרים משהו לקרוא, להשמיע או להוריד.",
-  "keywords": "ספרי שמע,האזנה,LibriVox,נחלת הכלל,offline,CarPlay,Apple Watch,טיימר שינה,סימניות,ספרים בעברית,Project Ben-Yehuda",
+  "keywords": "LibriVox,ספרי שמע,נחלת הכלל,offline,CarPlay,Watch,טיימר שינה,עברית",
   "promotionalText": "מצב כהה תחילה ותמיכה מלאה במצב בהיר. יותר מ-70,000 ספרי שמע של LibriVox, בלי פרסומות, בלי חשבון, בלי מעקב.",
   "whatsNew": "נוספה ספריית Project Ben-Yehuda בעברית לקריאה עם AI, עם שמירה על ניקוד וכיווניות מימין לשמאל. נוספו גם אתר וצילומי מסך בעברית.",
   "supportUrl": "https://johnarleyburns.github.io/parso-voxglass/he/",
   "marketingUrl": "https://johnarleyburns.github.io/parso-voxglass/he/",
   "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-voxglass/he/privacy.html",
   "search": "חצי",
-  "nowPlaying": "חצי-נחמה"
+  "nowPlaying": "אהבת ציון"
 }

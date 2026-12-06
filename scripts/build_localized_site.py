@@ -583,7 +583,8 @@ def add_language_css(soup: BeautifulSoup) -> None:
     style = soup.find("style")
     if not style:
         return
-    if ".lang-select" in (style.string or ""):
+    existing = style.string or ""
+    if ".lang-select" in existing and 'html[dir="rtl"]' in existing:
         return
     css = """
   .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
@@ -596,7 +597,13 @@ def add_language_css(soup: BeautifulSoup) -> None:
   .lede .libriVox-count { display: inline; font-size: inherit; }
   .stats .libriVox-count, .card .libriVox-count { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
   html[lang="zh-Hans"] .hero h1, html[lang="zh-Hant"] .hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
-  @media (max-width: 720px) { .nav .lang-select { display: none; } }
+  html[dir="rtl"] .nav .lang-select { margin-left: 0; margin-right: 10px; }
+  html[dir="rtl"] .stats > div { border-left: 0; border-right: 1px solid var(--line); }
+  html[dir="rtl"] .stats > div:first-child { border-right: 0; padding-right: 0; padding-left: 26px; }
+  @media (max-width: 720px) {
+    .nav .lang-select { display: none; }
+    html[dir="rtl"] .stats > div:nth-child(odd) { border-right: 0; padding-right: 0; }
+  }
 """
     style.string = (style.string or "") + css
 
