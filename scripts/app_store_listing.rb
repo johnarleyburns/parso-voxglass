@@ -369,12 +369,15 @@ def apply_listing(
   requested_version,
   create_version_string,
   metadata,
-  localized
+  localized,
+  metadata_only
 )
   file_list = localized ? LOCALIZED_SCREENSHOT_FILES : SCREENSHOT_FILES
-  required = file_list.values.flatten
-  missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }
-  abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
+  unless metadata_only
+    required = file_list.values.flatten
+    missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }
+    abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
+  end
 
   app = app_record(api)
   source_version = versions(api, app).find { |version| version.dig("attributes", "appStoreState") == "READY_FOR_SALE" }
@@ -429,15 +432,17 @@ def apply_listing(
     end
   end
 
-  file_list.each do |display_type, files|
-    set = ensure_set(api, localization, display_type)
-    delete_set_screenshots(api, set.fetch("id"))
-    files.each do |name|
-      puts "Uploading #{display_type} #{name}"
-      upload_screenshot(api, set.fetch("id"), File.join(screenshots_dir, name))
+  unless metadata_only
+    file_list.each do |display_type, files|
+      set = ensure_set(api, localization, display_type)
+      delete_set_screenshots(api, set.fetch("id"))
+      files.each do |name|
+        puts "Uploading #{display_type} #{name}"
+        upload_screenshot(api, set.fetch("id"), File.join(screenshots_dir, name))
+      end
     end
+    puts "App Store screenshots updated"
   end
-  puts "App Store screenshots updated"
 end
 
 def remove_listing(api, locale, confirmation)
@@ -483,6 +488,7 @@ OptionParser.new do |parser|
   parser.on("--create-version VERSION") { |value| options[:create_version] = value }
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
   parser.on("--localized") { options[:localized] = true }
+  parser.on("--metadata-only") { options[:metadata_only] = true }
   parser.on("--confirm WORD") { |value| options[:confirm] = value }
 end.parse!
 
@@ -501,7 +507,8 @@ when "apply"
     options[:version],
     options[:create_version],
     metadata,
-    options[:localized]
+    options[:localized],
+    options[:metadata_only]
   )
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])

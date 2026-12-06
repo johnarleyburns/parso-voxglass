@@ -131,7 +131,7 @@
     "This is a convenience translation. The English version controls.": "To jest tłumaczenie dla wygody. Sterowanie w wersji angielskiej.",
     "One hundred and seventy thousand books.": "Sto siedemdziesiąt tysięcy książek.",
     "books across every library": "książki z każdej biblioteki",
-    "122,000+ books": "122 000+ książek",
+    "170,000+ books": "170 000+ książek",
     "Project Gutenberg, Aozora Bunko, Project Ben-Yehuda, and Kanripo books can be read alongside or aloud with AI voice, with the same library and player controls.": "Książki o Projektach Gutenberg, Aozora Bunko, Projekt Ben-Yehuda i Kanripo można czytać jednocześnie lub na głos za pomocą głosu AI, przy użyciu tej samej biblioteki i elementów sterujących odtwarzacza."
   },
   "privacy": {
@@ -177,7 +177,7 @@
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Ostatnia aktualizacja: 5 grudnia 2026 r",
     "One hundred and seventy thousand books.": "Sto siedemdziesiąt tysięcy książek.",
     "books across every library": "książki z każdej biblioteki",
-    "122,000+ books": "122 000+ książek",
+    "170,000+ books": "170 000+ książek",
     "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above. When Persian is enabled, Voxglass uses published Ganjoor recitations from api.ganjoor.net and i.ganjoor.net; reciters permit free reuse with attribution. When Latin or Ancient Greek is enabled, Voxglass uses CC BY-SA editions from Perseus and First1KGreek on GitHub, which receive the ordinary network information described above.": "Biblioteki bezpośrednie: gdy język polski jest włączony, Voxglass kontaktuje się również z Wolne Lektury; gdy język włoski jest włączony, kontaktuje się także z Liber Liber w celu pobrania włoskich nagrań audio i tekstów EPUB; gdy język francuski jest włączony, kontaktuje się także z Litteratureaudio (litteratureaudio.com), prowadzonym przez Des Livres à Lire et à Entendre, w celu pobrania francuskich nagrań audio; gdy język japoński jest włączony, kontaktuje się także z Aozora Bunko w celu pobrania japońskich tekstów domeny publicznej. Ci dostawcy otrzymują te same zwykłe informacje o sieci opisane powyżej; gdy język hebrajski jest włączony, kontaktuje się także z Project Ben-Yehuda w celu pobrania zweryfikowanych tekstów hebrajskich.Kanripo jest dostarczane przez Repozytorium Kanseki na GitHub; kiedy przeglądasz lub importujesz pracę Kanripo, GitHub otrzymuje zwykłe informacje o sieci opisane powyżej.Gdy język perski jest włączony, Voxglass korzysta z opublikowanych recytacji Ganjoora z api.ganjoor.net i i.ganjoor.net; recytatorzy zezwalają na bezpłatne ponowne wykorzystanie z podaniem źródła. Gdy włączona jest łacina lub starożytna greka, Voxglass korzysta z wersji CC BY-SA firm Perseus i First1KGreek w serwisie GitHub, które otrzymują opisane powyżej zwykłe informacje o sieci."
   },
   "terms": {
@@ -222,6 +222,6 @@
     "This is a convenience translation. The English version controls.": "To jest tłumaczenie dla wygody. Sterowanie w wersji angielskiej.",
     "One hundred and seventy thousand books.": "Sto siedemdziesiąt tysięcy książek.",
     "books across every library": "książki z każdej biblioteki",
-    "122,000+ books": "122 000+ książek"
+    "170,000+ books": "170 000+ książek"
   }
 }

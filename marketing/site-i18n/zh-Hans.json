@@ -142,7 +142,7 @@
     "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。",
     "One hundred and seventy thousand books.": "十七万本书。",
     "books across every library": "来自所有书库的书籍",
-    "122,000+ books": "122,000+ 本书",
+    "170,000+ books": "170,000+ 本书",
     "Project Gutenberg, Aozora Bunko, Project Ben-Yehuda, and Kanripo books can be read alongside or aloud with AI voice, with the same library and player controls.": "Project Gutenberg、Aozora Bunko、Project Ben-Yehuda 和 Kanripo 的书籍都可以用 AI 语音朗读，并共用书库和播放器控制。"
   },
   "privacy": {
@@ -199,7 +199,7 @@
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最后更新日期：2026 年 12 月 5 日",
     "One hundred and seventy thousand books.": "十七万本书。",
     "books across every library": "来自所有书库的书籍",
-    "122,000+ books": "122,000+ 本书",
+    "170,000+ books": "170,000+ 本书",
     "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above. Kanripo is provided by Kanseki Repository on GitHub; when you preview or import a Kanripo work, GitHub receives the ordinary network information described above. When Persian is enabled, Voxglass uses published Ganjoor recitations from api.ganjoor.net and i.ganjoor.net; reciters permit free reuse with attribution. When Latin or Ancient Greek is enabled, Voxglass uses CC BY-SA editions from Perseus and First1KGreek on GitHub, which receive the ordinary network information described above.": "直接图书馆：启用波兰语时，Voxglass 还会联系 Wolne Lektury；启用意大利语时，还会联系 Liber Liber 以获取意大利语原生有声书和 EPUB 文本；启用法语时，还会联系由 Des Livres à Lire et à Entendre 运营的 Litteratureaudio（litteratureaudio.com）以获取法语原生有声书；启用日语时，还会联系 Aozora Bunko 以获取日本公有领域文本；启用希伯来语时，还会联系 Project Ben-Yehuda 以获取经过权利审核的希伯来语文本。这些提供商会收到上述相同的常规网络信息。 Kanripo 由 GitHub 上的 Kanseki Repository 提供；当您预览或导入 Kanripo 作品时，GitHub 会收到上文所述的常规网络信息。 启用波斯语时，Voxglass 使用来自 api.ganjoor.net 和 i.ganjoor.net 的 Ganjoor 已发布朗诵；朗诵者允许署名后免费使用。启用拉丁语或古希腊语时，Voxglass 使用 GitHub 上 Perseus 和 First1KGreek 的 CC BY-SA 版本，这些服务会收到上文所述的常规网络信息。"
   },
   "terms": {
@@ -255,6 +255,6 @@
     "This is a convenience translation. The English version controls.": "本翻译仅供参考。以英文版本为准。",
     "One hundred and seventy thousand books.": "十七万本书。",
     "books across every library": "来自所有书库的书籍",
-    "122,000+ books": "122,000+ 本书"
+    "170,000+ books": "170,000+ 本书"
   }
 }
