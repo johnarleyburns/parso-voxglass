@@ -263,7 +263,22 @@ def ensure_app_info_localization(api, app, locale, metadata)
     "limit" => 50
   }).fetch("data", [])
   existing = localizations.find { |item| item.dig("attributes", "locale") == locale }
-  return existing if existing
+  if existing
+    attributes = {}
+    attributes[:name] = metadata["name"] if metadata["name"]
+    attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"]
+    attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"]
+    unless attributes.empty?
+      api.patch("/appInfoLocalizations/#{existing.fetch('id')}", {
+        data: {
+          type: "appInfoLocalizations",
+          id: existing.fetch("id"),
+          attributes: attributes
+        }
+      })
+    end
+    return existing
+  end
 
   attributes = {
     locale: locale,
