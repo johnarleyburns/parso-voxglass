@@ -26,6 +26,7 @@ struct BrowseView: View {
     @State private var searchScope: DiscoverSearchScope = .all
     @State private var sourceFilter: FindSourceFilter = {
         #if DEBUG
+        if ScreenshotAutomation.language == "he" { return .projectBenYehudaBooks }
         if ScreenshotAutomation.findLibriVoxOnly { return .librivox }
         #endif
         return .all
