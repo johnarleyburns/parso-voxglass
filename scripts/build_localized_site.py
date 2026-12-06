@@ -96,7 +96,8 @@ DE_HOME = {
     "from LibriVox on the Now Playing screen.": "von LibriVox auf dem Jetzt-läuft-Bildschirm.",
     "Dark mode is the primary appearance": "Dunkelmodus ist die Hauptdarstellung",
     "Listen": "Hören",
-    "Continue listening, your reading and recommendations.": "Weiterhören, deine Lektüre und Empfehlungen.",
+    "Continue listening, your reading and recommendations.": "Weiterhören und Empfehlungen.",
+    "Continue listening and recommendations.": "Weiterhören und Empfehlungen.",
     "Now Playing": "Jetzt läuft",
     "Now Playing · The Art of War": "Jetzt läuft · Die Leiden des jungen Werther",
     "Cover, chapter, scrubber and transport.": "Cover, Kapitel, Fortschrittsbalken und Steuerung.",
@@ -138,6 +139,7 @@ DE_HOME = {
     "no ads or subscription": "keine Werbung oder Abos",
     "Public-domain audiobooks, beautifully played.": "Gemeinfreie Hörbücher, wunderschön gespielt.",
     "Terms": "Bedingungen",
+    "Source": "Quellcode",
     "© 2026 Parso Consulting. Voxglass is open source under GPLv3 with an App Store exception.": "© 2026 Parso Consulting. Voxglass ist Open Source unter GPLv3 mit einer App-Store-Ausnahme.",
     "Made for iPhone, iPad, Apple Watch and CarPlay.": "Gemacht für iPhone, iPad, Apple Watch und CarPlay.",
     # Meta and accessibility strings

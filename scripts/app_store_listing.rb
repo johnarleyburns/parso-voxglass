@@ -48,11 +48,10 @@ SCREENSHOT_FILES = {
     ipad-find.png
     ipad-settings.png
   ],
+  # watchOS has no light appearance; the light captures are duplicates.
   "APP_WATCH_SERIES_10" => %w[
     watch-dark-home.png
     watch-dark-player.png
-    watch-light-home.png
-    watch-light-player.png
   ]
 }.freeze
 
@@ -72,15 +71,15 @@ LOCALIZED_SCREENSHOT_FILES = {
     ipad-dark-my-books.png
     ipad-dark-find.png
     ipad-dark-settings.png
+    ipad-now-playing.png
     ipad-my-books.png
     ipad-find.png
     ipad-settings.png
   ],
+  # watchOS has no light appearance; the light captures are duplicates.
   "APP_WATCH_SERIES_10" => %w[
     watch-dark-home.png
     watch-dark-player.png
-    watch-light-home.png
-    watch-light-player.png
   ]
 }.freeze
 
@@ -262,7 +261,22 @@ def ensure_app_info_localization(api, app, locale, metadata)
     "limit" => 50
   }).fetch("data", [])
   existing = localizations.find { |item| item.dig("attributes", "locale") == locale }
-  return existing if existing
+  if existing
+    attributes = {}
+    attributes[:name] = metadata["name"] if metadata["name"]
+    attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"]
+    attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"]
+    unless attributes.empty?
+      api.patch("/appInfoLocalizations/#{existing.fetch('id')}", {
+        data: {
+          type: "appInfoLocalizations",
+          id: existing.fetch("id"),
+          attributes: attributes
+        }
+      })
+    end
+    return existing
+  end
 
   attributes = {
     locale: locale,

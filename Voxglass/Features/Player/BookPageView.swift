@@ -190,7 +190,8 @@ struct BookPageView: View {
         .onAppear {
             #if DEBUG
             if presentationContext == .nowPlayingSheet,
-               ScreenshotAutomation.nowPlayingTitle != nil {
+               ScreenshotReadiness.matches(bookTitle: resolved?.book.title,
+                                           expected: ScreenshotAutomation.nowPlayingTitle) {
                 ScreenshotAutomation.writeNowPlayingReadyMarker()
             }
             #endif

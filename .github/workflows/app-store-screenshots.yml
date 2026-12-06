@@ -159,7 +159,12 @@ jobs:
           if [ -n "$LANGUAGE" ]; then args+=(--language "$LANGUAGE"); fi
           if [ -n "$SEARCH" ]; then args+=(--search "$SEARCH"); fi
           if [ -n "$NOW_PLAYING" ]; then args+=(--now-playing "$NOW_PLAYING"); fi
-          if [ "$LOCALIZED_ONLY" = "true" ]; then args+=(--localized-only); fi
+          # Localized modes always use the four-screen localized set; the
+          # separate boolean remains for one-off full captures in one language.
+          case "${{ matrix.mode }}" in
+            localized*) args+=(--localized-only) ;;
+            *) if [ "$LOCALIZED_ONLY" = "true" ]; then args+=(--localized-only); fi ;;
+          esac
           bash scripts/generate-app-store-screenshots.sh "${args[@]}"
 
       - name: Upload ${{ matrix.mode }} screenshots
