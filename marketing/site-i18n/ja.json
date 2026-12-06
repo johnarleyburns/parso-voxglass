@@ -127,7 +127,6 @@
     "Search LibriVox and Project Gutenberg.": "LibriVoxとProject Gutenbergを検索。",
     "Local data remains on your device until you delete it, remove the app, or clear the relevant content. To remove your data, delete the relevant library items or remove the app from your device.": "ローカル データは、削除するか、アプリを削除するか、関連するコンテンツを消去するまで、デバイス上に残ります。データを削除するには、関連するライブラリ項目を削除するか、デバイスからアプリを削除します。",
     "Stream or download the full LibriVox catalog of public-domain audiobooks, sourced through the Internet Archive.": "LibriVoxのパブリックドメイン・オーディオブック全カタログを、Internet Archive経由でストリーミングまたはダウンロード。",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "直接ライブラリ：ポーランド語が有効な場合、Voxglass は Wolne Lektury にもアクセスします。イタリア語が有効な場合は、ネイティブのイタリア語オーディオブックと EPUB テキストのために Liber Liber にもアクセスします。フランス語が有効な場合は、ネイティブのフランス語オーディオ録音のために Litteratureaudio（litteratureaudio.com、Des Livres à Lire et à Entendre 運営）にもアクセスします。日本語が有効な場合は、日本国内でパブリックドメインのテキストのために Aozora Bunko にもアクセスします。これらのプロバイダーは、上記と同じ通常のネットワーク情報を受け取ります。",
     "Resume, sleep timer, bookmarks, speed, offline downloads, EQ, volume normalization and skip silence.": "レジューム、スリープタイマー、ブックマーク、速度、オフラインダウンロード、EQ、音量正規化、無音スキップ。",
     "Never lose your place": "再生位置を失わない",
     "CarPlay": "CarPlay",
@@ -190,7 +189,11 @@
     "Dark mode first": "まずはダークモード",
     "Privacy Policy — Voxglass": "プライバシーポリシー — Voxglass",
     "Voxglass supports both light and dark mode. It follows your iPhone or iPad’s system appearance automatically, so the player, library, search and settings all switch with your device.": "Voxglass はライト モードとダーク モードの両方をサポートしています。 iPhone または iPad のシステムの外観に自動的に従うため、プレーヤー、ライブラリ、検索、設定はすべてデバイスに応じて切り替わります。",
-    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最終更新日 2026年12月5日"
+    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最終更新日 2026年12月5日",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "直接ライブラリ：ポーランド語が有効な場合、Voxglass は Wolne Lektury にもアクセスします。イタリア語が有効な場合は、ネイティブのイタリア語オーディオブックと EPUB テキストのために Liber Liber にもアクセスします。フランス語が有効な場合は、ネイティブのフランス語オーディオ録音のために Litteratureaudio（litteratureaudio.com、Des Livres à Lire et à Entendre 運営）にもアクセスします。日本語が有効な場合は、日本国内でパブリックドメインのテキストのために Aozora Bunko にもアクセスします。ヘブライ語が有効な場合は、権利確認済みのヘブライ語テキストのために Project Ben-Yehuda にもアクセスします。これらのプロバイダーは、上記と同じ通常のネットワーク情報を受け取ります。",
+    "One hundred and fifty thousand books.": "15万冊の本。",
+    "books across every library": "あらゆる本棚から",
+    "150,000+ books": "150,000冊以上"
   },
   "privacy": {
     "accounts or trackers": "アカウントもトラッカーもなし",
@@ -384,7 +387,10 @@
     "Privacy Policy — Voxglass": "プライバシーポリシー — Voxglass",
     "Voxglass supports both light and dark mode. It follows your iPhone or iPad’s system appearance automatically, so the player, library, search and settings all switch with your device.": "Voxglass はライト モードとダーク モードの両方をサポートしています。 iPhone または iPad のシステムの外観に自動的に従うため、プレーヤー、ライブラリ、検索、設定はすべてデバイスに応じて切り替わります。",
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最終更新日 2026年12月5日",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "直接ライブラリ：ポーランド語が有効な場合、Voxglass は Wolne Lektury にもアクセスします。イタリア語が有効な場合は、ネイティブのイタリア語オーディオブックと EPUB テキストのために Liber Liber にもアクセスします。フランス語が有効な場合は、ネイティブのフランス語オーディオ録音のために Litteratureaudio（litteratureaudio.com、Des Livres à Lire et à Entendre 運営）にもアクセスします。日本語が有効な場合は、日本国内でパブリックドメインのテキストのために Aozora Bunko にもアクセスします。これらのプロバイダーは、上記と同じ通常のネットワーク情報を受け取ります。"
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "直接ライブラリ：ポーランド語が有効な場合、Voxglass は Wolne Lektury にもアクセスします。イタリア語が有効な場合は、ネイティブのイタリア語オーディオブックと EPUB テキストのために Liber Liber にもアクセスします。フランス語が有効な場合は、ネイティブのフランス語オーディオ録音のために Litteratureaudio（litteratureaudio.com、Des Livres à Lire et à Entendre 運営）にもアクセスします。日本語が有効な場合は、日本国内でパブリックドメインのテキストのために Aozora Bunko にもアクセスします。ヘブライ語が有効な場合は、権利確認済みのヘブライ語テキストのために Project Ben-Yehuda にもアクセスします。これらのプロバイダーは、上記と同じ通常のネットワーク情報を受け取ります。",
+    "One hundred and fifty thousand books.": "15万冊の本。",
+    "books across every library": "あらゆる本棚から",
+    "150,000+ books": "150,000冊以上"
   },
   "terms": {
     "accounts or trackers": "アカウントもトラッカーもなし",
@@ -578,6 +584,9 @@
     "Privacy Policy — Voxglass": "プライバシーポリシー — Voxglass",
     "Voxglass supports both light and dark mode. It follows your iPhone or iPad’s system appearance automatically, so the player, library, search and settings all switch with your device.": "Voxglass はライト モードとダーク モードの両方をサポートしています。 iPhone または iPad のシステムの外観に自動的に従うため、プレーヤー、ライブラリ、検索、設定はすべてデバイスに応じて切り替わります。",
     ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · 最終更新日 2026年12月5日",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "直接ライブラリ：ポーランド語が有効な場合、Voxglass は Wolne Lektury にもアクセスします。イタリア語が有効な場合は、ネイティブのイタリア語オーディオブックと EPUB テキストのために Liber Liber にもアクセスします。フランス語が有効な場合は、ネイティブのフランス語オーディオ録音のために Litteratureaudio（litteratureaudio.com、Des Livres à Lire et à Entendre 運営）にもアクセスします。日本語が有効な場合は、日本国内でパブリックドメインのテキストのために Aozora Bunko にもアクセスします。これらのプロバイダーは、上記と同じ通常のネットワーク情報を受け取ります。"
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "直接ライブラリ：ポーランド語が有効な場合、Voxglass は Wolne Lektury にもアクセスします。イタリア語が有効な場合は、ネイティブのイタリア語オーディオブックと EPUB テキストのために Liber Liber にもアクセスします。フランス語が有効な場合は、ネイティブのフランス語オーディオ録音のために Litteratureaudio（litteratureaudio.com、Des Livres à Lire et à Entendre 運営）にもアクセスします。日本語が有効な場合は、日本国内でパブリックドメインのテキストのために Aozora Bunko にもアクセスします。ヘブライ語が有効な場合は、権利確認済みのヘブライ語テキストのために Project Ben-Yehuda にもアクセスします。これらのプロバイダーは、上記と同じ通常のネットワーク情報を受け取ります。",
+    "One hundred and fifty thousand books.": "15万冊の本。",
+    "books across every library": "あらゆる本棚から",
+    "150,000+ books": "150,000冊以上"
   }
 }

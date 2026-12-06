@@ -207,6 +207,8 @@ struct BookPageOverflowSheet: View {
                     Text("Licensed recording")
                 } else if source.title == "Aozora Bunko" {
                     Text("Public domain in Japan")
+                } else if source.title == "Project Ben-Yehuda" {
+                    Text("Public domain in Israel")
                 } else if source.kind == .librivox || source.kind == .readWithAI || source.kind == .wolneLektury || source.kind == .liberLiber {
                     Text("Public domain")
                 }

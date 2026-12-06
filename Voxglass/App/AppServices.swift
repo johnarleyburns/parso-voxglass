@@ -14,6 +14,7 @@ final class AppServices: ObservableObject {
     let liberLiberStore: LiberLiberStore
     let litteratureAudioStore: LitteratureAudioStore
     let aozoraBunkoStore: AozoraBunkoStore
+    let projectBenYehudaStore: ProjectBenYehudaStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -51,6 +52,7 @@ final class AppServices: ObservableObject {
         self.liberLiberStore = LiberLiberStore()
         self.litteratureAudioStore = LitteratureAudioStore()
         self.aozoraBunkoStore = AozoraBunkoStore()
+        self.projectBenYehudaStore = ProjectBenYehudaStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,
@@ -355,6 +357,24 @@ extension AppServices {
             }
         } catch {
             print("Screenshot seed: localized search for \(language.id) failed: \(error)")
+        }
+
+        // Hebrew marketing screenshots should show the new Read with AI
+        // library, not only the small LibriVox Hebrew catalogue. Import a
+        // vetted Project Ben-Yehuda work as an owned (non-pending) book so the
+        // Now Playing capture can open it and show its Hebrew title and voice.
+        if language.id == ProjectBenYehudaSource.languageID {
+            await projectBenYehudaStore.loadIfNeeded()
+            if let work = projectBenYehudaStore.search("חצי-נחמה").first
+                ?? projectBenYehudaStore.works.first {
+                do {
+                    var request = try await ProjectBenYehudaTextImporter.downloadAndPrepare(work: work)
+                    request.isPending = false
+                    _ = await libraryStore.importReadWithAI(request)
+                } catch {
+                    print("Screenshot seed: Project Ben-Yehuda \(work.workID) failed: \(error)")
+                }
+            }
         }
     }
 

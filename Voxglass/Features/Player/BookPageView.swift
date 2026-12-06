@@ -38,6 +38,7 @@ struct BookPageView: View {
     @State private var displayTitles: [UUID: ChapterDisplayTitle] = [:]
     @State private var readWithAIVoiceLabel = ""
     @State private var missingReadWithAIVoiceLanguage: String?
+    @State private var showingReadWithAIVoice = false
     @State private var toastMessage: String?
     @State private var toastTask: Task<Void, Never>?
     @State private var showingReselect = false
@@ -73,18 +74,18 @@ struct BookPageView: View {
                         GeometryReader { viewport in
                             ScrollView(showsIndicators: false) {
                                 VStack(spacing: 0) {
-                                    Spacer().frame(height: 16)
+                                    Spacer().frame(height: resolved.book.isPending ? 8 : 16)
                                     coverSection(
                                         resolved,
                                         availableWidth: max(0, viewport.size.width - 48)
                                     )
-                                    Spacer().frame(height: 22)
+                                    Spacer().frame(height: resolved.book.isPending ? 12 : 22)
                                     metadataSection(resolved)
                                     if presentationContext != .nowPlayingSheet {
                                         libraryAction(resolved)
                                         chipRow(resolved)
                                     }
-                                    Spacer(minLength: 16)
+                                    Spacer(minLength: resolved.book.isPending ? 8 : 16)
                                     // A pending catalog/Read with AI preview is still a
                                     // playable book. Hiding playback and chapters here
                                     // left the Preview sheet with metadata only.
@@ -231,6 +232,16 @@ struct BookPageView: View {
         .sheet(isPresented: $showingOverflow) {
             bookOptionsSheet(audioOnly: true)
         }
+        .sheet(isPresented: $showingReadWithAIVoice) {
+            if let bookID = resolved?.book.id {
+                NavigationStack {
+                    ReadWithAIVoicePicker(bookID: bookID) { preference in
+                        playback.selectReadWithAIVoice(preference, for: bookID)
+                    }
+                }
+                .presentationDragIndicator(.visible)
+            }
+        }
         .sheet(isPresented: $showingPlaylistPicker) {
             NavigationStack {
                 AddToPlaylistSheet(bookID: resolved?.book.id ?? UUID())
@@ -350,7 +361,7 @@ struct BookPageView: View {
     private func libraryAction(_ resolved: BookWithChapters) -> some View {
         if resolved.book.isPending {
             addToMyBooksButton
-                .padding(.top, 15)
+                .padding(.top, 8)
         }
     }
 
@@ -359,11 +370,19 @@ struct BookPageView: View {
             addToMyBooks()
         } label: {
             Label("Add to My Books", systemImage: "plus")
-                .voxFont(.subheadline, weight: .semibold)
-                .foregroundStyle(Palette.ink)
+                .voxFont(.subheadline, weight: .bold)
+                .foregroundStyle(Color(hex: 0x241605))
                 .frame(maxWidth: .infinity)
                 .frame(height: 46)
-                .raisedSurface()
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                        .fill(Palette.brass)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                        .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                )
+                .shadow(color: .black.opacity(0.18), radius: 8, y: 3)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("bookpage.addToLibrary")
@@ -542,9 +561,23 @@ struct BookPageView: View {
             authorLinks(resolved)
 
             if libraryStore.source(for: resolved.book)?.kind == .readWithAI {
-                Text("Read by AI ‘\(readWithAIVoiceDisplayName(for: resolved.book.id))’")
-                    .voxFont(.footnote)
-                    .foregroundStyle(Palette.brass)
+                HStack(spacing: 6) {
+                    Text("Read by AI ‘\(readWithAIVoiceDisplayName(for: resolved.book.id))’")
+                        .voxFont(.footnote)
+                        .foregroundStyle(Palette.brass)
+                    Button {
+                        showingReadWithAIVoice = true
+                    } label: {
+                        Image(systemName: "arrow.triangle.2.circlepath")
+                            .voxFont(.caption2, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                            .frame(width: 28, height: 28)
+                            .background(Circle().fill(Palette.hairline))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Change AI voice")
+                    .accessibilityIdentifier("nowplaying.changeAIVoice")
+                }
             } else if let narratorLine = resolved.book.narratorLine {
                 narratorsLink(resolved, narratorLine: narratorLine)
             }
@@ -668,6 +701,13 @@ struct BookPageView: View {
                     .padding(.horizontal, 9)
                     .padding(.vertical, 3)
                     .background(Capsule().fill(Palette.hairline))
+            } else if libraryStore.source(for: resolved.book)?.title == "Project Ben-Yehuda" {
+                Text("Public domain in Israel")
+                    .voxFont(.caption2, weight: .semibold)
+                    .foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Palette.hairline))
             } else {
                 Text("Public domain")
                     .voxFont(.caption2, weight: .semibold)
@@ -733,6 +773,7 @@ struct BookPageView: View {
             // "23 hr, 57 min left in book".
             totalBookDuration: (session?.book.id == resolved.book.id ? session?.totalBookDuration : nil)
                 ?? resolved.totalDuration,
+            topPadding: resolved.book.isPending ? 8 : 20,
             onSeekChapterPosition: { target in
                 Task { await playback.seek(to: target) }
             }
@@ -920,7 +961,7 @@ struct BookPageView: View {
               let detected = ReadWithAILanguage.detect(in: text) else {
             return nil
         }
-        ReadWithAIVoicePreferences.setLanguage(detected, for: bookID)
+        playback.adoptReadWithAILanguage(detected, for: bookID)
         return detected
     }
 
@@ -938,7 +979,14 @@ struct BookPageView: View {
         if let language,
            ReadWithAILanguage.canonicalCode(language) != nil,
            !ReadWithAIVoiceCatalog.hasInstalledVoice(for: language) {
+            #if DEBUG
+            // Screenshot simulators do not have every marketing language's
+            // voice downloaded; suppress the install alert so the capture is
+            // not blocked by a modal.
+            missingReadWithAIVoiceLanguage = ScreenshotAutomation.language == nil ? language : nil
+            #else
             missingReadWithAIVoiceLanguage = language
+            #endif
         } else {
             missingReadWithAIVoiceLanguage = nil
         }

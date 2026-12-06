@@ -51,6 +51,9 @@ DE_HOME = {
     "Free on the App Store": "Kostenlos im App Store",
     "Public-domain audiobooks, beautifully played": "Gemeinfreie Hörbücher, wunderschön gespielt",
     "Seventy thousand books.": "Siebzigtausend Bücher.",
+    "One hundred and fifty thousand books.": "Einhundertfünfzigtausend Bücher.",
+    "books across every library": "Bücher aus allen Bibliotheken",
+    "150,000+ books": "150.000+ Bücher",
     "One quiet player.": "Ein leiser Player.",
     "Stream and download 70,000+ LibriVox audiobooks sourced through the Internet Archive. Dark mode first, with full light mode support. No account. No ads. No tracking. Just the books.": "Streame und lade 70.000+ LibriVox-Hörbücher über das Internet Archive herunter. Dunkelmodus zuerst, mit vollständiger Unterstützung für den Hellmodus. Kein Konto. Keine Werbung. Kein Tracking. Nur die Bücher.",
     "Download on the": "Laden im",
@@ -179,7 +182,7 @@ DE_PRIVACY = {
     "Network access": "Netzwerkzugriff",
     "Voxglass contacts LibriVox, Project Gutenberg, and Internet Archive only when you search their catalogs or choose content to download or play. Internet Archive serves the LibriVox audio and associated artwork. These providers receive the ordinary network information necessary to answer your request, such as your IP address and request details, under their own privacy policies.": "Voxglass kontaktiert LibriVox, Project Gutenberg und das Internet Archive nur, wenn du deren Kataloge durchsuchst oder Inhalte zum Herunterladen oder Abspielen auswählst. Das Internet Archive liefert die LibriVox-Audiodateien und zugehörige Cover. Diese Anbieter erhalten die üblichen Netzwerkinformationen, die zur Beantwortung deiner Anfrage nötig sind, etwa deine IP-Adresse und Anfragedetails, gemäß ihren eigenen Datenschutzrichtlinien.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Wenn Polnisch aktiviert ist, kontaktiert Voxglass außerdem Wolne Lektury für native polnische Hörbücher und EPUB-Texte. Wolne Lektury erhält dieselben oben beschriebenen gewöhnlichen Netzwerkinformationen.",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "Direkte Bibliotheken: Wenn Polnisch aktiviert ist, kontaktiert Voxglass außerdem Wolne Lektury; wenn Italienisch aktiviert ist, außerdem Liber Liber für native italienische Hörbücher und EPUB-Texte; wenn Französisch aktiviert ist, außerdem Litteratureaudio (litteratureaudio.com), betrieben von Des Livres à Lire et à Entendre, für native französische Hörbücher; wenn Japanisch aktiviert ist, außerdem Aozora Bunko für gemeinfreie japanische Texte. Diese Anbieter erhalten dieselben oben beschriebenen gewöhnlichen Netzwerkinformationen.",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "Direkte Bibliotheken: Wenn Polnisch aktiviert ist, kontaktiert Voxglass außerdem Wolne Lektury; wenn Italienisch aktiviert ist, außerdem Liber Liber für native italienische Hörbücher und EPUB-Texte; wenn Französisch aktiviert ist, außerdem Litteratureaudio (litteratureaudio.com), betrieben von Des Livres à Lire et à Entendre, für native französische Hörbücher; wenn Japanisch aktiviert ist, außerdem Aozora Bunko für gemeinfreie japanische Texte; wenn Hebräisch aktiviert ist, außerdem Project Ben-Yehuda für geprüfte hebräische Texte. Diese Anbieter erhalten dieselben oben beschriebenen gewöhnlichen Netzwerkinformationen.",
     "Voxglass also uses Apple-provided services such as StoreKit and the App Store. Apple's own terms and privacy policy govern those services.": "Voxglass nutzt außerdem von Apple bereitgestellte Dienste wie StoreKit und den App Store. Für diese Dienste gelten Apples eigene Bedingungen und Datenschutzrichtlinie.",
     "Retention and your choices": "Aufbewahrung und deine Wahlmöglichkeiten",
     "Local data remains on your device until you delete it, remove the app, or clear the relevant content. To remove your data, delete the relevant library items or remove the app from your device.": "Lokale Daten bleiben auf deinem Gerät, bis du sie löschst, die App entfernst oder die entsprechenden Inhalte bereinigst. Um deine Daten zu entfernen, lösche die entsprechenden Bibliothekseinträge oder entferne die App von deinem Gerät.",
@@ -334,6 +337,7 @@ LANGUAGE_LABELS = {
     "pl": "Polski",
     "fi": "Suomi",
     "ja": "日本語",
+    "he": "עברית",
     "zh-Hans": "简体中文",
     "zh-Hant": "繁體中文",
 }
@@ -350,6 +354,7 @@ BOOK_TITLES = {
     "pl": "Antymonachomachia",
     "fi": "Helsinkiin",
     "ja": "坊っちゃん",
+    "he": "חצי-נחמה",
     "zh-Hans": "《孙子兵法》",
     "zh-Hant": "《孫子兵法》",
 }
@@ -364,6 +369,7 @@ LEGAL_NOTE = {
     "pl": "To tłumaczenie ma charakter informacyjny. Wiążąca jest wersja angielska.",
     "fi": "Tämä käännös on vain tiedoksi. Englanninkielinen versio on ratkaiseva.",
     "ja": "この翻訳は参考情報です。英語版が正式です。",
+    "he": "תרגום זה הוא למטרות מידע בלבד. הנוסח האנגלי הוא המחייב.",
     "zh-Hans": "本文仅为方便阅读提供翻译，以英文版本为准。",
     "zh-Hant": "本文僅為方便閱讀提供翻譯，以英文版本為準。",
 }
@@ -397,11 +403,11 @@ def load_translations(locale: str) -> dict[str, dict[str, str]]:
 
 LOCALE_TRANSLATIONS = {
     locale: load_translations(locale)
-    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "zh-Hans", "zh-Hant")
+    for locale in ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "zh-Hans", "zh-Hant")
 }
 def available_locales() -> tuple[str, ...]:
     locales = ["en"]
-    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "zh-Hans", "zh-Hant"):
+    for locale in ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "zh-Hans", "zh-Hant"):
         slug = LANGUAGE_PATHS[locale].strip("/")
         if (DOCS / "assets" / slug / "iphone-dark-now-playing.webp").exists():
             locales.append(locale)
@@ -486,6 +492,7 @@ def add_head_metadata(
         "pl": "pl_PL",
         "fi": "fi_FI",
         "ja": "ja_JP",
+        "he": "he_IL",
     }
     if locale in og_locale_values:
         og_locale = soup.new_tag("meta", property="og:locale", content=og_locale_values[locale])
@@ -726,7 +733,7 @@ def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
         "small",
         attrs={
             "class": "catalog-claim",
-            "title": "LibriVox + Project Gutenberg (Read with AI)",
+            "title": "All Voxglass libraries",
         },
     )
     claim.string = entry["claim"]
@@ -877,7 +884,7 @@ def main() -> None:
     (DOCS / "index.html").write_text(build_home("en"), encoding="utf-8")
     (DOCS / "privacy.html").write_text(build_legal("en", "privacy"), encoding="utf-8")
     (DOCS / "terms.html").write_text(build_legal("en", "terms"), encoding="utf-8")
-    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "zh-Hans", "zh-Hant")
+    all_locales = ("en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi", "ja", "he", "zh-Hans", "zh-Hant")
     for locale in all_locales:
         directory = DOCS / locale_path(locale)
         if locale not in AVAILABLE:

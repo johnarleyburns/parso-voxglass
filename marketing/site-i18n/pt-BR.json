@@ -128,7 +128,10 @@
     "Privacy at a glance": "Visão geral da privacidade",
     "Footer": "Rodapé",
     "Now Playing": "Agora jogando",
-    "This is a convenience translation. The English version controls.": "Esta é uma tradução de conveniência. A versão em inglês controla."
+    "This is a convenience translation. The English version controls.": "Esta é uma tradução de conveniência. A versão em inglês controla.",
+    "One hundred and fifty thousand books.": "Cento e cinquenta mil livros.",
+    "books across every library": "livros de todas as bibliotecas",
+    "150,000+ books": "150.000+ livros"
   },
   "privacy": {
     "html": "HTML",
@@ -170,8 +173,11 @@
     "Now Playing": "Agora jogando",
     "This is a convenience translation. The English version controls.": "Esta é uma tradução de conveniência. A versão em inglês controla.",
     "When Polish is enabled, Voxglass also contacts Wolne Lektury for native Polish audio and EPUB text. Wolne Lektury receives the same ordinary network information described above.": "Quando o polonês está ativado, o Voxglass também contata o Wolne Lektury para audiolivros poloneses nativos e textos EPUB. O Wolne Lektury recebe as mesmas informações de rede comuns descritas acima.",
-    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text. These providers receive the same ordinary network information described above.": "Bibliotecas diretas: quando o polonês está ativado, o Voxglass também contata o Wolne Lektury; quando o italiano está ativado, também contata o Liber Liber para audiolivros italianos nativos e textos EPUB; quando o francês está ativado, também contata o Litteratureaudio (litteratureaudio.com), operado pela Des Livres à Lire et à Entendre, para audiolivros franceses nativos; quando o japonês está ativado, também contata o Aozora Bunko para textos japoneses em domínio público. Esses provedores recebem as mesmas informações de rede comuns descritas acima.",
-    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Última atualização em 5 de dezembro de 2026"
+    ") · Parso Consulting · Last updated December 5, 2026": ") · Parso Consulting · Última atualização em 5 de dezembro de 2026",
+    "Direct libraries: When Polish is enabled, Voxglass also contacts Wolne Lektury; when Italian is enabled, it also contacts Liber Liber for native Italian audio and EPUB text; when French is enabled, it also contacts Litteratureaudio (litteratureaudio.com), operated by Des Livres à Lire et à Entendre, for native French audio recordings; when Japanese is enabled, it also contacts Aozora Bunko for public-domain Japanese text; when Hebrew is enabled, it also contacts Project Ben-Yehuda for rights-vetted Hebrew text. These providers receive the same ordinary network information described above.": "Bibliotecas diretas: quando o polonês está ativado, o Voxglass também contata o Wolne Lektury; quando o italiano está ativado, também contata o Liber Liber para audiolivros italianos nativos e textos EPUB; quando o francês está ativado, também contata o Litteratureaudio (litteratureaudio.com), operado pela Des Livres à Lire et à Entendre, para audiolivros franceses nativos; quando o japonês está ativado, também contata o Aozora Bunko para textos japoneses em domínio público. Esses provedores recebem as mesmas informações de rede comuns descritas acima; quando o hebraico está ativado, também contata o Project Ben-Yehuda para textos hebraicos verificados.",
+    "One hundred and fifty thousand books.": "Cento e cinquenta mil livros.",
+    "books across every library": "livros de todas as bibliotecas",
+    "150,000+ books": "150.000+ livros"
   },
   "terms": {
     "html": "HTML",
@@ -212,6 +218,9 @@
     "Site": "Local",
     "Language": "Idioma",
     "Now Playing": "Agora jogando",
-    "This is a convenience translation. The English version controls.": "Esta é uma tradução de conveniência. A versão em inglês controla."
+    "This is a convenience translation. The English version controls.": "Esta é uma tradução de conveniência. A versão em inglês controla.",
+    "One hundred and fifty thousand books.": "Cento e cinquenta mil livros.",
+    "books across every library": "livros de todas as bibliotecas",
+    "150,000+ books": "150.000+ livros"
   }
 }

@@ -31,6 +31,14 @@ public struct LibriVoxLanguage: Identifiable, Equatable, Hashable, Sendable {
     public var displayName: String { displayName(locale: .current) }
 
     public func displayName(locale: Locale) -> String {
+        if id == "zho" {
+            // Voxglass supports both written standards through one archive.org
+            // language token, so the picker names both scripts explicitly.
+            let name = locale.localizedString(forLanguageCode: languageCode)
+                ?? Locale(identifier: "en").localizedString(forLanguageCode: languageCode)
+                ?? "Chinese"
+            return "\(name) (简体 / 繁體)"
+        }
         let name = locale.localizedString(forLanguageCode: languageCode)
             ?? Locale(identifier: "en").localizedString(forLanguageCode: languageCode)
             ?? id
@@ -115,8 +123,33 @@ public struct LibriVoxLanguage: Identifiable, Equatable, Hashable, Sendable {
         LibriVoxLanguage(id: unspecifiedID, languageCode: "und", tokens: [])
     ]
 
-    /// How many of the largest languages the picker shows before "All languages".
+    /// The core languages Voxglass ships as first-class reading and listening
+    /// languages. The Find and Settings pickers show these before the full
+    /// LibriVox list so Russian, Ancient Greek, Latin, and other long-tail
+    /// catalogues do not crowd out Polish, Finnish, Japanese, Chinese, or
+    /// Hebrew.
+    public static let primaryIDs = [
+        "eng", "deu", "fre", "spa", "ita", "por", "nld",
+        "pol", "fin", "jpn", "zho", "heb"
+    ]
+
+    /// How many of the largest languages the legacy `popular` helper shows.
     public static let popularCount = 10
+
+    /// The curated primary list, plus the device language when it is not
+    /// already present. An empty selection still means every language.
+    public static func primary(preferredLanguages: [String] = Locale.preferredLanguages) -> [LibriVoxLanguage] {
+        var result = primaryIDs.compactMap { id in
+            all.first { $0.id == id }
+        }
+        for tag in preferredLanguages {
+            if let device = language(forDeviceLanguage: tag) {
+                if !result.contains(device) { result.append(device) }
+                break
+            }
+        }
+        return result
+    }
 
     /// The largest languages by item count, plus the device's language when LibriVox
     /// has books in it. The unspecified pseudo-language is never "popular".

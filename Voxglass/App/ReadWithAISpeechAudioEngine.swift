@@ -76,6 +76,13 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         stopImmediately()
         text = try String(contentsOf: url, encoding: .utf8)
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AudioEngineError.unplayableAudio }
+        // First-preview imports can reach the engine before BookPageView has
+        // persisted the per-book language. Detect it from the chapter itself
+        // so the very first utterance already uses Kyoko for Japanese, the
+        // Hebrew voice for Hebrew, and the matching voice for every language.
+        if preferredLanguage == nil {
+            preferredLanguage = ReadWithAILanguage.detect(in: text)
+        }
         activeVoiceIdentifier = nil
         estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, rate: activeRate, language: preferredLanguage)
         position = min(max(0, startTime), estimatedDuration ?? startTime)
@@ -89,7 +96,16 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         preferredVoice = preference
     }
 
+    var readWithAILanguage: String? { preferredLanguage }
+
     func setReadWithAILanguage(_ language: String?) {
+        preferredLanguage = language
+    }
+
+    /// Used when a view detects the book language after the engine has already
+    /// loaded (for example an older import with no stored language).
+    func adoptReadWithAILanguage(_ language: String?) {
+        guard let language, !language.isEmpty else { return }
         preferredLanguage = language
     }
 

@@ -1,0 +1,4526 @@
+{
+ "schema": 1,
+ "fetchedAt": "2026-12-06T03:37:14Z",
+ "source": "https://query.wikidata.org/",
+ "catalogue": "https://github.com/projectbenyehuda/public_domain_dump/releases/download/2026-03/pseudocatalogue.csv",
+ "snapshotDate": "2026-12-05",
+ "count": 903,
+ "knownDeathYears": 866,
+ "contributors": [
+  {
+   "qid": "Q501",
+   "label": "Charles Baudelaire",
+   "deathYear": 1867
+  },
+  {
+   "qid": "Q504",
+   "label": "Émile Zola",
+   "deathYear": 1902
+  },
+  {
+   "qid": "Q535",
+   "label": "Victor Hugo",
+   "deathYear": 1885
+  },
+  {
+   "qid": "Q687",
+   "label": "Molière",
+   "deathYear": 1673
+  },
+  {
+   "qid": "Q692",
+   "label": "William Shakespeare",
+   "deathYear": 1616
+  },
+  {
+   "qid": "Q755",
+   "label": "Paul Verlaine",
+   "deathYear": 1896
+  },
+  {
+   "qid": "Q859",
+   "label": "Plato",
+   "deathYear": 348
+  },
+  {
+   "qid": "Q868",
+   "label": "Aristotle",
+   "deathYear": 321
+  },
+  {
+   "qid": "Q937",
+   "label": "Albert Einstein",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q991",
+   "label": "Fyodor Dostoyevsky",
+   "deathYear": 1881
+  },
+  {
+   "qid": "Q1067",
+   "label": "Dante Alighieri",
+   "deathYear": 1321
+  },
+  {
+   "qid": "Q1398",
+   "label": "Virgil",
+   "deathYear": 18
+  },
+  {
+   "qid": "Q1430",
+   "label": "Marcus Aurelius",
+   "deathYear": 180
+  },
+  {
+   "qid": "Q1512",
+   "label": "Robert Louis Stevenson",
+   "deathYear": 1894
+  },
+  {
+   "qid": "Q2054",
+   "label": "Seneca",
+   "deathYear": 65
+  },
+  {
+   "qid": "Q2161",
+   "label": "Tacitus",
+   "deathYear": 120
+  },
+  {
+   "qid": "Q5673",
+   "label": "Hans Christian Andersen",
+   "deathYear": 1875
+  },
+  {
+   "qid": "Q5679",
+   "label": "Lord Byron",
+   "deathYear": 1824
+  },
+  {
+   "qid": "Q5682",
+   "label": "Miguel de Cervantes",
+   "deathYear": 1616
+  },
+  {
+   "qid": "Q5685",
+   "label": "Anton Chekhov",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q5686",
+   "label": "Charles Dickens",
+   "deathYear": 1870
+  },
+  {
+   "qid": "Q5879",
+   "label": "Johann Wolfgang von Goethe",
+   "deathYear": 1832
+  },
+  {
+   "qid": "Q6197",
+   "label": "Horace",
+   "deathYear": 7
+  },
+  {
+   "qid": "Q6240",
+   "label": "Hafez",
+   "deathYear": 1389
+  },
+  {
+   "qid": "Q6691",
+   "label": "Homer",
+   "deathYear": 800
+  },
+  {
+   "qid": "Q6701",
+   "label": "Jacob Grimm",
+   "deathYear": 1863
+  },
+  {
+   "qid": "Q6714",
+   "label": "Wilhelm Grimm",
+   "deathYear": 1859
+  },
+  {
+   "qid": "Q7198",
+   "label": "Ovid",
+   "deathYear": 17
+  },
+  {
+   "qid": "Q7200",
+   "label": "Alexander Pushkin",
+   "deathYear": 1837
+  },
+  {
+   "qid": "Q7235",
+   "label": "Sophocles",
+   "deathYear": 405
+  },
+  {
+   "qid": "Q7241",
+   "label": "Rabindranath Tagore",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q7243",
+   "label": "Leo Tolstoy",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q7245",
+   "label": "Mark Twain",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q9061",
+   "label": "Karl Marx",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q9327",
+   "label": "Guy de Maupassant",
+   "deathYear": 1893
+  },
+  {
+   "qid": "Q9358",
+   "label": "Friedrich Nietzsche",
+   "deathYear": 1900
+  },
+  {
+   "qid": "Q9711",
+   "label": "Honoré de Balzac",
+   "deathYear": 1850
+  },
+  {
+   "qid": "Q10133",
+   "label": "Suetonius",
+   "deathYear": 126
+  },
+  {
+   "qid": "Q12706",
+   "label": "Maxim Gorky",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q16867",
+   "label": "Edgar Allan Poe",
+   "deathYear": 1849
+  },
+  {
+   "qid": "Q22530",
+   "label": "Auguste Forel",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q22670",
+   "label": "Friedrich Schiller",
+   "deathYear": 1805
+  },
+  {
+   "qid": "Q25351",
+   "label": "Theodor Mommsen",
+   "deathYear": 1903
+  },
+  {
+   "qid": "Q25997",
+   "label": "Innokenty Annensky",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q26825",
+   "label": "Herodotus",
+   "deathYear": 424
+  },
+  {
+   "qid": "Q28858",
+   "label": "Ludwig Rellstab",
+   "deathYear": 1860
+  },
+  {
+   "qid": "Q30875",
+   "label": "Oscar Wilde",
+   "deathYear": 1900
+  },
+  {
+   "qid": "Q31628",
+   "label": "Sergei Yesenin",
+   "deathYear": 1925
+  },
+  {
+   "qid": "Q33977",
+   "label": "Jules Verne",
+   "deathYear": 1905
+  },
+  {
+   "qid": "Q34628",
+   "label": "Gotthold Ephraim Lessing",
+   "deathYear": 1781
+  },
+  {
+   "qid": "Q34743",
+   "label": "רודיארד קיפלינג",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q34787",
+   "label": "Friedrich Engels",
+   "deathYear": 1895
+  },
+  {
+   "qid": "Q35610",
+   "label": "Arthur Conan Doyle",
+   "deathYear": 1930
+  },
+  {
+   "qid": "Q35900",
+   "label": "Omar Khayyám",
+   "deathYear": 1131
+  },
+  {
+   "qid": "Q36359",
+   "label": "Hammurabi",
+   "deathYear": 1749
+  },
+  {
+   "qid": "Q36661",
+   "label": "Henrik Ibsen",
+   "deathYear": 1906
+  },
+  {
+   "qid": "Q37610",
+   "label": "David Ben-Gurion",
+   "deathYear": 1973
+  },
+  {
+   "qid": "Q38082",
+   "label": "Lewis Carroll",
+   "deathYear": 1898
+  },
+  {
+   "qid": "Q40826",
+   "label": "Knut Hamsun",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q40939",
+   "label": "Aeschylus",
+   "deathYear": 455
+  },
+  {
+   "qid": "Q40946",
+   "label": "Daniel Defoe",
+   "deathYear": 1731
+  },
+  {
+   "qid": "Q41166",
+   "label": "Jonathan Swift",
+   "deathYear": 1745
+  },
+  {
+   "qid": "Q41502",
+   "label": "Henryk Sienkiewicz",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q41523",
+   "label": "Plutarch",
+   "deathYear": 120
+  },
+  {
+   "qid": "Q41683",
+   "label": "Thucydides",
+   "deathYear": 394
+  },
+  {
+   "qid": "Q41866",
+   "label": "Justinian I",
+   "deathYear": 565
+  },
+  {
+   "qid": "Q42443",
+   "label": "Anatole France",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q42831",
+   "label": "Ivan Turgenev",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q43523",
+   "label": "Gerhart Hauptmann",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q44003",
+   "label": "Theodor Herzl",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q44403",
+   "label": "Heinrich Heine",
+   "deathYear": 1856
+  },
+  {
+   "qid": "Q45245",
+   "label": "Joachim Heinrich Campe",
+   "deathYear": 1818
+  },
+  {
+   "qid": "Q45307",
+   "label": "Aleksander Zederbaum",
+   "deathYear": 1893
+  },
+  {
+   "qid": "Q45546",
+   "label": "William Wordsworth",
+   "deathYear": 1850
+  },
+  {
+   "qid": "Q45765",
+   "label": "Jack London",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q46405",
+   "label": "Bjørnstjerne Bjørnson",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q46599",
+   "label": "Mikhail Lermontov",
+   "deathYear": 1841
+  },
+  {
+   "qid": "Q46602",
+   "label": "Ivan Bunin",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q48226",
+   "label": "Ralph Waldo Emerson",
+   "deathYear": 1882
+  },
+  {
+   "qid": "Q49496",
+   "label": "Jean de La Fontaine",
+   "deathYear": 1695
+  },
+  {
+   "qid": "Q49747",
+   "label": "Maurice Maeterlinck",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q57182",
+   "label": "Friedrich Hebbel",
+   "deathYear": 1863
+  },
+  {
+   "qid": "Q57187",
+   "label": "Stefan George",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q57879",
+   "label": "Wilhelm Müller",
+   "deathYear": 1827
+  },
+  {
+   "qid": "Q57966",
+   "label": "Wilhelm Hauff",
+   "deathYear": 1827
+  },
+  {
+   "qid": "Q60369",
+   "label": "Jakob Wassermann",
+   "deathYear": 1934
+  },
+  {
+   "qid": "Q60644",
+   "label": "Friedrich Rückert",
+   "deathYear": 1866
+  },
+  {
+   "qid": "Q60844",
+   "label": "Abraham Geiger",
+   "deathYear": 1874
+  },
+  {
+   "qid": "Q61058",
+   "label": "Ludwig Uhland",
+   "deathYear": 1862
+  },
+  {
+   "qid": "Q61255",
+   "label": "Kuno Fischer",
+   "deathYear": 1907
+  },
+  {
+   "qid": "Q62133",
+   "label": "Bruno Frank",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q62188",
+   "label": "Johann Heinrich Voss",
+   "deathYear": 1826
+  },
+  {
+   "qid": "Q62432",
+   "label": "August von Platen-Hallermünde",
+   "deathYear": 1835
+  },
+  {
+   "qid": "Q62805",
+   "label": "Leopold Schefer",
+   "deathYear": 1862
+  },
+  {
+   "qid": "Q63699",
+   "label": "Eduard Mörike",
+   "deathYear": 1875
+  },
+  {
+   "qid": "Q64573",
+   "label": "Avshalom Feinberg",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q67583",
+   "label": "Aaron Bernstein",
+   "deathYear": 1884
+  },
+  {
+   "qid": "Q69339",
+   "label": "Nathaniel Hawthorne",
+   "deathYear": 1864
+  },
+  {
+   "qid": "Q71326",
+   "label": "Hermann Wagner",
+   "deathYear": 1929
+  },
+  {
+   "qid": "Q71456",
+   "label": "Ludwig Christoph Heinrich Hölty",
+   "deathYear": 1776
+  },
+  {
+   "qid": "Q71484",
+   "label": "Ludwig Gotthard Kosegarten",
+   "deathYear": 1818
+  },
+  {
+   "qid": "Q71543",
+   "label": "Joseph Kastein",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q72150",
+   "label": "Isaac Rülf",
+   "deathYear": 1902
+  },
+  {
+   "qid": "Q75333",
+   "label": "Julius Guttmann",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q75338",
+   "label": "Rudolf Borchardt",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q76483",
+   "label": "Rainer Maria Rilke",
+   "deathYear": 1926
+  },
+  {
+   "qid": "Q76590",
+   "label": "Richard Dehmel",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q76591",
+   "label": "Joseph Derenbourg",
+   "deathYear": 1895
+  },
+  {
+   "qid": "Q76715",
+   "label": "Berthold Auerbach",
+   "deathYear": 1882
+  },
+  {
+   "qid": "Q76743",
+   "label": "Constantin von Tischendorf",
+   "deathYear": 1874
+  },
+  {
+   "qid": "Q76997",
+   "label": "Moses Mendelssohn",
+   "deathYear": 1786
+  },
+  {
+   "qid": "Q77000",
+   "label": "Naphtali Hirz Wessely",
+   "deathYear": 1805
+  },
+  {
+   "qid": "Q77045",
+   "label": "Wilhelm Windelband",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q77204",
+   "label": "Joseph von Eichendorff",
+   "deathYear": 1857
+  },
+  {
+   "qid": "Q77226",
+   "label": "Bernhard Kellermann",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q77280",
+   "label": "Justinus Kerner",
+   "deathYear": 1862
+  },
+  {
+   "qid": "Q77338",
+   "label": "Matthias Claudius",
+   "deathYear": 1815
+  },
+  {
+   "qid": "Q78509",
+   "label": "Joseph Roth",
+   "deathYear": 1939
+  },
+  {
+   "qid": "Q78514",
+   "label": "Franz Werfel",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q78683",
+   "label": "Theodor Gomperz",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q78846",
+   "label": "Karl Emil Franzos",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q78889",
+   "label": "Adolf Jellinek",
+   "deathYear": 1893
+  },
+  {
+   "qid": "Q78940",
+   "label": "Leopold Kompert",
+   "deathYear": 1886
+  },
+  {
+   "qid": "Q79025",
+   "label": "Walter Scott",
+   "deathYear": 1832
+  },
+  {
+   "qid": "Q79071",
+   "label": "David Vogel",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q79759",
+   "label": "John Milton",
+   "deathYear": 1674
+  },
+  {
+   "qid": "Q79822",
+   "label": "אדם מיצקביץ'",
+   "deathYear": 1855
+  },
+  {
+   "qid": "Q80440",
+   "label": "Anna Akhmatova",
+   "deathYear": 1966
+  },
+  {
+   "qid": "Q81960",
+   "label": "Robert Burns",
+   "deathYear": 1796
+  },
+  {
+   "qid": "Q82248",
+   "label": "John Galsworthy",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q82409",
+   "label": "Samuel Taylor Coleridge",
+   "deathYear": 1834
+  },
+  {
+   "qid": "Q82925",
+   "label": "Joseph Conrad",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q84280",
+   "label": "Nikolaus Lenau",
+   "deathYear": 1850
+  },
+  {
+   "qid": "Q84512",
+   "label": "Wilhelm von Schütz",
+   "deathYear": 1847
+  },
+  {
+   "qid": "Q85942",
+   "label": "Nachman Krochmal",
+   "deathYear": 1840
+  },
+  {
+   "qid": "Q85979",
+   "label": "Avraham Ben-Yitzhak",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q86566",
+   "label": "Johann Mayrhofer",
+   "deathYear": 1836
+  },
+  {
+   "qid": "Q88899",
+   "label": "Ludwig Philippson",
+   "deathYear": 1889
+  },
+  {
+   "qid": "Q88952",
+   "label": "Marcus Lehmann",
+   "deathYear": 1890
+  },
+  {
+   "qid": "Q89355",
+   "label": "Matthäus Casimir von Collin",
+   "deathYear": 1824
+  },
+  {
+   "qid": "Q93343",
+   "label": "Percy Bysshe Shelley",
+   "deathYear": 1822
+  },
+  {
+   "qid": "Q96526",
+   "label": "Friedrich Wilhelm Mader",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q102513",
+   "label": "Harriet Beecher Stowe",
+   "deathYear": 1896
+  },
+  {
+   "qid": "Q106246",
+   "label": "Heinrich Loewe",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q106603",
+   "label": "Friedrich Spielhagen",
+   "deathYear": 1911
+  },
+  {
+   "qid": "Q109540",
+   "label": "Wilhelm Busch",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q113681",
+   "label": "Israel Zangwill",
+   "deathYear": 1926
+  },
+  {
+   "qid": "Q114385",
+   "label": "Matthew Fontaine Maury",
+   "deathYear": 1873
+  },
+  {
+   "qid": "Q114866",
+   "label": "Meir Dizengoff",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q119618",
+   "label": "Shmaryahu Levin",
+   "deathYear": 1935
+  },
+  {
+   "qid": "Q123261",
+   "label": "Conrad Ferdinand Meyer",
+   "deathYear": 1898
+  },
+  {
+   "qid": "Q125629",
+   "label": "Schalom Jakob Kohen",
+   "deathYear": 1845
+  },
+  {
+   "qid": "Q127398",
+   "label": "Moshe ben Maimon",
+   "deathYear": 1204
+  },
+  {
+   "qid": "Q131333",
+   "label": "George Eliot",
+   "deathYear": 1880
+  },
+  {
+   "qid": "Q132984",
+   "label": "Shota Rustaveli",
+   "deathYear": 1216
+  },
+  {
+   "qid": "Q134461",
+   "label": "Josephus",
+   "deathYear": 100
+  },
+  {
+   "qid": "Q145159",
+   "label": "Zalman David Levontin",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q151403",
+   "label": "Thomas Carlyle",
+   "deathYear": 1881
+  },
+  {
+   "qid": "Q152513",
+   "label": "הנרי וודסוורת' לונגפלו",
+   "deathYear": 1882
+  },
+  {
+   "qid": "Q153159",
+   "label": "Elias Lönnrot",
+   "deathYear": 1884
+  },
+  {
+   "qid": "Q154759",
+   "label": "Sven Hedin",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q155980",
+   "label": "Sirach",
+   "deathYear": null
+  },
+  {
+   "qid": "Q157271",
+   "label": "Friedrich Schlegel",
+   "deathYear": 1829
+  },
+  {
+   "qid": "Q164047",
+   "label": "Alexander Pope",
+   "deathYear": 1744
+  },
+  {
+   "qid": "Q166172",
+   "label": "Dionysios Solomos",
+   "deathYear": 1857
+  },
+  {
+   "qid": "Q167856",
+   "label": "James Fenimore Cooper",
+   "deathYear": 1851
+  },
+  {
+   "qid": "Q171826",
+   "label": "Alfred Dreyfus",
+   "deathYear": 1935
+  },
+  {
+   "qid": "Q172183",
+   "label": "Chaim Weizmann",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q173869",
+   "label": "Alfred Tennyson",
+   "deathYear": 1892
+  },
+  {
+   "qid": "Q176633",
+   "label": "Solomon Löwisohn",
+   "deathYear": 1821
+  },
+  {
+   "qid": "Q177847",
+   "label": "Lucian of Samosata",
+   "deathYear": 180
+  },
+  {
+   "qid": "Q179126",
+   "label": "John Ruskin",
+   "deathYear": 1900
+  },
+  {
+   "qid": "Q179680",
+   "label": "Alfred de Musset",
+   "deathYear": 1857
+  },
+  {
+   "qid": "Q181728",
+   "label": "Eliezer Ben-Yehuda",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q182434",
+   "label": "Jerachmeel ben Salomo",
+   "deathYear": null
+  },
+  {
+   "qid": "Q183713",
+   "label": "Théophile Gautier",
+   "deathYear": 1872
+  },
+  {
+   "qid": "Q189597",
+   "label": "Philo of Alexandria",
+   "deathYear": 50
+  },
+  {
+   "qid": "Q191480",
+   "label": "Ivan Krylov",
+   "deathYear": 1844
+  },
+  {
+   "qid": "Q193236",
+   "label": "Gabriele D'Annunzio",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q193680",
+   "label": "Emile Verhaeren",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q199588",
+   "label": "Carlo Collodi",
+   "deathYear": 1890
+  },
+  {
+   "qid": "Q201221",
+   "label": "Alexander Herzen",
+   "deathYear": 1870
+  },
+  {
+   "qid": "Q202749",
+   "label": "Edmond Rostand",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q208477",
+   "label": "Moshe Sharett",
+   "deathYear": 1965
+  },
+  {
+   "qid": "Q209004",
+   "label": "Nikolai Leskov",
+   "deathYear": 1895
+  },
+  {
+   "qid": "Q213484",
+   "label": "Anacreon",
+   "deathYear": 484
+  },
+  {
+   "qid": "Q213543",
+   "label": "Rudolf Erich Raspe",
+   "deathYear": 1794
+  },
+  {
+   "qid": "Q213565",
+   "label": "Moses Hess",
+   "deathYear": 1875
+  },
+  {
+   "qid": "Q213693",
+   "label": "Simon Dubnow",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q213750",
+   "label": "Richard Beer-Hofmann",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q214140",
+   "label": "Joachim Stutschewsky",
+   "deathYear": 1982
+  },
+  {
+   "qid": "Q214141",
+   "label": "Naftali Herz Tur-Sinai",
+   "deathYear": 1973
+  },
+  {
+   "qid": "Q215779",
+   "label": "Arthur Ruppin",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q216573",
+   "label": "Ludwig Strauss",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q216576",
+   "label": "Jakob Klatzkin",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q219484",
+   "label": "Theocritus",
+   "deathYear": 259
+  },
+  {
+   "qid": "Q228546",
+   "label": "Alphonse Daudet",
+   "deathYear": 1897
+  },
+  {
+   "qid": "Q236094",
+   "label": "Hannah Szenes",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q238090",
+   "label": "Sholem Aleichem",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q239355",
+   "label": "Solomon ibn Gabirol",
+   "deathYear": 1057
+  },
+  {
+   "qid": "Q240174",
+   "label": "Eliza Orzeszkowa",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q240576",
+   "label": "Edmondo de Amicis",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q241180",
+   "label": "Rachel Bluwstein",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q243267",
+   "label": "Juliusz Słowacki",
+   "deathYear": 1849
+  },
+  {
+   "qid": "Q266783",
+   "label": "Vera Figner",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q270670",
+   "label": "Abraham ibn Ezra",
+   "deathYear": 1167
+  },
+  {
+   "qid": "Q274429",
+   "label": "Édouard René Lefèbvre de Laboulaye",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q286097",
+   "label": "Abu al-Hariri",
+   "deathYear": 1122
+  },
+  {
+   "qid": "Q295548",
+   "label": "André Chénier",
+   "deathYear": 1794
+  },
+  {
+   "qid": "Q295830",
+   "label": "Paul Claudel",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q298152",
+   "label": "Grace Aguilar",
+   "deathYear": 1847
+  },
+  {
+   "qid": "Q299200",
+   "label": "Judah Halevi",
+   "deathYear": 1141
+  },
+  {
+   "qid": "Q304031",
+   "label": "Leopold Löw",
+   "deathYear": 1875
+  },
+  {
+   "qid": "Q309786",
+   "label": "Emilio Salgari",
+   "deathYear": 1911
+  },
+  {
+   "qid": "Q310866",
+   "label": "Leonid Andreyev",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q311816",
+   "label": "Gaston Maspero",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q311854",
+   "label": "Pierre Loti",
+   "deathYear": 1923
+  },
+  {
+   "qid": "Q314189",
+   "label": "Lev Shestov",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q315220",
+   "label": "Eugène Sue",
+   "deathYear": 1857
+  },
+  {
+   "qid": "Q315346",
+   "label": "Thomas Moore",
+   "deathYear": 1852
+  },
+  {
+   "qid": "Q315989",
+   "label": "Thomas Babington Macaulay, 1st Baron Macaulay",
+   "deathYear": 1859
+  },
+  {
+   "qid": "Q319896",
+   "label": "Ze'ev Jabotinsky",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q323448",
+   "label": "Abraham Abulafia",
+   "deathYear": 1291
+  },
+  {
+   "qid": "Q326459",
+   "label": "Dmitry Merezhkovsky",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q329845",
+   "label": "Avrom Ber Gotlober",
+   "deathYear": 1899
+  },
+  {
+   "qid": "Q329946",
+   "label": "Avraham Dov Ber Lebensohn",
+   "deathYear": 1878
+  },
+  {
+   "qid": "Q329975",
+   "label": "Abraham ben Mordecai Farissol",
+   "deathYear": 1525
+  },
+  {
+   "qid": "Q330024",
+   "label": "Abraham Goldfaden",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q330063",
+   "label": "Abraham Harkavy",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q330301",
+   "label": "Abraham Mapu",
+   "deathYear": 1867
+  },
+  {
+   "qid": "Q330415",
+   "label": "Abraham Moses Luncz",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q330539",
+   "label": "Avrom Reyzen",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q330775",
+   "label": "Abraham ben Samuel ibn Hasdai ha-Levi",
+   "deathYear": 1240
+  },
+  {
+   "qid": "Q333222",
+   "label": "Vsevolod Garshin",
+   "deathYear": 1888
+  },
+  {
+   "qid": "Q334970",
+   "label": "José-Maria de Heredia",
+   "deathYear": 1905
+  },
+  {
+   "qid": "Q335064",
+   "label": "Vladimir Korolenko",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q340519",
+   "label": "Ahimaaz ben Paltiel",
+   "deathYear": 1060
+  },
+  {
+   "qid": "Q346250",
+   "label": "Ada Negri",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q348287",
+   "label": "Kalonymus ben Kalonymus",
+   "deathYear": 1328
+  },
+  {
+   "qid": "Q351593",
+   "label": "David Kaufmann",
+   "deathYear": 1899
+  },
+  {
+   "qid": "Q353238",
+   "label": "Charles Kingsley",
+   "deathYear": 1875
+  },
+  {
+   "qid": "Q353873",
+   "label": "Francis Jammes",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q355455",
+   "label": "Nahmanides",
+   "deathYear": 1270
+  },
+  {
+   "qid": "Q356423",
+   "label": "Reuben Brainin",
+   "deathYear": 1939
+  },
+  {
+   "qid": "Q357102",
+   "label": "Lew Wallace",
+   "deathYear": 1905
+  },
+  {
+   "qid": "Q359694",
+   "label": "Mendele Mocher Sforim",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q359705",
+   "label": "Hayim Nahman Bialik",
+   "deathYear": 1934
+  },
+  {
+   "qid": "Q359717",
+   "label": "Naftali Herz Imber",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q362828",
+   "label": "Aleksandr Tvardovsky",
+   "deathYear": 1971
+  },
+  {
+   "qid": "Q365422",
+   "label": "Adolph Kohut",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q366285",
+   "label": "Auguste Villiers de l'Isle-Adam",
+   "deathYear": 1889
+  },
+  {
+   "qid": "Q366765",
+   "label": "Esaias Tegnér",
+   "deathYear": 1846
+  },
+  {
+   "qid": "Q367745",
+   "label": "Francis Thompson",
+   "deathYear": 1907
+  },
+  {
+   "qid": "Q370246",
+   "label": "Jens Peter Jacobsen",
+   "deathYear": 1885
+  },
+  {
+   "qid": "Q372554",
+   "label": "Meir Abulafia",
+   "deathYear": 1244
+  },
+  {
+   "qid": "Q373167",
+   "label": "Avraham Shlonsky",
+   "deathYear": 1973
+  },
+  {
+   "qid": "Q380425",
+   "label": "Ahad Ha'am",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q381877",
+   "label": "Shlomo Kaplansky",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q399957",
+   "label": "Aaron Abraham Kabak",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q399986",
+   "label": "A. D. Gordon",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q401849",
+   "label": "Zvi Brook",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q401855",
+   "label": "Nissan Touroff",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q425644",
+   "label": "Itzhak Peretz",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q434073",
+   "label": "Immanuel Löw",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q435584",
+   "label": "Samuil Marshak",
+   "deathYear": 1964
+  },
+  {
+   "qid": "Q437809",
+   "label": "Alter Drujanow",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q443990",
+   "label": "Shmuel Niger",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q444969",
+   "label": "Aleksey Koltsov",
+   "deathYear": 1842
+  },
+  {
+   "qid": "Q445108",
+   "label": "Moshe Flinker",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q445268",
+   "label": "Israel Belkind",
+   "deathYear": 1929
+  },
+  {
+   "qid": "Q451369",
+   "label": "Jiří Langer",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q452514",
+   "label": "Jose ben Jose",
+   "deathYear": null
+  },
+  {
+   "qid": "Q454433",
+   "label": "Yanai",
+   "deathYear": null
+  },
+  {
+   "qid": "Q460650",
+   "label": "Isaac ben Sheshet",
+   "deathYear": 1408
+  },
+  {
+   "qid": "Q460952",
+   "label": "Charles Nordhoff",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q461640",
+   "label": "Isaac ben Joseph ibn Pulgar",
+   "deathYear": 1500
+  },
+  {
+   "qid": "Q461846",
+   "label": "Avraham Stern",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q465438",
+   "label": "Santob de Carrion",
+   "deathYear": 1369
+  },
+  {
+   "qid": "Q465763",
+   "label": "Salomon Maimon",
+   "deathYear": 1800
+  },
+  {
+   "qid": "Q467062",
+   "label": "Judah Leon Abravanel",
+   "deathYear": 1521
+  },
+  {
+   "qid": "Q467161",
+   "label": "Samuel ibn Naghrillah",
+   "deathYear": 1055
+  },
+  {
+   "qid": "Q467182",
+   "label": "Nachman of Breslov",
+   "deathYear": 1810
+  },
+  {
+   "qid": "Q467529",
+   "label": "Jacob Saphir",
+   "deathYear": 1885
+  },
+  {
+   "qid": "Q467553",
+   "label": "Meshullam ben Kalonymos",
+   "deathYear": 1100
+  },
+  {
+   "qid": "Q472270",
+   "label": "Max Nordau",
+   "deathYear": 1923
+  },
+  {
+   "qid": "Q504682",
+   "label": "Isaac Satanow",
+   "deathYear": 1805
+  },
+  {
+   "qid": "Q505017",
+   "label": "Ernest Thompson Seton",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q508101",
+   "label": "James Stephens",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q508533",
+   "label": "André Lichtenberger",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q514289",
+   "label": "Uri Nissan Gnessin",
+   "deathYear": 1913
+  },
+  {
+   "qid": "Q515872",
+   "label": "Nikolay Zabolotsky",
+   "deathYear": 1958
+  },
+  {
+   "qid": "Q521410",
+   "label": "Shaul Tchernichovsky",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q528647",
+   "label": "S. Yizhar",
+   "deathYear": 2006
+  },
+  {
+   "qid": "Q531326",
+   "label": "Saadia Ibn Danan",
+   "deathYear": 1493
+  },
+  {
+   "qid": "Q539525",
+   "label": "Sigbjørn Obstfelder",
+   "deathYear": 1900
+  },
+  {
+   "qid": "Q540427",
+   "label": "Lytton Strachey",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q544428",
+   "label": "Moritz Lazarus",
+   "deathYear": 1903
+  },
+  {
+   "qid": "Q551536",
+   "label": "Joseph ibn Abitur",
+   "deathYear": 1025
+  },
+  {
+   "qid": "Q555907",
+   "label": "Ludwig August von Frankl",
+   "deathYear": 1894
+  },
+  {
+   "qid": "Q557360",
+   "label": "Ármin Vámbéry",
+   "deathYear": 1913
+  },
+  {
+   "qid": "Q557673",
+   "label": "Menachem Mendel Lefin",
+   "deathYear": 1826
+  },
+  {
+   "qid": "Q560015",
+   "label": "Hugh Lofting",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q600678",
+   "label": "Aleksey Pleshcheyev",
+   "deathYear": 1893
+  },
+  {
+   "qid": "Q608774",
+   "label": "Antonín Sova",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q609273",
+   "label": "Wilhelm Bacher",
+   "deathYear": 1913
+  },
+  {
+   "qid": "Q647455",
+   "label": "Kornel Ujejski",
+   "deathYear": 1897
+  },
+  {
+   "qid": "Q657866",
+   "label": "Nathan ben Moses Hannover",
+   "deathYear": 1683
+  },
+  {
+   "qid": "Q677637",
+   "label": "Aharon Ḳaminḳa",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q705482",
+   "label": "David Frischmann",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q707511",
+   "label": "Itzhak Katzenelson",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q707554",
+   "label": "Emanuel Ringelblum",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q707817",
+   "label": "Mordechai Gebirtig",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q713443",
+   "label": "S. An-sky",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q719393",
+   "label": "Moses ibn Ezra",
+   "deathYear": 1138
+  },
+  {
+   "qid": "Q720129",
+   "label": "Dunash ben Labrat",
+   "deathYear": 990
+  },
+  {
+   "qid": "Q722533",
+   "label": "Thomas Hood",
+   "deathYear": 1845
+  },
+  {
+   "qid": "Q726510",
+   "label": "Haim Arlosoroff",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q733680",
+   "label": "Yitzhak Sadeh",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q739876",
+   "label": "Leonid Sobolev",
+   "deathYear": 1913
+  },
+  {
+   "qid": "Q742539",
+   "label": "Moshe Leib Lilienblum",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q745336",
+   "label": "Judah ben Saul ibn Tibbon",
+   "deathYear": null
+  },
+  {
+   "qid": "Q775996",
+   "label": "Yosef Hayyim",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q786429",
+   "label": "Berl Katznelson",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q788106",
+   "label": "Simon Bacher",
+   "deathYear": 1891
+  },
+  {
+   "qid": "Q793598",
+   "label": "Azariah dei Rossi",
+   "deathYear": 1577
+  },
+  {
+   "qid": "Q818900",
+   "label": "Berechiah ha-Nakdan",
+   "deathYear": 1300
+  },
+  {
+   "qid": "Q893776",
+   "label": "Boris Schatz",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q918966",
+   "label": "Nahum Sokolow",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q924800",
+   "label": "Obadiah ben Abraham",
+   "deathYear": 1500
+  },
+  {
+   "qid": "Q933918",
+   "label": "James Norman Hall",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q937448",
+   "label": "Grigory Gershuni",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q939732",
+   "label": "Yosef Haim Brenner",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q940461",
+   "label": "Solomon Ettinger",
+   "deathYear": 1856
+  },
+  {
+   "qid": "Q941726",
+   "label": "Isaac Jacob Reines",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q944922",
+   "label": "Samuel Leib Zitron",
+   "deathYear": 1930
+  },
+  {
+   "qid": "Q953988",
+   "label": "Immanuel the Roman",
+   "deathYear": 1328
+  },
+  {
+   "qid": "Q958426",
+   "label": "Joseph ibn Tzaddik",
+   "deathYear": 1149
+  },
+  {
+   "qid": "Q959910",
+   "label": "Jedaiah ben Abraham Bedersi",
+   "deathYear": 1340
+  },
+  {
+   "qid": "Q962710",
+   "label": "Leon Pinsker",
+   "deathYear": 1891
+  },
+  {
+   "qid": "Q964668",
+   "label": "Joseph Klausner",
+   "deathYear": 1958
+  },
+  {
+   "qid": "Q966357",
+   "label": "Hillel Zeitlin",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q971757",
+   "label": "Shabbethai Donnolo",
+   "deathYear": null
+  },
+  {
+   "qid": "Q972092",
+   "label": "H. Leivick",
+   "deathYear": 1962
+  },
+  {
+   "qid": "Q973591",
+   "label": "Micah Joseph Lebensohn",
+   "deathYear": 1852
+  },
+  {
+   "qid": "Q975883",
+   "label": "Jacob ben Wolf Kranz",
+   "deathYear": 1804
+  },
+  {
+   "qid": "Q976296",
+   "label": "Hayyim Selig Słonimski",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q977292",
+   "label": "David Raziel",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q982050",
+   "label": "Gershom ben Judah",
+   "deathYear": 1028
+  },
+  {
+   "qid": "Q982845",
+   "label": "Moshe Chaim Luzzatto",
+   "deathYear": 1746
+  },
+  {
+   "qid": "Q983232",
+   "label": "Israel Yeshayahu",
+   "deathYear": 1979
+  },
+  {
+   "qid": "Q983254",
+   "label": "Jacob Gordin",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q1058940",
+   "label": "Chaim Chissin",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q1060637",
+   "label": "Ibn al-Muqaffa'",
+   "deathYear": 840
+  },
+  {
+   "qid": "Q1063237",
+   "label": "Charitas Bischoff",
+   "deathYear": 1925
+  },
+  {
+   "qid": "Q1090954",
+   "label": "Leone de' Sommi",
+   "deathYear": 1590
+  },
+  {
+   "qid": "Q1159128",
+   "label": "Dan Miron",
+   "deathYear": null
+  },
+  {
+   "qid": "Q1159978",
+   "label": "Daniel Chwolson",
+   "deathYear": 1911
+  },
+  {
+   "qid": "Q1168219",
+   "label": "Josef ben Meir ibn Zabara",
+   "deathYear": 1200
+  },
+  {
+   "qid": "Q1174451",
+   "label": "David Franco Mendes",
+   "deathYear": 1792
+  },
+  {
+   "qid": "Q1174743",
+   "label": "Dovid Gofshteyn",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q1176303",
+   "label": "David Remez",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q1185164",
+   "label": "Itamar Ben-Avi",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q1276109",
+   "label": "Simeon bar Isaac",
+   "deathYear": 1015
+  },
+  {
+   "qid": "Q1290831",
+   "label": "Solomon ibn Verga",
+   "deathYear": 1554
+  },
+  {
+   "qid": "Q1296489",
+   "label": "Efraim ben Isaak",
+   "deathYear": 1175
+  },
+  {
+   "qid": "Q1317680",
+   "label": "Isaac Mayer Dick",
+   "deathYear": 1893
+  },
+  {
+   "qid": "Q1324937",
+   "label": "Eleazar ben Killir",
+   "deathYear": 700
+  },
+  {
+   "qid": "Q1325807",
+   "label": "Elazar ben Moshe Azikri",
+   "deathYear": 1600
+  },
+  {
+   "qid": "Q1329314",
+   "label": "Eliezer Kaplan",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q1329454",
+   "label": "Eliyahu Golomb",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q1345822",
+   "label": "Shemuʾel ben Elḥanan Yaʿaḳov Archevolti",
+   "deathYear": 1611
+  },
+  {
+   "qid": "Q1350978",
+   "label": "Yehuda Alharizi",
+   "deathYear": 1225
+  },
+  {
+   "qid": "Q1361819",
+   "label": "Menachem Ussishkin",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q1370661",
+   "label": "Menahem ben Saruq",
+   "deathYear": 970
+  },
+  {
+   "qid": "Q1371519",
+   "label": "Joseph Kimhi",
+   "deathYear": 1170
+  },
+  {
+   "qid": "Q1371532",
+   "label": "Peretz Smolenskin",
+   "deathYear": 1885
+  },
+  {
+   "qid": "Q1376036",
+   "label": "Judah Leib Gordon",
+   "deathYear": 1892
+  },
+  {
+   "qid": "Q1378389",
+   "label": "Wilhelm Jerusalem",
+   "deathYear": 1923
+  },
+  {
+   "qid": "Q1383938",
+   "label": "Shem-Tov ibn Falaquera",
+   "deathYear": 1290
+  },
+  {
+   "qid": "Q1390040",
+   "label": "Isaac Baer Levinsohn",
+   "deathYear": 1860
+  },
+  {
+   "qid": "Q1390527",
+   "label": "Simon Frug",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q1391533",
+   "label": "שד\"ל",
+   "deathYear": 1865
+  },
+  {
+   "qid": "Q1405996",
+   "label": "Thomas Mayne Reid",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q1444408",
+   "label": "Simha Assaf",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q1551423",
+   "label": "James Willard Schultz",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q1616413",
+   "label": "Umberto Cassuto",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q1620347",
+   "label": "Hersh David Nomberg",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q1625525",
+   "label": "Karl Lappe",
+   "deathYear": 1843
+  },
+  {
+   "qid": "Q1632745",
+   "label": "Moses Mendelsohn",
+   "deathYear": 1861
+  },
+  {
+   "qid": "Q1645523",
+   "label": "Carl Ewald",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q1652176",
+   "label": "Leon of Modena",
+   "deathYear": 1648
+  },
+  {
+   "qid": "Q1673357",
+   "label": "Isaac Asher Francolm",
+   "deathYear": 1849
+  },
+  {
+   "qid": "Q1673434",
+   "label": "Isaac Mayer Wise",
+   "deathYear": 1900
+  },
+  {
+   "qid": "Q1673485",
+   "label": "Isaac Albalag",
+   "deathYear": 1300
+  },
+  {
+   "qid": "Q1673513",
+   "label": "Isaac Samuel Reggio",
+   "deathYear": 1855
+  },
+  {
+   "qid": "Q1674586",
+   "label": "Israel Chaim Tawiow",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q1674594",
+   "label": "Israel Dov Frumkin",
+   "deathYear": 1914
+  },
+  {
+   "qid": "Q1686101",
+   "label": "Yehiel Mikhal Pines",
+   "deathYear": 1913
+  },
+  {
+   "qid": "Q1688038",
+   "label": "Isaiah di Trani",
+   "deathYear": 1250
+  },
+  {
+   "qid": "Q1691731",
+   "label": "Yoel Moshe Salomon",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q1706440",
+   "label": "Joseph Almanzi",
+   "deathYear": 1860
+  },
+  {
+   "qid": "Q1707751",
+   "label": "Joseph Opatoshu",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q1708144",
+   "label": "Joseph Vitkin",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q1708321",
+   "label": "Joseph ha-Kohen",
+   "deathYear": 1577
+  },
+  {
+   "qid": "Q1709755",
+   "label": "Josephin Soulary",
+   "deathYear": 1891
+  },
+  {
+   "qid": "Q1710862",
+   "label": "Judah Leon Magnes",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q1722529",
+   "label": "Kalman Schulman",
+   "deathYear": 1899
+  },
+  {
+   "qid": "Q1736149",
+   "label": "Paul Lever-Ṭov",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q1809506",
+   "label": "Lazarus Goldschmidt",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q1816689",
+   "label": "Lelio Della Torre",
+   "deathYear": 1871
+  },
+  {
+   "qid": "Q1851906",
+   "label": "Paul of Burgos",
+   "deathYear": 1435
+  },
+  {
+   "qid": "Q1860923",
+   "label": "Raffaello Giovagnoli",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q1871826",
+   "label": "Louis Loewe",
+   "deathYear": 1888
+  },
+  {
+   "qid": "Q1908866",
+   "label": "Matityahu Shoham",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q1912601",
+   "label": "Max Grunwald",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q1912967",
+   "label": "Max Letteris",
+   "deathYear": 1871
+  },
+  {
+   "qid": "Q1926717",
+   "label": "Micha Josef Berdyczewski",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q1947402",
+   "label": "Mordecai Spector",
+   "deathYear": 1925
+  },
+  {
+   "qid": "Q1948937",
+   "label": "Moshe Smilansky",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q1962474",
+   "label": "Nachman Syrkin",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q1964003",
+   "label": "Yehoash",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q1972109",
+   "label": "Jacob Fichman",
+   "deathYear": 1958
+  },
+  {
+   "qid": "Q2086130",
+   "label": "Aaron Aaronsohn",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q2143362",
+   "label": "Alexey Novikov-Priboy",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q2215049",
+   "label": "Solomon Rubin",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q2227493",
+   "label": "Saul Phinehas Rabbinowitz",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q2355571",
+   "label": "Samuel Abraham Poznański",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q2357623",
+   "label": "Zalman Shneur",
+   "deathYear": 1959
+  },
+  {
+   "qid": "Q2407102",
+   "label": "Zechariah Dhahiri",
+   "deathYear": 1608
+  },
+  {
+   "qid": "Q2669392",
+   "label": "Alexander Zaïd",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q2687016",
+   "label": "Gedaliah Alon",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q2777816",
+   "label": "Alexander Aaronsohn",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q2790633",
+   "label": "Benjamin Manasseh Lewin",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q2813345",
+   "label": "Yehuda Karni",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q2866491",
+   "label": "Asher Barash",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q2874331",
+   "label": "Avigdor Hameiri",
+   "deathYear": 1970
+  },
+  {
+   "qid": "Q2890635",
+   "label": "Dov Sadan",
+   "deathYear": 1989
+  },
+  {
+   "qid": "Q2891222",
+   "label": "Solomon ben Reuben Bonfed",
+   "deathYear": 1448
+  },
+  {
+   "qid": "Q2891315",
+   "label": "Aharon Amir",
+   "deathYear": 2008
+  },
+  {
+   "qid": "Q2893516",
+   "label": "Miriam Mosessohn",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q2895518",
+   "label": "Shimon Yaakov Gliksberg",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q2897215",
+   "label": "Reuben Asher Braudes",
+   "deathYear": 1902
+  },
+  {
+   "qid": "Q2898339",
+   "label": "Judah ibn Kuraish",
+   "deathYear": 1000
+  },
+  {
+   "qid": "Q2899940",
+   "label": "Zusman Segalovich",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q2902634",
+   "label": "Samuel Joseph Fuenn",
+   "deathYear": 1890
+  },
+  {
+   "qid": "Q2903095",
+   "label": "Salomon Mandelkern",
+   "deathYear": 1902
+  },
+  {
+   "qid": "Q2904800",
+   "label": "Iuliu Barasch",
+   "deathYear": 1863
+  },
+  {
+   "qid": "Q2905102",
+   "label": "Simcha Ben Zion",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q2906881",
+   "label": "Zerachiah haLevi of Girona",
+   "deathYear": 1186
+  },
+  {
+   "qid": "Q2909247",
+   "label": "Isaac ibn Ghiyyat",
+   "deathYear": 1089
+  },
+  {
+   "qid": "Q2909488",
+   "label": "Isaac Dov Berkowitz",
+   "deathYear": 1967
+  },
+  {
+   "qid": "Q2910537",
+   "label": "Yitzhak Lamdan",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q2918665",
+   "label": "Simeon ben Zemah Duran",
+   "deathYear": 1444
+  },
+  {
+   "qid": "Q2920090",
+   "label": "William Peel, 1st Earl Peel",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q2948105",
+   "label": "Mendel Portugali",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q3018048",
+   "label": "David Ben Hassin",
+   "deathYear": 1792
+  },
+  {
+   "qid": "Q3018210",
+   "label": "David Kohn",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q3051140",
+   "label": "Elisheva Bichovsky",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q3107000",
+   "label": "Giovanni Andrea dell'Anguillara",
+   "deathYear": 1572
+  },
+  {
+   "qid": "Q3132437",
+   "label": "Henrietta Elizabeth Marshall",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q3187924",
+   "label": "Juda ibn Balaam",
+   "deathYear": 1070
+  },
+  {
+   "qid": "Q3238136",
+   "label": "Lida Durdikova",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q3410399",
+   "label": "Puah Rakovsky",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q3614373",
+   "label": "Amittai ben Shephatiah",
+   "deathYear": null
+  },
+  {
+   "qid": "Q3890833",
+   "label": "Yaakov Shalom Katzenellenbogen",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q3925075",
+   "label": "Nathan Eliashvili",
+   "deathYear": 1929
+  },
+  {
+   "qid": "Q4058826",
+   "label": "Moses Eleazar Eisenstadt",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q4124760",
+   "label": "Leizer Wolf",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q4138675",
+   "label": "Mordecai Aaron Günzburg",
+   "deathYear": 1846
+  },
+  {
+   "qid": "Q4140686",
+   "label": "Menahem Gnessin",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q4142735",
+   "label": "Mordekhai Goldenberg",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q4143909",
+   "label": "Samuel Leib Gordon",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q4144071",
+   "label": "Natan Goren",
+   "deathYear": 1956
+  },
+  {
+   "qid": "Q4152219",
+   "label": "Yehuda Goor",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q4167588",
+   "label": "Hemda Ben-Yehuda",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q4192630",
+   "label": "Israel Zmora",
+   "deathYear": 1983
+  },
+  {
+   "qid": "Q4197884",
+   "label": "Abraham Idelsohn",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q4203038",
+   "label": "Ira Yan",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q4206040",
+   "label": "Eliezer Lipa Joffe",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q4206184",
+   "label": "K. A. Bertini",
+   "deathYear": 1995
+  },
+  {
+   "qid": "Q4249304",
+   "label": "Abraham Shalom Friedberg",
+   "deathYear": 1902
+  },
+  {
+   "qid": "Q4249389",
+   "label": "Leib Yaffe",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q4259356",
+   "label": "Abraham Liessin",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q4272867",
+   "label": "Nikolay Lyashko",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q4274489",
+   "label": "Jacob Mazeh",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q4311974",
+   "label": "Moyshe Nadir",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q4352055",
+   "label": "Edmund Spenser",
+   "deathYear": 1599
+  },
+  {
+   "qid": "Q4369310",
+   "label": "Iosif Alekseevich Pokrovsky",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q4468052",
+   "label": "Vladimir Tyomkin",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q4526788",
+   "label": "Judah Steinberg",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q4662589",
+   "label": "Menahem Mendel ben Aaron Boim, of Kamieniec",
+   "deathYear": 1873
+  },
+  {
+   "qid": "Q4668765",
+   "label": "Abraham Bedersi",
+   "deathYear": 1296
+  },
+  {
+   "qid": "Q4668813",
+   "label": "Abraham Cohen of Zante",
+   "deathYear": 1729
+  },
+  {
+   "qid": "Q4668923",
+   "label": "Abraham Isaac Castello",
+   "deathYear": 1789
+  },
+  {
+   "qid": "Q4669243",
+   "label": "Abraham Yahuda",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q4798775",
+   "label": "Jacob Nahum Epstein",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q5057993",
+   "label": "Celia Dropkin",
+   "deathYear": 1956
+  },
+  {
+   "qid": "Q5238561",
+   "label": "David Philipson",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q5302376",
+   "label": "Dov ben Samuel Baer",
+   "deathYear": 1810
+  },
+  {
+   "qid": "Q5360950",
+   "label": "Elijah Loans",
+   "deathYear": 1636
+  },
+  {
+   "qid": "Q5382261",
+   "label": "Ephraim Deinard",
+   "deathYear": 1930
+  },
+  {
+   "qid": "Q5573938",
+   "label": "Simon Bernfeld",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q5629238",
+   "label": "Josua Eisenstadt",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q5639304",
+   "label": "Haim Lensky",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q5734960",
+   "label": "Herbert Loewe",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q5763019",
+   "label": "Hillel Yaffe",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q6004654",
+   "label": "Immanuel Frances",
+   "deathYear": 1710
+  },
+  {
+   "qid": "Q6076130",
+   "label": "Isaac Chayyim Cantarini",
+   "deathYear": 1723
+  },
+  {
+   "qid": "Q6119155",
+   "label": "Jacob Raphael Saraval",
+   "deathYear": 1782
+  },
+  {
+   "qid": "Q6119315",
+   "label": "Jacob Steinberg",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q6119530",
+   "label": "Jacob ben Moses Bachrach",
+   "deathYear": 1896
+  },
+  {
+   "qid": "Q6204571",
+   "label": "Joachim Jacob Unger",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q6283071",
+   "label": "Joseph Fiametta",
+   "deathYear": 1721
+  },
+  {
+   "qid": "Q6285377",
+   "label": "Joseph Massel",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q6290018",
+   "label": "Joshua Lewinsohn",
+   "deathYear": 1911
+  },
+  {
+   "qid": "Q6302090",
+   "label": "Judah Hurwitz",
+   "deathYear": 1797
+  },
+  {
+   "qid": "Q6526956",
+   "label": "Leopold Greenwald",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q6546666",
+   "label": "יוסף יזרעאלי",
+   "deathYear": 1973
+  },
+  {
+   "qid": "Q6582836",
+   "label": "Shlomo Reichenstein",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q6603353",
+   "label": "Isaac Luzzatto",
+   "deathYear": 1803
+  },
+  {
+   "qid": "Q6618803",
+   "label": "Akiba Ettinger",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q6631385",
+   "label": "Avraham Solodar",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q6633218",
+   "label": "Mordecai Zvi Mane",
+   "deathYear": 1886
+  },
+  {
+   "qid": "Q6640827",
+   "label": "Zvi Israel Schweid",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q6664972",
+   "label": "Shalom Streit",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q6735721",
+   "label": "Joseph Meyouhas",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q6740841",
+   "label": "Malachi ben Jacob HaKohen",
+   "deathYear": 1771
+  },
+  {
+   "qid": "Q6741218",
+   "label": "Meʼir Ṿilḳansḳi",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q6742524",
+   "label": "Hillel Zlatopolsky",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q6749272",
+   "label": "Jehiel Joseph Levontin",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q6759481",
+   "label": "Abraham Soyer",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q6782938",
+   "label": "Eliezer Meir Lipschütz",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q6783388",
+   "label": "Joseph ha-Efrati",
+   "deathYear": 1804
+  },
+  {
+   "qid": "Q6790542",
+   "label": "שאול חנא קוק",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q6793278",
+   "label": "Yossi Ozer",
+   "deathYear": null
+  },
+  {
+   "qid": "Q6796659",
+   "label": "Hermann Reckendorf",
+   "deathYear": 1875
+  },
+  {
+   "qid": "Q6807484",
+   "label": "Zvi Shatz",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q6815771",
+   "label": "Mordecai Ben-Ammi (Rabinowicz)",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q6822940",
+   "label": "Tzvi Zaviri",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q6837899",
+   "label": "Miri Dor",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q6853049",
+   "label": "Avner Holtzman",
+   "deathYear": null
+  },
+  {
+   "qid": "Q6853077",
+   "label": "Meir Smilansky",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q6856315",
+   "label": "Nahum Twerski",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q6861659",
+   "label": "Alexander Schorr",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q6883691",
+   "label": "Samuel Klein",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q6890221",
+   "label": "Amram Qorah",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q6900316",
+   "label": "Moshe Ater",
+   "deathYear": 1990
+  },
+  {
+   "qid": "Q6903719",
+   "label": "Q6903719",
+   "deathYear": null
+  },
+  {
+   "qid": "Q6905605",
+   "label": "Eliezer Rieger",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q6910729",
+   "label": "Bracha Habas",
+   "deathYear": 1968
+  },
+  {
+   "qid": "Q6915099",
+   "label": "Jacob Poleskin",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q6916003",
+   "label": "Moses ben Mordecai Bassola",
+   "deathYear": 1560
+  },
+  {
+   "qid": "Q6921055",
+   "label": "Aharon Shemi",
+   "deathYear": 2010
+  },
+  {
+   "qid": "Q6936545",
+   "label": "Yehoshua Chana Ravnicky",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q6960129",
+   "label": "Yitzchak Taubes",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q6963162",
+   "label": "Avinoam Yellin",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q6965841",
+   "label": "Elias Schwarzfeld",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q6967447",
+   "label": "Moshe Beilinson",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q6968960",
+   "label": "Shemuʼel Bas",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q6970275",
+   "label": "Isak Unna",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q6974480",
+   "label": "Ṭoviyah Salomon",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q6979311",
+   "label": "L. A. Arieli",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q6979985",
+   "label": "Ḥayim Mikhl Mikhlin",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q6987493",
+   "label": "Yisrael Weissbrem",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q6987813",
+   "label": "Solomon Pappenheim",
+   "deathYear": 1814
+  },
+  {
+   "qid": "Q6989286",
+   "label": "Israel Zamosz",
+   "deathYear": 1772
+  },
+  {
+   "qid": "Q6994526",
+   "label": "Eliyahu Saliman Mani",
+   "deathYear": 1899
+  },
+  {
+   "qid": "Q7011001",
+   "label": "Aryeh Leib Smiatitzky",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q7016777",
+   "label": "Simon Ginzburg",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q7017172",
+   "label": "Elhanan Leib Lewinsky",
+   "deathYear": 1910
+  },
+  {
+   "qid": "Q7018328",
+   "label": "Yitzhak Epstein",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q7020587",
+   "label": "Aharon David Markson",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q7022401",
+   "label": "Y. E. Leyzeroṿiṭsh",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q7024345",
+   "label": "Menahem Zalman Wolfowski",
+   "deathYear": 1975
+  },
+  {
+   "qid": "Q7026734",
+   "label": "Chava Shapiro",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q7027205",
+   "label": "Faiwel Fraenkel",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q7027496",
+   "label": "Pesaḥ Ginzburg",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q7028939",
+   "label": "Q7028939",
+   "deathYear": null
+  },
+  {
+   "qid": "Q7031542",
+   "label": "Isaac Aryeh Berger",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q7031670",
+   "label": "Falk Halperin",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q7035023",
+   "label": "Joseph Joel Rivlin",
+   "deathYear": 1971
+  },
+  {
+   "qid": "Q7035230",
+   "label": "Menasheh Meʼirovits",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q7035809",
+   "label": "Menahem Zulay",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q7035912",
+   "label": "Samuel Aaron Romanelli",
+   "deathYear": 1814
+  },
+  {
+   "qid": "Q7036339",
+   "label": "Israel Dushman",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q7043772",
+   "label": "Emil Feuerstein",
+   "deathYear": 1993
+  },
+  {
+   "qid": "Q7044190",
+   "label": "Yosef Luidor",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q7044886",
+   "label": "Benjamin Nahum Silkiner",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q7046816",
+   "label": "David Smilanski",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q7049111",
+   "label": "Shmuel Tchernovitz",
+   "deathYear": 1929
+  },
+  {
+   "qid": "Q7051598",
+   "label": "Shimshon Meltzer",
+   "deathYear": 2000
+  },
+  {
+   "qid": "Q7054230",
+   "label": "Asher Beilin",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q7055710",
+   "label": "Isaac Fernhof",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q7056620",
+   "label": "Israel Zarchi",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q7058005",
+   "label": "Avraham Dov Ḥaviv-Lubman",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q7058077",
+   "label": "Yehoshua Mezah",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q7058244",
+   "label": "Efraïm Luzzatto",
+   "deathYear": 1792
+  },
+  {
+   "qid": "Q7058607",
+   "label": "Shmuel Avitsur",
+   "deathYear": 1999
+  },
+  {
+   "qid": "Q7060171",
+   "label": "Saul Ginsburg",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q7061004",
+   "label": "Yosef Aharonovits",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q7062707",
+   "label": "Israel Teller",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q7063245",
+   "label": "Michael Ashbel",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q7063855",
+   "label": "Yaakov Lerner",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q7064133",
+   "label": "Isaiah Bershadsky",
+   "deathYear": 1908
+  },
+  {
+   "qid": "Q7064579",
+   "label": "Menachem Ribalow",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q7064891",
+   "label": "Abraham Kaplan",
+   "deathYear": 1897
+  },
+  {
+   "qid": "Q7064938",
+   "label": "Mordecai Zeʼev Feuerberg",
+   "deathYear": 1899
+  },
+  {
+   "qid": "Q7065428",
+   "label": "יוסף עזריהו",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q7065512",
+   "label": "Yaʻaḳov Shelomoh Ḥazanov",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q7066128",
+   "label": "Zerah Barnett",
+   "deathYear": 1935
+  },
+  {
+   "qid": "Q7067889",
+   "label": "Y. L. Barukh",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q7068287",
+   "label": "Eliezer Yitzhak Ilana'eh",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q7069107",
+   "label": "Haim Yehiel Bornstein",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q7192550",
+   "label": "David Judelovitch",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q7192933",
+   "label": "Moshe David Schub",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q7216296",
+   "label": "Michael Berkowitz",
+   "deathYear": 1935
+  },
+  {
+   "qid": "Q7244922",
+   "label": "Max Laserson",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q7411791",
+   "label": "Samuel Israel Mulder",
+   "deathYear": 1862
+  },
+  {
+   "qid": "Q7412617",
+   "label": "Samuel Shullam",
+   "deathYear": null
+  },
+  {
+   "qid": "Q7427308",
+   "label": "Saul Isaac Kämpf",
+   "deathYear": 1892
+  },
+  {
+   "qid": "Q7494059",
+   "label": "Shem Tob Gaguine",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q7494073",
+   "label": "Shemariah of Negropont",
+   "deathYear": 1352
+  },
+  {
+   "qid": "Q7499621",
+   "label": "Shlomo Zemach",
+   "deathYear": 1974
+  },
+  {
+   "qid": "Q7812886",
+   "label": "Q7812886",
+   "deathYear": null
+  },
+  {
+   "qid": "Q7927660",
+   "label": "Vidal Benveniste",
+   "deathYear": 1456
+  },
+  {
+   "qid": "Q8052802",
+   "label": "Yeshayahu Press",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q8053932",
+   "label": "Isaac Edward Salkinson",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q8053938",
+   "label": "Yitzhaq Shami",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q8053978",
+   "label": "Yiḥyah Qafiḥ",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q8054448",
+   "label": "Yohanan Levi",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q8055890",
+   "label": "Yosef Eliyahu Chelouche",
+   "deathYear": 1934
+  },
+  {
+   "qid": "Q9251083",
+   "label": "Edward Natan Frenk",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q11928596",
+   "label": "Pseudo-Josephus",
+   "deathYear": 950
+  },
+  {
+   "qid": "Q12403383",
+   "label": "Abraham Kahana",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q12403386",
+   "label": "Q12403386",
+   "deathYear": null
+  },
+  {
+   "qid": "Q12403387",
+   "label": "Abraham Ludvipol",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q12403391",
+   "label": "Abraham Mordechai Piorko",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q12403396",
+   "label": "Avraham Freeman",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q12403490",
+   "label": "Aharon Halevy Izgur",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q12403932",
+   "label": "Eliyahu Blanḳ",
+   "deathYear": null
+  },
+  {
+   "qid": "Q12403939",
+   "label": "Eliyahu Meidanik",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q12403943",
+   "label": "Elijah Saphir",
+   "deathYear": 1911
+  },
+  {
+   "qid": "Q12403945",
+   "label": "Elik Shomroni",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q12403971",
+   "label": "Eliezer Schein",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q12403993",
+   "label": "Alexander Siskind Rabinovitz",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q12404017",
+   "label": "Alter Levin",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q12404248",
+   "label": "Lev Levanda",
+   "deathYear": 1888
+  },
+  {
+   "qid": "Q12404612",
+   "label": "Ben-Zion Israeli",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q12404613",
+   "label": "Benzion Alfes",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q12404616",
+   "label": "Ben Avigdor",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q12404704",
+   "label": "Baruch Karu",
+   "deathYear": 1972
+  },
+  {
+   "qid": "Q12404705",
+   "label": "Barukh Chizhik",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q12405710",
+   "label": "David Yellin",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q12405711",
+   "label": "David Yeshayahu Silberbusch",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q12405719",
+   "label": "David Matityahu",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q12406801",
+   "label": "Henia Pekelman",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q12407185",
+   "label": "Wilhelm Herzberg",
+   "deathYear": 1897
+  },
+  {
+   "qid": "Q12407187",
+   "label": "Ze'ev Yavetz",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q12407209",
+   "label": "Zoharah Levyatov",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q12407236",
+   "label": "Zalman Epstein",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q12407475",
+   "label": "חיים ליב חריפאי",
+   "deathYear": null
+  },
+  {
+   "qid": "Q12407568",
+   "label": "Hananiah Reichman",
+   "deathYear": 1982
+  },
+  {
+   "qid": "Q12407813",
+   "label": "Yehuda Erez",
+   "deathYear": 1983
+  },
+  {
+   "qid": "Q12407827",
+   "label": "Yehudah Leib Levin",
+   "deathYear": 1925
+  },
+  {
+   "qid": "Q12407867",
+   "label": "Yehoshua Fridman",
+   "deathYear": 1934
+  },
+  {
+   "qid": "Q12407993",
+   "label": "Joseph Zeliger",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q12408005",
+   "label": "Yosef Meir",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q12408033",
+   "label": "Yosef Rivlin",
+   "deathYear": 1896
+  },
+  {
+   "qid": "Q12408078",
+   "label": "Yiḥya ben Yehudah Tsarum",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q12408086",
+   "label": "יחיאל מיכל פוחצ'בסקי",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q12408212",
+   "label": "Yaacov Rabinovich",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q12408241",
+   "label": "Isaak Goldmann",
+   "deathYear": 1905
+  },
+  {
+   "qid": "Q12408251",
+   "label": "Yitshak Elazari-Volcani",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q12408253",
+   "label": "Isaac Triwaks",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q12408262",
+   "label": "Yitzhak Yatsiv",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q12408263",
+   "label": "Yitshak Laufbahn",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q12408386",
+   "label": "Israel Binyamin Levner",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q12408411",
+   "label": "Israel Costa",
+   "deathYear": 1897
+  },
+  {
+   "qid": "Q12408414",
+   "label": "Israel Rubin Rivkai",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q12409227",
+   "label": "Melech Zagorodski",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q12409280",
+   "label": "Menachem Mendl Braunstein",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q12409282",
+   "label": "Menahem Mendel Dolitzky",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q12409291",
+   "label": "Menahem Kapeliuk",
+   "deathYear": 1988
+  },
+  {
+   "qid": "Q12409293",
+   "label": "Menachem Sheinkin",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q12409479",
+   "label": "Mordechai Ezrahi",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q12409484",
+   "label": "Mordecai ben Hillel Hacohen",
+   "deathYear": 1936
+  },
+  {
+   "qid": "Q12409568",
+   "label": "Moshe Ben-Eliezer",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q12409731",
+   "label": "Matityahu Simcha Rabener",
+   "deathYear": 1894
+  },
+  {
+   "qid": "Q12410379",
+   "label": "A. Amihud",
+   "deathYear": 1987
+  },
+  {
+   "qid": "Q12410594",
+   "label": "Fischel Lachover",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q12410625",
+   "label": "Pinhas Grayevski",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q12410637",
+   "label": "Fania Bergstein",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q12410809",
+   "label": "Hirsch Lazar Teller",
+   "deathYear": 1914
+  },
+  {
+   "qid": "Q12410810",
+   "label": "Zvi Arad",
+   "deathYear": 1994
+  },
+  {
+   "qid": "Q12410828",
+   "label": "Zwi Kroll",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q12410952",
+   "label": "Kadish Silman",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q12411166",
+   "label": "Rabbi Binyamin",
+   "deathYear": 1957
+  },
+  {
+   "qid": "Q12411170",
+   "label": "Reuven Avinoam",
+   "deathYear": 1974
+  },
+  {
+   "qid": "Q12411484",
+   "label": "Shmuel Yesha'yahu Penueli",
+   "deathYear": 1965
+  },
+  {
+   "qid": "Q12411717",
+   "label": "Jonah Czarno",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q12411827",
+   "label": "Shemuel Kaufman",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q12411832",
+   "label": "Shmuel Shrira",
+   "deathYear": 1944
+  },
+  {
+   "qid": "Q12732007",
+   "label": "Eliezer-David Rosental",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q15057524",
+   "label": "Chaim Kaplan",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q15453443",
+   "label": "Joseph Chotzner",
+   "deathYear": 1914
+  },
+  {
+   "qid": "Q15463274",
+   "label": "Jessie Sampter",
+   "deathYear": 1938
+  },
+  {
+   "qid": "Q15728588",
+   "label": "Allan Menzies",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q15834433",
+   "label": "Mateusz Mieses",
+   "deathYear": 1945
+  },
+  {
+   "qid": "Q16128575",
+   "label": "Ariel Bension",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q16129332",
+   "label": "Avraham Shalmon",
+   "deathYear": 1970
+  },
+  {
+   "qid": "Q16129642",
+   "label": "Shulamit Eitan",
+   "deathYear": 2014
+  },
+  {
+   "qid": "Q16129852",
+   "label": "Aharon Nir",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q16130113",
+   "label": "Shelomo Bekhor Hussein",
+   "deathYear": 1892
+  },
+  {
+   "qid": "Q16130168",
+   "label": "David Zemach",
+   "deathYear": 1934
+  },
+  {
+   "qid": "Q16130395",
+   "label": "Bension Taragan",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q16130444",
+   "label": "Samuel Szewach Kantorowicz",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q16130716",
+   "label": "Yosef Hefṭman",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q16130817",
+   "label": "Nachman Mifelev",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q16131767",
+   "label": "Ẓebi Hirsch Jaffe",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q16131821",
+   "label": "Jacob Naftali Hertz Simchoni",
+   "deathYear": 1926
+  },
+  {
+   "qid": "Q16131822",
+   "label": "Zvi Kasdai",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q16132542",
+   "label": "Hayyim Aryeh Zuta",
+   "deathYear": 1939
+  },
+  {
+   "qid": "Q16132827",
+   "label": "Israel Khatzkevitz",
+   "deathYear": 1939
+  },
+  {
+   "qid": "Q16133375",
+   "label": "Ṭoviyah Ḳushnir",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q16133427",
+   "label": "Mordecai David Brandstädter",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q16338422",
+   "label": "Itta Yellin",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q16339110",
+   "label": "David Idelson",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q16340145",
+   "label": "Isaac ibn Ezra",
+   "deathYear": 1158
+  },
+  {
+   "qid": "Q16579983",
+   "label": "Rachel Morpurgo",
+   "deathYear": 1871
+  },
+  {
+   "qid": "Q16638274",
+   "label": "Bernard Gorin",
+   "deathYear": 1925
+  },
+  {
+   "qid": "Q16651804",
+   "label": "Moshe Eliyahu Zhernensky",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q16701254",
+   "label": "Yehuda L. Katzenelson",
+   "deathYear": 1917
+  },
+  {
+   "qid": "Q17278797",
+   "label": "Haim Goldberg",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q17393095",
+   "label": "Maria Moravskaya",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q18011654",
+   "label": "Isaiah Bassan",
+   "deathYear": 1739
+  },
+  {
+   "qid": "Q18114294",
+   "label": "Mosheh ben Avraham Darʿi",
+   "deathYear": null
+  },
+  {
+   "qid": "Q18191848",
+   "label": "Isaac Benjamin S. E. Yahuda",
+   "deathYear": 1941
+  },
+  {
+   "qid": "Q18191934",
+   "label": "Mahalal Haʻadni",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q18192031",
+   "label": "Miriam Chaszczewacki",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q18192151",
+   "label": "David Kalay",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q18220757",
+   "label": "Benjamin ben Eliezer ha-Kohen Vitale, of Reggio",
+   "deathYear": 1730
+  },
+  {
+   "qid": "Q19187951",
+   "label": "Menahem Stein",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q19521698",
+   "label": "Saul Israel Hurwitz",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q19692169",
+   "label": "Samuel Eisenstadt",
+   "deathYear": 1970
+  },
+  {
+   "qid": "Q19692593",
+   "label": "Noah Pines",
+   "deathYear": 1939
+  },
+  {
+   "qid": "Q19960122",
+   "label": "Karl Klingemann",
+   "deathYear": 1862
+  },
+  {
+   "qid": "Q20435826",
+   "label": "József Patai",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q20502079",
+   "label": "Jacob Eichenbaum",
+   "deathYear": 1861
+  },
+  {
+   "qid": "Q20502209",
+   "label": "Moshe Bar Nissim",
+   "deathYear": 1926
+  },
+  {
+   "qid": "Q20502212",
+   "label": "Moses Carmi",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q20502241",
+   "label": "Asher Erlich",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q21035146",
+   "label": "Moshe Nehemiah Kahanov",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q21101286",
+   "label": "Arkady Kovner",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q21645756",
+   "label": "Karel Van Lerberghe",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q21789570",
+   "label": "Mordecai Plungian",
+   "deathYear": 1883
+  },
+  {
+   "qid": "Q21984498",
+   "label": "Q21984498",
+   "deathYear": null
+  },
+  {
+   "qid": "Q21993785",
+   "label": "Ezra Goldin",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q21995182",
+   "label": "Avraham Yaakov Slutski",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q22001649",
+   "label": "Tzvi Hirsch Masliansky",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q22085063",
+   "label": "Moshe Weinberger",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q22324575",
+   "label": "Aharon Rosenfeld",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q24286663",
+   "label": "Gershom Bader",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q25489583",
+   "label": "Joseph (Abu-ʿAmr) Ben Jacob Ibn Sahl",
+   "deathYear": 1123
+  },
+  {
+   "qid": "Q25490699",
+   "label": "Yehudah Leyb Edil",
+   "deathYear": 1828
+  },
+  {
+   "qid": "Q25491315",
+   "label": "Samuel Raffaeli",
+   "deathYear": 1923
+  },
+  {
+   "qid": "Q25491331",
+   "label": "Naftali Hertz Neimanovitch",
+   "deathYear": 1898
+  },
+  {
+   "qid": "Q25491647",
+   "label": "Avraham Tsifroni",
+   "deathYear": 1933
+  },
+  {
+   "qid": "Q25492348",
+   "label": "Mattatyah Nissim Terni",
+   "deathYear": 1815
+  },
+  {
+   "qid": "Q25493141",
+   "label": "Ṿardah Horvits",
+   "deathYear": null
+  },
+  {
+   "qid": "Q25493159",
+   "label": "Aharon Litae",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q25493274",
+   "label": "Judah ben Eliezer Briel",
+   "deathYear": 1722
+  },
+  {
+   "qid": "Q25493679",
+   "label": "Jehoseph ben Hanan ben Nathan Ezobi",
+   "deathYear": null
+  },
+  {
+   "qid": "Q25498613",
+   "label": "Yehsa'yahu Karni'el",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q25714573",
+   "label": "Shelomoh Berman",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q25975763",
+   "label": "Śaśon Mordekhai Mosheh",
+   "deathYear": 1830
+  },
+  {
+   "qid": "Q26037052",
+   "label": "Grigory Syrkin",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q27020167",
+   "label": "Hannah Spitzer",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q27948016",
+   "label": "Phinehas Pesis",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q27995634",
+   "label": "Fabius Mieses",
+   "deathYear": 1898
+  },
+  {
+   "qid": "Q28099031",
+   "label": "Abraham Zinger",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q28532501",
+   "label": "Isar Josef Einhorn",
+   "deathYear": 1925
+  },
+  {
+   "qid": "Q28532615",
+   "label": "Zeʼev Elblinger",
+   "deathYear": 1989
+  },
+  {
+   "qid": "Q28969648",
+   "label": "Raphael Ohana",
+   "deathYear": 1902
+  },
+  {
+   "qid": "Q30526553",
+   "label": "יוסף בן ישראל",
+   "deathYear": null
+  },
+  {
+   "qid": "Q30526651",
+   "label": "מנחם מנדל פרוש",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q30526668",
+   "label": "Zwi Diesendruck",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q30526837",
+   "label": "A. Z. Ben-Yishai",
+   "deathYear": 1977
+  },
+  {
+   "qid": "Q30527348",
+   "label": "Isaac Aizik Lubetzky",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q30527645",
+   "label": "Haim Harari",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q30527733",
+   "label": "Arie Refaeli",
+   "deathYear": 1977
+  },
+  {
+   "qid": "Q30527820",
+   "label": "Abun",
+   "deathYear": null
+  },
+  {
+   "qid": "Q33112539",
+   "label": "Itzhak Ben Dor",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q35173421",
+   "label": "Moses Rimos",
+   "deathYear": 1430
+  },
+  {
+   "qid": "Q42306577",
+   "label": "Solomon ben Mazzal Tov",
+   "deathYear": null
+  },
+  {
+   "qid": "Q43196479",
+   "label": "Meir Marcell Faerber",
+   "deathYear": 1993
+  },
+  {
+   "qid": "Q47012760",
+   "label": "Judah Bergmann",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q51719287",
+   "label": "Shlomo Herberg",
+   "deathYear": 1966
+  },
+  {
+   "qid": "Q54971357",
+   "label": "Sarah Feige Foner",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q55072099",
+   "label": "B. Traven",
+   "deathYear": 1969
+  },
+  {
+   "qid": "Q55647211",
+   "label": "Sara Hirsch",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q55649946",
+   "label": "Suliman Menaḥem ben Eliyahu Mani",
+   "deathYear": 1924
+  },
+  {
+   "qid": "Q55771702",
+   "label": "Q55771702",
+   "deathYear": null
+  },
+  {
+   "qid": "Q55906126",
+   "label": "Abraham Menahem Mendel Mohr",
+   "deathYear": 1868
+  },
+  {
+   "qid": "Q56289994",
+   "label": "Solomon Ma'tuk",
+   "deathYear": 1800
+  },
+  {
+   "qid": "Q57418943",
+   "label": "Isaiah Sonne",
+   "deathYear": 1960
+  },
+  {
+   "qid": "Q61068750",
+   "label": "Moritz Friedländer",
+   "deathYear": 1919
+  },
+  {
+   "qid": "Q61126269",
+   "label": "Yitsḥaḳ ben Shelomoh Ibn-Abi-Suhula",
+   "deathYear": 1300
+  },
+  {
+   "qid": "Q61126832",
+   "label": "Q61126832",
+   "deathYear": null
+  },
+  {
+   "qid": "Q61200319",
+   "label": "Max Emanuel Stern",
+   "deathYear": 1873
+  },
+  {
+   "qid": "Q61930914",
+   "label": "Sara Shapira",
+   "deathYear": 1932
+  },
+  {
+   "qid": "Q64682595",
+   "label": "Gitta Avinor",
+   "deathYear": 1975
+  },
+  {
+   "qid": "Q64853800",
+   "label": "Aharon Michael Brachyahu",
+   "deathYear": 1946
+  },
+  {
+   "qid": "Q65252241",
+   "label": "Q65252241",
+   "deathYear": null
+  },
+  {
+   "qid": "Q75619855",
+   "label": "Nehemia Dov Hoffmann",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q79448601",
+   "label": "Menahem Mendel Feitelsohn",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q86000888",
+   "label": "Benjamin Aryeh Weiss",
+   "deathYear": 1912
+  },
+  {
+   "qid": "Q94362348",
+   "label": "Eliʻezer",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q94626581",
+   "label": "Zeʼev Wolf ben David Buchner",
+   "deathYear": 1820
+  },
+  {
+   "qid": "Q94628995",
+   "label": "Joseph Rolnick",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q94635280",
+   "label": "Elʻazar Shulman",
+   "deathYear": 1904
+  },
+  {
+   "qid": "Q94639861",
+   "label": "Yitzhak Yaffe",
+   "deathYear": 1916
+  },
+  {
+   "qid": "Q94644770",
+   "label": "Reuven Fahn",
+   "deathYear": 1939
+  },
+  {
+   "qid": "Q94659088",
+   "label": "Ya'akov ben Asher Goldman",
+   "deathYear": 1931
+  },
+  {
+   "qid": "Q94662416",
+   "label": "Anania Coen",
+   "deathYear": 1834
+  },
+  {
+   "qid": "Q94698196",
+   "label": "Shmuel Eliashiv",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q94872512",
+   "label": "Wilhelm Frey",
+   "deathYear": 1909
+  },
+  {
+   "qid": "Q94913887",
+   "label": "Jakob Bluwstein",
+   "deathYear": 1935
+  },
+  {
+   "qid": "Q94917856",
+   "label": "Abraham Zuckermann",
+   "deathYear": 1892
+  },
+  {
+   "qid": "Q94943425",
+   "label": "Josua Atlas",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q95984148",
+   "label": "Maimon Galipapa",
+   "deathYear": 1430
+  },
+  {
+   "qid": "Q98136764",
+   "label": "Pinhas ha-Levi of Barcelona",
+   "deathYear": 1400
+  },
+  {
+   "qid": "Q98400310",
+   "label": "Ḥayim Orlan",
+   "deathYear": 1997
+  },
+  {
+   "qid": "Q98848141",
+   "label": "Moses Ornstein",
+   "deathYear": 1906
+  },
+  {
+   "qid": "Q99517041",
+   "label": "Yitsḥaḳ Berḳman",
+   "deathYear": 1940
+  },
+  {
+   "qid": "Q99983028",
+   "label": "Mendel Eilbaum",
+   "deathYear": 1880
+  },
+  {
+   "qid": "Q101072839",
+   "label": "Samuele Vita Zelman",
+   "deathYear": 1885
+  },
+  {
+   "qid": "Q104376152",
+   "label": "Joseph ben Tanḥum ha-Yerushalmi",
+   "deathYear": null
+  },
+  {
+   "qid": "Q104414754",
+   "label": "Nathan Samuely",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q104475197",
+   "label": "Yakir Warshavsky",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q104795366",
+   "label": "Moses Goldman",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q104985163",
+   "label": "Jonas Julius Wiesner",
+   "deathYear": 1889
+  },
+  {
+   "qid": "Q105103982",
+   "label": "Nachum Dov Krapivner",
+   "deathYear": 1937
+  },
+  {
+   "qid": "Q105320267",
+   "label": "Zark Perfet",
+   "deathYear": null
+  },
+  {
+   "qid": "Q106439133",
+   "label": "Mordecai Benenson",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q106816618",
+   "label": "Yitzhak Yafeh",
+   "deathYear": 1928
+  },
+  {
+   "qid": "Q106824370",
+   "label": "Samuel N. Cohnowsky",
+   "deathYear": 1926
+  },
+  {
+   "qid": "Q106832423",
+   "label": "Judah Ashael ben David Eliezer Del Bene",
+   "deathYear": 1678
+  },
+  {
+   "qid": "Q106863171",
+   "label": "Israel Osman",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q106890087",
+   "label": "Moses Meir Ostrinski",
+   "deathYear": 1870
+  },
+  {
+   "qid": "Q106918391",
+   "label": "Peter Davidsohn",
+   "deathYear": 1900
+  },
+  {
+   "qid": "Q107055400",
+   "label": "Eliezer Hoppenstein",
+   "deathYear": null
+  },
+  {
+   "qid": "Q107085923",
+   "label": "Eliezer Isaac Schapira",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q107200225",
+   "label": "Joseph Hager",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q107208456",
+   "label": "Berl Shafir",
+   "deathYear": 1922
+  },
+  {
+   "qid": "Q107216822",
+   "label": "Shimon Meir Perlman",
+   "deathYear": null
+  },
+  {
+   "qid": "Q107256831",
+   "label": "Moise Giacomo Ottolenghi",
+   "deathYear": 1901
+  },
+  {
+   "qid": "Q107258237",
+   "label": "Meyer Rivkin",
+   "deathYear": 1915
+  },
+  {
+   "qid": "Q107281813",
+   "label": "Abraham Silverstone",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q107335398",
+   "label": "Q107335398",
+   "deathYear": null
+  },
+  {
+   "qid": "Q107359352",
+   "label": "Yitsḥaḳ Maṭisis",
+   "deathYear": 1951
+  },
+  {
+   "qid": "Q107363611",
+   "label": "Ya'akov Hilel Elkind",
+   "deathYear": 1894
+  },
+  {
+   "qid": "Q107456753",
+   "label": "Dov Ariel Leibowitz",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q107708436",
+   "label": "Abraham Abba Rakowski",
+   "deathYear": 1921
+  },
+  {
+   "qid": "Q107708530",
+   "label": "Reuven Zekharyah",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q107746694",
+   "label": "David Bader",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q107791810",
+   "label": "Israel Wolf Sperling",
+   "deathYear": 1890
+  },
+  {
+   "qid": "Q108056032",
+   "label": "Efraim Freud",
+   "deathYear": 2017
+  },
+  {
+   "qid": "Q108080991",
+   "label": "Avraham Mosheh Hen Tamim",
+   "deathYear": 1913
+  },
+  {
+   "qid": "Q108101074",
+   "label": "Levi Mekler",
+   "deathYear": 1949
+  },
+  {
+   "qid": "Q108130306",
+   "label": "M. Y. Rudayov",
+   "deathYear": null
+  },
+  {
+   "qid": "Q108178504",
+   "label": "Yisra'el Eliyahu Handelsaltz",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q108375386",
+   "label": "Samuel Kohn",
+   "deathYear": 1920
+  },
+  {
+   "qid": "Q108377056",
+   "label": "Isaiah Isaac  Fajnsod",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q108461710",
+   "label": "Aaron Fürst",
+   "deathYear": 1950
+  },
+  {
+   "qid": "Q108527881",
+   "label": "Isaiah Blüden",
+   "deathYear": 1927
+  },
+  {
+   "qid": "Q108603258",
+   "label": "Malkiel Lusternik",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q108764312",
+   "label": "Moshe Karmon",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q108814489",
+   "label": "Semarya Gôrelîq",
+   "deathYear": 1942
+  },
+  {
+   "qid": "Q109441083",
+   "label": "Q109441083",
+   "deathYear": null
+  },
+  {
+   "qid": "Q109854099",
+   "label": "Michael Wilensky",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q110041200",
+   "label": "Mordekhai Rabinzon",
+   "deathYear": 1953
+  },
+  {
+   "qid": "Q110567797",
+   "label": "Menachem Mendel Bodek",
+   "deathYear": 1874
+  },
+  {
+   "qid": "Q110602525",
+   "label": "Abraham Epstein",
+   "deathYear": 1952
+  },
+  {
+   "qid": "Q110817929",
+   "label": "Daṿid Leṿenṭhal",
+   "deathYear": 1868
+  },
+  {
+   "qid": "Q110818509",
+   "label": "Ṭoviyah Hakohen",
+   "deathYear": 1898
+  },
+  {
+   "qid": "Q110863510",
+   "label": "Meir Czudner",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q111680046",
+   "label": "Jacob ben Eleazar",
+   "deathYear": 1233
+  },
+  {
+   "qid": "Q111889802",
+   "label": "Ben Zion Jedidia",
+   "deathYear": 1956
+  },
+  {
+   "qid": "Q112660950",
+   "label": "Shalom Smirin",
+   "deathYear": 1948
+  },
+  {
+   "qid": "Q113507996",
+   "label": "Avraham Barukh Mani",
+   "deathYear": 1882
+  },
+  {
+   "qid": "Q113749081",
+   "label": "Samson Kohen-Modon",
+   "deathYear": 1727
+  },
+  {
+   "qid": "Q113809192",
+   "label": "Israel S. Horowitz",
+   "deathYear": 1918
+  },
+  {
+   "qid": "Q115853365",
+   "label": "Adolf Stern",
+   "deathYear": null
+  },
+  {
+   "qid": "Q117178864",
+   "label": "Saadiah ben Judah Mansurah",
+   "deathYear": 1880
+  },
+  {
+   "qid": "Q118913075",
+   "label": "Avraham Yitshak Dzubas",
+   "deathYear": 1947
+  },
+  {
+   "qid": "Q118913124",
+   "label": "Avraham Kahana",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q118924281",
+   "label": "Eliezer Mitropolitanski",
+   "deathYear": null
+  },
+  {
+   "qid": "Q118924432",
+   "label": "Simhah Bunem Feldman",
+   "deathYear": 1955
+  },
+  {
+   "qid": "Q118925383",
+   "label": "Yosef Rozen",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q118928102",
+   "label": "Moshe Brill",
+   "deathYear": 1943
+  },
+  {
+   "qid": "Q119140724",
+   "label": "Michel Evensky",
+   "deathYear": 1954
+  },
+  {
+   "qid": "Q124361852",
+   "label": "Joshua Benzion Segre",
+   "deathYear": 1797
+  },
+  {
+   "qid": "Q137739622",
+   "label": "Meʼir ben Pinḥas Ḳonelsḳi",
+   "deathYear": null
+  }
+ ]
+}

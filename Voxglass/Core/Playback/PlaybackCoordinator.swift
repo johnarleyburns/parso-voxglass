@@ -1125,6 +1125,19 @@ public final class PlaybackCoordinator {
         engine.setReadWithAILanguage(ReadWithAIVoicePreferences.language(for: bookID))
     }
 
+    /// Persists a language discovered after import and updates the active
+    /// engine. When narration is already running, the remainder is recreated
+    /// with the matching voice instead of waiting for the next book open.
+    public func adoptReadWithAILanguage(_ language: String, for bookID: UUID) {
+        guard ReadWithAIVoicePreferences.language(for: bookID) == nil else { return }
+        let loadedLanguage = engine.readWithAILanguage.flatMap(ReadWithAILanguage.canonicalCode)
+        let adoptedLanguage = ReadWithAILanguage.canonicalCode(language)
+        ReadWithAIVoicePreferences.setLanguage(language, for: bookID)
+        guard currentSession?.book.id == bookID,
+              loadedLanguage != adoptedLanguage else { return }
+        selectReadWithAIVoice(ReadWithAIVoicePreferences.preference(for: bookID), for: bookID)
+    }
+
     public func selectReadWithAIVoice(_ preference: ReadWithAIVoicePreference, for bookID: UUID) {
         ReadWithAIVoicePreferences.set(preference, for: bookID)
         guard currentSession?.book.id == bookID else { return }

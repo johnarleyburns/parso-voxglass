@@ -44,8 +44,10 @@ import Testing
         #expect(text.contains("Text(\"Liber Liber Books\").tag(FindSourceFilter.liberLiberText)"))
         #expect(text.contains("Text(\"Litteratureaudio Audiobooks\").tag(FindSourceFilter.litteratureAudioAudiobooks)"))
         #expect(text.contains("Text(\"Aozora Bunko Books\").tag(FindSourceFilter.aozoraBunkoBooks)"))
+        #expect(text.contains("Text(\"Project Ben-Yehuda Books\").tag(FindSourceFilter.projectBenYehudaBooks)"))
         #expect(!text.contains("Litteratureaudio Books"))
         #expect(!text.contains("Aozora Bunko Audiobooks"))
+        #expect(!text.contains("Project Ben-Yehuda Audiobooks"))
         #expect(!text.contains("sourcePill"))
 
         let catalogMenu = try #require(text.range(of: "private var discoverCatalogMenu"))
@@ -79,6 +81,7 @@ import Testing
         #expect(text.contains("await searchGutenberg(term, searchID: searchID)"))
         #expect(text.contains("await searchLitteratureAudio(term, searchID: litteratureID)"))
         #expect(text.contains("await searchAozora(term, searchID: aozoraID)"))
+        #expect(text.contains("await searchProjectBenYehuda(term, searchID: benYehudaID)"))
     }
 
     @Test func litteratureaudioIsDocumentedAndDisclosed() throws {
@@ -88,12 +91,16 @@ import Testing
         #expect(readme.contains("740"))
         #expect(readme.contains("Aozora Bunko"))
         #expect(readme.contains("17,345"))
+        #expect(readme.contains("Project Ben-Yehuda"))
+        #expect(readme.contains("22,993"))
         let privacy = try source("docs/privacy.html")
         #expect(privacy.contains("Litteratureaudio"))
         #expect(privacy.contains("Aozora Bunko"))
+        #expect(privacy.contains("Project Ben-Yehuda"))
         let settings = try source("Voxglass/Features/Settings/SettingsView.swift")
         #expect(settings.contains("Litteratureaudio"))
         #expect(settings.contains("Aozora Bunko"))
+        #expect(settings.contains("Project Ben-Yehuda"))
     }
 
     private func source(_ relativePath: String) throws -> String {
