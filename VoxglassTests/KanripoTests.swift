@@ -155,6 +155,7 @@ import Testing
         #expect(request.summary?.contains("CC BY-SA 4.0") == true)
         #expect(request.chapters.count == 1)
         let text = try String(contentsOf: request.chapters[0].textURL, encoding: .utf8)
+        print("KANRIPO IMPORTER TEXT:", text)
         #expect(text.contains("乾元亨利贞"))
     }
 
