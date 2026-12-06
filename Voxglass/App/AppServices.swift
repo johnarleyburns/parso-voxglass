@@ -383,6 +383,12 @@ extension AppServices {
             // library can show the new Hebrew Read with AI source.
         }
         if language.id == "fas" {
+            do {
+                let metadata = try await client.metadata(for: "rubaiyat_bilingual_1207_librivox")
+                _ = await libraryStore.importInternetArchiveItem(metadata, sourceKind: .librivox)
+            } catch {
+                print("Screenshot seed: Persian LibriVox rubaiyat failed: \(error)")
+            }
             await ganjoorStore.loadIfNeeded()
             if let poem = ganjoorStore.search("حافظ").first
                 ?? ganjoorStore.poems.first {
