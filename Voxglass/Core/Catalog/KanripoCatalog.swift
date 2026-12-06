@@ -37,11 +37,14 @@ public enum KanripoScript: String, Codable, CaseIterable, Sendable {
     /// Traditional source title and work ID in the attribution so a converted
     /// edition remains traceable.
     public func convert(_ text: String) -> String {
-        let transform = StringTransform("Traditional-Simplified")
-        if self == .hans {
-            return text.applyingTransform(transform, reverse: false) ?? text
-        }
-        return text.applyingTransform(transform, reverse: true) ?? text
+        let mutable = NSMutableString(string: text)
+        let changed = CFStringTransform(
+            mutable,
+            nil,
+            "Traditional-Simplified" as CFString,
+            self == .hant
+        )
+        return changed ? mutable as String : text
     }
 }
 
