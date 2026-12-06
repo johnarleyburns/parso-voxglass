@@ -175,6 +175,16 @@ end
 def inspect_listing(api)
   app = app_record(api)
   puts "App: #{app.dig('attributes', 'name')} (#{app.fetch('id')}) bundle=#{BUNDLE_ID}"
+  builds = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "limit" => 20,
+    "sort" => "-uploadedDate"
+  })
+  puts "  TestFlight builds:"
+  builds.fetch("data", []).each do |build|
+    attrs = build.fetch("attributes")
+    puts "    #{attrs['version']} (#{attrs['buildNumber']}) state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
+  end
   versions(api, app).each do |version|
     attrs = version.fetch("attributes")
     puts "  version #{attrs['versionString']} state=#{attrs['appStoreState']} id=#{version['id']} created=#{attrs['createdDate']}"
