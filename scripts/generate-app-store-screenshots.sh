@@ -434,6 +434,7 @@ case "$base_mode" in
     watch_udid="$(select_simulator VoxglassWatch "watchOS Simulator" $'Apple Watch Series 12 (46mm)\nApple Watch Series 11 (46mm)\nApple Watch Series 10 (46mm)' "Apple Watch")"
     echo "Using watch simulator $watch_udid"
     boot "$watch_udid"
+    set_status_bar "$watch_udid"
     xcrun simctl ui "$watch_udid" appearance "$appearance" 2>/dev/null || true
     if [ "${#language_codes[@]}" -gt 1 ]; then
       echo "Localized screenshots require one language per run for language isolation." >&2
