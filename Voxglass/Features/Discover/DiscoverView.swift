@@ -10,6 +10,7 @@ struct BrowseView: View {
     @Environment(LitteratureAudioStore.self) private var litteratureAudio
     @Environment(AozoraBunkoStore.self) private var aozoraBunko
     @Environment(ProjectBenYehudaStore.self) private var projectBenYehuda
+    @Environment(KanripoStore.self) private var kanripo
     @Environment(PlaybackCoordinator.self) private var playback
     @Binding var showingNowPlaying: Bool
     @State private var selectedCollection: IACollection?
@@ -27,6 +28,9 @@ struct BrowseView: View {
     @State private var sourceFilter: FindSourceFilter = {
         #if DEBUG
         if ScreenshotAutomation.language == "he" { return .projectBenYehudaBooks }
+        if ScreenshotAutomation.language == "zh-Hans" || ScreenshotAutomation.language == "zh-Hant" {
+            return .kanripoBooks
+        }
         if ScreenshotAutomation.findLibriVoxOnly { return .librivox }
         #endif
         return .all
@@ -38,18 +42,21 @@ struct BrowseView: View {
     @State private var litteratureAudioResults: [LitteratureAudioBook] = []
     @State private var aozoraResults: [AozoraBunkoWork] = []
     @State private var projectBenYehudaResults: [ProjectBenYehudaWork] = []
+    @State private var kanripoResults: [KanripoWork] = []
     @State private var isSearchingGutenberg = false
     @State private var isSearchingWolne = false
     @State private var isSearchingLiberLiber = false
     @State private var isSearchingLitteratureAudio = false
     @State private var isSearchingAozora = false
     @State private var isSearchingProjectBenYehuda = false
+    @State private var isSearchingKanripo = false
     @State private var gutenbergSearchID = UUID()
     @State private var wolneSearchID = UUID()
     @State private var liberLiberSearchID = UUID()
     @State private var litteratureAudioSearchID = UUID()
     @State private var aozoraSearchID = UUID()
     @State private var projectBenYehudaSearchID = UUID()
+    @State private var kanripoSearchID = UUID()
     @State private var combinedSearchID = UUID()
     @State private var gutenbergTask: Task<Void, Never>?
     @State private var wolneTask: Task<Void, Never>?
@@ -57,6 +64,7 @@ struct BrowseView: View {
     @State private var litteratureAudioTask: Task<Void, Never>?
     @State private var aozoraTask: Task<Void, Never>?
     @State private var projectBenYehudaTask: Task<Void, Never>?
+    @State private var kanripoTask: Task<Void, Never>?
     @State private var librivoxTask: Task<Void, Never>?
     @State private var collectionLoadTask: Task<Void, Never>?
     @State private var selectedGutenbergBook: GutenbergBook?
@@ -65,6 +73,7 @@ struct BrowseView: View {
     @State private var selectedLitteratureAudioBook: LitteratureAudioBook?
     @State private var selectedAozoraWork: AozoraBunkoWork?
     @State private var selectedProjectBenYehudaWork: ProjectBenYehudaWork?
+    @State private var selectedKanripoWork: KanripoWork?
     @State private var searchLifecycle = FindSearchLifecycle()
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
@@ -128,6 +137,12 @@ struct BrowseView: View {
                 .environment(projectBenYehuda)
                 .environment(playback)
         }
+        .sheet(item: $selectedKanripoWork) { work in
+            KanripoBookPreview(work: work, showingNowPlaying: $showingNowPlaying)
+                .environmentObject(libraryStore)
+                .environment(kanripo)
+                .environment(playback)
+        }
         .alert(isPresented: errorBinding) {
             Alert(
                 title: Text("Find Failed"),
@@ -176,6 +191,11 @@ struct BrowseView: View {
             if projectBenYehudaEnabled {
                 Task { @MainActor in
                     await projectBenYehuda.loadIfNeeded()
+                }
+            }
+            if kanripoEnabled {
+                Task { @MainActor in
+                    await kanripo.loadIfNeeded()
                 }
             }
             let collections = IACollectionStore.collections(for: selectedCollectionIDs, languages: selectedLanguages)
@@ -227,6 +247,14 @@ struct BrowseView: View {
             } else {
                 projectBenYehudaResults = []
                 if sourceFilter == .projectBenYehudaBooks {
+                    sourceFilter = .all
+                }
+            }
+            if kanripoEnabled {
+                Task { await kanripo.loadIfNeeded() }
+            } else {
+                kanripoResults = []
+                if sourceFilter == .kanripoBooks {
                     sourceFilter = .all
                 }
             }
@@ -348,6 +376,9 @@ struct BrowseView: View {
                 }
                 if projectBenYehudaEnabled {
                     Text("Project Ben-Yehuda Books").tag(FindSourceFilter.projectBenYehudaBooks)
+                }
+                if kanripoEnabled {
+                    Text(KanripoCopy.text("Kanripo Books")).tag(FindSourceFilter.kanripoBooks)
                 }
             }
             .pickerStyle(.inline)
@@ -629,6 +660,21 @@ struct BrowseView: View {
                             usesThreeSizeTypography: true
                         )
                     }
+                } else if sourceFilter == .kanripoBooks {
+                    if !combinedResults.isEmpty {
+                        combinedResultSection
+                    } else if isSearchingKanripo {
+                        combinedLoadingSection
+                    } else if let error = kanripo.error {
+                        kanripoUnavailablePanel(error)
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                        EmptyStatePanel(
+                            title: LocalizedStringKey(KanripoCopy.text("No Kanripo Books")),
+                            message: LocalizedStringKey(KanripoCopy.text("Try a Chinese title or author, like 論語 (论语) or 司馬遷 (司马迁).")),
+                            systemImage: "books.vertical",
+                            usesThreeSizeTypography: true
+                        )
+                    }
                 } else if sourceFilter == .liberLiberAudiobooks || sourceFilter == .liberLiberText {
                     if !combinedResults.isEmpty {
                         combinedResultSection
@@ -775,13 +821,14 @@ struct BrowseView: View {
 
     private var isSearchingCurrentSource: Bool {
         switch sourceFilter {
-        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora || isSearchingProjectBenYehuda
+        case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora || isSearchingProjectBenYehuda || isSearchingKanripo
         case .gutenberg: isSearchingGutenberg
         case .wolneAudiobooks, .wolneText: isSearchingWolne
         case .liberLiberAudiobooks, .liberLiberText: isSearchingLiberLiber
         case .litteratureAudioAudiobooks: isSearchingLitteratureAudio
         case .aozoraBunkoBooks: isSearchingAozora
         case .projectBenYehudaBooks: isSearchingProjectBenYehuda
+        case .kanripoBooks: isSearchingKanripo
         case .librivox, .collections: catalogStore.isSearching
         }
     }
@@ -799,6 +846,7 @@ struct BrowseView: View {
                 case .litteratureAudioAudiobooks: !combinedResults.isEmpty
                 case .aozoraBunkoBooks: !combinedResults.isEmpty
                 case .projectBenYehudaBooks: !combinedResults.isEmpty
+                case .kanripoBooks: !combinedResults.isEmpty
                 case .gutenberg: !gutenbergResults.isEmpty
                 case .librivox, .collections: !catalogStore.results.isEmpty
                 }
@@ -1047,6 +1095,12 @@ struct BrowseView: View {
                 await searchProjectBenYehuda(term, searchID: benYehudaID)
                 await refreshCombinedResults(term: term, searchID: combinedID)
             }
+            let kanripoID = kanripoSearchID
+            kanripoTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchKanripo(term, searchID: kanripoID)
+                await refreshCombinedResults(term: term, searchID: combinedID)
+            }
         case .wolneAudiobooks, .wolneText:
             let wolneID = wolneSearchID
             let combinedID = UUID()
@@ -1104,6 +1158,17 @@ struct BrowseView: View {
                 await searchProjectBenYehuda(term, searchID: benYehudaID)
                 await refreshProjectBenYehudaOnlyResults(term: term, searchID: combinedID)
             }
+        case .kanripoBooks:
+            let kanripoID = kanripoSearchID
+            let combinedID = UUID()
+            combinedSearchID = combinedID
+            combinedResults = []
+            kanripoResults = []
+            kanripoTask = Task {
+                guard !Task.isCancelled else { return }
+                await searchKanripo(term, searchID: kanripoID)
+                await refreshKanripoOnlyResults(term: term, searchID: combinedID)
+            }
         case .collection:
             guard let selectedCollection else { return }
             let collectionQuery = term.isEmpty
@@ -1140,6 +1205,7 @@ struct BrowseView: View {
             let litterature = litteratureAudioTask
             let aozora = aozoraTask
             let benYehuda = projectBenYehudaTask
+            let kanripoRequest = kanripoTask
             await withTaskCancellationHandler {
                 await libriVox?.value
                 await gutenberg?.value
@@ -1148,6 +1214,7 @@ struct BrowseView: View {
                 await litterature?.value
                 await aozora?.value
                 await benYehuda?.value
+                await kanripoRequest?.value
             } onCancel: {
                 libriVox?.cancel()
                 gutenberg?.cancel()
@@ -1156,10 +1223,11 @@ struct BrowseView: View {
                 litterature?.cancel()
                 aozora?.cancel()
                 benYehuda?.cancel()
+                kanripoRequest?.cancel()
             }
         } else {
             // Only one of these tasks can be created by the exclusive switch.
-            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask ?? projectBenYehudaTask
+            let request = gutenbergTask ?? librivoxTask ?? wolneTask ?? liberLiberTask ?? litteratureAudioTask ?? aozoraTask ?? projectBenYehudaTask ?? kanripoTask
             await withTaskCancellationHandler {
                 await request?.value
             } onCancel: {
@@ -1181,6 +1249,7 @@ struct BrowseView: View {
             litteratureAudio: litteratureAudioResults,
             aozoraBunko: aozoraResults,
             projectBenYehuda: projectBenYehudaResults,
+            kanripo: kanripoResults,
             preferredLanguages: selectedLanguages
         )
     }
@@ -1219,6 +1288,11 @@ struct BrowseView: View {
         projectBenYehudaSearchID = UUID()
         projectBenYehudaResults = []
         isSearchingProjectBenYehuda = false
+        kanripoTask?.cancel()
+        kanripoTask = nil
+        kanripoSearchID = UUID()
+        kanripoResults = []
+        isSearchingKanripo = false
         combinedSearchID = UUID()
         combinedResults = []
         invalidateGutenbergSearch()
@@ -1403,6 +1477,35 @@ struct BrowseView: View {
         )
     }
 
+    private func searchKanripo(_ term: String, searchID: UUID) async {
+        guard kanripoSearchID == searchID,
+              kanripoEnabled,
+              !term.isEmpty,
+              !Task.isCancelled else { return }
+        isSearchingKanripo = true
+        defer {
+            if kanripoSearchID == searchID { isSearchingKanripo = false }
+        }
+        await kanripo.loadIfNeeded()
+        guard kanripoSearchID == searchID, !Task.isCancelled else { return }
+        kanripoResults = kanripo.search(term)
+    }
+
+    private func refreshKanripoOnlyResults(term: String, searchID: UUID) async {
+        guard sourceFilter == .kanripoBooks,
+              combinedSearchID == searchID,
+              !Task.isCancelled else { return }
+        combinedResults = MergedSearchRanker().rank(
+            query: term,
+            libriVox: [],
+            gutenberg: [],
+            wolneLektury: [],
+            liberLiber: [],
+            kanripo: kanripoResults,
+            preferredLanguages: selectedLanguages
+        )
+    }
+
     private func searchGutenberg(_ term: String, searchID: UUID) async {
         guard sourceFilter == .gutenberg || sourceFilter == .all,
               gutenbergSearchID == searchID, !term.isEmpty, !Task.isCancelled else {
@@ -1491,6 +1594,7 @@ struct BrowseView: View {
         case .litteratureAudioAudiobooks: "Searching Litteratureaudio audiobooks"
         case .aozoraBunkoBooks: "Searching Aozora Bunko books"
         case .projectBenYehudaBooks: "Searching Project Ben-Yehuda books"
+        case .kanripoBooks: KanripoCopy.text("Searching Kanripo books")
         case .librivox: "Searching LibriVox"
         case .collections: "Loading collection"
         }
@@ -1580,6 +1684,22 @@ struct BrowseView: View {
         .padding(16)
         .raisedSurface()
         .accessibilityIdentifier("discover.benyehuda.unavailable")
+    }
+
+    private func kanripoUnavailablePanel(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(KanripoCopy.text("Kanripo catalog unavailable"))
+                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+            Text(error)
+                .voxFont(LibraryScreenTypography.card)
+                .foregroundStyle(Palette.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .raisedSurface()
+        .accessibilityIdentifier("discover.kanripo.unavailable")
     }
 
     private var activeWolneError: String? {
@@ -1831,6 +1951,42 @@ struct BrowseView: View {
                 }
                 .padding(14)
             }
+        case .kanripo(let work):
+            let metadata = "KANRIPO · READ WITH AI"
+            let script = KanripoScript.preferred()
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: work.displayTitle(script: script),
+                    author: work.authorLine(script: script),
+                    description: work.extent,
+                    coverURL: nil,
+                    metadata: metadata,
+                    accessory: .navigation,
+                    style: .card,
+                    descriptionLineLimit: 8
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+            } else {
+                HStack(spacing: 12) {
+                    CoverPlate(
+                        title: work.displayTitle(script: script),
+                        author: work.authorLine(script: script),
+                        coverURL: nil,
+                        size: 48,
+                        shape: .portrait
+                    )
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(work.displayTitle(script: script)).voxFont(LibraryScreenTypography.card, weight: .semibold).foregroundStyle(Palette.ink)
+                        Text(work.authorLine(script: script)).voxFont(LibraryScreenTypography.card).foregroundStyle(Palette.ink2)
+                        Text(metadata)
+                            .voxFont(LibraryScreenTypography.card, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.ink3)
+                }
+                .padding(14)
+            }
         case .projectBenYehuda(let work):
             let metadata = "PROJECT BEN-YEHUDA · HEBREW TEXT"
             if LayoutMetrics.isPad {
@@ -1920,6 +2076,8 @@ struct BrowseView: View {
             "Aozora Bunko"
         case .projectBenYehuda:
             "Project Ben-Yehuda"
+        case .kanripo:
+            "Kanripo"
         }
     }
 
@@ -1939,6 +2097,8 @@ struct BrowseView: View {
             selectedAozoraWork = work
         case .projectBenYehuda(let work):
             selectedProjectBenYehudaWork = work
+        case .kanripo(let work):
+            selectedKanripoWork = work
         }
     }
 
@@ -2175,6 +2335,10 @@ struct BrowseView: View {
 
     private var projectBenYehudaEnabled: Bool {
         ProjectBenYehudaSource.isEnabled(for: selectedLanguages)
+    }
+
+    private var kanripoEnabled: Bool {
+        KanripoSource.isEnabled(for: selectedLanguages)
     }
 
     private var discoverErrorMessage: String {

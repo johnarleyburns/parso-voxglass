@@ -1,6 +1,12 @@
 import SwiftUI
 import VoxglassCore
 
+enum KanripoCopy {
+    static func text(_ key: String) -> String {
+        NSLocalizedString(key, tableName: "Kanripo", bundle: .main, comment: "")
+    }
+}
+
 /// Preview/import sheet for a Liber Liber work. Audiobooks stream native MP3
 /// chapters; books use the site's EPUB download through Read with AI.
 struct LiberLiberBookPreview: View {
@@ -490,6 +496,171 @@ struct ProjectBenYehudaBookPreview: View {
             await playback.present(imported)
             guard playback.currentSession?.book.id == imported.book.id else {
                 throw ProjectBenYehudaError.noReadableText
+            }
+            showingNowPlaying = true
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}
+
+/// Preview/import sheet for a Kanripo Chinese text work. The source is
+/// text-only; the selected written standard is applied to the title, chapters,
+/// and speech language.
+struct KanripoBookPreview: View {
+    let work: KanripoWork
+    @Binding var showingNowPlaying: Bool
+
+    @EnvironmentObject private var libraryStore: LibraryStore
+    @Environment(KanripoStore.self) private var kanripo
+    @Environment(PlaybackCoordinator.self) private var playback
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var script: KanripoScript = .preferred()
+    @State private var isPreparing = false
+    @State private var error: String?
+
+    private var displayTitle: String {
+        work.displayTitle(script: script)
+    }
+
+    private var displayAuthors: String {
+        work.authorLine(script: script)
+    }
+
+    var body: some View {
+        ZStack {
+            VoxglassBackground()
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Image(systemName: "text.book.closed.fill")
+                            .font(.system(.largeTitle))
+                            .foregroundStyle(Palette.brass)
+                        Text(displayTitle)
+                            .voxFont(.title, weight: .bold)
+                            .foregroundStyle(Palette.ink)
+                        Text(displayAuthors)
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+                        if let dynasty = work.dynasty, !dynasty.isEmpty {
+                            Text(dynasty)
+                                .voxFont(.caption)
+                                .foregroundStyle(Palette.ink3)
+                        }
+
+                        Picker(KanripoCopy.text("Text"), selection: $script) {
+                            Text(KanripoCopy.text("Simplified")).tag(KanripoScript.hans)
+                            Text(KanripoCopy.text("Traditional")).tag(KanripoScript.hant)
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("kanripo.script")
+
+                        Label(KanripoCopy.text("Kanseki Repository (Kanripo) · Chinese text"), systemImage: "text.book.closed")
+                            .voxFont(.caption, weight: .bold)
+                            .foregroundStyle(Palette.brass)
+
+                        Text(KanripoCopy.text(
+                            script == .hans
+                                ? "Voxglass will download this premodern Chinese text once, keep it on this iPhone, and read it aloud with a Simplified Chinese system voice. The Kanripo transcription is licensed CC BY-SA 4.0."
+                                : "Voxglass will download this premodern Chinese text once, keep it on this iPhone, and read it aloud with a Traditional Chinese system voice. The Kanripo transcription is licensed CC BY-SA 4.0."
+                        ))
+                            .voxFont(.body)
+                            .foregroundStyle(Palette.ink2)
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 6) {
+                                Text(work.baseEdition)
+                                    .voxFont(.caption2, weight: .bold)
+                                    .foregroundStyle(Palette.brass)
+                                Text(work.category)
+                                    .voxFont(.caption2, weight: .bold)
+                                    .foregroundStyle(Palette.ink2)
+                                if !work.subcategory.isEmpty {
+                                    Text(work.subcategory)
+                                        .voxFont(.caption2, weight: .bold)
+                                        .foregroundStyle(Palette.ink2)
+                                }
+                            }
+                            if let extent = work.extent, !extent.isEmpty {
+                                Text(String(format: KanripoCopy.text("Extent: %@"), extent))
+                                    .voxFont(.caption2)
+                                    .foregroundStyle(Palette.ink3)
+                            }
+                            Text(KanripoCopy.text("Wenyuange Siku Quanshu (1782) edition. Premodern text; the transcription is CC BY-SA 4.0."))
+                                .voxFont(.caption)
+                                .foregroundStyle(Palette.ink3)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if work.lowPunctuation {
+                                Text(KanripoCopy.text("This is an unpunctuated WYG edition; Read with AI may pause less naturally."))
+                                    .voxFont(.caption)
+                                    .foregroundStyle(Palette.brass)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            if work.mixedWitness {
+                                Text(KanripoCopy.text("This WYG edition contains some secondary SBCK witness markers."))
+                                    .voxFont(.caption)
+                                    .foregroundStyle(Palette.ink3)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Text(KanripoCopy.text("Main text only; interlinear commentary is omitted where present. Kanripo has no native audio, so this is a Books-only source."))
+                                .voxFont(.caption)
+                                .foregroundStyle(Palette.ink3)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text(String(format: KanripoCopy.text("Source: %@"), work.sourceURL.absoluteString))
+                                .voxFont(.caption2)
+                                .foregroundStyle(Palette.ink3)
+                                .textSelection(.enabled)
+                        }
+
+                        Button {
+                            Task { await addAndPreview() }
+                        } label: {
+                            HStack {
+                                if isPreparing { ProgressView() }
+                                Text(isPreparing ? "Preparing…" : "Preview with Read with AI")
+                                    .frame(maxWidth: .infinity)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Palette.brass)
+                        .disabled(isPreparing)
+                    }
+                    .padding(24)
+                }
+                .navigationTitle("Book Preview")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+                .alert("Couldn't Prepare Book", isPresented: Binding(
+                    get: { error != nil },
+                    set: { if !$0 { error = nil } }
+                )) {
+                    Button("OK", role: .cancel) { error = nil }
+                } message: {
+                    Text(error ?? "")
+                }
+            }
+        }
+    }
+
+    private func addAndPreview() async {
+        isPreparing = true
+        defer { isPreparing = false }
+        do {
+            let request = try await KanripoTextImporter.downloadAndPrepare(
+                work: work,
+                script: script
+            )
+            guard let imported = await libraryStore.importReadWithAI(request) else {
+                throw KanripoError.noReadableText
+            }
+            await playback.present(imported)
+            guard playback.currentSession?.book.id == imported.book.id else {
+                throw KanripoError.noReadableText
             }
             showingNowPlaying = true
             dismiss()

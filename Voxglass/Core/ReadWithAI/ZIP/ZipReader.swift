@@ -20,13 +20,13 @@ public enum ZipReaderError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notAZipFile:
-            return "This file is not a valid EPUB archive."
+            return "This file is not a valid archive."
         case .unsupportedCompression(let method):
-            return "This EPUB uses an unsupported ZIP compression method (\(method))."
+            return "This archive uses an unsupported ZIP compression method (\(method))."
         case .fileTooLarge:
-            return "This EPUB contains a file that is too large to import."
+            return "This archive contains a file that is too large to import."
         case .dataCorrupt(let detail):
-            return "This EPUB is damaged or incomplete: \(detail)."
+            return "This archive is damaged or incomplete: \(detail)."
         }
     }
 }

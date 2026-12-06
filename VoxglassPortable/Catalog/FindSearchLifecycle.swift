@@ -74,11 +74,13 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
     case aozoraBunkoBooks
     /// Hebrew Project Ben-Yehuda books (rights-vetted text works).
     case projectBenYehudaBooks
+    /// Chinese Kanripo books (Tier A WYG premodern text works).
+    case kanripoBooks
 
     public enum SearchDestination: Equatable, Sendable {
         case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText,
              liberLiberAudiobooks, liberLiberText, litteratureAudioAudiobooks,
-             aozoraBunkoBooks, projectBenYehudaBooks, none
+             aozoraBunkoBooks, projectBenYehudaBooks, kanripoBooks, none
     }
 
     public func searchDestination(hasSelectedCollection: Bool) -> SearchDestination {
@@ -94,6 +96,7 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
         case .litteratureAudioAudiobooks: .litteratureAudioAudiobooks
         case .aozoraBunkoBooks: .aozoraBunkoBooks
         case .projectBenYehudaBooks: .projectBenYehudaBooks
+        case .kanripoBooks: .kanripoBooks
         }
     }
 }

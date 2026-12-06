@@ -1,0 +1,397 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Kanripo Books": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo Books"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo 古籍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo 古籍"
+          }
+        }
+      }
+    },
+    "No Kanripo Books": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Kanripo Books"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有 Kanripo 古籍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有 Kanripo 古籍"
+          }
+        }
+      }
+    },
+    "Try a Chinese title or author, like 論語 (论语) or 司馬遷 (司马迁).": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try a Chinese title or author, like 論語 (论语) or 司馬遷 (司马迁)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试试中文书名或作者，例如《论语》或司马迁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試試中文書名或作者，例如《論語》或司馬遷。"
+          }
+        }
+      }
+    },
+    "Searching Kanripo books": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching Kanripo books"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在搜索 Kanripo 古籍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在搜尋 Kanripo 古籍"
+          }
+        }
+      }
+    },
+    "Kanripo catalog unavailable": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo catalog unavailable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo 目录不可用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo 目錄無法使用"
+          }
+        }
+      }
+    },
+    "Kanseki Repository (Kanripo) · Chinese text": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository (Kanripo) · Chinese text"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository（Kanripo）· 中文古籍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository（Kanripo）· 中文古籍"
+          }
+        }
+      }
+    },
+    "Text": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字"
+          }
+        }
+      }
+    },
+    "Simplified": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simplified"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "简体"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "簡體"
+          }
+        }
+      }
+    },
+    "Traditional": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traditional"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繁体"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繁體"
+          }
+        }
+      }
+    },
+    "Voxglass will download this premodern Chinese text once, keep it on this iPhone, and read it aloud with a Simplified Chinese system voice. The Kanripo transcription is licensed CC BY-SA 4.0.": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxglass will download this premodern Chinese text once, keep it on this iPhone, and read it aloud with a Simplified Chinese system voice. The Kanripo transcription is licensed CC BY-SA 4.0."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxglass 会下载这部中文古籍一次，保存在这台 iPhone 上，并用简体中文系统语音朗读。Kanripo 转录文本采用 CC BY-SA 4.0 许可。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxglass 會下載這部中文古籍一次，保存在這台 iPhone 上，並用繁體中文系統語音朗讀。Kanripo 轉錄文本採用 CC BY-SA 4.0 授權。"
+          }
+        }
+      }
+    },
+    "Voxglass will download this premodern Chinese text once, keep it on this iPhone, and read it aloud with a Traditional Chinese system voice. The Kanripo transcription is licensed CC BY-SA 4.0.": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxglass will download this premodern Chinese text once, keep it on this iPhone, and read it aloud with a Traditional Chinese system voice. The Kanripo transcription is licensed CC BY-SA 4.0."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxglass 会下载这部中文古籍一次，保存在这台 iPhone 上，并用繁体中文系统语音朗读。Kanripo 转录文本采用 CC BY-SA 4.0 许可。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxglass 會下載這部中文古籍一次，保存在這台 iPhone 上，並用繁體中文系統語音朗讀。Kanripo 轉錄文本採用 CC BY-SA 4.0 授權。"
+          }
+        }
+      }
+    },
+    "Extent: %@": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extent: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "篇幅：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "篇幅：%@"
+          }
+        }
+      }
+    },
+    "Wenyuange Siku Quanshu (1782) edition. Premodern text; the transcription is CC BY-SA 4.0.": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenyuange Siku Quanshu (1782) edition. Premodern text; the transcription is CC BY-SA 4.0."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文渊阁四库全书（1782 年）版本。古籍原文；转录文本采用 CC BY-SA 4.0 许可。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文淵閣四庫全書（1782 年）版本。古籍原文；轉錄文本採用 CC BY-SA 4.0 授權。"
+          }
+        }
+      }
+    },
+    "This is an unpunctuated WYG edition; Read with AI may pause less naturally.": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is an unpunctuated WYG edition; Read with AI may pause less naturally."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是未加标点的文渊阁版本；AI 朗读的停顿可能不够自然。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這是未加標點的文淵閣版本；AI 朗讀的停頓可能不夠自然。"
+          }
+        }
+      }
+    },
+    "This WYG edition contains some secondary SBCK witness markers.": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This WYG edition contains some secondary SBCK witness markers."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文渊阁版本包含部分 SBCK 次要版本标记。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文淵閣版本包含部分 SBCK 次要版本標記。"
+          }
+        }
+      }
+    },
+    "Main text only; interlinear commentary is omitted where present. Kanripo has no native audio, so this is a Books-only source.": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main text only; interlinear commentary is omitted where present. Kanripo has no native audio, so this is a Books-only source."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅保留正文；如有夹注已省略。Kanripo 没有原生音频，因此这是纯图书来源。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅保留正文；如有夾註已省略。Kanripo 沒有原生音訊，因此這是純圖書來源。"
+          }
+        }
+      }
+    },
+    "Source: %@": {
+      "comment": "",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来源：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "來源：%@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

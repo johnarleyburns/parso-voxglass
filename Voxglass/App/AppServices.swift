@@ -15,6 +15,7 @@ final class AppServices: ObservableObject {
     let litteratureAudioStore: LitteratureAudioStore
     let aozoraBunkoStore: AozoraBunkoStore
     let projectBenYehudaStore: ProjectBenYehudaStore
+    let kanripoStore: KanripoStore
     let playbackCoordinator: PlaybackCoordinator
     /// The shared platform bridge; CarPlay review metadata routes through it.
     let playbackBridge: any PlaybackPlatformBridge
@@ -53,6 +54,7 @@ final class AppServices: ObservableObject {
         self.litteratureAudioStore = LitteratureAudioStore()
         self.aozoraBunkoStore = AozoraBunkoStore()
         self.projectBenYehudaStore = ProjectBenYehudaStore()
+        self.kanripoStore = KanripoStore()
         self.playbackBridge = playbackBridge
         self.playbackCoordinator = PlaybackCoordinator(
             engine: audioEngine,
@@ -375,6 +377,35 @@ extension AppServices {
 
             // Also import a vetted Project Ben-Yehuda work so Find and the
             // library can show the new Hebrew Read with AI source.
+        }
+        if language.id == "zho" {
+            // Chinese marketing screenshots need a deterministic LibriVox
+            // title, plus a Kanripo work in My Books to show the new source.
+            do {
+                let metadata = try await client.metadata(for: "art_of_war_chinese_1506_librivox")
+                _ = await libraryStore.importInternetArchiveItem(
+                    metadata,
+                    sourceKind: .librivox
+                )
+            } catch {
+                print("Screenshot seed: Chinese LibriVox art_of_war failed: \(error)")
+            }
+            await kanripoStore.loadIfNeeded()
+            if let work = kanripoStore.search("子夏易傳").first
+                ?? kanripoStore.works.first {
+                do {
+                    let script: KanripoScript =
+                        ScreenshotAutomation.language == "zh-Hans" ? .hans : .hant
+                    var request = try await KanripoTextImporter.downloadAndPrepare(
+                        work: work,
+                        script: script
+                    )
+                    request.isPending = false
+                    _ = await libraryStore.importReadWithAI(request)
+                } catch {
+                    print("Screenshot seed: Kanripo \(work.workID) failed: \(error)")
+                }
+            }
         }
         if language.id == ProjectBenYehudaSource.languageID {
             await projectBenYehudaStore.loadIfNeeded()
