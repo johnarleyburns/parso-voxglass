@@ -85,3 +85,18 @@ The website assets are the PNG captures resized to the existing webp dimensions:
 - iPhone: 900 × 1955
 - iPad: 1200 × 1600
 - Watch: 416 × 496
+
+## Capture runs
+
+| Locale | Device | Run |
+| --- | --- | --- |
+| en | iPhone | 47707172873 |
+| en | iPad | 47707175087 |
+| en | Watch | 47707177558 |
+| de | iPhone | 47707180228 |
+| de | iPad | 47707182794 |
+| de | Watch | 47707185239 |
+
+The artifact names are `screenshots-iphone-pair`, `screenshots-ipad-pair` and
+`screenshots-watch-pair`; language captures live under an `en/` or `de/`
+subdirectory. The combined workflow artifact is `app-store-screenshots`.
