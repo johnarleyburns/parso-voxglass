@@ -22,13 +22,14 @@ linked above.
 
 | Locale | iPhone | iPad | Watch |
 | --- | --- | --- | --- |
-| en-US / en-GB | 10 (5 dark + 5 light) | 10 (5 dark + 5 light) | 4 (2 dark + 2 light) |
-| de-DE | 8 (4 dark + 4 light) | 8 (4 dark + 4 light) | 4 (2 dark + 2 light) |
+| en-US / en-GB | 10 (5 dark + 5 light) | 10 (5 dark + 5 light) | 2 (watchOS is always dark) |
+| de-DE | 8 (4 dark + 4 light) | 8 (4 dark + 4 light) | 2 (watchOS is always dark) |
 
 The full English set includes the Listen shelf and optional Support screen.
 Localized store sets use the four-screen localized sequence (Now Playing, My
 Books, Find, Settings) so no English generated copy can leak into a localized
-shot.
+shot. Watch screenshots are dark-only: watchOS has no light appearance, so the
+old light/dark pairs were duplicates.
 
 ## Review findings fixed in this change
 
@@ -42,7 +43,8 @@ shot.
 3. **The Listen shot contained a truncated “Your reading” card** (`… wit…` and
    `Longest day: T`). Screenshot seeds now hide that generated card.
 4. **Localized iPad light Now Playing was missing** from the published set.
-   The listing now uploads eight localized iPad screens.
+   The listing now uploads eight localized iPad screens. The watch set dropped
+   duplicate light/dark pairs: watchOS has no light appearance.
 5. **Existing App Info localizations were never updated** when the localized
    name, subtitle or privacy URL changed. The publisher now patches the existing
    App Info record.

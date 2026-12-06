@@ -48,11 +48,10 @@ SCREENSHOT_FILES = {
     ipad-find.png
     ipad-settings.png
   ],
+  # watchOS has no light appearance; the light captures are duplicates.
   "APP_WATCH_SERIES_10" => %w[
     watch-dark-home.png
     watch-dark-player.png
-    watch-light-home.png
-    watch-light-player.png
   ]
 }.freeze
 
@@ -77,11 +76,10 @@ LOCALIZED_SCREENSHOT_FILES = {
     ipad-find.png
     ipad-settings.png
   ],
+  # watchOS has no light appearance; the light captures are duplicates.
   "APP_WATCH_SERIES_10" => %w[
     watch-dark-home.png
     watch-dark-player.png
-    watch-light-home.png
-    watch-light-player.png
   ]
 }.freeze
 
