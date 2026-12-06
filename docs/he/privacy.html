@@ -65,6 +65,24 @@
   .lang-links a[aria-current="true"] { color: var(--ink); }
   .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
   @media (max-width: 720px) { .nav .lang-select { display: none; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  .catalog-claim { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.35; }
+  .libriVox-count { color: var(--muted); font-weight: 650; }
+  .lede .libriVox-count { display: inline; font-size: inherit; }
+  .stats .libriVox-count, .card .libriVox-count { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
+  html[lang="zh-Hans"] .hero h1, html[lang="zh-Hant"] .hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
+  html[dir="rtl"] .nav .lang-select { margin-left: 0; margin-right: 10px; }
+  html[dir="rtl"] .stats > div { border-left: 0; border-right: 1px solid var(--line); }
+  html[dir="rtl"] .stats > div:first-child { border-right: 0; padding-right: 0; padding-left: 26px; }
+  @media (max-width: 720px) {
+    .nav .lang-select { display: none; }
+    html[dir="rtl"] .stats > div:nth-child(odd) { border-right: 0; padding-right: 0; }
+  }
 </style>
 <link href="https://johnarleyburns.github.io/parso-voxglass/heprivacy.html" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/privacy.html" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/en-gb/privacy.html" hreflang="en-GB" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/privacy.html" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fr/privacy.html" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/es/privacy.html" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/it/privacy.html" hreflang="it" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pt-br/privacy.html" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/nl/privacy.html" hreflang="nl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pl/privacy.html" hreflang="pl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fi/privacy.html" hreflang="fi" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/ja/privacy.html" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hans/privacy.html" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hant/privacy.html" hreflang="zh-Hant" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/he/privacy.html" hreflang="he" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/privacy.html" hreflang="x-default" rel="alternate"/><meta content="he_IL" property="og:locale"/></head>
 <body>
@@ -83,7 +101,7 @@
 <h2>גישה לרשת</h2>
 <p>Voxglass יוצר קשר עם LibriVox, Project Gutenberg ו-Internet Archive רק כאשר אתה מחפש בקטלוגים שלהם או בוחר תוכן להורדה או הפעלה. ארכיון האינטרנט משרת את האודיו של LibriVox ויצירות אמנות קשורות. ספקים אלה מקבלים את מידע הרשת הרגיל הדרוש כדי לענות על בקשתך, כגון כתובת ה-IP שלך ופרטי הבקשה, במסגרת מדיניות הפרטיות שלהם.</p>
 <p>כאשר פולנית מופעלת, Voxglass גם יוצר קשר עם Wolne Lektury עבור אודיו וטקסט EPUB מקורי בפולנית. Wolne Lektury מקבל את אותו מידע רשת רגיל שתואר לעיל.</p>
-<p>ספריות ישירות: כאשר פולנית מופעלת, Voxglass גם יוצר קשר עם Wolne Lektury; כאשר איטלקית מופעלת, הוא גם יוצר קשר עם Liber Liber עבור אודיו איטלקי ילידים וטקסט EPUB; כאשר צרפתית מופעלת, הוא גם יוצר קשר עם Litteratureaudio (litteratureaudio.com), המופעל על ידי Des Livres à Lire et à Entendre, לצורך הקלטות אודיו צרפתיות ילידים; כאשר יפנית מופעלת, הוא גם יוצר קשר עם Aozora Bunko עבור טקסט יפני ברשות הציבור; כאשר העברית מופעלת, הוא גם יוצר קשר עם פרויקט בן-יהודה עבור טקסט עברי שנבדק על ידי זכויות. ספקים אלה מקבלים את אותו מידע רשת רגיל שתואר לעיל.</p>
+<p>ספריות ישירות: כאשר פולנית מופעלת, Voxglass יוצר קשר גם עם Wolne Lektury; כאשר איטלקית מופעלת, גם עם Liber Liber עבור שמע איטלקי מקורי וטקסט EPUB; כאשר צרפתית מופעלת, גם עם Litteratureaudio (litteratureaudio.com), המופעל על ידי Des Livres à Lire et à Entendre, עבור הקלטות שמע צרפתיות מקוריות; כאשר יפנית מופעלת, גם עם Aozora Bunko עבור טקסט יפני בנחלת הכלל; כאשר עברית מופעלת, גם עם Project Ben-Yehuda עבור טקסט עברי שנבדק לזכויות. ספקים אלה מקבלים את אותו מידע רשת רגיל שתואר לעיל.</p>
 <p>Voxglass משתמשת גם בשירותים המסופקים על ידי אפל כגון StoreKit ו-App Store. התנאים ומדיניות הפרטיות של אפל עצמה חלים על שירותים אלה.</p>
 <h2>שימור והבחירות שלך</h2>
 <p>הנתונים המקומיים נשארים במכשיר שלך עד שתמחק אותם, תסיר את האפליקציה או תנקה את התוכן הרלוונטי. כדי להסיר את הנתונים שלך, מחק את פריטי הספרייה הרלוונטיים או הסר את האפליקציה מהמכשיר שלך.</p>

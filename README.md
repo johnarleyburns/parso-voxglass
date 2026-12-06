@@ -74,6 +74,11 @@ collection, regenerates the per-language book counts in `LibriVoxLanguageCounts.
 archive.org has started using a language value that no entry claims — add it to the right entry (or a
 new one) and run it again.
 
+Find and Settings show the curated core list from `LibriVoxLanguage.primary`: English, German,
+French, Spanish, Italian, Portuguese, Dutch, Polish, Finnish, Japanese, Chinese (both written
+standards), and Hebrew, plus the device language. The full collection stays available behind
+**All Languages**, so Russian, Latin, Ancient Greek, and the long tail are never removed.
+
 **Direct libraries:** Polish, Italian, French, Japanese, and Hebrew have optional direct libraries.
 When Polish is enabled, the Find catalogue menu exposes **Wolne Lektury Audiobooks** and **Wolne
 Lektury Books** as independent sources; when Italian is enabled it exposes **Liber Liber Audiobooks**
@@ -186,7 +191,7 @@ updates; do not add them to the live per-language claims until a dedupe and qual
 | 3 | Italian | Liber Liber | 106 audiolibri | 5,093 e-books (2,785 EPUB) | Shipped |
 | 4 | Hebrew | Project Ben-Yehuda | — | 22,993 rights-vetted text works | **Shipped text-only** |
 | 5 | Japanese | Aozora Bunko | — | 17,345 Japan-PD text works (all Aozora-hosted) | **Shipped text-only** |
-| 6 | Chinese | Chinese Text Project | — | 46,000+ texts/editions | Needs API/permission |
+| 6 | Chinese | Kanripo Books | — | ~3,300–3,400 WYG text works (upper bound) | **Researched — text-only** (`design/chinese-text-project-research.md`) |
 
 ### 1. French — Litteratureaudio (shipped, audio-only)
 
@@ -266,13 +271,23 @@ Full research: `design/aozora-bunko-japanese-research.md`.
 - Impact: Japanese AI narration grows from 21 Gutenberg EPUBs to roughly 17,350 works. No native audio
   is added.
 
-### 6. Chinese — Chinese Text Project
+### 6. Chinese — Kanripo Books (researched, text-only)
 
-- 46,000+ premodern texts and editions. This is classical/literary Chinese, not modern Chinese.
-- Integration: use an API or a permission arrangement; the site's terms restrict scraping. Convert
-  transcriptions to EPUB and preserve the source edition metadata.
-- Impact: Chinese AI narration grows from 443 Gutenberg EPUBs to roughly 46,443 texts before dedupe.
-  No native audio is added.
+Full report: `design/chinese-text-project-research.md`.
+
+- Chinese Text Project is **not viable**: its terms reserve rights in non-public-domain content,
+  prohibit automated bulk downloads, sit behind a Cloudflare challenge, and require an API key or
+  registered institutional IP for full text. Its “46,000+ texts” are mostly Wiki OCR; the live API
+  exposes 139 curated books and 46,085 Wiki items.
+- Ship **Kanripo Books (Kanseki Repository)** instead: a static GitHub corpus under **CC BY-SA 4.0**,
+  with 9,349 text repositories and 5,176 core KR1–KR5 repositories. Tier A is the 1782 Wenyuange Siku
+  Quanshu subset, with an upper planning bound of **~3,300–3,400** works after verifying each
+  repository's actual `BASEEDITION`.
+- Exclude modern editions (`tls`), the 2004 Zhonghua daozang, KR6 Buddhist canon, translations, and
+  unpunctuated/commentary-heavy works unless a narration-quality gate passes.
+- Integration: bundled index, per-work ZIP (`Readme.org` + chapter `.txt`) → `.voxtext`, `zho` gate,
+  script-aware Chinese voice matching, Chinese-specific duration clock (~4.5 cps), and a Books-only
+  contract exception. No native audio. LibriVox Chinese is 26 items / 82.6 hours.
 
 ### Secondary EPUB-only candidates
 

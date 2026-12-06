@@ -223,6 +223,24 @@
   .lang-links a[aria-current="true"] { color: var(--ink); }
   .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
   @media (max-width: 720px) { .nav .lang-select { display: none; } }
+
+  .lang-select { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 250, 242, 0.8); color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 7px 10px; margin-left: 10px; }
+  .lang-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 18px; }
+  .lang-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 650; }
+  .lang-links a[aria-current="true"] { color: var(--ink); }
+  .translation-note { border: 1px solid var(--line); border-radius: 12px; background: rgba(154, 100, 46, 0.08); color: var(--muted); font-size: 13px; padding: 12px 14px; margin: 0 0 24px; }
+  .catalog-claim { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.35; }
+  .libriVox-count { color: var(--muted); font-weight: 650; }
+  .lede .libriVox-count { display: inline; font-size: inherit; }
+  .stats .libriVox-count, .card .libriVox-count { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
+  html[lang="zh-Hans"] .hero h1, html[lang="zh-Hant"] .hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
+  html[dir="rtl"] .nav .lang-select { margin-left: 0; margin-right: 10px; }
+  html[dir="rtl"] .stats > div { border-left: 0; border-right: 1px solid var(--line); }
+  html[dir="rtl"] .stats > div:first-child { border-right: 0; padding-right: 0; padding-left: 26px; }
+  @media (max-width: 720px) {
+    .nav .lang-select { display: none; }
+    html[dir="rtl"] .stats > div:nth-child(odd) { border-right: 0; padding-right: 0; }
+  }
 </style>
 <link href="https://johnarleyburns.github.io/parso-voxglass/fi/" rel="canonical"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/en-gb/" hreflang="en-GB" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/it/" hreflang="it" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pt-br/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/nl/" hreflang="nl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/pl/" hreflang="pl" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/fi/" hreflang="fi" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/ja/" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hans/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/zh-hant/" hreflang="zh-Hant" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/he/" hreflang="he" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-voxglass/" hreflang="x-default" rel="alternate"/><meta content="fi_FI" property="og:locale"/></head>
 <body>
@@ -259,7 +277,7 @@
 </div>
 </section>
 <section aria-label="Voxglass yhdellä silmäyksellä" class="wrap stats">
-<div><strong>150,000+</strong><span>kirjoja jokaisesta kirjastosta</span><small class="libriVox-count">(16 äänikirjaa suomeksi)</small><small class="catalog-claim" title="LibriVox + Project Gutenberg (Read with AI)">(3 713 kirjaa suomeksi)</small></div>
+<div><strong>150,000+</strong><span>kirjoja jokaisesta kirjastosta</span><small class="libriVox-count">(16 äänikirjaa suomeksi)</small><small class="catalog-claim" title="All Voxglass libraries">(3 713 kirjaa suomeksi)</small></div>
 <div><strong>16</strong><span>kieliä</span></div>
 <div><strong>0</strong><span>tilejä tai seurantalaitteita</span></div>
 <div><strong>Ilmainen</strong><span>ei mainoksia, ei tilausta</span></div>

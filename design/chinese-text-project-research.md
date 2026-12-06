@@ -18,7 +18,7 @@ The honest v1 is a **rights-vetted, narration-quality subset**, not all 9,349:
 
 - **Tier A (ship first):** KR1–KR5 works whose actual repository base edition is the **Wenyuange Siku Quanshu (WYG, 1782)**. The catalogue lists WYG for **3,437 entries**, but that is not the same as 3,437 master texts: a third-party audit of KR1 found 28 texts catalogued as WYG whose master branch is actually SBCK, plus 9 `tls` and 2 `CHANT` texts, and KR5 master branches are mostly HFL/Zhengtong Daozang/CK-KZ rather than WYG. After verifying the actual `BASEEDITION` and excluding missing/empty repos, the **upper planning bound is ~3,300–3,400**; the exact count is lower and comes from the generator. Underlying texts are premodern and public domain worldwide; the Kanripo transcription is CC BY-SA 4.0. Store punctuation density and warn on low-punctuation works; use the optional narration-quality gate if device QA requires it.
 - **Tier B (counsel):** add **SBCK** (Sibu congkan, 1919–1925) and **SJB** (Kanripo edition code; identify precisely before relying on it) editions: up to +1,673 catalogue entries. SBCK is pre-1930; identify `SJB`’s publication date/edition, then have counsel review the early-20th-century editorial layer.
-- **Tier C (defer):** **ZHDZ** (Zhonghua daozang, 2004), **KR6** Buddhist canon (CBETA/Taishō), and **`tls`** modern digital editions. Exclude from v1; they add modern editorial rights and, for CBETA, possible non-commercial terms.
+- **Tier C (defer):** **ZHDZ** (Zhonghua daozang, 2004), **KR6** Buddhist canon (CBETA/Taishō), and **`tls`** modern digital editions. KR5 master branches mostly use the 1988 三家本 Zhengtong Daozang or CK-KZ, which are modern reprints/editions; treat them as Tier C too. Exclude from v1; they add modern editorial rights and, for CBETA, possible non-commercial terms.
 - **Quality gate:** Kanripo’s WYG/SBCK transcriptions are academic, not narration-ready. They contain page markers, line-end `¶`, `# src:` comments, inline commentary in parentheses, and many texts have **no punctuation**. Prefer punctuated editions; exclude works below a punctuation threshold or show an explicit “narration may pause less naturally” warning. Do not silently insert punctuation.
 
 **Chinese Wikisource is the best fallback / later source**, not the v1: it is explicitly **CC BY-SA 4.0**, has an open MediaWiki API, and its texts are already punctuated and cleaned. But its 5.44M main-namespace pages are chapters, verses, and legal articles, not a work-level catalogue; a work-level extraction/dedupe pipeline does not exist in the repo yet. Kanripo gives Voxglass a work-level catalogue and static text now; Wikisource can add modern Chinese literature later.
@@ -131,7 +131,7 @@ Data Wiki bulk RDF:
 
 **Implication:** there is no licence that lets Voxglass redistribute ctext’s curated text, Wiki OCR, or translations in an app. The private-use and non-profit-academic allowances do not cover an app that ships text to users, and the optional tip/future monetization makes “non-commercial” unsafe. The API subscription is institutional and cannot be embedded in an iOS app without a server-side proxy; the app has no such proxy, and adding one would change the privacy model and cost structure.
 
-**Territory:** CTP is a US/China-hosted site with a worldwide copyright claim; it does not offer a territory-limited public-domain feed. Even where an individual ancient text is public domain, the site’s transcription/compilation terms are not territory-specific. Do not rely on a “PD in one country” argument to redistribute the site’s files.
+**Territory:** CTP is an internationally accessible site with a worldwide copyright claim; it does not offer a territory-limited public-domain feed. Even where an individual ancient text is public domain, the site’s transcription/compilation terms are not territory-specific. Do not rely on a “PD in one country” argument to redistribute the site’s files.
 
 **What must be excluded if ctext is ever licensed:** all translations (unless a specific public-domain translation is separately proven), all Wiki OCR without per-item rights confirmation, all commentary/annotation prose, Library scans, and the CTP name/logo in any endorsing way. A future deal would need a written commercial redistribution licence covering offline `.voxtext` copies, simplified conversion, and TTS narration.
 
@@ -150,7 +150,7 @@ Data Wiki bulk RDF:
 | Catalogue | `https://github.com/kanripo/KR-Catalog` — Org files under `KR/KR1a.txt` … `KR6v.txt`; **10,148 entries**, **10,026 unique titles**. |
 | Core KR1–KR5 | **5,298 catalogue entries**, **5,176 repositories**, **5,242 unique titles**. |
 | KR6 (Buddhist canon) | **4,850 entries**, **4,173 repositories**; mostly CBETA/Taishō — defer. |
-| Per-work files | `Readme.org` table of contents + one `.txt` per chapter/volume, UTF-8, Mandoku markers. |
+| Per-work files | `Readme.org` table of contents + one or more `.txt` files per chapter/volume, UTF-8, Mandoku markers. |
 | Raw work URL | `https://raw.githubusercontent.com/kanripo/{repo}/master/{file}.txt` |
 | ZIP URL | `https://codeload.github.com/kanripo/{repo}/zip/refs/heads/master` (tested: KR1a0001 = 78,035 bytes, 72 files, 160,163 bytes uncompressed). |
 | Branches | `master` plus edition branches such as `WYG`, `SBCK`, `tls`, `_data` (e.g. KR2b0007 has `SBCK`, `WYG`, `_data`, `master`; KR2a0001 has `master`, `tls`). |
@@ -193,9 +193,9 @@ Data Wiki bulk RDF:
 
 **Rights tiers:**
 
-1. **Tier A — WYG, KR1–KR5:** the catalogue lists WYG in 3,437 entries; after verifying the actual repository base edition and repo existence, the upper planning bound is ~3,300–3,400, with the exact count lower. Underlying works are premodern; core KR1–KR5 has no `近`/`民國` entries, and the catalogue's dated authors max out ≤1900 (the generator asserts this). Wenyuange Siku Quanshu was published in 1782; public domain worldwide. Kanripo transcription CC BY-SA 4.0. KR5 master branches are mostly HFL/Zhengtong Daozang/CK-KZ, so Tier A will be concentrated in KR1–KR4.
+1. **Tier A — WYG, KR1–KR5:** the catalogue lists WYG in 3,437 entries; after verifying the actual repository base edition and repo existence, the upper planning bound is ~3,300–3,400, with the exact count lower. Underlying works are premodern; core KR1–KR5 has no `近`/`民國` entries (`KR4g 別集類-近` is empty), and the catalogue's dated authors max out ≤1900 (the generator asserts this). Wenyuange Siku Quanshu was published in 1782; public domain worldwide. Kanripo transcription CC BY-SA 4.0. KR5 master branches are mostly HFL/Zhengtong Daozang/CK-KZ, so Tier A will be concentrated in KR1–KR4.
 2. **Tier B — SBCK/SJB, KR1–KR5:** up to +1,673 entries; SBCK is pre-1930, `SJB` must be identified. Early-20th-century editors/compilers may have a protected editorial layer in life+70 countries. Counsel review; do not ship by default.
-3. **Tier C — ZHDZ, KR6, `tls`:** modern editions/compilations; exclude. KR6 also carries CBETA/Taishō licensing complexity and possible non-commercial terms.
+3. **Tier C — ZHDZ, KR6, `tls`, KR5 reprints:** modern editions/compilations; exclude. KR5 master branches mostly use the 1988 三家本 Zhengtong Daozang or CK-KZ; KR6 carries CBETA/Taishō licensing complexity and possible non-commercial terms.
 4. **Quality tier — punctuation/commentary gate:** exact count from the generator. If a work has no punctuation and no usable paragraph breaks, exclude it from v1 or label it “narration may pause less naturally.” Do not insert punctuation silently.
 
 **Why Kanripo fits Voxglass:** it is the only alternative with a **work-level catalogue**, **static full text**, **no API key**, and a **clear reuse licence**. It maps directly onto the Aozora pattern: bundled index, live per-work fetch, `.voxtext` chapters, `zho` gate, text-only menu exception.
@@ -246,7 +246,7 @@ Data Wiki bulk RDF:
 - **Catalogue:** bundled index of the vetted set; exact count from the generator; upper planning bound **~3,300–3,400** for Tier A, **~4,900** with Tier B (before any optional narration-quality gate). The final Tier A count will be lower after actual-base-edition verification. Do not quote 9,349 or 46,000 as the shipped count.
 - **Text:** live GitHub ZIP → Mandoku parser → `.voxtext`; no native audio.
 - **Gate:** `zho` (existing picker id). **Speech:** `zh-Hans` / `zh-Hant` with script-aware voice matching.
-- **Contract:** Books-only exception, like Aozora (and PBY when it lands); no fake audiobook stream.
+- **Contract:** Books-only exception, like Aozora (and PBY when it lands); amend the README/`CLAUDE.md` direct-library wording to name Kanripo as a text-only provider and keep LibriVox Chinese separate. No fake audiobook stream.
 - **All:** included by default; independent failure isolation.
 - **Privacy:** same-PR disclosure naming Kanripo and GitHub.
 - **Duration:** Chinese ~4.5 characters/second, shared by import and playback.
@@ -619,11 +619,11 @@ Kanripo receives ordinary network information (IP address, request details) when
 
 Proposed English `docs/privacy.html`:
 
-> Direct libraries: When Polish is enabled, Voxglass contacts Wolne Lektury; when Italian is enabled, Liber Liber; when French is enabled, Litteratureaudio; when Japanese is enabled, Aozora Bunko; when Hebrew is enabled, Project Ben-Yehuda; when Chinese is enabled, Voxglass contacts Kanseki Repository (Kanripo) for public-domain Chinese texts. Kanripo catalogue search runs on-device. When you open or import a work, Voxglass downloads its text from GitHub (github.com/kanripo), which receives the same ordinary network information described above. These providers receive the ordinary network information necessary to answer your request, such as your IP address and request details, under their own privacy policies.
+> Direct libraries: When Polish is enabled, Voxglass contacts Wolne Lektury; when Italian is enabled, Liber Liber; when French is enabled, Litteratureaudio; when Japanese is enabled, Aozora Bunko; when Hebrew is enabled, Project Ben-Yehuda; when Chinese is enabled, Voxglass uses public-domain Chinese texts from Kanseki Repository (Kanripo). Kanripo catalogue search runs on-device. When you open or import a work, Voxglass downloads its text from GitHub (github.com/kanripo), which receives the same ordinary network information described above. These providers receive the ordinary network information necessary to answer your request, such as your IP address and request details, under their own privacy policies.
 
 Proposed in-app `SettingsView` sentence:
 
-> Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled, Liber Liber when Italian is enabled, Litteratureaudio when French is enabled, Aozora Bunko when Japanese is enabled, Project Ben-Yehuda when Hebrew is enabled, and Kanseki Repository (Kanripo) when Chinese is enabled. Kanripo search runs on-device; its text is downloaded from GitHub only when you preview or import a work. Those providers receive the ordinary network information needed to answer your request.
+> Direct libraries: Voxglass contacts Wolne Lektury when Polish is enabled, Liber Liber when Italian is enabled, Litteratureaudio when French is enabled, Aozora Bunko when Japanese is enabled, and Project Ben-Yehuda when Hebrew is enabled. When Chinese is enabled, Voxglass uses Kanseki Repository (Kanripo) texts; Kanripo search runs on-device, and its text is downloaded from GitHub only when you preview or import a work. Those providers receive the ordinary network information needed to answer your request.
 
 Name only providers that have actually shipped in the same release. If Project Ben-Yehuda has not landed yet, omit that clause; if another direct library is missing from the current copy, fix the whole sentence rather than adding Kanripo out of context.
 
@@ -646,7 +646,7 @@ Files to update in the same change:
 - Chinese is already an interface language (`zh-Hans`, `zh-Hant`); no `knownRegions`/`project.yml` change.
 - New menu/preview/error/privacy strings need all 16 app locales; provider name “Kanripo” stays untranslated; the Chinese name `漢籍リポジトリ` may appear in the preview/attribution. Also add localized “Chinese (Simplified)”/“Chinese (Traditional)” labels for the voice picker and missing-voice alerts.
 - Website: 12 privacy pages exist; update all generated pages. No new locale needed.
-- App Store screenshots: the screenshot script supports `zh-Hans`/`zh-Hant`. If the Find screenshot shows the expanded catalogue menu, regenerate those two; keep the provider name untranslated; do not add a fake “Audiobooks” label.
+- App Store screenshots: the screenshot script already has Chinese locales; verify the exact `zh-Hans`/`zh-Hant` arguments. If the Find screenshot shows the expanded catalogue menu, regenerate those two; keep the provider name untranslated; do not add a fake “Audiobooks” label.
 - Website feature list/roadmap and App Store listing should say “Kanripo Books” only, text-only; do not claim native audio.
 
 ### 4.14 Rollout sequence
