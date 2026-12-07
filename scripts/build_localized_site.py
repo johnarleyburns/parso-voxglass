@@ -816,6 +816,13 @@ def set_localized_images(soup: BeautifulSoup, locale: str) -> None:
     watch = soup.select_one(".watch-frame img")
     if watch:
         watch["src"] = f"{prefix}/watch-dark-home.webp"
+    byob = soup.select_one("#bring-your-own-book img")
+    if byob:
+        localized_shot = DOCS / "assets" / locale.lower() / "iphone-dark-add-book.webp"
+        if localized_shot.is_file():
+            byob["src"] = f"{prefix}/iphone-dark-add-book.webp"
+        else:
+            byob["src"] = "../assets/iphone-dark-add-book.webp"
 
 
 def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:

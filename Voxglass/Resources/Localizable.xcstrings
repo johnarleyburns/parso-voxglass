@@ -146610,6 +146610,309 @@
           }
         }
       }
+    },
+    "One audio file — the whole book as a single track." : {
+      "comment": "Add Audiobook local-folder requirement",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One audio file — the whole book as a single track."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One audio file — the whole book as a single track."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Audiodatei – das gesamte Buch als ein Track."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fichier audio — tout le livre en une seule piste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un archivo de audio: todo el libro en una sola pista."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un file audio: l'intero libro in un'unica traccia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um arquivo de áudio: o livro inteiro em uma única faixa."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén audiobestand — het hele boek als één track."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden plik audio — cała książka jako jedna ścieżka."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksi äänitiedosto – koko kirja yhtenä kappaleena."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Один аудиофайл — вся книга одной дорожкой."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ שמע אחד — כל הספר כרצועה אחת."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ένα αρχείο ήχου — ολόκληρο το βιβλίο ως ένα κομμάτι."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一个音频文件——整本书作为一条音轨。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一個音訊檔案——整本書作為一條音軌。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声ファイル1つ — 本全体を1つのトラックとして。"
+          }
+        }
+      }
+    },
+    "One .txt file listing chapter names and where each one starts." : {
+      "comment": "Add Audiobook local-folder requirement",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One .txt file listing chapter names and where each one starts."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One .txt file listing chapter names and where each one starts."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine .txt-Datei mit Kapitelnamen und der jeweiligen Startzeit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fichier .txt listant les noms des chapitres et leur point de départ."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un archivo .txt con los nombres de los capítulos y dónde empieza cada uno."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un file .txt con i nomi dei capitoli e il punto in cui inizia ciascuno."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um arquivo .txt listando os nomes dos capítulos e onde cada um começa."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén .txt-bestand met de namen van de hoofdstukken en waar elk hoofdstuk begint."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden plik .txt z nazwami rozdziałów i miejscem, w którym każdy się zaczyna."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksi .txt-tiedosto, jossa on lukujen nimet ja niiden alkukohdat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Один файл .txt со списком глав и их началом."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ .txt אחד שמפרט את שמות הפרקים והיכן כל אחד מתחיל."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ένα αρχείο .txt με τα ονόματα των κεφαλαίων και πού αρχίζει το καθένα."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一个 .txt 文件，列出各章节名称及其起始位置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一個 .txt 檔案，列出各章節名稱及其起始位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章名と各章の開始位置を記した .txt ファイル1つ。"
+          }
+        }
+      }
+    },
+    "Optional: an image file (JPEG, PNG, HEIC, etc.) to use as the cover." : {
+      "comment": "Add Audiobook local-folder requirement",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: an image file (JPEG, PNG, HEIC, etc.) to use as the cover."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: an image file (JPEG, PNG, HEIC, etc.) to use as the cover."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: eine Bilddatei (JPEG, PNG, HEIC usw.) als Cover."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif : un fichier image (JPEG, PNG, HEIC, etc.) pour la couverture."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional: un archivo de imagen (JPEG, PNG, HEIC, etc.) para usarlo como portada."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo: un file immagine (JPEG, PNG, HEIC ecc.) da usare come copertina."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional: um arquivo de imagem (JPEG, PNG, HEIC etc.) para usar como capa."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optioneel: een afbeeldingsbestand (JPEG, PNG, HEIC, enz.) als omslag."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcjonalnie: plik obrazu (JPEG, PNG, HEIC itp.) jako okładka."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valinnainen: kuvatiedosto (JPEG, PNG, HEIC jne.) kansikuvaksi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Необязательно: файл изображения (JPEG, PNG, HEIC и т. д.) для обложки."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אופציונלי: קובץ תמונה (JPEG, PNG, HEIC וכו') לשימוש ככריכה."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προαιρετικά: ένα αρχείο εικόνας (JPEG, PNG, HEIC κ.λπ.) για το εξώφυλλο."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选：一个图片文件（JPEG、PNG、HEIC 等）用作封面。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選用：一個圖片檔案（JPEG、PNG、HEIC 等）作為封面。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任意：表紙に使う画像ファイル（JPEG、PNG、HEIC など）。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

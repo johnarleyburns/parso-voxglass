@@ -166,11 +166,18 @@ import Testing
         "Transferring audio to Apple Watch",
         "Read a document with AI",
         "Choose an EPUB or text-based PDF from Files. Voxglass keeps a local text copy and reads it with the iPhone’s built-in voice.",
-        "Choose EPUB or PDF"
+        "Choose EPUB or PDF",
+        "Add Audiobook",
+        "Adding…",
+        "Choose Folder",
+        "Importing…",
+        "One audio file — the whole book as a single track.",
+        "One .txt file listing chapter names and where each one starts.",
+        "Optional: an image file (JPEG, PNG, HEIC, etc.) to use as the cover."
     ]
 
     @Test func staticPhoneLabelsAreTranslatedInEveryLocale() throws {
-        #expect(Self.staticPhoneKeys.count == 33)
+        #expect(Self.staticPhoneKeys.count == 40)
         for key in Self.staticPhoneKeys {
             let localizations = try Self.localizations(catalog: "Voxglass/Resources/Localizable.xcstrings", key: key)
             for language in supportedLanguages {
