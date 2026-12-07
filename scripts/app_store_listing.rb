@@ -626,6 +626,7 @@ def cancel_submission(api, app, version_string, confirm)
   }).fetch("data", [])
   puts "Review submissions: #{submissions.length}"
   target = nil
+  open_submissions = []
   submissions.each do |submission|
     state = submission.dig("attributes", "state")
     puts "  #{submission.fetch('id')} state=#{state} submitted=#{submission.dig('attributes', 'submittedDate')}"
@@ -633,13 +634,18 @@ def cancel_submission(api, app, version_string, confirm)
       "limit" => 50
     }).fetch("data", [])
     puts "    items=#{items.length}"
+    open_submissions << submission if %w[READY_FOR_REVIEW WAITING_FOR_REVIEW IN_REVIEW].include?(state) && !items.empty?
     items.each do |item|
       item_version = item.dig("relationships", "appStoreVersion", "data", "id")
-      puts "      #{item.fetch('id')} state=#{item.dig('attributes', 'state')} version=#{item_version || '-'} relationships=#{item.fetch('relationships', {}).keys.join(',')}"
+      puts "      #{item.fetch('id')} state=#{item.dig('attributes', 'state')} version=#{item_version || '-'}"
       if item_version == version_id && %w[READY_FOR_REVIEW WAITING_FOR_REVIEW IN_REVIEW].include?(state)
         target = submission
       end
     end
+  end
+  if target.nil? && open_submissions.length == 1
+    target = open_submissions.first
+    puts "Using the only open review submission #{target.fetch('id')}"
   end
 
   if target
