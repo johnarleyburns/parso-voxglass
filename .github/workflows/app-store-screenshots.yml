@@ -186,6 +186,7 @@ jobs:
           bash scripts/generate-app-store-screenshots.sh "${args[@]}"
 
       - name: Upload ${{ matrix.mode }} screenshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: screenshots-${{ matrix.mode }}
