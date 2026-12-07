@@ -611,6 +611,54 @@ def submit_version(api, app, version_string, build_number, confirm)
   puts "Submitted #{version_string} for review: state=#{result.dig('attributes', 'state')}"
 end
 
+def cancel_submission(api, app, version_string, confirm)
+  abort "Type CANCEL in --confirm to cancel the review submission" unless confirm == "CANCEL"
+  version = versions(api, app).find do |item|
+    item.dig("attributes", "versionString") == version_string
+  end
+  abort "No App Store version #{version_string} found for #{BUNDLE_ID}" unless version
+  version_id = version.fetch("id")
+  puts "Version #{version_string} (#{version_id}) state=#{version.dig('attributes', 'appStoreState')}"
+
+  submissions = api.get("/reviewSubmissions", {
+    "filter[app]" => app.fetch("id"),
+    "limit" => 50
+  }).fetch("data", [])
+  target = submissions.find do |submission|
+    state = submission.dig("attributes", "state")
+    next false unless %w[READY_FOR_REVIEW WAITING_FOR_REVIEW IN_REVIEW].include?(state)
+
+    items = api.get("/reviewSubmissions/#{submission.fetch('id')}/items", {
+      "limit" => 50
+    }).fetch("data", [])
+    items.any? { |item| item.dig("relationships", "appStoreVersion", "data", "id") == version_id }
+  end
+
+  if target
+    puts "Canceling review submission #{target.fetch('id')} (state=#{target.dig('attributes', 'state')})"
+    api.patch("/reviewSubmissions/#{target.fetch('id')}", {
+      data: {
+        type: "reviewSubmissions",
+        id: target.fetch("id"),
+        attributes: { canceled: true }
+      }
+    })
+  else
+    puts "No open review submission contains #{version_string}"
+  end
+
+  30.times do
+    current = versions(api, app).find { |item| item.fetch("id") == version_id }
+    state = current&.dig("attributes", "appStoreState")
+    if state && state != "WAITING_FOR_REVIEW"
+      puts "Version #{version_string} is now #{state}"
+      return
+    end
+    sleep 2
+  end
+  puts "Version #{version_string} is still WAITING_FOR_REVIEW; cancellation may still be processing"
+end
+
 options = {
   locale: "en-US",
   version: nil,
@@ -655,8 +703,11 @@ when "apply"
 when "submit"
   abort "--version and --build are required for submit" unless options[:version] && options[:build]
   submit_version(api, app_record(api), options[:version], options[:build], options[:confirm])
+when "cancel"
+  abort "--version is required for cancel" unless options[:version]
+  cancel_submission(api, app_record(api), options[:version], options[:confirm])
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|submit|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|submit|cancel|remove ..."
 end

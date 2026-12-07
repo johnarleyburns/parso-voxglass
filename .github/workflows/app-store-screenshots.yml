@@ -53,6 +53,7 @@ on:
           - inspect
           - apply
           - submit
+          - cancel
           - remove
       publish_run_ids:
         description: Comma-separated screenshot run IDs to publish (apply only)
@@ -89,6 +90,9 @@ on:
         required: false
       submit_build:
         description: TestFlight build number to attach and submit (for example 851)
+        required: false
+      cancel_version:
+        description: App Store version to cancel from review (for example 1.1.1)
         required: false
 
 permissions:
@@ -283,6 +287,16 @@ jobs:
           test -n "$VERSION" || { echo "submit_version is required" >&2; exit 2; }
           test -n "$BUILD" || { echo "submit_build is required" >&2; exit 2; }
           ruby scripts/app_store_listing.rb submit --version "$VERSION" --build "$BUILD" --confirm "$CONFIRM"
+
+      - name: Cancel App Store review submission
+        if: inputs.publish == 'cancel'
+        env:
+          VERSION: ${{ inputs.cancel_version }}
+          CONFIRM: ${{ inputs.publish_confirm }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$VERSION" || { echo "cancel_version is required" >&2; exit 2; }
+          ruby scripts/app_store_listing.rb cancel --version "$VERSION" --confirm "$CONFIRM"
 
       - name: Remove App Store localization
         if: inputs.publish == 'remove'
