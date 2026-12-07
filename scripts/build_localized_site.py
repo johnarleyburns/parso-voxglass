@@ -201,6 +201,8 @@ DE_HOME = {
     "Languages": "Sprachen",
     "Audiobooks": "Hörbücher",
     "Logos and names are trademarks of their respective projects. Links open the original catalogs.": "Logos und Namen sind Marken ihrer jeweiligen Projekte. Die Links öffnen die Originalkataloge.",
+    "Download books to your watch and keep listening with no iPhone nearby — playback, position and controls stay on your wrist.": "Lade Bücher auf deine Uhr und höre ohne iPhone in der Nähe weiter – Wiedergabe, Position und Bedienelemente bleiben an deinem Handgelenk.",
+    "Standalone Watch": "Eigenständige Watch",
 }
 
 DE_PRIVACY = {

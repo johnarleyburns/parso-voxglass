@@ -167,7 +167,9 @@
     "Provider": "Dostawca",
     "Languages": "Języki",
     "Audiobooks": "Audiobooki",
-    "Logos and names are trademarks of their respective projects. Links open the original catalogs.": "Logotypy i nazwy są znakami towarowymi ich projektów. Linki otwierają oryginalne katalogi."
+    "Logos and names are trademarks of their respective projects. Links open the original catalogs.": "Logotypy i nazwy są znakami towarowymi ich projektów. Linki otwierają oryginalne katalogi.",
+    "Download books to your watch and keep listening with no iPhone nearby — playback, position and controls stay on your wrist.": "Pobieraj książki na zegarek i słuchaj dalej bez iPhone’a w pobliżu — odtwarzanie, pozycja i sterowanie zostają na nadgarstku.",
+    "Standalone Watch": "Samodzielny Watch"
   },
   "privacy": {
     "html": "HTML",

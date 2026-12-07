@@ -228,7 +228,9 @@
     "Stream and download from LibriVox, Project Gutenberg, Litteratureaudio, Liber Liber, Wolne Lektury, Aozora Bunko, Project Ben-Yehuda, Kanripo, Ganjoor, and Perseus/First1KGreek. Dark mode first, with full light mode support. No account. No ads. No tracking.": "LibriVox、Project Gutenberg、Litteratureaudio、Liber Liber、Wolne Lektury、青空文庫、Project Ben-Yehuda、Kanripo、Ganjoor、Perseus/First1KGreek からストリーミングおよびダウンロードできます。最初はダーク モードで、ライト モードは完全にサポートされます。アカウントがありません。広告はありません。追跡はありません。",
     "Provider": "提供元",
     "Audiobooks": "オーディオブック",
-    "Logos and names are trademarks of their respective projects. Links open the original catalogs.": "ロゴと名前は各プロジェクトの商標です。リンクは元のカタログを開きます。"
+    "Logos and names are trademarks of their respective projects. Links open the original catalogs.": "ロゴと名前は各プロジェクトの商標です。リンクは元のカタログを開きます。",
+    "Download books to your watch and keep listening with no iPhone nearby — playback, position and controls stay on your wrist.": "本をウォッチにダウンロードし、iPhone が近くになくても聴き続けられます。再生、位置、操作はすべて手首の上に。",
+    "Standalone Watch": "単独動作の Watch"
   },
   "privacy": {
     "accounts or trackers": "アカウントもトラッカーもなし",
