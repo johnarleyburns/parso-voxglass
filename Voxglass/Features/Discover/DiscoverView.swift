@@ -889,7 +889,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 InternetArchiveResultRow(
                     result: result,
@@ -2042,7 +2042,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 InternetArchiveResultRow(
                     result: result,
@@ -2064,7 +2064,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2099,7 +2099,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2134,7 +2134,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2169,7 +2169,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2204,7 +2204,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(title: poem.title, author: poem.poet, coverURL: nil, size: 48, shape: .portrait)
@@ -2231,7 +2231,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(title: work.title, author: work.author, coverURL: nil, size: 48, shape: .portrait)
@@ -2259,7 +2259,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2294,7 +2294,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2329,7 +2329,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
@@ -2525,7 +2525,7 @@ struct BrowseView: View {
                     style: .card,
                     descriptionLineLimit: 8
                 )
-                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
             } else {
                 HStack(spacing: 12) {
                     CoverPlate(
