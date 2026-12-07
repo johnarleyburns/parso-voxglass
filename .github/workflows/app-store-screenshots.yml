@@ -21,6 +21,7 @@ on:
           - ipad
           - ipad-dark
           - ipad-dark-grid-all
+          - ipad-light-grid-all
           - ipad-pair
           - watch-light
           - watch-dark
@@ -82,6 +83,16 @@ on:
         required: false
         type: boolean
         default: false
+      publish_ipad_only:
+        description: Update only the iPad screenshot set, keeping iPhone and Watch
+        required: false
+        type: boolean
+        default: false
+      publish_screenshots_only:
+        description: Update screenshots without changing descriptions or metadata
+        required: false
+        type: boolean
+        default: false
       publish_metadata_only:
         description: Update metadata without touching screenshots
         required: false
@@ -127,7 +138,7 @@ jobs:
             localized-pairs)
               echo 'modes=["iphone-pair","ipad-pair","watch-pair"]' >> "$GITHUB_OUTPUT"
               ;;
-            iphone|iphone-dark|iphone-pair|add-book|add-book-localized|ipad|ipad-dark|ipad-dark-grid-all|ipad-pair|watch-light|watch-dark|watch-pair|carplay-light|carplay-dark|watch|carplay)
+            iphone|iphone-dark|iphone-pair|add-book|add-book-localized|ipad|ipad-dark|ipad-dark-grid-all|ipad-light-grid-all|ipad-pair|watch-light|watch-dark|watch-pair|carplay-light|carplay-dark|watch|carplay)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
               ;;
             *)
@@ -256,9 +267,13 @@ jobs:
             [ -n "$id" ] || continue
             destination="$RUNNER_TEMP/run-$id"
             gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'screenshots-*' --dir "$destination"
-            find "$destination" -type f -name '*.png' -exec cp -f {} "$output/" \;
+            # Preserve locale subdirectories so one artifact can carry the
+            # same screen for every App Store locale without collisions.
+            for root in "$destination"/*; do
+              cp -a "$root"/. "$output"/
+            done
           done
-          find "$output" -maxdepth 1 -type f -name '*.png' -printf '%f\n' | sort
+          find "$output" -type f -name '*.png' -printf '%P\n' | sort
 
       - name: Apply App Store listing update
         if: inputs.publish == 'apply'
@@ -268,6 +283,8 @@ jobs:
           CREATE_VERSION: ${{ inputs.publish_create_version }}
           METADATA: ${{ inputs.publish_metadata }}
           LOCALIZED: ${{ inputs.publish_localized }}
+          IPAD_ONLY: ${{ inputs.publish_ipad_only }}
+          SCREENSHOTS_ONLY: ${{ inputs.publish_screenshots_only }}
           METADATA_ONLY: ${{ inputs.publish_metadata_only }}
         run: |
           set -Eeuo pipefail
@@ -276,6 +293,8 @@ jobs:
           if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
           if [ -n "$METADATA" ]; then args+=(--metadata "$METADATA"); fi
           if [ "$LOCALIZED" = "true" ]; then args+=(--localized); fi
+          if [ "$IPAD_ONLY" = "true" ]; then args+=(--display-type APP_IPAD_PRO_3GEN_129); fi
+          if [ "$SCREENSHOTS_ONLY" = "true" ]; then args+=(--screenshots-only); fi
           if [ "$METADATA_ONLY" = "true" ]; then args+=(--metadata-only); fi
           ruby scripts/app_store_listing.rb "${args[@]}"
 
