@@ -37,6 +37,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 mode="ipad"
+capture_add_book=0
 output_dir="$(cd "$ROOT/.." && pwd)/voxglass-screenshots"
 search_query="Alice in Wonderland"
 now_playing_title="Art of War"
@@ -141,13 +142,14 @@ case "$mode" in
   ipad-dark) base_mode="ipad"; appearance="dark"; prefix="ipad-dark" ;;
   iphone) base_mode="iphone"; appearance="light"; prefix="iphone" ;;
   iphone-dark) base_mode="iphone"; appearance="dark"; prefix="iphone-dark" ;;
+  add-book) base_mode="iphone"; appearance="dark"; prefix="iphone-dark"; capture_add_book=1 ;;
   watch-light) base_mode="watch"; appearance="light"; prefix="watch-light" ;;
   watch-dark) base_mode="watch"; appearance="dark"; prefix="watch-dark" ;;
   watch) base_mode="watch"; appearance="dark"; prefix="watch" ;;
   carplay-light) base_mode="carplay"; appearance="light"; prefix="carplay-light" ;;
   carplay-dark) base_mode="carplay"; appearance="dark"; prefix="carplay-dark" ;;
   carplay) base_mode="carplay"; appearance="light"; prefix="ipad" ;;
-  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
+  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, add-book, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
 esac
 test -n "$output_dir"
 mkdir -p "$output_dir"
@@ -396,6 +398,10 @@ case "$base_mode" in
       sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
         --out "$output_dir/$prefix-preview.png" >/dev/null
       echo "Captured $output_dir/$prefix-preview.png (1920x1080)"
+    elif [ "$capture_add_book" = 1 ]; then
+      capture_prefix="$(capture_prefix_for "$selected_language")"
+      capture_ios "$udid" "$capture_prefix" "add-book" 15 \
+        -VoxglassInitialTab library -VoxglassScreenshotAddBook 1
     else
       capture_prefix="$(capture_prefix_for "$selected_language")"
       if [ "$localized_only" = 1 ]; then

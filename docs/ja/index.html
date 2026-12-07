@@ -5,13 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Voxglass — パブリックドメインのオーディオブックを美しく再生</title>
-<meta content="Internet Archive経由で22,000冊以上のLibriVoxオーディオブックをストリーミング／ダウンロード。ダークモード優先、ライトモード完全対応。アカウントなし、広告なし、追跡なし。iPhone、iPad、Apple Watch、CarPlay対応。" name="description"/>
+<meta content="LibriVox、Project Gutenberg、およびすべての直接ライブラリから 173,201 の作品とエディションをストリーミングおよびダウンロードできます。ダークモードが初めてで、ライトモードが完全にサポートされます。アカウントも広告も追跡もありません。 iPhone、iPad、Apple Watch、CarPlay で。" name="description"/>
 <meta content="#f5efe6" name="theme-color"/>
 <link href="../assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
 <meta content="website" property="og:type"/>
 <meta content="Voxglass — パブリックドメインのオーディオブックを美しく再生" property="og:title"/>
-<meta content="22,000冊以上のLibriVoxオーディオブック、静かなプレーヤー、ダークモード優先とライトモード対応、アカウントも追跡もなし。App Storeで無料。" property="og:description"/>
+<meta content="LibriVox、Project Gutenberg、およびすべての直接ライブラリからの 173,201 の作品とエディション。静かなプレーヤー、最初のダークモード、アカウントや追跡はありません。 App Store で無料。" property="og:description"/>
 <meta content="https://johnarleyburns.github.io/parso-voxglass/ja/" property="og:url"/>
 <meta content="https://johnarleyburns.github.io/parso-voxglass/assets/icon-512.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -150,6 +150,19 @@
   .device-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 4px 0 0; border-radius: 23px; background: linear-gradient(145deg, rgba(210, 160, 95, 0.2), rgba(154, 100, 46, 0.08)); color: var(--accent); border: 1px solid rgba(154, 100, 46, 0.16); }
   .device-icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+  .byob-figure { display: grid; gap: 14px; justify-items: center; margin: 0; }
+  .byob-phone { width: min(100%, 300px); }
+  .byob-figure figcaption { max-width: 320px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; text-align: center; }
+  .source-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 250, 242, 0.8); }
+  .source-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+  .source-table th, .source-table td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .source-table th { color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+  .source-table td { font-size: 0.95rem; line-height: 1.5; }
+  .source-table td:first-child { font-weight: 750; }
+  .source-table a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(154, 100, 46, 0.35); }
+  .source-table tr:last-child td { border-bottom: 0; }
+  .source-logo { display: inline-block; width: 24px; height: 24px; margin-right: 10px; object-fit: contain; vertical-align: -6px; border-radius: 6px; background: rgba(255, 255, 255, 0.7); }
+  .source-note { margin: 14px 4px 0; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
   .privacy-wrap { position: relative; overflow: hidden; margin-top: clamp(40px, 6vw, 80px); background: var(--dark); color: #f8f2e8; padding: clamp(72px, 9vw, 118px) 0; }
   .privacy-wrap::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(154, 100, 46, 0.28), transparent 65%); pointer-events: none; }
   .privacy { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: clamp(36px, 6vw, 72px); }
@@ -257,8 +270,8 @@
 <div class="wrap hero-grid">
 <div>
 <p class="eyebrow">パブリックドメインのオーディオブックを美しく再生</p>
-<h1>17万冊の本。<br/><span class="shine">静かなプレーヤー、ひとつ。</span></h1>
-<p class="lede">Internet Archive経由で22,000冊以上のLibriVoxオーディオブックをストリーミング／ダウンロード。ダークモード優先、ライトモード完全対応。アカウントなし、広告なし、追跡なし。本だけを、静かに。<span class="libriVox-count"> (37冊の日本語オーディオブック)</span></p>
+<h1>173,201作品。<br/><span class="shine">静かなプレーヤー、ひとつ。</span></h1>
+<p class="lede">LibriVox、Project Gutenberg、Litteratureaudio、Liber Liber、Wolne Lektury、青空文庫、Project Ben-Yehuda、Kanripo、Ganjoor、Perseus/First1KGreek からストリーミングおよびダウンロードできます。最初はダーク モードで、ライト モードは完全にサポートされます。アカウントがありません。広告はありません。追跡はありません。</p>
 <div class="hero-actions">
 <a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
@@ -277,7 +290,7 @@
 </div>
 </section>
 <section aria-label="Voxglass の概要" class="wrap stats">
-<div><strong>170,000+</strong><span>あらゆる本棚から</span><small class="libriVox-count">(37冊の日本語オーディオブック)</small><small class="catalog-claim" title="All Voxglass libraries">(17,404冊の日本語の本)</small></div>
+<div><strong>173,201</strong><span>すべてのライブラリの作品とエディション</span><small class="catalog-claim" title="All Voxglass libraries">(17,403 日本語の作品: LibriVox 37 · Project Gutenberg 21 · Aozora Bunko 17,345 · 他 14 言語のソース)</small></div>
 <div><strong>16</strong><span>言語</span></div>
 <div><strong>0</strong><span>アカウントもトラッカーもなし</span></div>
 <div><strong>無料</strong><span>広告なし、サブスクなし</span></div>
@@ -285,11 +298,11 @@
 <section class="section wrap" id="features">
 <div class="section-head">
 <p class="kicker">パブリックドメインの本棚</p>
-<h2>LibriVoxのすべてを、<br/>雑音なしで。</h2>
-<p class="section-sub">VoxglassはLibriVoxのカタログを、きちんと使えるオーディオブックプレーヤーに変えます。どこからでも再開でき、再生位置を保ち、オフラインで聴け、車でも楽しめます。</p>
+<h2>どの図書館も、<br/>雑音なしで。</h2>
+<p class="section-sub">Voxglass は、パブリック ドメイン ライブラリを適切なオーディオブック プレーヤーに変えます。どこでも再開でき、その場に留まり、オフラインで聞いたり、車に持ち込んだりできます。</p>
 </div>
 <div class="cards">
-<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>170,000冊以上<span class="libriVox-count"> (37冊の日本語オーディオブック)</span></h3><p>LibriVoxのパブリックドメイン・オーディオブック全カタログを、Internet Archive経由でストリーミングまたはダウンロード。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>173,201作品</h3><p>LibriVox、Project Gutenberg、およびオリジナルのパブリック ドメイン カタログをソースとするすべての直接ライブラリからストリーミングまたはダウンロードします。</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path><path d="M12 8v5l3 2"></path></svg></span><h3>再生位置を失わない</h3><p>再起動、強制終了、アップグレード、削除して再インストールしても、正確な章と位置から再開できます。</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg></span><h3>速度、スリープ、しおり</h3><p>0.5～3.5倍の速度（本ごとに記憶）、スリープタイマー、メモ付きしおり、カスタマイズ可能なスキップ間隔。</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h3>オフライン、Watch、CarPlay</h3><p>フライト用に本をダウンロードし、Apple Watchで聴き続け、ダッシュボードから本棚を閲覧。</p></article>
@@ -338,7 +351,7 @@
 <section class="formats">
 <div class="wrap formats-inner">
 <div><p class="kicker">一冊まるごとのために</p><h2>長時間の再生も、快適に。</h2><p>レジューム、スリープタイマー、ブックマーク、速度、オフラインダウンロード、EQ、音量正規化、無音スキップ。</p></div>
-<div aria-label="再生機能" class="chips"><span>0.5×–3.5×</span><span>スリープタイマー</span><span>ブックマーク</span><span>オフライン</span><span>CarPlay</span><span>Apple Watch</span><span>16言語</span></div>
+<div aria-label="再生機能" class="chips"><span>0.5×–3.5×</span><span>スリープタイマー</span><span>ブックマーク</span><span>オフライン</span><span>CarPlay</span><span>Apple Watch</span><span>15の言語</span></div>
 </div>
 </section>
 <section class="section wrap">
@@ -346,8 +359,52 @@
 <div class="devices">
 <article class="device-card"><div class="watch-frame"><img alt="Apple Watch でオーディオブックを再生する Voxglass" height="496" loading="lazy" src="../assets/ja/watch-dark-home.webp" width="416"/></div><h3>Apple Watch</h3><p>書籍をダウンロードして、再生コントロールと位置同期を使用して手首から聞き続けます。</p></article>
 <article class="device-card"><div class="carplay-frame"><img alt="Continue と Library を備えた CarPlay の Voxglass" height="720" loading="lazy" src="../assets/carplay-dark.webp" width="1280"/></div><h3>CarPlay</h3><p>ダッシュボードからブラウズ、再開、再生できます。電話での操作は必要ありません。</p></article>
-<article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>16言語</h3><p>インターフェイスは iPhone に従い、ライブラリ フィルターは LibriVox コレクションのすべての言語をカバーします。</p></article>
+<article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>15の言語</h3><p>インターフェイスは iPhone に従い、ライブラリ フィルターはアプリの 15 の注目言語をカバーします。</p></article>
 </div>
+</section>
+<section class="split-wrap" id="bring-your-own-book">
+<div class="wrap split">
+<div>
+<p class="kicker">手持ちの本を追加</p>
+<h2>自分の本棚。自分のファイル。</h2>
+<p class="section-sub">MP3、M4A、またはその他のオーディオ ファイルから独自のオーディオブックを追加します。 Voxglass はファイルをそのままの場所に保存し、決してアップロードしません。</p>
+<ul class="checks">
+<li>独自のオーディオ — 本全体を 1 つのファイルに、オプションで表紙画像を追加します。</li>
+<li>チャプタ追跡 — 各チャプタとその開始時間を指定する .txt ファイルを追加します。</li>
+<li>PDF と EPUB — テキストベースの PDF または EPUB をインポートし、AI で読み上げます。</li>
+</ul>
+</div>
+<figure class="byob-figure">
+<div class="phone byob-phone"><img alt="Voxglass Add Audiobook sheet in dark mode showing Internet Archive, Read a document with AI, and Add from a Local Folder with a chapter text file" height="1955" loading="lazy" src="../assets/iphone-dark-add-book.webp" width="900"/></div>
+<figcaption>ダーク モードでオーディオブックを追加: ローカル フォルダー、チャプター テキスト ファイル、PDF/EPUB インポート。</figcaption>
+</figure>
+</div>
+</section>
+<section class="section wrap" id="sources">
+<div class="section-head">
+<p class="kicker">あらゆるソース、あらゆる言語</p>
+<h2>本の出どころ。</h2>
+<p class="section-sub">Voxglass は、これらのパブリック ドメインおよびオープン ライセンスのライブラリを検索し、ストリーミングします。すべてのソース名は元のカタログにリンクしています。</p>
+</div>
+<div class="source-table-wrap">
+<table class="source-table">
+<thead><tr><th>提供元</th><th>得られるもの</th><th>言語</th></tr></thead>
+<tbody>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/librivox.webp" width="24"/><a href="https://librivox.org/" rel="noopener">LibriVox</a></td><td>オーディオブック</td><td>50の言語</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/gutenberg.webp" width="24"/><a href="https://www.gutenberg.org/" rel="noopener">Project Gutenberg</a></td><td>テキスト（EPUB）</td><td>68の言語</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/archive.webp" width="24"/><a href="https://archive.org/" rel="noopener">Internet Archive</a></td><td>LibriVox オーディオ ホスティング;アイテムの直接インポート</td><td>多くの言語</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/litteratureaudio.webp" width="24"/><a href="https://www.litteratureaudio.com/" rel="noopener">Litteratureaudio</a></td><td>オーディオブック</td><td translate="no">Français</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/liberliber.webp" width="24"/><a href="https://www.liberliber.it/" rel="noopener">Liber Liber</a></td><td>オーディオブック + テキスト</td><td translate="no">Italiano</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/wolnelektury.webp" width="24"/><a href="https://wolnelektury.pl/" rel="noopener">Wolne Lektury</a></td><td>オーディオブック + テキスト</td><td translate="no">Polski</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/aozora.webp" width="24"/><a href="https://www.aozora.gr.jp/" rel="noopener">Aozora Bunko</a></td><td>テキスト</td><td translate="no">日本語</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/benyehuda.webp" width="24"/><a href="https://benyehuda.org/" rel="noopener">Project Ben-Yehuda</a></td><td>テキスト</td><td translate="no">עברית</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/kanripo.webp" width="24"/><a href="https://www.kanripo.org/" rel="noopener">Kanripo</a></td><td>テキスト</td><td translate="no">中文</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/ganjoor.webp" width="24"/><a href="https://ganjoor.net/" rel="noopener">Ganjoor</a></td><td>オーディオ</td><td translate="no">فارسی</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/first1k.webp" width="24"/><a href="https://scaife.perseus.org/" rel="noopener">Perseus</a> / <a href="https://github.com/OpenGreekAndLatin/First1KGreek" rel="noopener">First1KGreek</a></td><td>テキスト</td><td translate="no">Latina · Ἀρχαία Ἑλληνική</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">ロゴと名前は各プロジェクトの商標です。リンクは元のカタログを開きます。</p>
 </section>
 <section class="privacy-wrap" id="privacy">
 <div class="wrap privacy">
@@ -370,7 +427,7 @@
 <footer class="footer">
 <div class="wrap footer-inner">
 <div class="footer-brand"><img alt="" height="42" src="../assets/icon-180.png" width="42"/><div><strong>Voxglass</strong><span>パブリックドメインのオーディオブックを美しく再生。</span></div></div>
-<nav aria-label="フッター"><a href="#features">特徴</a><a href="#screens">スクリーンショット</a><a href="#light-mode">ライトモード</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">サポート</a><a href="https://github.com/johnarleyburns/parso-voxglass">Source</a></nav>
+<nav aria-label="フッター"><a href="#features">特徴</a><a href="#screens">スクリーンショット</a><a href="#light-mode">ライトモード</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">サポート</a><a href="https://github.com/johnarleyburns/parso-voxglass">ソース</a></nav>
 </div>
 <div aria-label="Languages" class="lang-links"><a data-lang="en" href="/parso-voxglass/" hreflang="en">English (US)</a><a data-lang="en-GB" href="/parso-voxglass/en-gb/" hreflang="en-GB">English (UK)</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">Deutsch</a><a data-lang="fr" href="/parso-voxglass/fr/" hreflang="fr">Français</a><a data-lang="es" href="/parso-voxglass/es/" hreflang="es">Español</a><a data-lang="it" href="/parso-voxglass/it/" hreflang="it">Italiano</a><a data-lang="pt-BR" href="/parso-voxglass/pt-br/" hreflang="pt-BR">Português (Brasil)</a><a data-lang="nl" href="/parso-voxglass/nl/" hreflang="nl">Nederlands</a><a data-lang="pl" href="/parso-voxglass/pl/" hreflang="pl">Polski</a><a data-lang="fi" href="/parso-voxglass/fi/" hreflang="fi">Suomi</a><a aria-current="true" data-lang="ja" href="/parso-voxglass/ja/" hreflang="ja">日本語</a><a data-lang="he" href="/parso-voxglass/he/" hreflang="he">עברית</a><a data-lang="fa" href="/parso-voxglass/fa/" hreflang="fa">فارسی</a><a data-lang="zh-Hans" href="/parso-voxglass/zh-hans/" hreflang="zh-Hans">简体中文</a><a data-lang="zh-Hant" href="/parso-voxglass/zh-hant/" hreflang="zh-Hant">繁體中文</a></div><div class="wrap footer-bottom"><span>© 2026 パーソコンサルティング。 Voxglass は GPLv3 に基づくオープンソースですが、App Store の例外があります。</span><span>iPhone、iPad、Apple Watch、CarPlay 用に作られています。</span></div>
 </footer>

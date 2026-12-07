@@ -30,6 +30,7 @@ PHONE_NAMES = [
     "find",
     "settings",
     "purchase",
+    "add-book",
 ]
 LOCALIZED_PHONE_NAMES = ["now-playing", "my-books", "find", "settings"]
 
