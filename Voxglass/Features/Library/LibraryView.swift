@@ -392,7 +392,7 @@ struct LibraryView: View {
                                     showingNowPlaying = true
                                 } label: {
                                     libraryRowLabel(book)
-                                        .frame(maxWidth: .infinity, minHeight: LayoutMetrics.largeCardHeight, alignment: .topLeading)
+                                        .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(playActionLabel(for: book))
@@ -1094,6 +1094,8 @@ private struct AddArchiveURLSheet: View {
             Text(text)
                 .voxFont(.caption)
                 .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

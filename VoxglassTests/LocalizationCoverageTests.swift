@@ -6,7 +6,7 @@ import Testing
 @Suite struct LocalizationCoverageTests {
     private static let locales = [
         "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi",
-        "ru", "he", "el", "zh-Hans", "zh-Hant", "ja"
+        "ru", "he", "el", "fa", "zh-Hans", "zh-Hant", "ja"
     ]
 
     private func catalogURLs() throws -> [URL] {
@@ -15,8 +15,9 @@ import Testing
             .deletingLastPathComponent()
         return try FileManager.default
             .subpathsOfDirectory(atPath: root.path)
-            .filter { $0.hasSuffix(".xcstrings") && !$0.contains("/.build/") }
+            .filter { $0.hasSuffix(".xcstrings") }
             .map { root.appendingPathComponent($0) }
+            .filter { !$0.pathComponents.contains(".build") }
     }
 
     private func hasTranslatedValue(_ localization: [String: Any]?) -> Bool {

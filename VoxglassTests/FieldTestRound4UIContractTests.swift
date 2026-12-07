@@ -50,6 +50,7 @@ import Testing
         #expect(artwork.contains("var descriptionLineLimit = 8"))
         #expect(artwork.contains(".lineLimit(descriptionLineLimit)"))
         #expect(metrics.contains("largeCardHeight: CGFloat { 440 }"))
+        #expect(metrics.contains("gridCardMinHeight: CGFloat { 220 }"))
     }
 
     @Test func ipadMyBooksAndFindUseTwoColumnGrids() throws {
@@ -60,6 +61,8 @@ import Testing
         #expect(library.contains("GridItem(.flexible(), spacing: 16)"))
         #expect(discover.contains("LazyVGrid(columns: discoverColumns"))
         #expect(discover.contains("private var discoverColumns: [GridItem]"))
+        #expect(!library.contains("minHeight: LayoutMetrics.largeCardHeight"))
+        #expect(!discover.contains("minHeight: LayoutMetrics.largeCardHeight"))
     }
 
     @Test func watchPickerShowsImmediateProgressAndKeepsTheSheetOpen() throws {

@@ -17,6 +17,7 @@ options:
     - he
     - fi
     - el
+    - fa
     - zh-Hant
     - en-GB
   deploymentTarget:

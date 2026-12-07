@@ -99,6 +99,12 @@
             "state" : "translated",
             "value" : "Ch %lld · %@ left"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld · %2$@ مانده"
+          }
         }
       }
     },
@@ -199,6 +205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         }
       }
@@ -301,6 +313,12 @@
             "state" : "translated",
             "value" : "Continue Listening"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه گوش دادن"
+          }
         }
       }
     },
@@ -401,6 +419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continues the book you were listening to, or pauses it."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتابی را که گوش می‌دادید ادامه می‌دهد یا متوقف می‌کند."
           }
         }
       }
@@ -503,6 +527,12 @@
             "state" : "translated",
             "value" : "Listening"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال گوش دادن"
+          }
         }
       }
     },
@@ -603,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No book in progress"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ کتابی در جریان نیست"
           }
         }
       }
@@ -705,6 +741,12 @@
             "state" : "translated",
             "value" : "Pause"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف موقت"
+          }
         }
       }
     },
@@ -805,6 +847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         }
       }
@@ -907,6 +955,12 @@
             "state" : "translated",
             "value" : "Resume or Pause Voxglass"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه یا توقف موقت Voxglass"
+          }
         }
       }
     },
@@ -1007,6 +1061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The audiobook you're in, with time left and resume."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب صوتی کنونی، همراه با زمان باقی‌مانده و ادامه."
           }
         }
       }

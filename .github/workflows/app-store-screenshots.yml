@@ -20,6 +20,7 @@ on:
           - add-book-localized
           - ipad
           - ipad-dark
+          - ipad-dark-grid-all
           - ipad-pair
           - watch-light
           - watch-dark
@@ -126,7 +127,7 @@ jobs:
             localized-pairs)
               echo 'modes=["iphone-pair","ipad-pair","watch-pair"]' >> "$GITHUB_OUTPUT"
               ;;
-            iphone|iphone-dark|iphone-pair|add-book|add-book-localized|ipad|ipad-dark|ipad-pair|watch-light|watch-dark|watch-pair|carplay-light|carplay-dark|watch|carplay)
+            iphone|iphone-dark|iphone-pair|add-book|add-book-localized|ipad|ipad-dark|ipad-dark-grid-all|ipad-pair|watch-light|watch-dark|watch-pair|carplay-light|carplay-dark|watch|carplay)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT"
               ;;
             *)
