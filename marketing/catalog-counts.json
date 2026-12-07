@@ -1,116 +1,243 @@
 {
-  "source": "LibriVox counts from the Voxglass catalog scan (2026-10-01); Project Gutenberg EPUB counts from the gutenberg.parso.guru index (2026-12-03); Aozora Bunko 2026-03 index; Project Ben-Yehuda 2026-03 rights-vetted index; Kanripo KR-Catalog 2026-10-06 Tier A WYG index; Ganjoor published-recitation snapshot 2026-12-06. Totals include LibriVox, Project Gutenberg, and the shipped direct libraries.",
+  "schema": 2,
+  "generatedAt": "2026-12-07",
+  "method": "Exact catalog-item counts. LibriVox unique items: 21,816 (2026-10-01 scan; a multi-language item is counted once in each tagged language). Project Gutenberg EPUB records: 78,377 (2026-12-06 mirror index). Direct-library eligible indexes: Litteratureaudio 740, Liber Liber 5,093, Wolne Lektury 7,693, Aozora Bunko 17,345, Project Ben-Yehuda 22,993, Kanripo 3,305, Ganjoor 13,758. Perseus/First1KGreek original-language editions: 2,081. Total is the sum of catalog items across every shipped library.",
+  "total": 173201,
+  "totalComponents": {
+    "libriVox": 21816,
+    "gutenberg": 78377,
+    "directLibraries": 70927,
+    "perseusFirst1K": 2081
+  },
+  "languageCount": 15,
+  "otherLanguages": 14,
   "languages": {
     "en": {
-      "libriVox": 19065,
-      "gutenberg": 62060,
       "total": 81125,
-      "libriVoxClaim": "(19,065 audiobooks in English)",
-      "claim": "(81,125 English books across every library)"
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 19065
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 62060
+        }
+      ]
     },
     "en-GB": {
-      "libriVox": 19065,
-      "gutenberg": 62060,
       "total": 81125,
-      "libriVoxClaim": "(19,065 audiobooks in English)",
-      "claim": "(81,125 English books across every library)"
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 19065
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 62060
+        }
+      ]
     },
     "de": {
-      "libriVox": 845,
-      "gutenberg": 2431,
       "total": 3276,
-      "claim": "(3.276 Bücher auf Deutsch)",
-      "libriVoxClaim": "(845 Hörbücher auf Deutsch)"
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 845
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 2431
+        }
+      ]
     },
     "fr": {
-      "libriVox": 316,
-      "gutenberg": 4234,
       "total": 5290,
-      "claim": "(5 290 livres en français)",
-      "libriVoxClaim": "(316 livres audio en français)",
-      "litteratureAudio": 740
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 316
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 4234
+        },
+        {
+          "name": "Litteratureaudio",
+          "count": 740
+        }
+      ]
     },
     "es": {
-      "libriVox": 562,
-      "gutenberg": 914,
       "total": 1476,
-      "claim": "(1.476 libros en español)",
-      "libriVoxClaim": "(562 audiolibros en español)"
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 562
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 914
+        }
+      ]
     },
     "it": {
-      "libriVox": 88,
-      "gutenberg": 1113,
       "total": 6294,
-      "claim": "(6.294 libri in italiano)",
-      "libriVoxClaim": "(88 audiolibri in italiano)",
-      "liberLiber": 5093
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 88
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 1113
+        },
+        {
+          "name": "Liber Liber",
+          "count": 5093
+        }
+      ]
     },
     "pt-BR": {
-      "libriVox": 106,
-      "gutenberg": 656,
       "total": 762,
-      "claim": "(762 livros em português)",
-      "libriVoxClaim": "(106 audiolivros em português)"
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 106
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 656
+        }
+      ]
     },
     "nl": {
-      "libriVox": 210,
-      "gutenberg": 1123,
       "total": 1333,
-      "claim": "(1.333 boeken in het Nederlands)",
-      "libriVoxClaim": "(210 audioboeken in het Nederlands)"
-    },
-    "fi": {
-      "libriVox": 16,
-      "gutenberg": 3697,
-      "total": 3713,
-      "claim": "(3 713 kirjaa suomeksi)",
-      "libriVoxClaim": "(16 äänikirjaa suomeksi)"
-    },
-    "zh-Hans": {
-      "libriVox": 26,
-      "gutenberg": 443,
-      "total": 3774,
-      "claim": "(3,774 本中文书籍)",
-      "libriVoxClaim": "(26 本中文有声书)",
-      "kanripo": 3305
-    },
-    "zh-Hant": {
-      "libriVox": 26,
-      "gutenberg": 443,
-      "total": 3774,
-      "claim": "(3,774 本中文書籍)",
-      "libriVoxClaim": "(26 本中文有聲書)",
-      "kanripo": 3305
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 210
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 1123
+        }
+      ]
     },
     "pl": {
-      "libriVox": 31,
-      "wolneBooks": 7693,
-      "total": 7724,
-      "claim": "(7 724 książki po polsku)",
-      "libriVoxClaim": "(31 książek audio po polsku)"
+      "total": 7755,
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 31
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 31
+        },
+        {
+          "name": "Wolne Lektury",
+          "count": 7693
+        }
+      ]
+    },
+    "fi": {
+      "total": 3713,
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 16
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 3697
+        }
+      ]
     },
     "ja": {
-      "libriVox": 37,
-      "gutenberg": 22,
-      "aozoraBunko": 17345,
-      "total": 17404,
-      "claim": "(17,404冊の日本語の本)",
-      "libriVoxClaim": "(37冊の日本語オーディオブック)"
+      "total": 17403,
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 37
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 21
+        },
+        {
+          "name": "Aozora Bunko",
+          "count": 17345
+        }
+      ]
     },
     "he": {
-      "libriVox": 24,
-      "gutenberg": 6,
-      "projectBenYehuda": 22993,
       "total": 23023,
-      "claim": "(23,023 ספרים בעברית)",
-      "libriVoxClaim": "(24 ספרי שמע בעברית)"
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 24
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 6
+        },
+        {
+          "name": "Project Ben-Yehuda",
+          "count": 22993
+        }
+      ]
     },
     "fa": {
-      "libriVox": 1,
-      "ganjoor": 13758,
-      "total": 13759,
-      "claim": "(13,759 کتاب فارسی)",
-      "libriVoxClaim": "(1 کتاب صوتی فارسی)"
+      "total": 13760,
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 1
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 1
+        },
+        {
+          "name": "Ganjoor",
+          "count": 13758
+        }
+      ]
+    },
+    "zh-Hans": {
+      "total": 3774,
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 26
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 443
+        },
+        {
+          "name": "Kanripo",
+          "count": 3305
+        }
+      ]
+    },
+    "zh-Hant": {
+      "total": 3774,
+      "sources": [
+        {
+          "name": "LibriVox",
+          "count": 26
+        },
+        {
+          "name": "Project Gutenberg",
+          "count": 443
+        },
+        {
+          "name": "Kanripo",
+          "count": 3305
+        }
+      ]
     }
   }
 }

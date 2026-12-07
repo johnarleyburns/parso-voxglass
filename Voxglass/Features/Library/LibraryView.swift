@@ -79,6 +79,13 @@ struct LibraryView: View {
                 .environment(catalogStore)
                 .environment(playback)
         }
+        .task {
+            #if DEBUG
+            guard ScreenshotAutomation.addBookRequested else { return }
+            try? await Task.sleep(for: .seconds(1))
+            showingAddArchiveURL = true
+            #endif
+        }
         .sheet(isPresented: $showingWatchBookPicker) {
             WatchBookPickerSheet()
                 .environmentObject(libraryStore)
