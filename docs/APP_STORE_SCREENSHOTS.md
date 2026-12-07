@@ -138,5 +138,20 @@ de-DE APP_IPHONE_67 (8)  / APP_IPAD_PRO_3GEN_129 (8)  / APP_WATCH_SERIES_10 (2)
 
 The English iPhone, iPad and watch sets were refreshed from the compact Now
 Playing and watch UI. The 11 other localizations keep their existing localized
-screenshots apart from the metadata update. The version is intentionally left
-**editable** until the release audit passes.
+screenshots apart from the metadata update.
+
+## Submission
+
+Version **1.1.1** was submitted for review on 2026-12-07 with build **851**,
+whose app target matches merged main. The review submission covers all 14
+localizations above; no per-language submission is needed because Apple reviews
+the version once. State after submission:
+
+```text
+version 1.1.1 state=WAITING_FOR_REVIEW build=851
+review-detail contact=johnarleyburns@gmail.com notes=3435
+```
+
+The submit command attaches a VALID build, verifies App Review notes, reuses an
+open draft submission when present, and marks the submission submitted. The
+approved consumable tip needs no re-submission with this version.
