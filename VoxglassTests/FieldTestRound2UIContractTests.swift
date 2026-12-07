@@ -150,7 +150,7 @@ import Testing
         #expect(artwork.contains("description: String?"))
 
         #expect(listen.contains("LargeBookCard("))
-        #expect(listen.contains("LazyHStack(spacing: 16)"))
+        #expect(listen.contains("LazyHStack(alignment: .top, spacing: 16)"))
         #expect(!listen.contains("LazyHGrid(rows: largeShelfRows"))
         #expect(listen.contains("LayoutMetrics.isPad"))
         #expect(library.contains("LargeBookCard("))
