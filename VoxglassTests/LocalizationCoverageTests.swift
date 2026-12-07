@@ -15,8 +15,9 @@ import Testing
             .deletingLastPathComponent()
         return try FileManager.default
             .subpathsOfDirectory(atPath: root.path)
-            .filter { $0.hasSuffix(".xcstrings") && !$0.contains("/.build/") }
+            .filter { $0.hasSuffix(".xcstrings") }
             .map { root.appendingPathComponent($0) }
+            .filter { !$0.pathComponents.contains(".build") }
     }
 
     private func hasTranslatedValue(_ localization: [String: Any]?) -> Bool {

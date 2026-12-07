@@ -10,7 +10,7 @@ import Testing
             .deletingLastPathComponent()
         let files = try FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)?
             .compactMap { $0 as? URL }
-            .filter { $0.pathExtension == "xcstrings" && !$0.path.contains("/.build/") } ?? []
+            .filter { $0.pathExtension == "xcstrings" && !$0.pathComponents.contains(".build") } ?? []
         #expect(!files.isEmpty)
         for file in files {
             let data = try Data(contentsOf: file)
