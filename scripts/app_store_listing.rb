@@ -178,12 +178,16 @@ def inspect_listing(api)
   builds = api.get("/builds", {
     "filter[app]" => app.fetch("id"),
     "limit" => 20,
-    "sort" => "-uploadedDate"
+    "sort" => "-uploadedDate",
+    "include" => "preReleaseVersion"
   })
+  included = builds.fetch("included", []).to_h { |item| [item.fetch("id"), item] }
   puts "  TestFlight builds:"
   builds.fetch("data", []).each do |build|
     attrs = build.fetch("attributes")
-    puts "    #{attrs['version']} (#{attrs['buildNumber']}) id=#{build['id']} state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
+    pre_release_id = build.dig("relationships", "preReleaseVersion", "data", "id")
+    marketing = pre_release_id ? included.dig(pre_release_id, "attributes", "version") : nil
+    puts "    #{attrs['version']} (#{attrs['buildNumber']}) id=#{build['id']} marketing=#{marketing || '?'} state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
   end
   purchases = api.get("/apps/#{app.fetch('id')}/inAppPurchases", { "limit" => 50 })
   puts "  In-app purchases:"
@@ -611,6 +615,44 @@ def submit_version(api, app, version_string, build_number, confirm)
   puts "Submitted #{version_string} for review: state=#{result.dig('attributes', 'state')}"
 end
 
+def attach_build(api, app, version_string, build_number, confirm)
+  abort "Type ATTACH in --confirm to attach the build" unless confirm == "ATTACH"
+  version = editable_version(api, app, version_string)
+  abort "No editable App Store version found for #{version_string}" unless version
+  version_id = version.fetch("id")
+  puts "Version #{version_string} (#{version_id}) state=#{version.dig('attributes', 'appStoreState')}"
+
+  builds = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "limit" => 50,
+    "sort" => "-uploadedDate",
+    "include" => "preReleaseVersion"
+  })
+  included = builds.fetch("included", []).to_h { |item| [item.fetch("id"), item] }
+  build = builds.fetch("data", []).find do |item|
+    attrs = item.fetch("attributes", {})
+    [attrs["version"], attrs["buildNumber"]].compact.map(&:to_s).include?(build_number.to_s)
+  end
+  abort "No TestFlight build #{build_number} found for #{BUNDLE_ID}" unless build
+  pre_release_id = build.dig("relationships", "preReleaseVersion", "data", "id")
+  marketing = pre_release_id ? included.dig(pre_release_id, "attributes", "version") : nil
+  puts "Build #{build_number} (#{build.fetch('id')}) marketing=#{marketing || '?'} state=#{build.dig('attributes', 'processingState')}"
+  abort "Build #{build_number} is not VALID" unless build.dig("attributes", "processingState") == "VALID"
+  abort "Build marketing version #{marketing || '?'} does not match #{version_string}" unless marketing == version_string
+
+  api.patch("/appStoreVersions/#{version_id}", {
+    data: {
+      type: "appStoreVersions",
+      id: version_id,
+      relationships: {
+        build: { data: { type: "builds", id: build.fetch("id") } }
+      }
+    }
+  })
+  attached = api.get("/appStoreVersions/#{version_id}/build").fetch("data", nil)
+  puts "Attached build #{build_number}: #{attached ? attached.fetch('id') : 'unknown'}"
+end
+
 def cancel_submission(api, app, version_string, confirm)
   abort "Type CANCEL in --confirm to cancel the review submission" unless confirm == "CANCEL"
   version = versions(api, app).find do |item|
@@ -720,8 +762,11 @@ when "submit"
 when "cancel"
   abort "--version is required for cancel" unless options[:version]
   cancel_submission(api, app_record(api), options[:version], options[:confirm])
+when "attach"
+  abort "--version and --build are required for attach" unless options[:version] && options[:build]
+  attach_build(api, app_record(api), options[:version], options[:build], options[:confirm])
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|submit|cancel|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|submit|cancel|attach|remove ..."
 end

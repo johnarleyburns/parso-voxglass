@@ -54,6 +54,7 @@ on:
           - inspect
           - apply
           - submit
+          - attach
           - cancel
           - remove
       publish_run_ids:
@@ -276,6 +277,18 @@ jobs:
           if [ "$LOCALIZED" = "true" ]; then args+=(--localized); fi
           if [ "$METADATA_ONLY" = "true" ]; then args+=(--metadata-only); fi
           ruby scripts/app_store_listing.rb "${args[@]}"
+
+      - name: Attach App Store build
+        if: inputs.publish == 'attach'
+        env:
+          VERSION: ${{ inputs.submit_version }}
+          BUILD: ${{ inputs.submit_build }}
+          CONFIRM: ${{ inputs.publish_confirm }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$VERSION" || { echo "submit_version is required" >&2; exit 2; }
+          test -n "$BUILD" || { echo "submit_build is required" >&2; exit 2; }
+          ruby scripts/app_store_listing.rb attach --version "$VERSION" --build "$BUILD" --confirm "$CONFIRM"
 
       - name: Submit App Store version
         if: inputs.publish == 'submit'
