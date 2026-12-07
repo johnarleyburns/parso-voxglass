@@ -1,5 +1,7 @@
 name: Runner Probe
 on:
+  push:
+    branches: [probe/runner-availability]
   workflow_dispatch:
 jobs:
   macos15:
