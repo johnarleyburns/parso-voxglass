@@ -121,7 +121,6 @@ DE_HOME = {
     "Bookmarks": "Lesezeichen",
     "Offline": "Offline",
     "Apple Watch": "Apple Watch",
-    "16 languages": "16 Sprachen",
     "Beyond the phone": "Über das Telefon hinaus",
     "Your books follow you.": "Deine Bücher folgen dir.",
     "Download books and keep listening from your wrist, with playback controls and position sync.": "Lade Bücher herunter und höre auf deinem Handgelenk weiter – mit Wiedergabesteuerung und Positionssynchronisierung.",
