@@ -67,11 +67,15 @@ struct WatchHomeView: View {
         return HStack(alignment: .center, spacing: 8) {
             Button { open(book) } label: {
                 HStack(spacing: 8) {
-                    WatchCoverTile(artworkKey: book.artworkKey, width: 34)
+                    // Match the library row exactly; the hero is not a bigger card.
+                    WatchCoverTile(artworkKey: book.artworkKey, width: 24)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(book.title).font(.headline).lineLimit(1)
+                        Text(book.title)
+                            .font(.caption2.weight(.semibold))
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.8)
                         Text("Ch \(chapterIndex + 1) · \(WatchTimeFormat.short(services.remainingInBook(for: book))) left")
-                            .font(.caption2).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
+                            .font(.caption2).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
                         WatchProgressHairline(fraction: services.progress(for: book))
                             .padding(.top, 3)
                     }
@@ -88,17 +92,21 @@ struct WatchHomeView: View {
                 if isCurrent { services.togglePlayPause() } else { Task { await services.resume(book) } }
             } label: {
                 Image(systemName: isCurrent && services.playback.isActuallyPlaying ? "pause.fill" : "play.fill")
-                    .font(.callout.weight(.bold))
+                    .font(.caption2.weight(.bold))
                     .foregroundStyle(.black)
-                    .frame(width: 34, height: 34)
+                    .frame(width: 28, height: 28)
                     .background(Circle().fill(WatchPalette.ink))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(isCurrent && services.playback.isActuallyPlaying ? Text("Pause") : Text("Resume"))
             .accessibilityIdentifier("watch.home.heroPlay")
             .watchPrimaryActionShortcut()
         }
-        .padding(10)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 12)
+        .frame(minHeight: 76, alignment: .leading)
         .background(
             LinearGradient(colors: [Color(red: 0.48, green: 0.35, blue: 0.18), Color(red: 0.16, green: 0.12, blue: 0.09)],
                            startPoint: .topLeading, endPoint: .bottomTrailing),
@@ -144,13 +152,8 @@ struct WatchHomeView: View {
 
     private var syncStatus: String {
         if services.session.isSyncing { return String(localized: "Syncing…") }
-        if services.session.syncNeedsAttention || services.session.connectionError != nil
-            || services.session.bookReports.values.contains(where: { $0.failureMessage != nil })
-            || services.session.snapshot?.downloadStates?.values.contains(where: {
-                if case .failed = $0 { return true }; return false
-            }) == true {
-            return String(localized: "Sync needs attention")
-        }
+        // Never nag from the home face. The Sync row is the action; the status
+        // only reports the connection that the person can do something about.
         return services.isConnected ? String(localized: "iPhone connected") : String(localized: "iPhone not connected")
     }
 
@@ -181,7 +184,7 @@ struct WatchBookRow: View {
         HStack(spacing: 8) {
             WatchCoverTile(artworkKey: book.artworkKey, width: 24)
             VStack(alignment: .leading, spacing: 1) {
-                Text(book.title).font(.body).lineLimit(1)
+                Text(book.title).font(.caption.weight(.medium)).lineLimit(2)
                 Text(statusLine).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 2)

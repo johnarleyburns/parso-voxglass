@@ -77,7 +77,8 @@ struct BookPageView: View {
                                     Spacer().frame(height: resolved.book.isPending ? 8 : 16)
                                     coverSection(
                                         resolved,
-                                        availableWidth: max(0, viewport.size.width - 48)
+                                        availableWidth: max(0, viewport.size.width - 48),
+                                        availableHeight: viewport.size.height
                                     )
                                     Spacer().frame(height: resolved.book.isPending ? 12 : 22)
                                     metadataSection(resolved)
@@ -446,12 +447,22 @@ struct BookPageView: View {
         }
     }
 
-    private func coverSection(_ resolved: BookWithChapters, availableWidth: CGFloat) -> some View {
+    private func coverSection(
+        _ resolved: BookWithChapters,
+        availableWidth: CGFloat,
+        availableHeight: CGFloat
+    ) -> some View {
         // The Now Playing cover was too small to read on both phone and iPad.
         // Aim for twice the old plate size, capped by the actual sheet width so
-        // the cover still fits without horizontal scrolling.
+        // the cover still fits without horizontal scrolling. On a phone Now
+        // Playing sheet, also cap by height so a long title/narrator block
+        // cannot push the scrubber and transport below the fold.
         let base: CGFloat = isActiveSession ? 236 : 210
-        let target = min(max(availableWidth, 160), base * 2)
+        let widthCap = min(max(availableWidth, 160), base * 2)
+        let heightCap = presentationContext == .nowPlayingSheet && availableWidth < 600
+            ? max(160, availableHeight * 0.38)
+            : base * 2
+        let target = min(widthCap, heightCap)
         let size: CGFloat = dynamicTypeSize >= .accessibility2 ? min(target, 240) : target
         return ZStack(alignment: .bottomLeading) {
             coverArtwork(resolved, size: size)
@@ -579,16 +590,20 @@ struct BookPageView: View {
                     .accessibilityLabel("Change AI voice")
                     .accessibilityIdentifier("nowplaying.changeAIVoice")
                 }
+            } else if presentationContext == .nowPlayingSheet {
+                nowPlayingNarratorLine(resolved)
             } else if let narratorLine = resolved.book.narratorLine {
                 narratorsLink(resolved, narratorLine: narratorLine)
             }
 
-            if presentationContext != .nowPlayingSheet, resolved.narrationKind == .solo {
-                Text("Single narrator")
-                    .voxFont(.footnote)
-                    .foregroundStyle(Palette.brass)
+            if presentationContext != .nowPlayingSheet {
+                if resolved.narrationKind == .solo {
+                    Text("Single narrator")
+                        .voxFont(.footnote)
+                        .foregroundStyle(Palette.brass)
+                }
+                chapterLine(resolved)
             }
-            chapterLine(resolved)
         }
         .padding(.horizontal, 16)
         .accessibilityIdentifier("nowplaying.title")
@@ -616,6 +631,33 @@ struct BookPageView: View {
             || normalized == "unknown author"
             || normalized == "uknown author"
             || normalized == "uknown"
+    }
+
+    /// The Now Playing sheet keeps one compact narrator row. Ganjoor chapters
+    /// each name their own reciter; listing every reciter in the book made the
+    /// metadata block several lines tall and pushed the transport off-screen.
+    @ViewBuilder
+    private func nowPlayingNarratorLine(_ resolved: BookWithChapters) -> some View {
+        if let line = nowPlayingNarratorText(resolved) {
+            Text(line)
+                .voxFont(.footnote)
+                .foregroundStyle(Palette.brass)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .multilineTextAlignment(.center)
+        }
+    }
+
+    private func nowPlayingNarratorText(_ resolved: BookWithChapters) -> String? {
+        if isActiveSession, let session = playback.currentSession {
+            let names = session.chapter.narrators
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
+            if !names.isEmpty {
+                return String(localized: "Read by \(names.joined(separator: ", "))")
+            }
+        }
+        return resolved.book.narratorLine
     }
 
     private func narratorsLink(_ resolved: BookWithChapters, narratorLine: String) -> some View {
