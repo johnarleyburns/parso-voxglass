@@ -624,14 +624,22 @@ def cancel_submission(api, app, version_string, confirm)
     "filter[app]" => app.fetch("id"),
     "limit" => 50
   }).fetch("data", [])
-  target = submissions.find do |submission|
+  puts "Review submissions: #{submissions.length}"
+  target = nil
+  submissions.each do |submission|
     state = submission.dig("attributes", "state")
-    next false unless %w[READY_FOR_REVIEW WAITING_FOR_REVIEW IN_REVIEW].include?(state)
-
+    puts "  #{submission.fetch('id')} state=#{state} submitted=#{submission.dig('attributes', 'submittedDate')}"
     items = api.get("/reviewSubmissions/#{submission.fetch('id')}/items", {
       "limit" => 50
     }).fetch("data", [])
-    items.any? { |item| item.dig("relationships", "appStoreVersion", "data", "id") == version_id }
+    puts "    items=#{items.length}"
+    items.each do |item|
+      item_version = item.dig("relationships", "appStoreVersion", "data", "id")
+      puts "      #{item.fetch('id')} state=#{item.dig('attributes', 'state')} version=#{item_version || '-'} relationships=#{item.fetch('relationships', {}).keys.join(',')}"
+      if item_version == version_id && %w[READY_FOR_REVIEW WAITING_FOR_REVIEW IN_REVIEW].include?(state)
+        target = submission
+      end
+    end
   end
 
   if target
