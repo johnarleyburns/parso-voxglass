@@ -143,13 +143,14 @@ case "$mode" in
   iphone) base_mode="iphone"; appearance="light"; prefix="iphone" ;;
   iphone-dark) base_mode="iphone"; appearance="dark"; prefix="iphone-dark" ;;
   add-book) base_mode="iphone"; appearance="dark"; prefix="iphone-dark"; capture_add_book=1 ;;
+  add-book-localized) base_mode="iphone"; appearance="dark"; prefix="iphone-dark"; capture_add_book=1; capture_add_book_all=1 ;;
   watch-light) base_mode="watch"; appearance="light"; prefix="watch-light" ;;
   watch-dark) base_mode="watch"; appearance="dark"; prefix="watch-dark" ;;
   watch) base_mode="watch"; appearance="dark"; prefix="watch" ;;
   carplay-light) base_mode="carplay"; appearance="light"; prefix="carplay-light" ;;
   carplay-dark) base_mode="carplay"; appearance="dark"; prefix="carplay-dark" ;;
   carplay) base_mode="carplay"; appearance="light"; prefix="ipad" ;;
-  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, add-book, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
+  *) echo "--mode must be ipad, ipad-dark, iphone, iphone-dark, add-book, add-book-localized, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
 esac
 test -n "$output_dir"
 mkdir -p "$output_dir"
@@ -374,6 +375,19 @@ case "$base_mode" in
     boot "$udid"
     xcrun simctl ui "$udid" appearance "$appearance" 2>/dev/null || true
     set_status_bar "$udid"
+
+    # The Add Audiobook sheet does not depend on catalog seeding, so one
+    # build can capture it in every language without mixing seeded libraries.
+    if [ "${capture_add_book_all:-0}" = 1 ]; then
+      build_and_install_ios "$udid" "$prefix"
+      for selected_language in "${language_codes[@]}"; do
+        set_language_args "$selected_language"
+        set_simulator_language "$udid" "$selected_language"
+        capture_prefix="$(capture_prefix_for "$selected_language")"
+        capture_ios "$udid" "$capture_prefix" "add-book" 15           -VoxglassInitialTab library -VoxglassScreenshotAddBook 1
+      done
+      exit 0
+    fi
 
     # Language isolation: a localized seed imports only that language, so a
     # single simulator run must not mix languages. The workflow fans out one

@@ -967,8 +967,10 @@ private struct AddArchiveURLSheet: View {
                             HStack {
                                 if catalogStore.isResolvingURL {
                                     ProgressView()
+                                    Text("Adding…")
+                                } else {
+                                    Text("Add Audiobook")
                                 }
-                                Text(catalogStore.isResolvingURL ? "Adding…" : "Add Audiobook") // l10n-exempt: state-dependent accessibility or status copy
                             }
                             .frame(maxWidth: .infinity)
                         }
@@ -1031,8 +1033,10 @@ private struct AddArchiveURLSheet: View {
                             HStack {
                                 if isImportingLocalFolder {
                                     ProgressView()
+                                    Text("Importing…")
+                                } else {
+                                    Text("Choose Folder")
                                 }
-                                Text(isImportingLocalFolder ? "Importing…" : "Choose Folder") // l10n-exempt: state-dependent accessibility or status copy
                             }
                             .frame(maxWidth: .infinity)
                         }
@@ -1081,7 +1085,7 @@ private struct AddArchiveURLSheet: View {
         }
     }
 
-    private func localFolderRequirement(icon: String, text: String) -> some View {
+    private func localFolderRequirement(icon: String, text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: icon)
                 .voxFont(.caption, weight: .semibold)
