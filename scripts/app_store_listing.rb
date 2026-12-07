@@ -175,6 +175,16 @@ end
 def inspect_listing(api)
   app = app_record(api)
   puts "App: #{app.dig('attributes', 'name')} (#{app.fetch('id')}) bundle=#{BUNDLE_ID}"
+  builds = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "limit" => 20,
+    "sort" => "-uploadedDate"
+  })
+  puts "  TestFlight builds:"
+  builds.fetch("data", []).each do |build|
+    attrs = build.fetch("attributes")
+    puts "    #{attrs['version']} (#{attrs['buildNumber']}) state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
+  end
   versions(api, app).each do |version|
     attrs = version.fetch("attributes")
     puts "  version #{attrs['versionString']} state=#{attrs['appStoreState']} id=#{version['id']} created=#{attrs['createdDate']}"
@@ -262,10 +272,11 @@ def ensure_app_info_localization(api, app, locale, metadata)
   }).fetch("data", [])
   existing = localizations.find { |item| item.dig("attributes", "locale") == locale }
   if existing
+    current = existing["attributes"] || {}
     attributes = {}
-    attributes[:name] = metadata["name"] if metadata["name"]
-    attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"]
-    attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"]
+    attributes[:name] = metadata["name"] if metadata["name"] && metadata["name"] != current["name"]
+    attributes[:subtitle] = metadata["subtitle"] if metadata["subtitle"] && metadata["subtitle"] != current["subtitle"]
+    attributes[:privacyPolicyUrl] = metadata["privacyPolicyUrl"] if metadata["privacyPolicyUrl"] && metadata["privacyPolicyUrl"] != current["privacyPolicyUrl"]
     unless attributes.empty?
       api.patch("/appInfoLocalizations/#{existing.fetch('id')}", {
         data: {

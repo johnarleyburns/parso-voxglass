@@ -85,3 +85,40 @@ The website assets are the PNG captures resized to the existing webp dimensions:
 - iPhone: 900 × 1955
 - iPad: 1200 × 1600
 - Watch: 416 × 496
+
+## Capture runs
+
+| Locale | Device | Run |
+| --- | --- | --- |
+| en | iPhone | 47707172873 |
+| en | iPad | 47710240925 |
+| en | Watch | 47707177558 |
+| de | iPhone | 47707180228 |
+| de | iPad | 47707182794 |
+| de | Watch | 47707185239 |
+
+The artifact names are `screenshots-iphone-pair`, `screenshots-ipad-pair` and
+`screenshots-watch-pair`; language captures live under an `en/` or `de/`
+subdirectory. The combined workflow artifact is `app-store-screenshots`.
+
+## Published in App Store Connect
+
+Editable version **1.1.1** now carries:
+
+- **en-US** — 10 iPhone, 10 iPad, 2 Watch; localized metadata from
+  `marketing/en-US.json`
+- **en-GB** — 10 iPhone, 10 iPad, 2 Watch; localized metadata from
+  `marketing/en-GB.json`
+- **de-DE** — 8 iPhone, 8 iPad, 2 Watch; localized metadata from
+  `marketing/de-DE.json`
+
+The sets were verified with the listing inspector:
+
+```text
+en-US APP_IPHONE_67 (10) / APP_IPAD_PRO_3GEN_129 (10) / APP_WATCH_SERIES_10 (2)
+en-GB APP_IPHONE_67 (10) / APP_IPAD_PRO_3GEN_129 (10) / APP_WATCH_SERIES_10 (2)
+de-DE APP_IPHONE_67 (8)  / APP_IPAD_PRO_3GEN_129 (8)  / APP_WATCH_SERIES_10 (2)
+```
+
+The version is intentionally left **editable**, not submitted, so the owner can
+review the listing in App Store Connect before release.

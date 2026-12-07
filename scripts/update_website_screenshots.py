@@ -76,14 +76,14 @@ def update(source: Path, locale: str) -> int:
                 continue
             write_webp(source_file, asset_dir / f"ipad-{appearance}{name}.webp", TABLET_SIZE)
             written += 1
+    # watchOS is always dark; do not ship duplicate light captures.
     for name in ("home", "player"):
-        for appearance in ("light", "dark"):
-            source_file = pick(source, locale, f"watch-{appearance}-{name}")
-            if source_file is None:
-                print(f"skip missing watch-{appearance}-{name}.png")
-                continue
-            write_webp(source_file, asset_dir / f"watch-{appearance}-{name}.webp", WATCH_SIZE)
-            written += 1
+        source_file = pick(source, locale, f"watch-dark-{name}")
+        if source_file is None:
+            print(f"skip missing watch-dark-{name}.png")
+            continue
+        write_webp(source_file, asset_dir / f"watch-dark-{name}.webp", WATCH_SIZE)
+        written += 1
     return written
 
 
