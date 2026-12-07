@@ -416,18 +416,32 @@ def apply_display_type(api, localization, display_type, screenshots_dir, locale)
   set = ensure_set(api, localization, display_type)
   response = api.get("/appScreenshotSets/#{set.fetch('id')}/appScreenshots", { "limit" => 50 })
   existing = response.fetch("data", [])
-  abort "No existing #{display_type} screenshots to update for #{locale}" if existing.empty?
 
   Dir.mktmpdir("voxglass-asc-") do |tmp|
-    entries = existing.map do |screenshot|
-      attributes = screenshot.fetch("attributes", {})
-      name = attributes["fileName"].to_s
-      name = "#{screenshot.fetch('id')}.png" if name.empty?
-      local = local_screenshot_path(screenshots_dir, locale, name)
-      path = local || download_existing_screenshot(screenshot, tmp)
-      puts "#{local ? 'Replacing' : 'Keeping'} #{display_type} #{name}"
-      path
-    end
+    entries =
+      if existing.empty?
+        # A locale can have metadata but no screenshot set yet. Build it from
+        # the longest complete local set for this display type.
+        names = [SCREENSHOT_FILES, LOCALIZED_SCREENSHOT_FILES]
+                .map { |list| list.fetch(display_type, []) }
+                .sort_by { |list| -list.length }
+                .find do |list|
+                  !list.empty? && list.all? { |name| local_screenshot_path(screenshots_dir, locale, name) }
+                end
+        abort "No existing #{display_type} screenshots and no complete local set for #{locale}" unless names
+        puts "Creating #{display_type} screenshots for #{locale} from local captures"
+        names.map { |name| local_screenshot_path(screenshots_dir, locale, name) }
+      else
+        existing.map do |screenshot|
+          attributes = screenshot.fetch("attributes", {})
+          name = attributes["fileName"].to_s
+          name = "#{screenshot.fetch('id')}.png" if name.empty?
+          local = local_screenshot_path(screenshots_dir, locale, name)
+          path = local || download_existing_screenshot(screenshot, tmp)
+          puts "#{local ? 'Replacing' : 'Keeping'} #{display_type} #{name}"
+          path
+        end
+      end
 
     delete_set_screenshots(api, set.fetch("id"))
     entries.each { |path| upload_screenshot(api, set.fetch("id"), path) }
