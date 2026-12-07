@@ -33,7 +33,7 @@ shot. The refreshed English watch home and player capture the compact,
 standalone watch UI; the other localizations keep their existing localized sets
 because the watch refresh was intentionally scoped to English.
 
-## Review findings fixed in this change
+## Review findings fixed in the screenshot refresh
 
 1. **Now Playing could save the wrong book.** The readiness marker fired for any
    presented Now Playing sheet. A restored *Frankenstein* session satisfied the
@@ -44,16 +44,18 @@ because the watch refresh was intentionally scoped to English.
    imported deterministically (`leiden_werther_librivox`).
 3. **The Listen shot contained a truncated “Your reading” card** (`… wit…` and
    `Longest day: T`). Screenshot seeds now hide that generated card.
-4. **Localized iPad light Now Playing was missing** from the published set.
-   The listing now uploads eight localized iPad screens. The watch set dropped
-   duplicate light/dark pairs: watchOS has no light appearance.
+4. **Localized iPad light Now Playing was missing from some published sets.**
+   The publisher supports eight localized iPad screens; the 11 locales other
+   than en-US, en-GB and de-DE retain their existing seven-screen sets because
+   this refresh was scoped to English. The de-DE watch set dropped duplicate
+   light/dark pairs because watchOS has no light appearance.
 5. **Existing App Info localizations were never updated** when the localized
    name, subtitle or privacy URL changed. The publisher now patches the existing
    App Info record.
 6. **Localized modes now always use `--localized-only`** so a forgotten workflow
    input cannot create a longer, partly untranslated set.
-7. **Cross-links** were added to the English and German listings, and the
-   English/German website footers now link the source code.
+7. **Cross-links** were added to every App Store listing, and every localized
+   website footer now links the source code.
 
 ## Regenerating
 
@@ -109,7 +111,7 @@ under an `en/` or `de/` subdirectory. The combined workflow artifact is
 
 ## Published in App Store Connect
 
-Editable version **1.1.1** carries metadata for all 14 localizations from
+Version **1.1.1** carries metadata for all 14 localizations from
 `marketing/<locale>.json`:
 
 ```text
