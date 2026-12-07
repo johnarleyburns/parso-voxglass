@@ -183,7 +183,7 @@ def inspect_listing(api)
   puts "  TestFlight builds:"
   builds.fetch("data", []).each do |build|
     attrs = build.fetch("attributes")
-    puts "    #{attrs['version']} (#{attrs['buildNumber']}) state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
+    puts "    #{attrs['version']} (#{attrs['buildNumber']}) id=#{build['id']} state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
   end
   purchases = api.get("/apps/#{app.fetch('id')}/inAppPurchases", { "limit" => 50 })
   puts "  In-app purchases:"
@@ -200,9 +200,17 @@ def inspect_listing(api)
       build_id = attached_build.fetch("id")
       build = builds.fetch("data", []).find { |item| item.fetch("id") == build_id }
       build_attrs = build&.fetch("attributes", {}) || {}
-      puts "    build=#{build_attrs['version'] || '?'} (#{build_attrs['buildNumber'] || build_id})"
+      puts "    build=#{build_attrs['version'] || '?'} (#{build_attrs['buildNumber'] || build_id}) id=#{build_id}"
     else
       puts "    build=none"
+    end
+    review_detail = api.get("/appStoreVersions/#{version.fetch('id')}/appStoreReviewDetail")
+    detail = review_detail.fetch("data", nil)
+    if detail
+      attrs = detail.fetch("attributes", {})
+      puts "    review-detail contact=#{attrs['contactEmail']} demo=#{attrs['demoAccountRequired']} notes=#{attrs['notes'].to_s.length}"
+    else
+      puts "    review-detail=none"
     end
     localizations = api.get("/appStoreVersions/#{version.fetch('id')}/appStoreVersionLocalizations", { "limit" => 50 })
     localizations.fetch("data", []).each do |localization|
@@ -513,9 +521,97 @@ def remove_listing(api, locale, confirmation)
   end
 end
 
+def submit_version(api, app, version_string, build_number, confirm)
+  abort "Type SUBMIT in --confirm to submit for review" unless confirm == "SUBMIT"
+  version = editable_version(api, app, version_string)
+  abort "No editable App Store version found for #{version_string}" unless version
+  version_id = version.fetch("id")
+  state = version.dig("attributes", "appStoreState")
+  puts "Version #{version_string} (#{version_id}) state=#{state}"
+
+  builds = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "limit" => 50,
+    "sort" => "-uploadedDate"
+  }).fetch("data", [])
+  build = builds.find { |item| item.dig("attributes", "buildNumber").to_s == build_number.to_s }
+  abort "No TestFlight build #{build_number} found for #{BUNDLE_ID}" unless build
+  unless build.dig("attributes", "processingState") == "VALID"
+    abort "Build #{build_number} is #{build.dig('attributes', 'processingState')}, not VALID"
+  end
+  attached = api.get("/appStoreVersions/#{version_id}/build").fetch("data", nil)
+  if attached && attached["id"] == build["id"]
+    puts "Build #{build_number} already attached"
+  else
+    api.patch("/appStoreVersions/#{version_id}", {
+      data: {
+        type: "appStoreVersions",
+        id: version_id,
+        relationships: {
+          build: { data: { type: "builds", id: build.fetch("id") } }
+        }
+      }
+    })
+    puts "Attached build #{build_number} (#{build.fetch('id')})"
+  end
+
+  detail = api.get("/appStoreVersions/#{version_id}/appStoreReviewDetail").fetch("data", nil)
+  notes = detail&.dig("attributes", "notes").to_s
+  abort "App Review notes are empty; complete the submission packet before submitting" if notes.strip.empty?
+  puts "App Review notes present (#{notes.length} characters)"
+
+  open = api.get("/reviewSubmissions", {
+    "filter[app]" => app.fetch("id"),
+    "filter[state]" => "READY_FOR_REVIEW",
+    "limit" => 10
+  }).fetch("data", [])
+  submission = open.first
+  if submission
+    puts "Reusing open review submission #{submission.fetch('id')}"
+  else
+    submission = api.post("/reviewSubmissions", {
+      data: {
+        type: "reviewSubmissions",
+        attributes: { platform: "IOS" },
+        relationships: {
+          app: { data: { type: "apps", id: app.fetch("id") } }
+        }
+      }
+    }).fetch("data")
+    puts "Created review submission #{submission.fetch('id')}"
+  end
+
+  items = api.get("/reviewSubmissions/#{submission.fetch('id')}/items", { "limit" => 50 }).fetch("data", [])
+  has_version = items.any? do |item|
+    item.dig("relationships", "appStoreVersion", "data", "id") == version_id
+  end
+  unless has_version
+    api.post("/reviewSubmissionItems", {
+      data: {
+        type: "reviewSubmissionItems",
+        relationships: {
+          reviewSubmission: { data: { type: "reviewSubmissions", id: submission.fetch("id") } },
+          appStoreVersion: { data: { type: "appStoreVersions", id: version_id } }
+        }
+      }
+    })
+    puts "Added #{version_string} to review submission"
+  end
+
+  result = api.patch("/reviewSubmissions/#{submission.fetch('id')}", {
+    data: {
+      type: "reviewSubmissions",
+      id: submission.fetch("id"),
+      attributes: { submitted: true }
+    }
+  }).fetch("data", {})
+  puts "Submitted #{version_string} for review: state=#{result.dig('attributes', 'state')}"
+end
+
 options = {
   locale: "en-US",
   version: nil,
+  build: nil,
   screenshots: nil,
   create_version: nil,
   metadata: nil,
@@ -527,6 +623,7 @@ OptionParser.new do |parser|
   parser.on("--screenshots DIR") { |value| options[:screenshots] = value }
   parser.on("--locale LOCALE") { |value| options[:locale] = value }
   parser.on("--version VERSION") { |value| options[:version] = value }
+  parser.on("--build BUILD") { |value| options[:build] = value }
   parser.on("--create-version VERSION") { |value| options[:create_version] = value }
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
   parser.on("--localized") { options[:localized] = true }
@@ -552,8 +649,11 @@ when "apply"
     options[:localized],
     options[:metadata_only]
   )
+when "submit"
+  abort "--version and --build are required for submit" unless options[:version] && options[:build]
+  submit_version(api, app_record(api), options[:version], options[:build], options[:confirm])
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|submit|remove ..."
 end
