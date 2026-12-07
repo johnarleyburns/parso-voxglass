@@ -125,7 +125,7 @@ final class WatchSessionAdapter: NSObject, ObservableObject {
             payload: [String: String](), libraryID: snapshot?.pairedLibraryID ?? .unknown) else {
             isSyncing = false
             syncNeedsAttention = true
-            syncMessage = String(localized: "Sync needs attention")
+            syncMessage = String(localized: "Tap Sync to try again")
             return
         }
         // `replyHandler`/`errorHandler` closures written inline inside this @MainActor class
