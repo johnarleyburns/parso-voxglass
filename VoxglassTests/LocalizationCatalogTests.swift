@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 @Suite struct LocalizationCatalogTests {
-    private let supportedLanguages = ["de", "fr", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "zh-Hant", "ru", "pl", "he", "fi", "el", "en-GB"]
+    private let supportedLanguages = ["de", "fr", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "zh-Hant", "ru", "pl", "he", "fi", "el", "fa", "en-GB"]
 
     @Test func catalogsHaveContextAndNoStaleEntries() throws {
         let root = URL(fileURLWithPath: #filePath)

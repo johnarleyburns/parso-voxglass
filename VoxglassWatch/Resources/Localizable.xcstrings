@@ -99,6 +99,12 @@
             "state" : "translated",
             "value" : "On iPhone, open Sync and choose books for Apple Watch."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در iPhone، «همگام‌سازی» را باز کنید و کتاب‌ها را برای Apple Watch انتخاب کنید."
+          }
         }
       }
     },
@@ -199,6 +205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sync"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همگام‌سازی"
           }
         }
       }
@@ -301,6 +313,12 @@
             "state" : "translated",
             "value" : "Sync Details"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جزئیات همگام‌سازی"
+          }
         }
       }
     },
@@ -402,6 +420,12 @@
             "state" : "translated",
             "value" : "Sync needs attention"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همگام‌سازی نیاز به بررسی دارد"
+          }
         }
       }
     },
@@ -502,6 +526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Syncing…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال همگام‌سازی…"
           }
         }
       }
@@ -608,6 +638,12 @@
             "state" : "translated",
             "value" : "%@ left"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ باقی‌مانده"
+          }
         }
       }
     },
@@ -708,6 +744,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ left in chapter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ تا پایان فصل"
           }
         }
       }
@@ -810,6 +852,12 @@
             "state" : "translated",
             "value" : "%@ · streaming"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · پخش جریانی"
+          }
         }
       }
     },
@@ -910,6 +958,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld minutes"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld دقیقه"
           }
         }
       }
@@ -1012,6 +1066,12 @@
             "state" : "translated",
             "value" : "%lld of %lld chapters"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld از %2$lld فصل"
+          }
         }
       }
     },
@@ -1112,6 +1172,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld percent"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld درصد"
           }
         }
       }
@@ -1418,6 +1484,12 @@
             "state" : "translated",
             "value" : "%lldm"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld د"
+          }
         }
       }
     },
@@ -1518,6 +1590,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%llds"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ث"
           }
         }
       }
@@ -1620,6 +1698,12 @@
             "state" : "translated",
             "value" : "About"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درباره"
+          }
         }
       }
     },
@@ -1720,6 +1804,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio Didn't Start"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا شروع نشد"
           }
         }
       }
@@ -1822,6 +1912,12 @@
             "state" : "translated",
             "value" : "Back 15 seconds"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "۱۵ ثانیه به عقب"
+          }
         }
       }
     },
@@ -1922,6 +2018,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to Chapter %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازگشت به فصل %lld"
           }
         }
       }
@@ -2024,6 +2126,12 @@
             "state" : "translated",
             "value" : "Books on watch: %lld · %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های روی ساعت: %lld · %@"
+          }
         }
       }
     },
@@ -2124,6 +2232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Books play through Bluetooth headphones or speakers connected to this watch."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌ها از طریق هدفون یا بلندگوی بلوتوث متصل به این ساعت پخش می‌شوند."
           }
         }
       }
@@ -2226,6 +2340,12 @@
             "state" : "translated",
             "value" : "Buffering…"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال بارگذاری…"
+          }
         }
       }
     },
@@ -2326,6 +2446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغو"
           }
         }
       }
@@ -2428,6 +2554,12 @@
             "state" : "translated",
             "value" : "Ch %lld · %@ left"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld · %2$@ باقی‌مانده"
+          }
         }
       }
     },
@@ -2528,6 +2660,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %lld"
           }
         }
       }
@@ -2630,6 +2768,12 @@
             "state" : "translated",
             "value" : "Chapter %lld isn't on this watch, and your iPhone isn't nearby to stream it."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %lld روی این ساعت نیست و iPhone شما برای پخش جریانی آن نزدیک نیست."
+          }
         }
       }
     },
@@ -2730,6 +2874,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter %lld, %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld، %2$@"
           }
         }
       }
@@ -2832,6 +2982,12 @@
             "state" : "translated",
             "value" : "Chapter Not on This Watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل روی این ساعت نیست"
+          }
         }
       }
     },
@@ -2932,6 +3088,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapters"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل‌ها"
           }
         }
       }
@@ -3034,6 +3196,12 @@
             "state" : "translated",
             "value" : "Check your iPhone"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone خود را بررسی کنید"
+          }
         }
       }
     },
@@ -3134,6 +3302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose Output"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتخاب خروجی"
           }
         }
       }
@@ -3236,6 +3410,12 @@
             "state" : "translated",
             "value" : "Connect Bluetooth headphones, then try again."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هدفون بلوتوث را وصل کنید، سپس دوباره تلاش کنید."
+          }
         }
       }
     },
@@ -3336,6 +3516,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connect Headphones"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال هدفون"
           }
         }
       }
@@ -3438,6 +3624,12 @@
             "state" : "translated",
             "value" : "Connecting to headphones…"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال اتصال به هدفون…"
+          }
         }
       }
     },
@@ -3538,6 +3730,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue %@, chapter %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه %1$@، فصل %2$lld"
           }
         }
       }
@@ -3640,6 +3838,12 @@
             "state" : "translated",
             "value" : "Continue on iPhone"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه در iPhone"
+          }
         }
       }
     },
@@ -3740,6 +3944,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continues the book you were listening to, or pauses it."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتابی را که در حال گوش دادن به آن بودید ادامه می‌دهد یا آن را متوقف می‌کند."
           }
         }
       }
@@ -3842,6 +4052,12 @@
             "state" : "translated",
             "value" : "Cover"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جلد"
+          }
         }
       }
     },
@@ -3942,6 +4158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current chapter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل فعلی"
           }
         }
       }
@@ -4044,6 +4266,12 @@
             "state" : "translated",
             "value" : "Diagnostic code %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کد تشخیص %@"
+          }
         }
       }
     },
@@ -4144,6 +4372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Double-tap to open"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای باز کردن، دو بار ضربه بزنید"
           }
         }
       }
@@ -4246,6 +4480,12 @@
             "state" : "translated",
             "value" : "Download"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود"
+          }
         }
       }
     },
@@ -4346,6 +4586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download failed: %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود ناموفق بود: %@"
           }
         }
       }
@@ -4448,6 +4694,12 @@
             "state" : "translated",
             "value" : "Download this chapter or reconnect to stream it."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل را دانلود کنید یا برای پخش جریانی آن دوباره متصل شوید."
+          }
         }
       }
     },
@@ -4548,6 +4800,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود · %@"
           }
         }
       }
@@ -4650,6 +4908,12 @@
             "state" : "translated",
             "value" : "Downloaded"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلودشده"
+          }
         }
       }
     },
@@ -4750,6 +5014,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال دانلود"
           }
         }
       }
@@ -4852,6 +5122,12 @@
             "state" : "translated",
             "value" : "Downloading %lld of %lld"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود %1$lld از %2$lld"
+          }
         }
       }
     },
@@ -4952,6 +5228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading %lld%%"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود %lld%%"
           }
         }
       }
@@ -5054,6 +5336,12 @@
             "state" : "translated",
             "value" : "Downloading · %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال دانلود · %@"
+          }
         }
       }
     },
@@ -5154,6 +5442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloads"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلودها"
           }
         }
       }
@@ -5256,6 +5550,12 @@
             "state" : "translated",
             "value" : "End of Chapter"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایان فصل"
+          }
         }
       }
     },
@@ -5356,6 +5656,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finished"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمام‌شده"
           }
         }
       }
@@ -5458,6 +5764,12 @@
             "state" : "translated",
             "value" : "Forward 30 seconds"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "۳۰ ثانیه به جلو"
+          }
         }
       }
     },
@@ -5558,6 +5870,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Free software, GNU GPLv3+. Full source is public."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نرم‌افزار آزاد، GNU GPLv3+. کد منبع کامل عمومی است."
           }
         }
       }
@@ -5660,6 +5978,12 @@
             "state" : "translated",
             "value" : "Library"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتابخانه"
+          }
         }
       }
     },
@@ -5760,6 +6084,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "License"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجوز"
           }
         }
       }
@@ -5862,6 +6192,12 @@
             "state" : "translated",
             "value" : "My Books"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های من"
+          }
         }
       }
     },
@@ -5962,6 +6298,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعدی"
           }
         }
       }
@@ -6064,6 +6406,12 @@
             "state" : "translated",
             "value" : "Next chapter"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل بعدی"
+          }
         }
       }
     },
@@ -6164,6 +6512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No audio output"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون خروجی صدا"
           }
         }
       }
@@ -6266,6 +6620,12 @@
             "state" : "translated",
             "value" : "No books on this watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ کتابی روی این ساعت نیست"
+          }
         }
       }
     },
@@ -6366,6 +6726,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No output"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون خروجی"
           }
         }
       }
@@ -6468,6 +6834,12 @@
             "state" : "translated",
             "value" : "No playable chapter is available."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ فصل قابل‌پخشی موجود نیست."
+          }
         }
       }
     },
@@ -6568,6 +6940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No playable chapters."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ فصل قابل‌پخشی وجود ندارد."
           }
         }
       }
@@ -6670,6 +7048,12 @@
             "state" : "translated",
             "value" : "Not on This Watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی این ساعت نیست"
+          }
         }
       }
     },
@@ -6770,6 +7154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not on this watch"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی این ساعت نیست"
           }
         }
       }
@@ -6872,6 +7262,12 @@
             "state" : "translated",
             "value" : "Not on this watch. Bring your iPhone nearby to stream or download it."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی این ساعت نیست. iPhone را نزدیک بیاورید تا آن را پخش جریانی یا دانلود کنید."
+          }
         }
       }
     },
@@ -6972,6 +7368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not started · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شروع‌نشده · %@"
           }
         }
       }
@@ -7074,6 +7476,12 @@
             "state" : "translated",
             "value" : "Nothing playing"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چیزی پخش نمی‌شود"
+          }
         }
       }
     },
@@ -7174,6 +7582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Now: %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اکنون: %@"
           }
         }
       }
@@ -7276,6 +7690,12 @@
             "state" : "translated",
             "value" : "Off"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خاموش"
+          }
         }
       }
     },
@@ -7376,6 +7796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On This Watch"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی این ساعت"
           }
         }
       }
@@ -7478,6 +7904,12 @@
             "state" : "translated",
             "value" : "On Watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی ساعت"
+          }
         }
       }
     },
@@ -7578,6 +8010,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On iPhone, open a book and tap Download to Apple Watch. It keeps your place."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در iPhone، یک کتاب را باز کنید و «دانلود به Apple Watch» را بزنید. جای شما حفظ می‌شود."
           }
         }
       }
@@ -7680,6 +8118,12 @@
             "state" : "translated",
             "value" : "On this watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی این ساعت"
+          }
         }
       }
     },
@@ -7780,6 +8224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On your iPhone, open the App Switcher and tap the Voxglass banner."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در iPhone خود، تغییردهندهٔ برنامه را باز کنید و بنر Voxglass را بزنید."
           }
         }
       }
@@ -7882,6 +8332,12 @@
             "state" : "translated",
             "value" : "Output"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خروجی"
+          }
         }
       }
     },
@@ -7982,6 +8438,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف موقت"
           }
         }
       }
@@ -8084,6 +8546,12 @@
             "state" : "translated",
             "value" : "Pause this from Voxglass on your iPhone."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این را از Voxglass روی iPhone خود متوقف کنید."
+          }
         }
       }
     },
@@ -8184,6 +8652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paused · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقف‌شده · %@"
           }
         }
       }
@@ -8286,6 +8760,12 @@
             "state" : "translated",
             "value" : "Play"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش"
+          }
         }
       }
     },
@@ -8386,6 +8866,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playback failed: %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش ناموفق بود: %@"
           }
         }
       }
@@ -8488,6 +8974,12 @@
             "state" : "translated",
             "value" : "Playing · %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال پخش · %@"
+          }
         }
       }
     },
@@ -8588,6 +9080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال آماده‌سازی…"
           }
         }
       }
@@ -8690,6 +9188,12 @@
             "state" : "translated",
             "value" : "Previous"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبلی"
+          }
         }
       }
     },
@@ -8790,6 +9294,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previous chapter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل قبلی"
           }
         }
       }
@@ -8892,6 +9402,12 @@
             "state" : "translated",
             "value" : "Progress"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیشرفت"
+          }
         }
       }
     },
@@ -8992,6 +9508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read by %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خوانده‌شده توسط %@"
           }
         }
       }
@@ -9094,6 +9616,12 @@
             "state" : "translated",
             "value" : "Ready"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آماده"
+          }
         }
       }
     },
@@ -9194,6 +9722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف"
           }
         }
       }
@@ -9296,6 +9830,12 @@
             "state" : "translated",
             "value" : "Remove from Apple Watch?"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از Apple Watch حذف شود؟"
+          }
         }
       }
     },
@@ -9396,6 +9936,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         }
       }
@@ -9498,6 +10044,12 @@
             "state" : "translated",
             "value" : "Resume or Pause Voxglass"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه یا توقف Voxglass"
+          }
         }
       }
     },
@@ -9598,6 +10150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume · Ch %lld · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه · فصل %1$lld · %2$@"
           }
         }
       }
@@ -9700,6 +10258,12 @@
             "state" : "translated",
             "value" : "Retry"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلاش دوباره"
+          }
         }
       }
     },
@@ -9800,6 +10364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sending from iPhone · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال ارسال از iPhone · %@"
           }
         }
       }
@@ -9902,6 +10472,12 @@
             "state" : "translated",
             "value" : "Sleep Timer"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب"
+          }
         }
       }
     },
@@ -10002,6 +10578,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep timer, %@ left"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب، %@ باقی‌مانده"
           }
         }
       }
@@ -10104,6 +10686,12 @@
             "state" : "translated",
             "value" : "Speed"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرعت"
+          }
         }
       }
     },
@@ -10204,6 +10792,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speed %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرعت %@"
           }
         }
       }
@@ -10306,6 +10900,12 @@
             "state" : "translated",
             "value" : "Start"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شروع"
+          }
         }
       }
     },
@@ -10406,6 +11006,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starting"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال شروع"
           }
         }
       }
@@ -10508,6 +11114,12 @@
             "state" : "translated",
             "value" : "Stop"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف"
+          }
         }
       }
     },
@@ -10608,6 +11220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop and Remove"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف و حذف"
           }
         }
       }
@@ -10710,6 +11328,12 @@
             "state" : "translated",
             "value" : "Stop “%@”?"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف «%@»؟"
+          }
         }
       }
     },
@@ -10810,6 +11434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Storage"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فضای ذخیره"
           }
         }
       }
@@ -10912,6 +11542,12 @@
             "state" : "translated",
             "value" : "Stream Chapter 1"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش جریانی فصل ۱"
+          }
         }
       }
     },
@@ -11012,6 +11648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش جریانی · %@"
           }
         }
       }
@@ -11114,6 +11756,12 @@
             "state" : "translated",
             "value" : "Streaming"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش جریانی"
+          }
         }
       }
     },
@@ -11214,6 +11862,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The audio loaded but never started playing."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا بارگذاری شد اما پخش آن هرگز آغاز نشد."
           }
         }
       }
@@ -11316,6 +11970,12 @@
             "state" : "translated",
             "value" : "The iPhone connection is not active."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال iPhone فعال نیست."
+          }
         }
       }
     },
@@ -11416,6 +12076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This book's audio is removed from the watch. Your place is kept."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای این کتاب از ساعت حذف شد. جای شما حفظ می‌شود."
           }
         }
       }
@@ -11518,6 +12184,12 @@
             "state" : "translated",
             "value" : "This chapter could not be played (%@)."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل پخش نشد (%@)."
+          }
         }
       }
     },
@@ -11618,6 +12290,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter could not be played."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل پخش نشد."
           }
         }
       }
@@ -11720,6 +12398,12 @@
             "state" : "translated",
             "value" : "This chapter never became playable (%@)."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل هرگز قابل پخش نشد (%@)."
+          }
         }
       }
     },
@@ -11820,6 +12504,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter stopped unexpectedly."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل به‌طور غیرمنتظره متوقف شد."
           }
         }
       }
@@ -11922,6 +12612,12 @@
             "state" : "translated",
             "value" : "Try Again"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلاش دوباره"
+          }
         }
       }
     },
@@ -12022,6 +12718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn the Crown · 0.5× – 3×"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاج را بچرخانید · ۰٫۵× – ۳×"
           }
         }
       }
@@ -12124,6 +12826,12 @@
             "state" : "translated",
             "value" : "Version"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخه"
+          }
         }
       }
     },
@@ -12221,6 +12929,12 @@
           }
         },
         "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass"
+          }
+        },
+        "fa" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voxglass"
@@ -12326,6 +13040,12 @@
             "state" : "translated",
             "value" : "Voxglass plays audiobooks downloaded from your iPhone directly on your wrist — no phone nearby required once a book is on the watch."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass کتاب‌های صوتی دانلودشده از iPhone شما را مستقیماً روی مچ شما پخش می‌کند — وقتی کتابی روی ساعت باشد، نیازی به همراه داشتن گوشی نیست."
+          }
         }
       }
     },
@@ -12426,6 +13146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waiting for your iPhone to send it"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در انتظار ارسال آن از iPhone شما"
           }
         }
       }
@@ -12528,6 +13254,12 @@
             "state" : "translated",
             "value" : "Your place is kept. You can download it again from your iPhone."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جای شما حفظ می‌شود. می‌توانید آن را دوباره از iPhone خود دانلود کنید."
+          }
         }
       }
     },
@@ -12628,6 +13360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "by %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نوشتهٔ %@"
           }
         }
       }
@@ -12730,6 +13468,12 @@
             "state" : "translated",
             "value" : "downloaded"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلودشده"
+          }
         }
       }
     },
@@ -12827,6 +13571,12 @@
           }
         },
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone"
+          }
+        },
+        "fa" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone"
@@ -12932,6 +13682,12 @@
             "state" : "translated",
             "value" : "iPhone connected"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone متصل"
+          }
         }
       }
     },
@@ -13032,6 +13788,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "in %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در %@"
           }
         }
       }
@@ -13134,6 +13896,12 @@
             "state" : "translated",
             "value" : "on iPhone"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی iPhone"
+          }
         }
       }
     },
@@ -13234,6 +14002,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "on watch"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی ساعت"
           }
         }
       }
@@ -13336,6 +14110,12 @@
             "state" : "translated",
             "value" : "音訊收據：%@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسید صدا: %@"
+          }
         }
       }
     },
@@ -13436,6 +14216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "封面收據：%@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسید تصویر: %@"
           }
         }
       }
@@ -13538,6 +14324,12 @@
             "state" : "translated",
             "value" : "Apple Watch 報告：%@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گزارش ساعت: %@"
+          }
         }
       }
     },
@@ -13638,6 +14430,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send and manage books from Voxglass on your iPhone."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌ها را از Voxglass روی iPhone خود ارسال و مدیریت کنید."
           }
         }
       }
@@ -13740,6 +14538,12 @@
             "state" : "translated",
             "value" : "No books installed on this watch."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ کتابی روی این ساعت نصب نشده است."
+          }
         }
       }
     },
@@ -13840,6 +14644,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sync Now available when connected to iPhone."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«همگام‌سازی اکنون» وقتی به iPhone متصل باشید در دسترس است."
           }
         }
       }
@@ -13942,6 +14752,12 @@
             "state" : "translated",
             "value" : "Installed audio"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای نصب‌شده"
+          }
         }
       }
     },
@@ -14042,6 +14858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio submitted by iPhone; installation is unconfirmed."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا توسط iPhone ارسال شد؛ نصب تأیید نشده است."
           }
         }
       }
@@ -14144,6 +14966,12 @@
             "state" : "translated",
             "value" : "Diagnostics"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشخیص"
+          }
         }
       }
     },
@@ -14244,6 +15072,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refresh"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به‌روزرسانی"
           }
         }
       }
@@ -14346,6 +15180,12 @@
             "state" : "translated",
             "value" : "Sync Status"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وضعیت همگام‌سازی"
+          }
         }
       }
     },
@@ -14446,6 +15286,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset watch listening data"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازنشانی داده‌های شنیداری ساعت"
           }
         }
       }
@@ -14548,6 +15394,12 @@
             "state" : "translated",
             "value" : "Close and reopen Voxglass on this watch to finish reset."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای تکمیل بازنشانی، Voxglass را روی این ساعت ببندید و دوباره باز کنید."
+          }
         }
       }
     },
@@ -14648,6 +15500,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset watch listening data?"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داده‌های شنیداری ساعت بازنشانی شود؟"
           }
         }
       }
@@ -14750,6 +15608,12 @@
             "state" : "translated",
             "value" : "Reset"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازنشانی"
+          }
         }
       }
     },
@@ -14850,6 +15714,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deletes watch audiobooks, artwork, and local listening settings on next launch. Your iPhone originals and unsubmitted narration review events are kept."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در اجرای بعدی، کتاب‌های صوتی، تصاویر و تنظیمات شنیداری محلی ساعت را حذف می‌کند. نسخه‌های اصلی iPhone شما و رویدادهای ارسال‌نشدهٔ بازبینی روایت حفظ می‌شوند."
           }
         }
       }
@@ -14952,6 +15822,12 @@
             "state" : "translated",
             "value" : "About Book"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دربارهٔ کتاب"
+          }
         }
       }
     },
@@ -15051,6 +15927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この Apple Watch 上の %lld 冊の本"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld کتاب روی این ساعت"
           }
         }
       },
@@ -15153,6 +16035,12 @@
             "state" : "translated",
             "value" : "%lld/%lld 章をインストール済み"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld از %2$lld فصل نصب شده"
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -15253,6 +16141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ を追加しました"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ افزوده شد"
           }
         }
       },
@@ -15355,6 +16249,12 @@
             "state" : "translated",
             "value" : "%lld 章はこの Apple Watch にありません。 iPhoneから本を再度送信してください。"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %lld روی این ساعت نیست. کتاب را دوباره از iPhone خود ارسال کنید."
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -15455,6 +16355,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "インストールされている書籍を確認しています…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال بررسی کتاب‌های نصب‌شده…"
           }
         }
       },
@@ -15557,6 +16463,12 @@
             "state" : "translated",
             "value" : "オーディオ出力の選択"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتخاب خروجی صدا"
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -15657,6 +16569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "オーディオ出力を選択して、もう一度試してください。"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک خروجی صدا انتخاب کنید، سپس دوباره تلاش کنید."
           }
         }
       },
@@ -15759,6 +16677,12 @@
             "state" : "translated",
             "value" : "ヘッドフォンを接続するか、Apple Watch スピーカーを選択します。"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هدفون را وصل کنید یا بلندگوی ساعت را انتخاب کنید."
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -15859,6 +16783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最後の iPhone カタログ: %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخرین فهرست iPhone: %@"
           }
         }
       },
@@ -15961,6 +16891,12 @@
             "state" : "translated",
             "value" : "もっと見る"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بیشتر"
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -16061,6 +16997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone で [設定] を開き、Apple Watch の書籍を選択します。"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در iPhone، تنظیمات را باز کنید و کتاب‌ها را برای Apple Watch انتخاب کنید."
           }
         }
       },
@@ -16163,6 +17105,12 @@
             "state" : "translated",
             "value" : "Apple Watchから削除する"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف از ساعت"
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -16263,6 +17211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone から送信します"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارسال از iPhone شما"
           }
         }
       },
@@ -16365,6 +17319,12 @@
             "state" : "translated",
             "value" : "この本をあなたのiPhoneからApple Watchに送ってください。"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این کتاب را از iPhone خود به Apple Watch بفرستید."
+          }
         }
       },
       "comment" : "Voxglass Apple Watch app UI."
@@ -16465,6 +17425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone が接続されていません"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone متصل نیست"
           }
         }
       },

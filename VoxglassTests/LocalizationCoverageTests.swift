@@ -6,7 +6,7 @@ import Testing
 @Suite struct LocalizationCoverageTests {
     private static let locales = [
         "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "fi",
-        "ru", "he", "el", "zh-Hans", "zh-Hant", "ja"
+        "ru", "he", "el", "fa", "zh-Hans", "zh-Hant", "ja"
     ]
 
     private func catalogURLs() throws -> [URL] {

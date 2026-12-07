@@ -99,6 +99,12 @@
             "state" : "translated",
             "value" : "書籍"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب"
+          }
         }
       }
     },
@@ -199,6 +205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音訊"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا"
           }
         }
       }
@@ -301,6 +313,12 @@
             "state" : "translated",
             "value" : "音訊控制"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کنترل‌های صدا"
+          }
         }
       }
     },
@@ -401,6 +419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gutenberg · AI 朗讀"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gutenberg با خوانش AI"
           }
         }
       }
@@ -503,6 +527,12 @@
             "state" : "translated",
             "value" : "書籍詳細資訊"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جزئیات کتاب"
+          }
         }
       }
     },
@@ -603,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "詳細資訊"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جزئیات"
           }
         }
       }
@@ -705,6 +741,12 @@
             "state" : "translated",
             "value" : "編輯書籍"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویرایش کتاب‌ها"
+          }
         }
       }
     },
@@ -805,6 +847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "由 AI「%@」朗讀"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خوانش با AI «%@»"
           }
         }
       }
@@ -907,6 +955,12 @@
             "state" : "translated",
             "value" : "書籍詳細資訊與播放選項"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جزئیات کتاب و گزینه‌های پخش"
+          }
         }
       }
     },
@@ -1007,6 +1061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "繼續播放並開啟播放中頁面"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش را ادامه می‌دهد و «در حال پخش» را باز می‌کند"
           }
         }
       }
@@ -1109,6 +1169,12 @@
             "state" : "translated",
             "value" : "播放速度"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرعت پخش"
+          }
         }
       }
     },
@@ -1209,6 +1275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡眠計時器"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب"
           }
         }
       }
@@ -1311,6 +1383,12 @@
             "state" : "translated",
             "value" : "書籤"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشانک"
+          }
         }
       }
     },
@@ -1408,6 +1486,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "fa" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Watch"
@@ -1513,6 +1597,12 @@
             "state" : "translated",
             "value" : "AirPlay"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay"
+          }
         }
       }
     },
@@ -1613,6 +1703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\"%@\" is not a valid BCP-47 language tag."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» یک برچسب زبان معتبر BCP-47 نیست."
           }
         }
       }
@@ -1715,6 +1811,12 @@
             "state" : "translated",
             "value" : "\"%@\" is not a valid archive.org identifier."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» یک شناسه معتبر archive.org نیست."
+          }
         }
       }
     },
@@ -1815,6 +1917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ exceeds %lld minutes; consider splitting it."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ از %2$lld دقیقه فراتر می‌رود؛ تقسیم آن را در نظر بگیرید."
           }
         }
       }
@@ -1917,6 +2025,12 @@
             "state" : "translated",
             "value" : "%@ has %@ s of head silence; expected %@–%@ s."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ ثانیه سکوت ابتدایی دارد؛ انتظار %3$@–%4$@ ثانیه می‌رفت."
+          }
         }
       }
     },
@@ -2017,6 +2131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ has %@ s of tail silence; expected %@–%@ s."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ ثانیه سکوت انتهایی دارد؛ انتظار %3$@–%4$@ ثانیه می‌رفت."
           }
         }
       }
@@ -2119,6 +2239,12 @@
             "state" : "translated",
             "value" : "%@ has no LibriVox intro paragraph."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ هیچ پاراگراف مقدمه LibriVox ندارد."
+          }
         }
       }
     },
@@ -2219,6 +2345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ has no LibriVox outro paragraph."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ هیچ پاراگراف پایانی LibriVox ندارد."
           }
         }
       }
@@ -2321,6 +2453,12 @@
             "state" : "translated",
             "value" : "%@ is %lld s; this destination caps files at %lld s."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$lld ثانیه است؛ این مقصد فایل‌ها را به %3$lld ثانیه محدود می‌کند."
+          }
         }
       }
     },
@@ -2421,6 +2559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ left"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ باقی‌مانده"
           }
         }
       }
@@ -2523,6 +2667,12 @@
             "state" : "translated",
             "value" : "%@ measures %@ dBFS RMS; expected %lld to %lld dBFS."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ مقدار %2$@ dBFS RMS را نشان می‌دهد؛ انتظار %3$lld تا %4$lld dBFS می‌رفت."
+          }
         }
       }
     },
@@ -2623,6 +2773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ must download before export can start."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ باید پیش از شروع صدور دانلود شود."
           }
         }
       }
@@ -2725,6 +2881,12 @@
             "state" : "translated",
             "value" : "%@ was updated."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ به‌روزرسانی شد."
+          }
         }
       }
     },
@@ -2826,6 +2988,12 @@
             "state" : "translated",
             "value" : "%lld B"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld بایت"
+          }
         }
       }
     },
@@ -2926,6 +3094,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Hz"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld هرتز"
           }
         }
       }
@@ -3232,6 +3406,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld کتاب"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld کتاب"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3333,6 +3525,12 @@
             "state" : "translated",
             "value" : "%lld flagged · %lld%% recorded"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld علامت‌خورده · %2$lld%% ضبط‌شده"
+          }
         }
       }
     },
@@ -3433,6 +3631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld of %lld paragraphs recorded"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld از %2$lld پاراگراف ضبط شده"
           }
         }
       }
@@ -3739,6 +3943,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld پاراگراف"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld پاراگراف"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3839,6 +4061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld paragraphs · %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld پاراگراف · %2$@"
           }
         }
       }
@@ -4141,6 +4369,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld recorded paragraphs are not yet approved."
+                }
+              }
+            }
+          }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld پاراگراف ضبط‌شده هنوز تأیید نشده است."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld پاراگراف ضبط‌شده هنوز تأیید نشده است."
                 }
               }
             }
@@ -4450,6 +4696,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld برداشت برای بازبینی"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld برداشت برای بازبینی"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4755,6 +5019,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld برداشت با ورودی بلوتوث یا داخلی ضبط شده است؛ ممکن است این محصول از بازبینی فروشگاهی عبور نکند."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld برداشت با ورودی بلوتوث یا داخلی ضبط شده است؛ ممکن است این محصول از بازبینی فروشگاهی عبور نکند."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4855,6 +5137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld to %lld dBFS"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld تا %2$lld dBFS"
           }
         }
       }
@@ -4957,6 +5245,12 @@
             "state" : "translated",
             "value" : "%lld%% recorded"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% ضبط‌شده"
+          }
         }
       }
     },
@@ -5057,6 +5351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld/%lld chapters on Watch"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld فصل در Watch"
           }
         }
       }
@@ -5159,6 +5459,12 @@
             "state" : "translated",
             "value" : "30 LibriVox recordings from 3 works of the Great Books of the Western World, in Ancient Greek."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "۳۰ ضبط LibriVox از ۳ اثر از مجموعه «کتاب‌های بزرگ جهان غرب»، به یونانی باستان."
+          }
         }
       }
     },
@@ -5259,6 +5565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "405 LibriVox recordings spanning 102 works from the Great Books of the Western World, in English."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "۴۰۵ ضبط LibriVox از ۱۰۲ اثر از مجموعه «کتاب‌های بزرگ جهان غرب»، به انگلیسی."
           }
         }
       }
@@ -5361,6 +5673,12 @@
             "state" : "translated",
             "value" : "916 LibriVox recordings spanning 340 works from the 540-row Greater Books shortlist, in English."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "۹۱۶ ضبط LibriVox از ۳۴۰ اثر از فهرست کوتاه ۵۴۰ ردیفی «کتاب‌های بزرگ‌تر»، به انگلیسی."
+          }
         }
       }
     },
@@ -5461,6 +5779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A %lld–%lld second retail sample is required."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک نمونه فروشگاهی %1$lld–%2$lld ثانیه‌ای لازم است."
           }
         }
       }
@@ -5563,6 +5887,12 @@
             "state" : "translated",
             "value" : "A broader literary canon — the world’s essential novels, plays, and poetry"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجموعه‌ای گسترده‌تر از ادبیات کلاسیک — رمان‌ها، نمایشنامه‌ها و شعرهای ضروری جهان"
+          }
         }
       }
     },
@@ -5663,6 +5993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A conflicting change was received for %@; adopting the server copy."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغییری متعارض برای %@ دریافت شد؛ نسخه سرور اعمال می‌شود."
           }
         }
       }
@@ -5765,6 +6101,12 @@
             "state" : "translated",
             "value" : "A description is required for this destination."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توضیح برای این مقصد الزامی است."
+          }
         }
       }
     },
@@ -5865,6 +6207,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A publisher is expected for this destination."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتظار می‌رود این مقصد ناشر داشته باشد."
           }
         }
       }
@@ -5967,6 +6315,12 @@
             "state" : "translated",
             "value" : "AI audio in LibriVox project"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای AI در پروژه LibriVox"
+          }
         }
       }
     },
@@ -6067,6 +6421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI narration not disclosed"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روایت AI اعلام‌نشده"
           }
         }
       }
@@ -6169,6 +6529,12 @@
             "state" : "translated",
             "value" : "Adventure"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماجراجویی"
+          }
         }
       }
     },
@@ -6269,6 +6635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An Internet Archive identifier is required."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شناسه Internet Archive الزامی است."
           }
         }
       }
@@ -6371,6 +6743,12 @@
             "state" : "translated",
             "value" : "An autosave session is in conflict with the current project state."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک نشست ذخیره خودکار با وضعیت فعلی پروژه در تعارض است."
+          }
         }
       }
     },
@@ -6471,6 +6849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ancient World"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهان باستان"
           }
         }
       }
@@ -6573,6 +6957,12 @@
             "state" : "translated",
             "value" : "Apple Books / Aggregator"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Books / تجمیع‌کننده"
+          }
         }
       }
     },
@@ -6673,6 +7063,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approved, ready to package"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأییدشده، آماده بسته‌بندی"
           }
         }
       }
@@ -6775,6 +7171,12 @@
             "state" : "translated",
             "value" : "Audio asset hash mismatch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدم تطابق هش فایل صوتی"
+          }
         }
       }
     },
@@ -6875,6 +7277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio confirmations"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأییدهای صوتی"
           }
         }
       }
@@ -6977,6 +7385,12 @@
             "state" : "translated",
             "value" : "Author"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نویسنده"
+          }
         }
       }
     },
@@ -7077,6 +7491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auto-advance after review action"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفتن خودکار به بعدی پس از بازبینی"
           }
         }
       }
@@ -7179,6 +7599,12 @@
             "state" : "translated",
             "value" : "Auto-advance, context, audio confirmations"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفتن خودکار به بعدی، زمینه، تأییدهای صوتی"
+          }
         }
       }
     },
@@ -7279,6 +7705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Available"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در دسترس"
           }
         }
       }
@@ -7381,6 +7813,12 @@
             "state" : "translated",
             "value" : "Available when parked"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در دسترس هنگام پارک خودرو"
+          }
         }
       }
     },
@@ -7481,6 +7919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "BCP-47, e.g. en-US"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BCP-47، مثلاً en-US"
           }
         }
       }
@@ -7583,6 +8027,12 @@
             "state" : "translated",
             "value" : "Backup file was created by a newer version of Voxglass."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل پشتیبان با نسخه جدیدتری از Voxglass ساخته شده است."
+          }
         }
       }
     },
@@ -7683,6 +8133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Biography"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زندگی‌نامه"
           }
         }
       }
@@ -7785,6 +8241,12 @@
             "state" : "translated",
             "value" : "Books"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌ها"
+          }
         }
       }
     },
@@ -7885,6 +8347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brief literary gems by Poe, Chekhov, Maupassant, O. Henry, Saki, and dozens of LibriVox short-story collections."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاهکارهای کوتاه ادبی از پو، چخوف، موپاسان، او. هنری، ساکی و ده‌ها مجموعه داستان کوتاه LibriVox."
           }
         }
       }
@@ -7987,6 +8455,12 @@
             "state" : "translated",
             "value" : "Browse LibriVox"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرور LibriVox"
+          }
         }
       }
     },
@@ -8087,6 +8561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Browse LibriVox below"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibriVox را در پایین مرور کنید"
           }
         }
       }
@@ -8189,6 +8669,12 @@
             "state" : "translated",
             "value" : "Browse by Author"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرور بر اساس نویسنده"
+          }
         }
       }
     },
@@ -8289,6 +8775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Browse by Narrator"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرور بر اساس گوینده"
           }
         }
       }
@@ -8391,6 +8883,12 @@
             "state" : "translated",
             "value" : "Ch %lld of %lld"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld از %2$lld"
+          }
         }
       }
     },
@@ -8491,6 +8989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ch %lld of %lld · %@ left"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld از %2$lld · %3$@ باقی‌مانده"
           }
         }
       }
@@ -8593,6 +9097,12 @@
             "state" : "translated",
             "value" : "Ch %lld of %lld · %@ left in chapter"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld از %2$lld · %3$@ باقی‌مانده در این فصل"
+          }
         }
       }
     },
@@ -8693,6 +9203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ch. end"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایان فصل"
           }
         }
       }
@@ -8795,6 +9311,12 @@
             "state" : "translated",
             "value" : "Channel inconsistency"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناسازگاری کانال"
+          }
         }
       }
     },
@@ -8895,6 +9417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter %@ has no paragraphs."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %@ هیچ پاراگرافی ندارد."
           }
         }
       }
@@ -8997,6 +9525,12 @@
             "state" : "translated",
             "value" : "Chapter RMS out of range"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RMS فصل خارج از محدوده"
+          }
         }
       }
     },
@@ -9097,6 +9631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapter too long"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل بیش از حد طولانی"
           }
         }
       }
@@ -9199,6 +9739,12 @@
             "state" : "translated",
             "value" : "Chapter very long"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل بسیار طولانی"
+          }
         }
       }
     },
@@ -9299,6 +9845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chapters"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل‌ها"
           }
         }
       }
@@ -9401,6 +9953,12 @@
             "state" : "translated",
             "value" : "Choose Chapter"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتخاب فصل"
+          }
         }
       }
     },
@@ -9501,6 +10059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Classic detective stories, whodunits, and true crime from Doyle, Chesterton, Wallace, and Green."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان‌های کارآگاهی کلاسیک، معماهای قتل و جنایت واقعی از دویل، چسترتون، والاس و گرین."
           }
         }
       }
@@ -9603,6 +10167,12 @@
             "state" : "translated",
             "value" : "Classic novels and literary fiction from the 18th and 19th centuries, including Austen, Dickens, and the Brontës."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمان‌های کلاسیک و داستان‌های ادبی قرن‌های هجدهم و نوزدهم، از جمله آستن، دیکنز و خواهران برونته."
+          }
         }
       }
     },
@@ -9703,6 +10273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Classics"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلاسیک‌ها"
           }
         }
       }
@@ -9805,6 +10381,12 @@
             "state" : "translated",
             "value" : "Clipping detected"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیپینگ شناسایی شد"
+          }
         }
       }
     },
@@ -9905,6 +10487,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         }
       }
@@ -10007,6 +10595,12 @@
             "state" : "translated",
             "value" : "Corrupt database row: %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ردیف خراب در پایگاه داده: %@"
+          }
         }
       }
     },
@@ -10107,6 +10701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not access the backup file."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دسترسی به فایل پشتیبان ممکن نشد."
           }
         }
       }
@@ -10209,6 +10809,12 @@
             "state" : "translated",
             "value" : "Cover art not square"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جلد مربعی نیست"
+          }
         }
       }
     },
@@ -10309,6 +10915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cover art too small"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جلد بیش از حد کوچک است"
           }
         }
       }
@@ -10411,6 +11023,12 @@
             "state" : "translated",
             "value" : "Cover aspect ratio is %@; this destination requires 1:1."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسبت ابعاد جلد %@ است؛ این مقصد به نسبت 1:1 نیاز دارد."
+          }
         }
       }
     },
@@ -10511,6 +11129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cover is %lld×%lld; this destination needs at least %lld px on the short side."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جلد %1$lld×%2$lld است؛ این مقصد حداقل %3$lld پیکسل در ضلع کوتاه می‌خواهد."
           }
         }
       }
@@ -10613,6 +11237,12 @@
             "state" : "translated",
             "value" : "Curated"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گزیده"
+          }
         }
       }
     },
@@ -10713,6 +11343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DC offset"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افست DC"
           }
         }
       }
@@ -10815,6 +11451,12 @@
             "state" : "translated",
             "value" : "Database constraint violation: %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقض محدودیت پایگاه داده: %@"
+          }
         }
       }
     },
@@ -10915,6 +11557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Database migration %lld failed: %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مهاجرت پایگاه داده %1$lld ناموفق بود: %2$@"
           }
         }
       }
@@ -11017,6 +11665,12 @@
             "state" : "translated",
             "value" : "Date"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاریخ"
+          }
         }
       }
     },
@@ -11117,6 +11771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discover"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کشف"
           }
         }
       }
@@ -11219,6 +11879,12 @@
             "state" : "translated",
             "value" : "Download books on Wi-Fi to listen offline."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای گوش دادن آفلاین، کتاب‌ها را با Wi-Fi دانلود کنید."
+          }
         }
       }
     },
@@ -11319,6 +11985,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloaded"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلودشده"
           }
         }
       }
@@ -11421,6 +12093,12 @@
             "state" : "translated",
             "value" : "Downloaded on Watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلودشده در Watch"
+          }
         }
       }
     },
@@ -11521,6 +12199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading to Watch %lld%%"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال دانلود در Watch %lld%%"
           }
         }
       }
@@ -11623,6 +12307,12 @@
             "state" : "translated",
             "value" : "Draft"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیش‌نویس"
+          }
         }
       }
     },
@@ -11723,6 +12413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drama & Plays"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درام و نمایشنامه‌ها"
           }
         }
       }
@@ -11825,6 +12521,12 @@
             "state" : "translated",
             "value" : "Driving Safety"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایمنی رانندگی"
+          }
         }
       }
     },
@@ -11925,6 +12627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duplicate ordinal"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شماره ترتیبی تکراری"
           }
         }
       }
@@ -12027,6 +12735,12 @@
             "state" : "translated",
             "value" : "Duration outlier"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدت زمان غیرعادی"
+          }
         }
       }
     },
@@ -12127,6 +12841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Early speculative fiction, space exploration, and scientific romance from Wells, Verne, Burroughs, and more."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان‌های علمی-تخیلی آغازین، سفرهای فضایی و رمان علمی از ولز، ورن، بروز و دیگران."
           }
         }
       }
@@ -12229,6 +12949,12 @@
             "state" : "translated",
             "value" : "Empty chapter"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل خالی"
+          }
         }
       }
     },
@@ -12329,6 +13055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essays & Ideas"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جستارها و اندیشه‌ها"
           }
         }
       }
@@ -12431,6 +13163,12 @@
             "state" : "translated",
             "value" : "Estimated perceived volume is %lld dB (LibriVox prefers %lld–%lld dB). %@ This is an estimate; the LibriVox checker is authoritative."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بلندی صدای درک‌شده تقریباً %1$lld dB است (LibriVox %2$lld–%3$lld dB را ترجیح می‌دهد). %4$@ این فقط یک تخمین است؛ بررسی‌کننده LibriVox مرجع است."
+          }
         }
       }
     },
@@ -12531,6 +13269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimated perceived volume out of band"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بلندی صدای درک‌شده خارج از محدوده"
           }
         }
       }
@@ -12633,6 +13377,12 @@
             "state" : "translated",
             "value" : "Excessive leading silence"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سکوت ابتدایی بیش از حد"
+          }
         }
       }
     },
@@ -12733,6 +13483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Export needs %@ but only %@ is free."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدور به %1$@ نیاز دارد اما فقط %2$@ آزاد است."
           }
         }
       }
@@ -12835,6 +13591,12 @@
             "state" : "translated",
             "value" : "Fairy tales, myths, legends, and early fantasy fiction from Carroll, Baum, the Brothers Grimm, and Wilde."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افسانه‌ها، اسطوره‌ها، داستان‌های عامیانه و فانتزی آغازین از کارول، باوم، برادران گریم و وایلد."
+          }
         }
       }
     },
@@ -12935,6 +13697,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fantasy & Mythology"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فانتزی و اسطوره"
           }
         }
       }
@@ -13037,6 +13805,12 @@
             "state" : "translated",
             "value" : "Favorites"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موارد دلخواه"
+          }
         }
       }
     },
@@ -13137,6 +13911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fiction"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان"
           }
         }
       }
@@ -13239,6 +14019,12 @@
             "state" : "translated",
             "value" : "Find free audiobooks in Discover"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های صوتی رایگان را در بخش کشف پیدا کنید"
+          }
         }
       }
     },
@@ -13339,6 +14125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Find your next book in Discover"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب بعدی‌تان را در بخش کشف پیدا کنید"
           }
         }
       }
@@ -13441,6 +14233,12 @@
             "state" : "translated",
             "value" : "Finished"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمام‌شده"
+          }
         }
       }
     },
@@ -13541,6 +14339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finishing Ch %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال پایان فصل %lld"
           }
         }
       }
@@ -13643,6 +14447,12 @@
             "state" : "translated",
             "value" : "Flagged"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "علامت‌خورده"
+          }
         }
       }
     },
@@ -13743,6 +14553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For You"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای شما"
           }
         }
       }
@@ -13845,6 +14661,12 @@
             "state" : "translated",
             "value" : "Forms"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قالب‌های ادبی"
+          }
         }
       }
     },
@@ -13945,6 +14767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frequently downloaded public-domain audio"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آثار صوتی مالکیت عمومی پردانلود"
           }
         }
       }
@@ -14047,6 +14875,12 @@
             "state" : "translated",
             "value" : "General Fiction"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان عمومی"
+          }
         }
       }
     },
@@ -14147,6 +14981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gothic tales, supernatural thrillers, and pioneering horror from Shelley, Stoker, Poe, and Lovecraft."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان‌های گوتیک، دلهره‌های فراطبیعی و وحشت پیشگام از شلی، استوکر، پو و لاوکرفت."
           }
         }
       }
@@ -14249,6 +15089,12 @@
             "state" : "translated",
             "value" : "Great Books"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های بزرگ"
+          }
         }
       }
     },
@@ -14349,6 +15195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Greater Books"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های بزرگ‌تر"
           }
         }
       }
@@ -14451,6 +15303,12 @@
             "state" : "translated",
             "value" : "Head room tone out of range"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نویز اتاق ابتدای فایل خارج از محدوده"
+          }
         }
       }
     },
@@ -14551,6 +15409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Headphones were removed"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هدفون جدا شد"
           }
         }
       }
@@ -14653,6 +15517,12 @@
             "state" : "translated",
             "value" : "High-seas voyages, frontier tales, and daring quests from Dumas, Henty, Stevenson, and Twain."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سفرهای دریایی، داستان‌های مرزهای ناشناخته و ماجراهای جسورانه از دوما، هنتی، استیونسون و تواین."
+          }
         }
       }
     },
@@ -14753,6 +15623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "History"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاریخ"
           }
         }
       }
@@ -14855,6 +15731,12 @@
             "state" : "translated",
             "value" : "Horror"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وحشت"
+          }
         }
       }
     },
@@ -14955,6 +15837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Horror & Gothic"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وحشت و گوتیک"
           }
         }
       }
@@ -15057,6 +15945,12 @@
             "state" : "translated",
             "value" : "Ideas & Nonfiction"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اندیشه و غیرداستان"
+          }
         }
       }
     },
@@ -15157,6 +16051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Progress"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال مطالعه"
           }
         }
       }
@@ -15259,6 +16159,12 @@
             "state" : "translated",
             "value" : "Include nearby audio before and after the paragraph."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای پیش و پس از پاراگراف نیز گنجانده شود."
+          }
         }
       }
     },
@@ -15359,6 +16265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Internet Archive item not found: %@."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آیتم Internet Archive یافت نشد: %@."
           }
         }
       }
@@ -15461,6 +16373,12 @@
             "state" : "translated",
             "value" : "Internet Archive request failed with status %lld."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درخواست Internet Archive با وضعیت %lld ناموفق بود."
+          }
         }
       }
     },
@@ -15561,6 +16479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid archive identifier"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شناسه آرشیو نامعتبر"
           }
         }
       }
@@ -15663,6 +16587,12 @@
             "state" : "translated",
             "value" : "Journals of exploration, travelogues, and voyage narratives from Verne, Bird, Muir, and Darwin."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یادداشت‌های اکتشاف، سفرنامه‌ها و روایت‌های دریایی از ورن، برد، مویر و داروین."
+          }
         }
       }
     },
@@ -15763,6 +16693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jump to any chapter of the production"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرش به هر فصل از این تولید"
           }
         }
       }
@@ -15865,6 +16801,12 @@
             "state" : "translated",
             "value" : "Library"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتابخانه"
+          }
         }
       }
     },
@@ -15965,6 +16907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LibriVox Contribution"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشارکت در LibriVox"
           }
         }
       }
@@ -16067,6 +17015,12 @@
             "state" : "translated",
             "value" : "LibriVox accepts only recordings made by human volunteers using their own voices. This project contains imported AI-generated audio and is not eligible."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibriVox فقط ضبط‌هایی را می‌پذیرد که داوطلبان انسانی با صدای خودشان انجام داده باشند. این پروژه حاوی صدای واردشده و تولیدشده با AI است و واجد شرایط نیست."
+          }
         }
       }
     },
@@ -16167,6 +17121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LibriVox public-domain audiobooks"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های صوتی مالکیت عمومی LibriVox"
           }
         }
       }
@@ -16269,6 +17229,12 @@
             "state" : "translated",
             "value" : "LibriVox public-domain audiobooks."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب‌های صوتی مالکیت عمومی LibriVox."
+          }
         }
       }
     },
@@ -16369,6 +17335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lossless Chapter Masters"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسترهای فصل بدون اتلاف"
           }
         }
       }
@@ -16471,6 +17443,12 @@
             "state" : "translated",
             "value" : "Loudness discontinuity"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناپیوستگی بلندی صدا"
+          }
         }
       }
     },
@@ -16571,6 +17549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Love, courtship, and the comedy of manners in classic novels from Austen, Brontë, Hugo, and Dumas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عشق، خواستگاری و کمدی آداب در رمان‌های کلاسیک آستن، برونته، هوگو و دوما."
           }
         }
       }
@@ -16673,6 +17657,12 @@
             "state" : "translated",
             "value" : "Microphone access is denied."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دسترسی به میکروفون داده نشده است."
+          }
         }
       }
     },
@@ -16773,6 +17763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Military strategy, wartime memoirs, and historical accounts from Clausewitz, Sun Tzu, Caesar, and Crane."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استراتژی نظامی، خاطرات جنگ و روایت‌های تاریخی از کلاوزویتس، سون تزو، سزار و کرین."
           }
         }
       }
@@ -16875,6 +17871,12 @@
             "state" : "translated",
             "value" : "Missing accepted take"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برداشت پذیرفته‌شده ناموجود"
+          }
         }
       }
     },
@@ -16975,6 +17977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing archive identifier"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شناسه آرشیو ناموجود"
           }
         }
       }
@@ -17077,6 +18085,12 @@
             "state" : "translated",
             "value" : "Missing audio asset"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل صوتی ناموجود"
+          }
         }
       }
     },
@@ -17177,6 +18191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing author"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نویسنده ناموجود"
           }
         }
       }
@@ -17279,6 +18299,12 @@
             "state" : "translated",
             "value" : "Missing closing credits"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تیتراژ پایانی ناموجود"
+          }
         }
       }
     },
@@ -17379,6 +18405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing copyright year"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سال حق نشر ناموجود"
           }
         }
       }
@@ -17481,6 +18513,12 @@
             "state" : "translated",
             "value" : "Missing cover art"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جلد ناموجود"
+          }
         }
       }
     },
@@ -17581,6 +18619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing description"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توضیح ناموجود"
           }
         }
       }
@@ -17683,6 +18727,12 @@
             "state" : "translated",
             "value" : "Missing intro disclaimer"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بیانیه سلب مسئولیت آغازین ناموجود"
+          }
         }
       }
     },
@@ -17783,6 +18833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing narrator"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گوینده ناموجود"
           }
         }
       }
@@ -17885,6 +18941,12 @@
             "state" : "translated",
             "value" : "Missing opening credits"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تیتراژ آغازین ناموجود"
+          }
         }
       }
     },
@@ -17985,6 +19047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing or invalid language"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زبان ناموجود یا نامعتبر"
           }
         }
       }
@@ -18087,6 +19155,12 @@
             "state" : "translated",
             "value" : "Missing ordinal"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شماره ترتیبی ناموجود"
+          }
         }
       }
     },
@@ -18187,6 +19261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing outro disclaimer"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بیانیه سلب مسئولیت پایانی ناموجود"
           }
         }
       }
@@ -18289,6 +19369,12 @@
             "state" : "translated",
             "value" : "Missing publisher"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناشر ناموجود"
+          }
         }
       }
     },
@@ -18389,6 +19475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing quality metrics"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاخص‌های کیفیت ناموجود"
           }
         }
       }
@@ -18491,6 +19583,12 @@
             "state" : "translated",
             "value" : "Missing retail sample"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونه فروشگاهی ناموجود"
+          }
         }
       }
     },
@@ -18591,6 +19689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing source URL"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL منبع ناموجود"
           }
         }
       }
@@ -18693,6 +19797,12 @@
             "state" : "translated",
             "value" : "Missing title"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان ناموجود"
+          }
         }
       }
     },
@@ -18793,6 +19903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mixed bit depths"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمق بیت ناهمگون"
           }
         }
       }
@@ -18895,6 +20011,12 @@
             "state" : "translated",
             "value" : "Move directly to the next queued paragraph."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مستقیماً به پاراگراف بعدی در صف بروید."
+          }
         }
       }
     },
@@ -18995,6 +20117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "My Productions"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تولیدهای من"
           }
         }
       }
@@ -19097,6 +20225,12 @@
             "state" : "translated",
             "value" : "Mystery"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معمایی"
+          }
         }
       }
     },
@@ -19197,6 +20331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mystery & Crime"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معمایی و جنایی"
           }
         }
       }
@@ -19299,6 +20439,12 @@
             "state" : "translated",
             "value" : "Narrated by %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با روایت %@"
+          }
         }
       }
     },
@@ -19399,6 +20545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Narrative histories, chronicles, and biographies covering antiquity, the Middle Ages, and the modern era."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاریخ‌های روایی، وقایع‌نامه‌ها و زندگی‌نامه‌هایی از دوران باستان، قرون وسطی و دوران مدرن."
           }
         }
       }
@@ -19501,6 +20653,12 @@
             "state" : "translated",
             "value" : "Needs Pickup"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیازمند ضبط تکمیلی"
+          }
         }
       }
     },
@@ -19601,6 +20759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No chapter text file was found in that folder."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ فایل متنی فصلی در آن پوشه پیدا نشد."
           }
         }
       }
@@ -19703,6 +20867,12 @@
             "state" : "translated",
             "value" : "No downloads yet"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز دانلودی وجود ندارد"
+          }
         }
       }
     },
@@ -19803,6 +20973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No local file exists for asset %@."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ فایل محلی برای دارایی %@ وجود ندارد."
           }
         }
       }
@@ -19905,6 +21081,12 @@
             "state" : "translated",
             "value" : "No playable audio files were found for %@."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ فایل صوتی قابل‌پخشی برای %@ یافت نشد."
+          }
         }
       }
     },
@@ -20005,6 +21187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No productions yet"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز تولیدی وجود ندارد"
           }
         }
       }
@@ -20107,6 +21295,12 @@
             "state" : "translated",
             "value" : "No project exists in this store yet."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز هیچ پروژه‌ای در این مخزن وجود ندارد."
+          }
         }
       }
     },
@@ -20207,6 +21401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No results"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نتیجه‌ای یافت نشد"
           }
         }
       }
@@ -20309,6 +21509,12 @@
             "state" : "translated",
             "value" : "No supported audio file was found in that folder."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ فایل صوتی پشتیبانی‌شده‌ای در آن پوشه یافت نشد."
+          }
         }
       }
     },
@@ -20409,6 +21615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No usable microphone is available."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میکروفون قابل‌استفاده‌ای در دسترس نیست."
           }
         }
       }
@@ -20511,6 +21723,12 @@
             "state" : "translated",
             "value" : "Noise floor too high"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کف نویز بیش از حد بالا"
+          }
         }
       }
     },
@@ -20611,6 +21829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noise floor unreliable"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کف نویز غیرقابل اعتماد"
           }
         }
       }
@@ -20713,6 +21937,12 @@
             "state" : "translated",
             "value" : "Normalization is already on and cannot reach the band — re-record this paragraph closer to the others."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نرمال‌سازی از قبل روشن است و به بازهٔ مجاز نمی‌رسد — این پاراگراف را نزدیک‌تر به بقیه دوباره ضبط کنید."
+          }
         }
       }
     },
@@ -20813,6 +22043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not backed up yet"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز پشتیبان‌گیری نشده است"
           }
         }
       }
@@ -20915,6 +22151,12 @@
             "state" : "translated",
             "value" : "Not enough disk space. Need %@ more."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فضای دیسک کافی نیست. %@ فضای بیشتر لازم است."
+          }
         }
       }
     },
@@ -21015,6 +22257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not enough free space"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فضای آزاد کافی نیست"
           }
         }
       }
@@ -21117,6 +22365,12 @@
             "state" : "translated",
             "value" : "Nothing flagged — everything reviewed is approved"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ موردی علامت نخورده است — هر چه بازبینی شده تأیید شده است"
+          }
         }
       }
     },
@@ -21217,6 +22471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nothing in progress yet"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز کاری در جریان نیست"
           }
         }
       }
@@ -21319,6 +22579,12 @@
             "state" : "translated",
             "value" : "Now Playing"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال پخش"
+          }
         }
       }
     },
@@ -21419,6 +22685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Off"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خاموش"
           }
         }
       }
@@ -21521,6 +22793,12 @@
             "state" : "translated",
             "value" : "On"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روشن"
+          }
         }
       }
     },
@@ -21621,6 +22899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Overview"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمای کلی"
           }
         }
       }
@@ -21723,6 +23007,12 @@
             "state" : "translated",
             "value" : "Package"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بسته"
+          }
         }
       }
     },
@@ -21823,6 +23113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Package ready to hand off"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بسته آمادهٔ تحویل است"
           }
         }
       }
@@ -21925,6 +23221,12 @@
             "state" : "translated",
             "value" : "Paragraph"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف"
+          }
         }
       }
     },
@@ -22025,6 +23327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld contains %lld clipped runs."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld شامل %2$lld بازهٔ کلیپ‌شده است."
           }
         }
       }
@@ -22127,6 +23435,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld has %@ s of leading silence."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld دارای %2$@ ثانیه سکوت ابتدایی است."
+          }
         }
       }
     },
@@ -22227,6 +23541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld has %lld channels while the rest of the project has %lld."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld دارای %2$lld کانال است، در حالی که بقیهٔ پروژه %3$lld کانال دارد."
           }
         }
       }
@@ -22329,6 +23649,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld has a %@ dBFS noise floor; the ceiling is %@ dBFS."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld کف نویز %2$@ dBFS دارد؛ سقف مجاز %3$@ dBFS است."
+          }
         }
       }
     },
@@ -22429,6 +23755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld has a DC offset of %@."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld آفست DC برابر %2$@ دارد."
           }
         }
       }
@@ -22531,6 +23863,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld has a selected take with an undeclared origin."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %lld برداشت انتخاب‌شده‌ای با منشأ اعلام‌نشده دارد."
+          }
         }
       }
     },
@@ -22631,6 +23969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld has metrics from an older analyzer."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %lld سنجه‌هایی از یک تحلیلگر قدیمی دارد."
           }
         }
       }
@@ -22733,6 +24077,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld has no audio-quality metrics."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %lld هیچ سنجهٔ کیفیت صدا ندارد."
+          }
         }
       }
     },
@@ -22833,6 +24183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld has too little silence to measure a reliable noise floor."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %lld سکوت کافی برای اندازه‌گیری کف نویزی قابل اعتماد ندارد."
           }
         }
       }
@@ -22935,6 +24291,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld is %@ s against an estimated %lld s of text."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld %2$@ ثانیه است، در برابر %3$lld ثانیه متن تخمینی."
+          }
         }
       }
     },
@@ -23035,6 +24397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld is %lld Hz while the rest of the project is %lld Hz."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld روی %2$lld هرتز است، در حالی که بقیهٔ پروژه %3$lld هرتز است."
           }
         }
       }
@@ -23137,6 +24505,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld is stereo; this destination expects mono."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %lld استریو است؛ این مقصد مونو انتظار دارد."
+          }
         }
       }
     },
@@ -23237,6 +24611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld of %@ changed after it was recorded."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld از %2$@ پس از ضبط تغییر کرده است."
           }
         }
       }
@@ -23339,6 +24719,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld of %@ has no selected audio."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld از %2$@ هیچ صدای انتخاب‌شده‌ای ندارد."
+          }
         }
       }
     },
@@ -23439,6 +24825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld of %@ must be re-recorded."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld از %2$@ باید دوباره ضبط شود."
           }
         }
       }
@@ -23541,6 +24933,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld of %@ was recorded against older text and must be re-recorded."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld از %2$@ بر اساس متن قدیمی‌تر ضبط شده و باید دوباره ضبط شود."
+          }
         }
       }
     },
@@ -23641,6 +25039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld peaks at %@ dBFS."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld در %2$@ dBFS به اوج می‌رسد."
           }
         }
       }
@@ -23743,6 +25147,12 @@
             "state" : "translated",
             "value" : "Paragraph %lld peaks at %@ dBFS; the ceiling is %@ dBFS."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %1$lld در %2$@ dBFS به اوج می‌رسد؛ سقف مجاز %3$@ dBFS است."
+          }
         }
       }
     },
@@ -23843,6 +25253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph %lld starts or ends abruptly at the file edge."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف %lld در لبهٔ فایل به‌طور ناگهانی شروع یا تمام می‌شود."
           }
         }
       }
@@ -23945,6 +25361,12 @@
             "state" : "translated",
             "value" : "Paragraph Approved"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف تأییدشده"
+          }
         }
       }
     },
@@ -24045,6 +25467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraph Needs Pickup"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف نیازمند بازضبط"
           }
         }
       }
@@ -24147,6 +25575,12 @@
             "state" : "translated",
             "value" : "Paragraph is approximately %@ dB louder or quieter than adjacent paragraphs."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پاراگراف حدود %@ دسیبل بلندتر یا آرام‌تر از پاراگراف‌های مجاور است."
+          }
         }
       }
     },
@@ -24247,6 +25681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peak too hot"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اوج بیش از حد بلند"
           }
         }
       }
@@ -24349,6 +25789,12 @@
             "state" : "translated",
             "value" : "Personal use only is not valid for a public destination."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استفادهٔ شخصی برای یک مقصد عمومی معتبر نیست."
+          }
         }
       }
     },
@@ -24449,6 +25895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personal-use rights"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقوق استفادهٔ شخصی"
           }
         }
       }
@@ -24551,6 +26003,12 @@
             "state" : "translated",
             "value" : "Philosophy"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فلسفه"
+          }
         }
       }
     },
@@ -24651,6 +26109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Philosophy & Mind"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فلسفه و ذهن"
           }
         }
       }
@@ -24753,6 +26217,12 @@
             "state" : "translated",
             "value" : "Phone call or system interruption"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تماس تلفنی یا وقفهٔ سیستمی"
+          }
         }
       }
     },
@@ -24853,6 +26323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play Whole Book"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش کل کتاب"
           }
         }
       }
@@ -24955,6 +26431,12 @@
             "state" : "translated",
             "value" : "Play a short cue after each review action."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پس از هر اقدام بازبینی، یک نشانهٔ صوتی کوتاه پخش شود."
+          }
         }
       }
     },
@@ -25055,6 +26537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play one second of context"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش یک ثانیه از بافت صوتی"
           }
         }
       }
@@ -25157,6 +26645,12 @@
             "state" : "translated",
             "value" : "Playback"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش"
+          }
         }
       }
     },
@@ -25257,6 +26751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playback paused while the audio source was buffering."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به دلیل بافر شدن منبع صدا، پخش موقتاً متوقف شد."
           }
         }
       }
@@ -25359,6 +26859,12 @@
             "state" : "translated",
             "value" : "Playback stopped before the chapter end could be verified."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش پیش از آنکه پایان فصل تأیید شود متوقف شد."
+          }
         }
       }
     },
@@ -25459,6 +26965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playing"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال پخش"
           }
         }
       }
@@ -25561,6 +27073,12 @@
             "state" : "translated",
             "value" : "Playlists"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فهرست‌های پخش"
+          }
         }
       }
     },
@@ -25661,6 +27179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poetry"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شعر"
           }
         }
       }
@@ -25763,6 +27287,12 @@
             "state" : "translated",
             "value" : "Popular LibriVox"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محبوب‌های LibriVox"
+          }
         }
       }
     },
@@ -25863,6 +27393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popular LibriVox surfaces the most frequently downloaded audiobooks across the entire LibriVox catalog — thousands of hours of public-domain literature, science, philosophy, and more, all read by volunteers.\n\nLibriVox was founded in 2005 by Hugh McGuire as a volunteer-driven project to make public-domain books freely available as audiobooks. Today the catalog spans over 18,000 completed works in more than 30 languages, all contributed by a global community of volunteer readers and proof-listeners. Every recording is released into the public domain and hosted permanently by the non-profit Internet Archive at [archive.org/details/librivoxaudio](https://archive.org/details/librivoxaudio).\n\nThis Popular collection is the best entry point for new listeners. It mixes perennial favorites like “Pride and Prejudice,” “Moby-Dick,” and “The Adventures of Sherlock Holmes” with community-shared gems discovered through the LibriVox forum and catalog. The ranking reflects organic listener demand and changes as new recordings are released."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجموعهٔ «محبوب‌های LibriVox» پُردانلودترین کتاب‌های صوتی سراسر فهرست LibriVox را نمایش می‌دهد — هزاران ساعت ادبیات، علم، فلسفه و بیشتر از حوزهٔ عمومی، همه با خوانش داوطلبان.\n\nLibriVox در سال ۲۰۰۵ توسط Hugh McGuire به‌عنوان پروژه‌ای داوطلب‌محور بنیان گذاشته شد تا کتاب‌های حوزهٔ عمومی را به‌صورت رایگان در قالب کتاب صوتی در دسترس قرار دهد. امروز این فهرست بیش از ۱۸٬۰۰۰ اثر کامل به بیش از ۳۰ زبان را در بر می‌گیرد که همه را جامعهٔ جهانی خوانندگان و شنوندگان بازبین داوطلب گرد آورده‌اند. هر ضبط در حوزهٔ عمومی منتشر می‌شود و به‌طور دائمی توسط سازمان غیرانتفاعی Internet Archive در [archive.org/details/librivoxaudio](https://archive.org/details/librivoxaudio) میزبانی می‌شود.\n\nاین مجموعهٔ محبوب بهترین نقطهٔ شروع برای شنوندگان تازه است. کتاب‌هایی مانند «غرور و تعصب»، «موبی دیک» و «ماجراهای شرلوک هلمز» را با شاهکارهای کمترشناخته‌شده‌ای که جامعه از طریق انجمن و فهرست LibriVox کشف کرده است ترکیب می‌کند. این رتبه‌بندی بازتاب تقاضای طبیعی شنوندگان است و با انتشار ضبط‌های تازه تغییر می‌کند."
           }
         }
       }
@@ -25965,6 +27501,12 @@
             "state" : "translated",
             "value" : "Popular on LibriVox"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محبوب در LibriVox"
+          }
         }
       }
     },
@@ -26065,6 +27607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popularity"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محبوبیت"
           }
         }
       }
@@ -26167,6 +27715,12 @@
             "state" : "translated",
             "value" : "Productions"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تولیدها"
+          }
         }
       }
     },
@@ -26267,6 +27821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Productions you start in Voxglass on iPhone appear here."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تولیدهایی که در Voxglass روی iPhone شروع می‌کنید اینجا نمایش داده می‌شوند."
           }
         }
       }
@@ -26369,6 +27929,12 @@
             "state" : "translated",
             "value" : "Punch-in recording is not supported."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط پانچ-این پشتیبانی نمی‌شود."
+          }
         }
       }
     },
@@ -26469,6 +28035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Queue %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صف %lld"
           }
         }
       }
@@ -26571,6 +28143,12 @@
             "state" : "translated",
             "value" : "Queued for Watch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در صف Apple Watch"
+          }
         }
       }
     },
@@ -26671,6 +28249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read by %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با خوانش %@"
           }
         }
       }
@@ -26773,6 +28357,12 @@
             "state" : "translated",
             "value" : "Ready"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آماده"
+          }
         }
       }
     },
@@ -26873,6 +28463,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ready to export"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آمادهٔ صدور"
           }
         }
       }
@@ -26975,6 +28571,12 @@
             "state" : "translated",
             "value" : "Recently Finished"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اخیراً تمام‌شده"
+          }
         }
       }
     },
@@ -27075,6 +28677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recommendations are warming up"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیشنهادها در حال آماده‌سازی هستند"
           }
         }
       }
@@ -27177,6 +28785,12 @@
             "state" : "translated",
             "value" : "Record not found: %@"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رکورد یافت نشد: %@"
+          }
         }
       }
     },
@@ -27277,6 +28891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recorded on a draft-quality input"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط‌شده با ورودیِ کیفیت پیش‌نویس"
           }
         }
       }
@@ -27379,6 +28999,12 @@
             "state" : "translated",
             "value" : "Recording"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط"
+          }
         }
       }
     },
@@ -27479,6 +29105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recovered from a previous session"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از نشست پیشین بازیابی شد"
           }
         }
       }
@@ -27581,6 +29213,12 @@
             "state" : "translated",
             "value" : "Religion & Scripture"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دین و متون مقدس"
+          }
         }
       }
     },
@@ -27681,6 +29319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restricted"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدود"
           }
         }
       }
@@ -27783,6 +29427,12 @@
             "state" : "translated",
             "value" : "Retail sample starts in credits"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونهٔ تجاری در بخش تیتراژ آغاز می‌شود"
+          }
         }
       }
     },
@@ -27883,6 +29533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retail sample too long"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونهٔ تجاری بیش از حد بلند است"
           }
         }
       }
@@ -27985,6 +29641,12 @@
             "state" : "translated",
             "value" : "Retail sample too short"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونهٔ تجاری بیش از حد کوتاه است"
+          }
         }
       }
     },
@@ -28085,6 +29747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Review"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازبینی"
           }
         }
       }
@@ -28391,6 +30059,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بازبینی %lld مورد علامت‌خورده"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بازبینی %lld مورد علامت‌خورده"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -28491,6 +30177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Review Action"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقدام بازبینی"
           }
         }
       }
@@ -28593,6 +30285,12 @@
             "state" : "translated",
             "value" : "Review Settings"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنظیمات بازبینی"
+          }
         }
       }
     },
@@ -28693,6 +30391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Review queue range"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدودهٔ صف بازبینی"
           }
         }
       }
@@ -28795,6 +30499,12 @@
             "state" : "translated",
             "value" : "Rights and disclaimer ready"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقوق و سلب مسئولیت آماده است"
+          }
         }
       }
     },
@@ -28895,6 +30605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rights not attested"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقوق تأیید نشده"
           }
         }
       }
@@ -28997,6 +30713,12 @@
             "state" : "translated",
             "value" : "Romance"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عاشقانه"
+          }
         }
       }
     },
@@ -29097,6 +30819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sacred texts, theological treatises, spiritual autobiographies, and devotional literature from many traditions."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متون مقدس، رساله‌های الهیاتی، زندگی‌نامه‌های معنوی و ادبیات نیایشی از سنت‌های گوناگون."
           }
         }
       }
@@ -29199,6 +30927,12 @@
             "state" : "translated",
             "value" : "Sample rate mismatch"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناهمخوانی نرخ نمونه‌برداری"
+          }
         }
       }
     },
@@ -29299,6 +31033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satire & Humor"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طنز و شوخ‌طبعی"
           }
         }
       }
@@ -29401,6 +31141,12 @@
             "state" : "translated",
             "value" : "Sci-Fi"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "علمی-تخیلی"
+          }
         }
       }
     },
@@ -29501,6 +31247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Science & Nature"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "علم و طبیعت"
           }
         }
       }
@@ -29603,6 +31355,12 @@
             "state" : "translated",
             "value" : "Science Fiction"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "علمی-تخیلی"
+          }
         }
       }
     },
@@ -29703,6 +31461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search My Books"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جستجو در کتاب‌های من"
           }
         }
       }
@@ -29805,6 +31569,12 @@
             "state" : "translated",
             "value" : "Search by title, author, or narrator"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جستجو بر اساس عنوان، نویسنده یا گوینده"
+          }
         }
       }
     },
@@ -29905,6 +31675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selected chapters"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل‌های انتخاب‌شده"
           }
         }
       }
@@ -30007,6 +31783,12 @@
             "state" : "translated",
             "value" : "Short Stories"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان‌های کوتاه"
+          }
         }
       }
     },
@@ -30107,6 +31889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خواب"
           }
         }
       }
@@ -30209,6 +31997,12 @@
             "state" : "translated",
             "value" : "Sleep timer ended. Playback paused."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب پایان یافت. پخش متوقف شد."
+          }
         }
       }
     },
@@ -30309,6 +32103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep timer off"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب خاموش است"
           }
         }
       }
@@ -30615,6 +32415,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تایمر خواب برای %lld دقیقه تنظیم شد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تایمر خواب برای %lld دقیقه تنظیم شد"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -30715,6 +32533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep timer set to end of chapter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب تا پایان فصل تنظیم شد"
           }
         }
       }
@@ -30817,6 +32641,12 @@
             "state" : "translated",
             "value" : "Stale intro disclaimer"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سلب مسئولیت آغازین کهنه"
+          }
         }
       }
     },
@@ -30917,6 +32747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stale outro disclaimer"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سلب مسئولیت پایانی کهنه"
           }
         }
       }
@@ -31019,6 +32855,12 @@
             "state" : "translated",
             "value" : "Stale quality metrics"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنجه‌های کیفیت کهنه"
+          }
         }
       }
     },
@@ -31119,6 +32961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start the flagged queue hands-free"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شروع صف علامت‌خورده بدون استفاده از دست"
           }
         }
       }
@@ -31221,6 +33069,12 @@
             "state" : "translated",
             "value" : "Stereo where mono expected"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استریو در جایی که مونو انتظار می‌رود"
+          }
         }
       }
     },
@@ -31321,6 +33175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Storage filled during recording"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حافظه در حین ضبط پر شد"
           }
         }
       }
@@ -31423,6 +33283,12 @@
             "state" : "translated",
             "value" : "Suspected truncated take"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برداشت احتمالاً ناقص"
+          }
         }
       }
     },
@@ -31523,6 +33389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspiciously quiet capture"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط به‌طرز مشکوکی آرام"
           }
         }
       }
@@ -31625,6 +33497,12 @@
             "state" : "translated",
             "value" : "Tail room tone out of range"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای اتاق انتهایی خارج از محدوده"
+          }
         }
       }
     },
@@ -31725,6 +33603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temporarily Unavailable"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقتاً در دسترس نیست"
           }
         }
       }
@@ -31827,6 +33711,12 @@
             "state" : "translated",
             "value" : "Text changed"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متن تغییر کرده است"
+          }
         }
       }
     },
@@ -31927,6 +33817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text changed after recording"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متن پس از ضبط تغییر کرده است"
           }
         }
       }
@@ -32029,6 +33925,12 @@
             "state" : "translated",
             "value" : "The Internet Archive item identifier is missing."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شناسهٔ آیتم Internet Archive موجود نیست."
+          }
         }
       }
     },
@@ -32129,6 +34031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The LibriVox intro for %@ has no recording."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقدمهٔ LibriVox برای %@ ضبطی ندارد."
           }
         }
       }
@@ -32231,6 +34139,12 @@
             "state" : "translated",
             "value" : "The LibriVox intro for %@ no longer matches the current metadata."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقدمهٔ LibriVox برای %@ دیگر با فرادادهٔ فعلی همخوانی ندارد."
+          }
         }
       }
     },
@@ -32331,6 +34245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The LibriVox outro for %@ has no recording."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایان‌بندی LibriVox برای %@ ضبطی ندارد."
           }
         }
       }
@@ -32433,6 +34353,12 @@
             "state" : "translated",
             "value" : "The LibriVox outro for %@ no longer matches the current metadata."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایان‌بندی LibriVox برای %@ دیگر با فرادادهٔ فعلی همخوانی ندارد."
+          }
         }
       }
     },
@@ -32533,6 +34459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The app was backgrounded or the device locked"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برنامه به پس‌زمینه رفت یا دستگاه قفل شد"
           }
         }
       }
@@ -32635,6 +34567,12 @@
             "state" : "translated",
             "value" : "The archive.org URL could not be built."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشانی اینترنتی archive.org ساخته نشد."
+          }
         }
       }
     },
@@ -32735,6 +34673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The asset is already backed up and verified."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دارایی از قبل پشتیبان‌گیری و تأیید شده است."
           }
         }
       }
@@ -32837,6 +34781,12 @@
             "state" : "translated",
             "value" : "The audio asset referenced at \"%@\" is missing from the project."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دارایی صوتی ارجاع‌شده در \"%@\" در پروژه موجود نیست."
+          }
         }
       }
     },
@@ -32937,6 +34887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The audio could not continue playing."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش صدا نتوانست ادامه پیدا کند."
           }
         }
       }
@@ -33039,6 +34995,12 @@
             "state" : "translated",
             "value" : "The audio recorder is not ready."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط‌کنندهٔ صدا آماده نیست."
+          }
         }
       }
     },
@@ -33139,6 +35101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The authorized source edition URL is required."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشانی اینترنتی نسخهٔ منبع مجاز الزامی است."
           }
         }
       }
@@ -33241,6 +35209,12 @@
             "state" : "translated",
             "value" : "The book has no author."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب نویسنده ندارد."
+          }
         }
       }
     },
@@ -33341,6 +35315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The book has no narrator."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب گوینده ندارد."
           }
         }
       }
@@ -33443,6 +35423,12 @@
             "state" : "translated",
             "value" : "The book has no title."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب عنوان ندارد."
+          }
         }
       }
     },
@@ -33543,6 +35529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The canonical authors of the Western tradition, read by LibriVox volunteers"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نویسندگان شاخص سنت غربی، با خوانش داوطلبان LibriVox"
           }
         }
       }
@@ -33645,6 +35637,12 @@
             "state" : "translated",
             "value" : "The chapter timestamps do not fit within the selected audio file."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زمان‌بندی فصل‌ها در فایل صوتی انتخاب‌شده نمی‌گنجد."
+          }
         }
       }
     },
@@ -33745,6 +35743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The classic works that shaped our understanding of the natural world: Darwin, Faraday, Newton, and more."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آثار کلاسیکی که درک ما از جهان طبیعی را شکل دادند: داروین، فارادی، نیوتن و دیگران."
           }
         }
       }
@@ -33847,6 +35851,12 @@
             "state" : "translated",
             "value" : "The closing credits paragraph must be recorded for a retail deliverable."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف تیتراژ پایانی برای یک محصول تجاری باید ضبط شود."
+          }
         }
       }
     },
@@ -33947,6 +35957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The copyright year is required for this destination."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سال حق نشر برای این مقصد الزامی است."
           }
         }
       }
@@ -34049,6 +36065,12 @@
             "state" : "translated",
             "value" : "The current microphone format is not supported."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قالب فعلی میکروفون پشتیبانی نمی‌شود."
+          }
         }
       }
     },
@@ -34149,6 +36171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The database is busy. Please try again."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایگاه‌داده مشغول است. لطفاً دوباره تلاش کنید."
           }
         }
       }
@@ -34251,6 +36279,12 @@
             "state" : "translated",
             "value" : "The downloaded recording did not verify against its checksum."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط دانلودشده با چک‌سام خود تطابق نداشت."
+          }
         }
       }
     },
@@ -34351,6 +36385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The essay as a literary form: reflections on politics, art, and culture by Montaigne, Emerson, Chesterton, and Thoreau."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جستار به‌عنوان قالبی ادبی: تأملاتی در سیاست، هنر و فرهنگ از مونتنی، امرسون، چسترتون و ثورو."
           }
         }
       }
@@ -34453,6 +36493,12 @@
             "state" : "translated",
             "value" : "The file \"%@\" is not a Voxglass project package."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل \"%@\" یک بستهٔ پروژهٔ Voxglass نیست."
+          }
         }
       }
     },
@@ -34553,6 +36599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The foundational texts of classical antiquity: epic, drama, history, and philosophy from Greece and Rome."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متون بنیادین دوران باستان کلاسیک: حماسه، نمایشنامه، تاریخ و فلسفه از یونان و روم."
           }
         }
       }
@@ -34655,6 +36707,12 @@
             "state" : "translated",
             "value" : "The great stage works of Western drama: Shakespeare, Sophocles, Ibsen, Shaw, Molière, and Chekhov."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آثار بزرگ نمایشنامهٔ غرب: شکسپیر، سوفوکل، ایبسن، شاو، مولیر و چخوف."
+          }
         }
       }
     },
@@ -34755,6 +36813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The iPhone reply did not include a payload."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاسخ iPhone هیچ بار داده‌ای نداشت."
           }
         }
       }
@@ -34857,6 +36921,12 @@
             "state" : "translated",
             "value" : "The input device was unplugged"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دستگاه ورودی قطع شد"
+          }
         }
       }
     },
@@ -34957,6 +37027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The life stories of remarkable figures, told by themselves or by contemporaries, from Franklin to Keller."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زندگی‌نامهٔ چهره‌های برجسته، به روایت خودشان یا معاصرانشان، از فرانکلین تا هلن کلر."
           }
         }
       }
@@ -35059,6 +37135,12 @@
             "state" : "translated",
             "value" : "The major works of Western philosophy, from Plato and Aristotle through Kant, Nietzsche, and the existentialists."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آثار مهم فلسفهٔ غرب، از افلاطون و ارسطو تا کانت، نیچه و اگزیستانسیالیست‌ها."
+          }
         }
       }
     },
@@ -35159,6 +37241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The most-downloaded public-domain audiobooks from LibriVox, refreshed with every release."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پُردانلودترین کتاب‌های صوتی حوزهٔ عمومی از LibriVox، با هر انتشار تازه به‌روز می‌شود."
           }
         }
       }
@@ -35261,6 +37349,12 @@
             "state" : "translated",
             "value" : "The narration backup zone does not exist yet."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناحیهٔ پشتیبان‌گیری روایت هنوز ایجاد نشده است."
+          }
         }
       }
     },
@@ -35361,6 +37455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The opening credits paragraph must be recorded for a retail deliverable."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف تیتراژ آغازین برای یک محصول تجاری باید ضبط شود."
           }
         }
       }
@@ -35463,6 +37563,12 @@
             "state" : "translated",
             "value" : "The project manifest is corrupted and cannot be read."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مانیفست پروژه خراب شده و قابل خواندن نیست."
+          }
         }
       }
     },
@@ -35563,6 +37669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The project mixes bit depths: %@."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پروژه عمق بیت‌های مختلفی دارد: %@."
           }
         }
       }
@@ -35665,6 +37777,12 @@
             "state" : "translated",
             "value" : "The recording device changed to %@."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دستگاه ضبط به %@ تغییر کرد."
+          }
         }
       }
     },
@@ -35765,6 +37883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The retail sample is %lld s; the maximum is %lld s."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونهٔ تجاری %1$lld ثانیه است؛ حداکثر %2$lld ثانیه است."
           }
         }
       }
@@ -35867,6 +37991,12 @@
             "state" : "translated",
             "value" : "The retail sample is %lld s; the minimum is %lld s."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونهٔ تجاری %1$lld ثانیه است؛ حداقل %2$lld ثانیه است."
+          }
         }
       }
     },
@@ -35967,6 +38097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The retail sample must begin with narration, not credits."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمونهٔ تجاری باید با روایت آغاز شود، نه با تیتراژ."
           }
         }
       }
@@ -36069,6 +38205,12 @@
             "state" : "translated",
             "value" : "The rights attestation has not been confirmed."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأییدیهٔ حقوق ثبت نشده است."
+          }
         }
       }
     },
@@ -36169,6 +38311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The sync token expired; refreshing from scratch."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توکن همگام‌سازی منقضی شد؛ از ابتدا بازخوانی می‌شود."
           }
         }
       }
@@ -36271,6 +38419,12 @@
             "state" : "translated",
             "value" : "The uploaded asset record %@ could not be re-read for verification."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رکورد دارایی بارگذاری‌شدهٔ %@ برای راستی‌آزمایی دوباره خوانده نشد."
+          }
         }
       }
     },
@@ -36371,6 +38525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The watch request did not include an action."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درخواست Apple Watch شامل هیچ اقدامی نبود."
           }
         }
       }
@@ -36473,6 +38633,12 @@
             "state" : "translated",
             "value" : "There is not enough storage space to save the recording."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فضای ذخیره‌سازی کافی برای ذخیرهٔ ضبط وجود ندارد."
+          }
         }
       }
     },
@@ -36573,6 +38739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل"
           }
         }
       }
@@ -36675,6 +38847,12 @@
             "state" : "translated",
             "value" : "This chapter does not have a playable audio URL."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این فصل نشانی صوتی قابل‌پخشی ندارد."
+          }
         }
       }
     },
@@ -36775,6 +38953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This chapter's downloaded audio could not be opened."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای دانلودشدهٔ این فصل باز نشد."
           }
         }
       }
@@ -36877,6 +39061,12 @@
             "state" : "translated",
             "value" : "This collection draws from the Greater Books shortlist at [greaterbooks.com](https://greaterbooks.com) — a literary canon that extends the Great Books tradition into a broader, more inclusive survey of world literature. Unlike the 60-volume Great Books set, which is weighted toward philosophy and natural science, the Greater Books list emphasizes novels, plays, poetry, scripture, history, and major works of modern literature.\n\nThe collection spans roughly 2,800 years: the epics of Homer and Virgil, the tragedies and comedies of classical Athens, the medieval visions of Dante and Chaucer, the plays of Shakespeare and his contemporaries Marlowe and Molière, the early novels of Cervantes, Defoe, and Fielding, the 19th-century triumphs of Austen, the Brontës, Dickens, Eliot, Melville, Hawthorne, Flaubert, Dostoevsky, and Tolstoy, and the transitional moderns — Conrad, Henry James, Chekhov, Ibsen, Kipling, Wilde, and Wells.\n\nEach entry links to a specific English LibriVox recording matched from the Internet Archive catalog. Multiple complete recordings, translations, and public-domain readings are preserved as separate rows, while works without a completed English LibriVox recording are omitted from the listening list and tracked in the generator report. Browsing by Curation Order follows the greaterbooks.com shortlist sequence, grouped by period and then by recording version."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این مجموعه از فهرست کوتاه Greater Books در [greaterbooks.com](https://greaterbooks.com) گرفته شده است — یک کانون ادبی که سنت Great Books را به پیمایشی گسترده‌تر و فراگیرتر از ادبیات جهان می‌برد. برخلاف مجموعهٔ ۶۰ جلدی Great Books که به فلسفه و علوم طبیعی وزن بیشتری می‌دهد، فهرست Greater Books بر رمان، نمایشنامه، شعر، متون مقدس، تاریخ و آثار مهم ادبیات مدرن تأکید می‌کند.\n\nاین مجموعه حدود ۲٬۸۰۰ سال را در بر می‌گیرد: حماسه‌های هومر و ویرژیل، تراژدی‌ها و کمدی‌های آتن کلاسیک، رؤیاهای قرون وسطایی دانته و چاسر، نمایشنامه‌های شکسپیر و هم‌عصرانش مارلو و مولیر، رمان‌های آغازین سروانتس، دفو و فیلدینگ، پیروزی‌های سدهٔ نوزدهمی آستن، خواهران برونته، دیکنز، الیوت، ملویل، هاثورن، فلوبر، داستایفسکی و تولستوی، و مدرنیست‌های گذار — کنراد، هنری جیمز، چخوف، ایبسن، کیپلینگ، وایلد و ولز.\n\nهر مدخل به یک ضبط مشخص انگلیسی LibriVox پیوند دارد که از فهرست Internet Archive تطبیق داده شده است. چندین ضبط کامل، ترجمه و خوانش حوزهٔ عمومی به‌صورت ردیف‌های جداگانه نگه داشته می‌شوند، در حالی که آثاری که ضبط کامل انگلیسی LibriVox ندارند از فهرست شنیداری حذف می‌شوند و در گزارش تولیدکننده ثبت می‌گردند. مرور بر اساس ترتیب گزینش، توالی فهرست کوتاه greaterbooks.com را دنبال می‌کند و بر اساس دوره و سپس نسخهٔ ضبط گروه‌بندی می‌شود."
+          }
         }
       }
     },
@@ -36977,6 +39167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This collection presents works from the [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (2nd edition, 1990) in their original Ancient Greek.\n\nIncludes recordings of Homer's Odyssey (all 24 books), Thucydides' Histories (books 1–7), and Plato's Apology and Definitions.\n\nLibriVox volunteers have contributed these recordings in the original language, making them a valuable resource for students and scholars of classical Greek. This collection complements the English-language Great Books collection."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این مجموعه آثاری از [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (ویرایش دوم، ۱۹۹۰) را به زبان یونانی باستان اصلی آن‌ها ارائه می‌دهد.\n\nشامل ضبط‌هایی از اودیسهٔ هومر (همهٔ ۲۴ کتاب)، تاریخ‌های توکودیدس (کتاب‌های ۱–۷) و آپولوژی و تعاریف افلاطون است.\n\nداوطلبان LibriVox این ضبط‌ها را به زبان اصلی ارائه کرده‌اند و آن‌ها را به منبعی ارزشمند برای دانشجویان و پژوهشگران یونانی کلاسیک تبدیل کرده‌اند. این مجموعه مکمل مجموعهٔ انگلیسی‌زبان Great Books است."
           }
         }
       }
@@ -37079,6 +39275,12 @@
             "state" : "translated",
             "value" : "This curated collection traces the intellectual and literary foundations of the Western tradition through a selection of works drawn from the [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (second edition, 1990), the 60-volume canon assembled by Mortimer Adler and a team of scholars at the University of Chicago.\n\nThe Great Books set spans nearly three millennia of thought: from Homer’s epic poems and the tragedies of Aeschylus, Sophocles, and Euripides, through the philosophy of Plato and Aristotle, the histories of Herodotus and Thucydides, the natural science of Hippocrates, Galen, and Archimedes, and on into the medieval and Renaissance syntheses of Augustine, Aquinas, Dante, and Chaucer. It continues through the scientific revolution with Copernicus, Kepler, Galileo, Bacon, Descartes, and Newton; the Enlightenment with Locke, Hume, Montesquieu, Rousseau, Smith, and Kant; the American founding documents and “The Federalist Papers”; and the 19th and early 20th centuries with Goethe, Austen, Darwin, Marx, Tolstoy, Dostoevsky, Nietzsche, William James, Freud, and Einstein, among others.\n\nEach entry in this collection links to a specific LibriVox recording of the work. Where no LibriVox recording yet exists for a required Great Books work (e.g. the mathematical treatises of Euclid, Archimedes, and Apollonius, or certain scientific works of Ptolemy, Copernicus, and Kepler), that work is noted but omitted from the listening list.\n\nThe LibriVox volunteer community has recorded many of these works multiple times, in different translations and by different readers. This English-language collection is the most comprehensive, but companion collections for Spanish, German, Italian, and Ancient Greek are also available."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این مجموعهٔ گزیده، بنیادهای فکری و ادبی سنت غربی را از طریق گزیده‌ای از آثار برگرفته از [Great Books of the Western World](https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World) (ویرایش دوم، ۱۹۹۰) دنبال می‌کند؛ کانون ۶۰ جلدی که مورتیمر آدلر و تیمی از پژوهشگران دانشگاه شیکاگو گرد آوردند.\n\nمجموعهٔ Great Books نزدیک به سه هزاره اندیشه را در بر می‌گیرد: از منظومه‌های حماسی هومر و تراژدی‌های آیسخولوس، سوفوکل و اوریپید، تا فلسفهٔ افلاطون و ارسطو، تاریخ‌های هرودوت و توکودیدس، علوم طبیعی بقراط، جالینوس و ارشمیدس، و سپس ترکیب‌های قرون وسطایی و رنسانسی آگوستین، آکویناس، دانته و چاسر. این مسیر با انقلاب علمی کوپرنیک، کپلر، گالیله، بیکن، دکارت و نیوتن ادامه می‌یابد؛ با روشنگری لاک، هیوم، مونتسکیو، روسو، اسمیت و کانت؛ با اسناد بنیان‌گذاری آمریکا و «مقالات فدرالیست»؛ و با سده‌های نوزدهم و اوایل بیستم با گوته، آستن، داروین، مارکس، تولستوی، داستایفسکی، نیچه، ویلیام جیمز، فروید و اینشتین و دیگران.\n\nهر مدخل در این مجموعه به یک ضبط مشخص LibriVox از آن اثر پیوند دارد. جایی که هنوز برای یک اثر الزامی Great Books ضبط LibriVox وجود ندارد (مثلاً رساله‌های ریاضی اقلیدس، ارشمیدس و آپولونیوس، یا برخی آثار علمی بطلمیوس، کوپرنیک و کپلر)، آن اثر ذکر می‌شود اما از فهرست شنیداری حذف می‌گردد.\n\nجامعهٔ داوطلبان LibriVox بسیاری از این آثار را چندین بار، با ترجمه‌های مختلف و خوانندگان متفاوت ضبط کرده‌اند. این مجموعهٔ انگلیسی‌زبانی جامع‌ترین است، اما مجموعه‌های همراه برای اسپانیایی، آلمانی، ایتالیایی و یونانی باستان نیز موجود است."
+          }
         }
       }
     },
@@ -37179,6 +39381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This destination requires cover art."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این مقصد به طرح جلد نیاز دارد."
           }
         }
       }
@@ -37281,6 +39489,12 @@
             "state" : "translated",
             "value" : "This project contains AI-origin narration; the disclosure line must appear in the delivered manifest and metadata."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پروژه روایت با منشأ AI دارد؛ عبارت افشا باید در مانیفست و فرادادهٔ تحویلی ظاهر شود."
+          }
         }
       }
     },
@@ -37381,6 +39595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This project was created by a newer version of Voxglass (schema version %lld). Please update the app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پروژه با نسخهٔ جدیدتری از Voxglass ساخته شده است (نسخهٔ طرح‌واره %lld). لطفاً برنامه را به‌روزرسانی کنید."
           }
         }
       }
@@ -37483,6 +39703,12 @@
             "state" : "translated",
             "value" : "Title"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان"
+          }
         }
       }
     },
@@ -37583,6 +39809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Travel & Exploration"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سفر و اکتشاف"
           }
         }
       }
@@ -37685,6 +39917,12 @@
             "state" : "translated",
             "value" : "Try a different title or author"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان یا نویسندهٔ دیگری را امتحان کنید"
+          }
         }
       }
     },
@@ -37785,6 +40023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on take-to-take normalization to bring it into the band without re-recording."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نرمال‌سازی برداشت به برداشت را روشن کنید تا بدون ضبط دوباره به بازه برسد."
           }
         }
       }
@@ -37887,6 +40131,12 @@
             "state" : "translated",
             "value" : "Typing and free-form note entry are unavailable in CarPlay. Detailed notes can be added later on iPhone or Watch."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایپ کردن و یادداشت‌نویسی آزاد در CarPlay ممکن نیست. می‌توانید بعداً روی iPhone یا Apple Watch یادداشت‌های تفصیلی اضافه کنید."
+          }
         }
       }
     },
@@ -37987,6 +40237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unapproved"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأییدنشده"
           }
         }
       }
@@ -38089,6 +40345,12 @@
             "state" : "translated",
             "value" : "Unapproved paragraphs"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاراگراف‌های تأییدنشده"
+          }
         }
       }
     },
@@ -38189,6 +40451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unknown"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نامشخص"
           }
         }
       }
@@ -38291,6 +40559,12 @@
             "state" : "translated",
             "value" : "Unknown-origin take selected"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برداشت با منشأ نامشخص انتخاب شده است"
+          }
         }
       }
     },
@@ -38391,6 +40665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unrecorded intro"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقدمهٔ ضبط‌نشده"
           }
         }
       }
@@ -38493,6 +40773,12 @@
             "state" : "translated",
             "value" : "Unrecorded outro"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایان‌بندی ضبط‌نشده"
+          }
         }
       }
     },
@@ -38593,6 +40879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unresolved needs pickup"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازضبط‌های حل‌نشده"
           }
         }
       }
@@ -38695,6 +40987,12 @@
             "state" : "translated",
             "value" : "Use an archive.org item, collection, list, search, metadata, or download URL."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از نشانی آیتم، مجموعه، فهرست، جستجو، فراداده یا دانلود archive.org استفاده کنید."
+          }
         }
       }
     },
@@ -38795,6 +41093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verse from every tradition: the epics of Homer and Dante, the sonnets of Shakespeare, the Romantics, and the Moderns."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شعر از هر سنتی: حماسه‌های هومر و دانته، غزل‌واره‌های شکسپیر، رمانتیک‌ها و مدرنیست‌ها."
           }
         }
       }
@@ -38897,6 +41201,12 @@
             "state" : "translated",
             "value" : "Voxglass does not determine copyright status."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass وضعیت حق نشر را تعیین نمی‌کند."
+          }
         }
       }
     },
@@ -38997,6 +41307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voxglass prepares files; it does not guarantee acceptance or determine copyright."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass فایل‌ها را آماده می‌کند؛ اما پذیرش را تضمین نمی‌کند و حق نشر را تعیین نمی‌کند."
           }
         }
       }
@@ -39099,6 +41415,12 @@
             "state" : "translated",
             "value" : "War & Military"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جنگ و امور نظامی"
+          }
         }
       }
     },
@@ -39199,6 +41521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Watch download failed"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود در Apple Watch ناموفق بود"
           }
         }
       }
@@ -39301,6 +41629,12 @@
             "state" : "translated",
             "value" : "Watch download waiting"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود در Apple Watch در انتظار است"
+          }
         }
       }
     },
@@ -39401,6 +41735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whole book"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کل کتاب"
           }
         }
       }
@@ -39503,6 +41843,12 @@
             "state" : "translated",
             "value" : "Wit, irony, and social commentary from Swift, Twain, Wodehouse, Jerome, and Voltaire."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شوخ‌طبعی، طنز و نقد اجتماعی از سویفت، تواین، وودهاوس، جروم و ولتر."
+          }
         }
       }
     },
@@ -39603,6 +41949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You submit these files yourself. Voxglass never uploads on your behalf."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شما خودتان این فایل‌ها را ارسال می‌کنید. Voxglass هرگز از طرف شما چیزی بارگذاری نمی‌کند."
           }
         }
       }
@@ -39705,6 +42057,12 @@
             "state" : "translated",
             "value" : "Your input device changed"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دستگاه ورودی شما تغییر کرد"
+          }
         }
       }
     },
@@ -39805,6 +42163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your library is empty"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتابخانهٔ شما خالی است"
           }
         }
       }
@@ -39907,6 +42271,12 @@
             "state" : "translated",
             "value" : "~%@ remaining"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~%@ باقیمانده"
+          }
         }
       }
     },
@@ -40008,6 +42378,12 @@
             "state" : "translated",
             "value" : "此有聲書需要在此裝置上重新連接其音訊檔案。"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این کتاب صوتی باید فایل صوتی‌اش روی این دستگاه دوباره متصل شود."
+          }
         }
       }
     },
@@ -40107,6 +42483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "このオーディオブックのファイルは利用できません。再生を復元するには、フォルダーまたはファイルを再選択します。"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل این کتاب صوتی در دسترس نیست. برای بازگرداندن پخش، پوشه یا فایل آن را دوباره انتخاب کنید."
           }
         }
       },
@@ -40209,6 +42591,12 @@
             "state" : "translated",
             "value" : "このオーディオブックのオンライン ソースは現在利用できません。"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منبع آنلاین این کتاب صوتی در حال حاضر در دسترس نیست."
+          }
         }
       },
       "comment" : "VoxglassCore app UI."
@@ -40310,6 +42698,12 @@
             "state" : "translated",
             "value" : "Apple Watchのダウンロードが一時停止されました"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود در Apple Watch موقتاً متوقف شد"
+          }
         }
       },
       "comment" : "VoxglassCore app UI."
@@ -40410,6 +42804,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Watchのダウンロードが停止する"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانلود در Apple Watch متوقف ماند"
           }
         }
       },

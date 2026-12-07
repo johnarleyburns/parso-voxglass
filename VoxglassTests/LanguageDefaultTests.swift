@@ -85,7 +85,7 @@ import Testing
     }
 
     @Test func everyLanguageHasANameInEveryInterfaceLanguage() {
-        let interfaceLanguages = ["en", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "zh-Hant", "ru", "pl", "he", "fi", "el"]
+        let interfaceLanguages = ["en", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "zh-Hant", "ru", "pl", "he", "fi", "el", "fa"]
         for identifier in interfaceLanguages {
             let locale = Locale(identifier: identifier)
             for language in LibriVoxLanguage.all {

@@ -179,6 +179,17 @@
               "Play a book in ${applicationName}"
             ]
           }
+        },
+        "fa" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${book} را در ${applicationName} پخش کن",
+              "${book} را روی ${applicationName} پخش کن",
+              "به ${book} در ${applicationName} گوش بده",
+              "یک کتاب را در ${applicationName} پخش کن"
+            ]
+          }
         }
       }
     },
@@ -342,6 +353,16 @@
               "Resume ${applicationName}",
               "Resume my audiobook in ${applicationName}",
               "Continue my book in ${applicationName}"
+            ]
+          }
+        },
+        "fa" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} را ادامه بده",
+              "کتاب صوتی‌ام را در ${applicationName} ادامه بده",
+              "کتابم را در ${applicationName} ادامه بده"
             ]
           }
         }

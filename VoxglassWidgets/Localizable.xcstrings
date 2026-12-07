@@ -98,6 +98,12 @@
             "state" : "translated",
             "value" : "%@ left in book"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ تا پایان کتاب"
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift)"
@@ -217,6 +223,12 @@
             "state" : "translated",
             "value" : "%@ · %lld min left"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld دقیقه مانده"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -317,6 +329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min left"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld دقیقه مانده"
           }
         }
       },
@@ -419,6 +437,12 @@
             "state" : "translated",
             "value" : "%lld min left in chapter"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld دقیقه تا پایان فصل"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -519,6 +543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld%% elapsed"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% سپری شده"
           }
         }
       },
@@ -621,6 +651,12 @@
             "state" : "translated",
             "value" : "%lld%% left"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% باقی مانده"
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift)"
@@ -721,6 +757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change the current audiobook sleep timer."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب کتاب صوتی کنونی را تغییر دهید."
           }
         }
       },
@@ -823,6 +865,12 @@
             "state" : "translated",
             "value" : "Chapter %lld of %lld"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل %1$lld از %2$lld"
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift)"
@@ -923,6 +971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         }
       },
@@ -1025,6 +1079,12 @@
             "state" : "translated",
             "value" : "Continue Voxglass"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه در Voxglass"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -1125,6 +1185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cycle Voxglass Sleep Timer"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چرخش تایمر خواب Voxglass"
           }
         }
       },
@@ -1227,6 +1293,12 @@
             "state" : "translated",
             "value" : "Find a book"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یافتن کتاب"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -1327,6 +1399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nothing playing yet"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز چیزی در حال پخش نیست"
           }
         }
       },
@@ -1429,6 +1507,12 @@
             "state" : "translated",
             "value" : "Pause"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف موقت"
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift); Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -1529,6 +1613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش"
           }
         }
       },
@@ -1631,6 +1721,12 @@
             "state" : "translated",
             "value" : "Play or Pause Voxglass"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پخش یا توقف موقت Voxglass"
+          }
         }
       },
       "comment" : "UI text shown in: Playback Control Intents (VoxglassShared/PlaybackControlIntents.swift)"
@@ -1731,6 +1827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play or pause the current audiobook in Voxglass."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب صوتی کنونی را در Voxglass پخش یا موقتاً متوقف کنید."
           }
         }
       },
@@ -1833,6 +1935,12 @@
             "state" : "translated",
             "value" : "Playback speed %@ times"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرعت پخش %@ برابر"
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift)"
@@ -1933,6 +2041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         }
       },
@@ -2035,6 +2149,12 @@
             "state" : "translated",
             "value" : "Resume Listening"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه گوش دادن"
+          }
         }
       },
       "comment" : "UI text shown in: Playback Control Intents (VoxglassShared/PlaybackControlIntents.swift)"
@@ -2135,6 +2255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume Voxglass"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه در Voxglass"
           }
         }
       },
@@ -2237,6 +2363,12 @@
             "state" : "translated",
             "value" : "Resume the audiobook you were last listening to."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب صوتی‌ای را که آخرین بار گوش می‌دادید ادامه دهید."
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -2337,6 +2469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resume the last audiobook in Voxglass."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخرین کتاب صوتی را در Voxglass ادامه دهید."
           }
         }
       },
@@ -2439,6 +2577,12 @@
             "state" : "translated",
             "value" : "Resumes the audiobook you were last listening to in Voxglass."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کتاب صوتی‌ای را که آخرین بار در Voxglass گوش می‌دادید ادامه می‌دهد."
+          }
         }
       },
       "comment" : "UI text shown in: Playback Control Intents (VoxglassShared/PlaybackControlIntents.swift)"
@@ -2539,6 +2683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resuming Voxglass"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال ادامه Voxglass"
           }
         }
       },
@@ -2641,6 +2791,12 @@
             "state" : "translated",
             "value" : "Skip Back"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرش به عقب"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -2742,6 +2898,12 @@
             "state" : "translated",
             "value" : "Skip Back in Voxglass"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرش به عقب در Voxglass"
+          }
         }
       },
       "comment" : "UI text shown in: Playback Control Intents (VoxglassShared/PlaybackControlIntents.swift)"
@@ -2842,6 +3004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skip Forward in Voxglass"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرش به جلو در Voxglass"
           }
         }
       },
@@ -3148,6 +3316,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ثانیه به عقب"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ثانیه به عقب"
+                }
+              }
+            }
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift); Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -3249,6 +3435,12 @@
             "state" : "translated",
             "value" : "Skip back in Voxglass."
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در Voxglass به عقب برگردید."
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -3349,6 +3541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skip backward in the current audiobook."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در کتاب صوتی کنونی به عقب برگردید."
           }
         }
       },
@@ -3655,6 +3853,24 @@
               }
             }
           }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ثانیه به جلو"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ثانیه به جلو"
+                }
+              }
+            }
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift); Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -3755,6 +3971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skip forward in the current audiobook."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در کتاب صوتی کنونی به جلو بروید."
           }
         }
       },
@@ -3857,6 +4079,12 @@
             "state" : "translated",
             "value" : "Sleep Timer"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -3957,6 +4185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep timer"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تایمر خواب"
           }
         }
       },
@@ -4059,6 +4293,12 @@
             "state" : "translated",
             "value" : "Voxglass · Chapter %lld of %lld"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voxglass · فصل %1$lld از %2$lld"
+          }
         }
       },
       "comment" : "UI text shown in: Book Live Activity (VoxglassWidgets/BookLiveActivity.swift)"
@@ -4160,6 +4400,12 @@
             "state" : "translated",
             "value" : "Widgets are off in Voxglass settings"
           }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویجت‌ها در تنظیمات Voxglass خاموش هستند"
+          }
         }
       },
       "comment" : "UI text shown in: Voxglass Widgets (VoxglassWidgets/VoxglassWidgets.swift)"
@@ -4260,6 +4506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "☾ End of chapter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "☾ پایان فصل"
           }
         }
       },

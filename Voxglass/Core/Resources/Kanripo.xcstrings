@@ -99,6 +99,12 @@
             "state": "translated",
             "value": "Απλοποιημένη"
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساده‌شده"
+          }
         }
       }
     },
@@ -199,6 +205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Παραδοσιακός"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنتی"
           }
         }
       }
@@ -301,6 +313,12 @@
             "state": "translated",
             "value": "Ο Κανρίπο ανταπέδωσε μια απρόσμενη απάντηση."
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanripo پاسخ غیرمنتظره‌ای برگرداند."
+          }
         }
       }
     },
@@ -401,6 +419,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Αυτό το έργο Kanripo δεν έχει αναγνώσιμο κείμενο."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این اثر Kanripo متن قابل خواندنی ندارد."
           }
         }
       }
@@ -503,6 +527,12 @@
             "state": "translated",
             "value": "Ο ομαδοποιημένος κατάλογος Kanripo δεν είναι διαθέσιμος."
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فهرست همراه Kanripo در دسترس نیست."
+          }
         }
       }
     },
@@ -603,6 +633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Αυτό το αρχείο κειμένου Kanripo είναι πολύ μεγάλο για εισαγωγή."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این بایگانی متن Kanripo برای وارد کردن بیش از حد بزرگ است."
           }
         }
       }
@@ -705,6 +741,12 @@
             "state": "translated",
             "value": "Αυτό το έργο Kanripo δεν έχει πίνακα περιεχομένων."
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این اثر Kanripo فهرست مطالب ندارد."
+          }
         }
       }
     },
@@ -805,6 +847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kanseki Repository (Kanripo) — εργασία %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanseki Repository (Kanripo) — اثر %@"
           }
         }
       }
@@ -907,6 +955,12 @@
             "state": "translated",
             "value": "Τίτλος πηγής: %@"
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنوان منبع: %@"
+          }
         }
       }
     },
@@ -1007,6 +1061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Συγγραφέας: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نویسنده: %@"
           }
         }
       }
@@ -1109,6 +1169,12 @@
             "state": "translated",
             "value": "Δυναστεία: %@"
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسله: %@"
+          }
         }
       }
     },
@@ -1209,6 +1275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Έκδοση: %@ — %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخه: %@ — %@"
           }
         }
       }
@@ -1311,6 +1383,12 @@
             "state": "translated",
             "value": "Κατηγορία: %@"
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دسته: %@"
+          }
         }
       }
     },
@@ -1411,6 +1489,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Έκταση: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم: %@"
           }
         }
       }
@@ -1513,6 +1597,12 @@
             "state": "translated",
             "value": "Προμοντέρνο κινέζικο κείμενο. Η μεταγραφή Kanripo έχει άδεια CC BY-SA 4.0."
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن چینی پیشامدرن. رونویسی Kanripo با مجوز CC BY-SA 4.0 است."
+          }
         }
       }
     },
@@ -1613,6 +1703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Μόνο κύριο κείμενο. ο διαγραμμικός σχολιασμός παραλείφθηκε όπου υπάρχει."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط متن اصلی؛ شرح‌های میان‌سطری در صورت وجود حذف شده‌اند."
           }
         }
       }
@@ -1715,6 +1811,12 @@
             "state": "translated",
             "value": "Αυτή είναι μια χωρίς στίξη έκδοση WYG. Η ανάγνωση με τεχνητή νοημοσύνη μπορεί να σταματήσει λιγότερο φυσικά."
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این نسخه WYG بدون علائم سجاوندی است؛ ممکن است خواندن با AI مکث‌های طبیعی کمتری داشته باشد."
+          }
         }
       }
     },
@@ -1816,6 +1918,12 @@
             "state": "translated",
             "value": "Αυτή η έκδοση WYG περιέχει μερικούς δευτερεύοντες δείκτες μάρτυρα SBCK."
           }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این نسخه WYG چند نشانگر نسخه‌بدل ثانویه SBCK دارد."
+          }
         }
       }
     },
@@ -1916,6 +2024,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%ld τα μπλοκ σχολίων παραλείφθηκαν για αφήγηση."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld بلوک شرح برای گویندگی حذف شد."
           }
         }
       }
