@@ -534,7 +534,10 @@ def submit_version(api, app, version_string, build_number, confirm)
     "limit" => 50,
     "sort" => "-uploadedDate"
   }).fetch("data", [])
-  build = builds.find { |item| item.dig("attributes", "buildNumber").to_s == build_number.to_s }
+  build = builds.find do |item|
+    attrs = item.fetch("attributes", {})
+    [attrs["version"], attrs["buildNumber"]].compact.map(&:to_s).include?(build_number.to_s)
+  end
   abort "No TestFlight build #{build_number} found for #{BUNDLE_ID}" unless build
   unless build.dig("attributes", "processingState") == "VALID"
     abort "Build #{build_number} is #{build.dig('attributes', 'processingState')}, not VALID"
