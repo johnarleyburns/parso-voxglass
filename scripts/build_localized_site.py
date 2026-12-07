@@ -167,6 +167,43 @@ DE_HOME = {
     "Voxglass on CarPlay with Continue and Library": "Voxglass auf CarPlay mit Weiterhören und Bibliothek",
     "Privacy at a glance": "Datenschutz auf einen Blick",
     "Footer": "Fußzeile",
+    "173,201 works.": "173.201 Werke.",
+    "works and editions across every library": "Werke und Editionen in allen Bibliotheken",
+    "Every library,": "Jede Bibliothek,",
+    "Voxglass turns public-domain libraries into a proper audiobook player: resume anywhere, keep your place, listen offline, and take it to the car.": "Voxglass verwandelt gemeinfreie Bibliotheken in einen echten Hörbuch-Player: Sie können überall weitermachen, Ihren Platz behalten, offline zuhören und es mit ins Auto nehmen.",
+    "173,201 works": "173.201 Werke",
+    "Stream or download from LibriVox, Project Gutenberg, and every direct library, sourced from the original public-domain catalogs.": "Streamen oder herunterladen von LibriVox, Project Gutenberg und jeder direkten Bibliothek, bezogen auf die ursprünglichen Public-Domain-Kataloge.",
+    "15 languages": "15 Sprachen",
+    "The interface follows your iPhone, and the library filter covers the app’s 15 featured languages.": "Die Benutzeroberfläche folgt Ihrem iPhone und der Bibliotheksfilter deckt die 15 vorgestellten Sprachen der App ab.",
+    "Bring your own book": "Bring dein eigenes Buch mit",
+    "Your shelf. Your files.": "Dein Regal. Deine Dateien.",
+    "Add your own audiobook from an MP3, M4A, or other audio file. Voxglass keeps the file where it is and never uploads it.": "Füge dein eigenes Hörbuch aus einer MP3-, M4A- oder anderen Audiodatei hinzu. Voxglass behält die Datei dort, wo sie ist, und lädt sie niemals hoch.",
+    "Your own audio — one file for the whole book, with an optional cover image.": "Dein eigenes Audio – eine Datei für das gesamte Buch, optional mit einem Coverbild.",
+    "Chapter tracking — add a .txt file naming each chapter and its start time.": "Kapitelverfolgung – füge eine .txt-Datei hinzu, die jedes Kapitel und seine Startzeit benennt.",
+    "PDFs and EPUBs — import a text-based PDF or EPUB and read it aloud with AI.": "PDFs und EPUBs – importiere ein textbasiertes PDF oder EPUB und lass es dir mit KI vorlesen.",
+    "Add Audiobook in dark mode: local folder, chapter text file, and PDF/EPUB import.": "Hörbuch im Dunkelmodus hinzufügen: lokaler Ordner, Kapiteltextdatei und PDF/EPUB-Import.",
+    "Every source, every language": "Jede Quelle, jede Sprache",
+    "Where the books come from.": "Woher die Bücher kommen.",
+    "Voxglass searches and streams from these public-domain and open-license libraries. Every source name links to the original catalog.": "Voxglass durchsucht und streamt aus diesen Public-Domain- und Open-License-Bibliotheken. Jeder Quellenname verweist auf den Originalkatalog.",
+    "What you get": "Was du bekommst",
+    "Text (EPUB)": "Text (EPUB)",
+    "LibriVox audio hosting; direct item import": "LibriVox-Audiohosting; direkter Artikelimport",
+    "Many languages": "Viele Sprachen",
+    "Audiobooks + text": "Hörbücher + Text",
+    "Text": "Text",
+    "Audio": "Audio",
+    "50 languages": "50 Sprachen",
+    "68 languages": "68 Sprachen",
+    "Stream and download 173,201 works and editions from LibriVox, Project Gutenberg, and every direct library. Dark mode first with full light mode support. No account, no ads, no tracking. On iPhone, iPad, Apple Watch and CarPlay.": "Streamen und laden Sie 173.201 Werke und Ausgaben von LibriVox, Project Gutenberg und jeder direkten Bibliothek herunter. Zuerst der Dunkelmodus mit vollständiger Unterstützung des Hellmodus. Kein Konto, keine Werbung, kein Tracking. Auf iPhone, iPad, Apple Watch und CarPlay.",
+    "173,201 works and editions from LibriVox, Project Gutenberg, and every direct library. A quiet player, dark mode first, and no account or tracking. Free on the App Store.": "173.201 Werke und Ausgaben von LibriVox, Project Gutenberg und jeder direkten Bibliothek. Ein leiser Player, zuerst der Dunkelmodus und kein Konto oder Tracking. Kostenlos im App Store.",
+    "Stream and download from LibriVox, Project Gutenberg, Litteratureaudio, Liber Liber, Wolne Lektury, Aozora Bunko, Project Ben-Yehuda, Kanripo, Ganjoor, and Perseus/First1KGreek. Dark mode first, with full light mode support. No account. No ads. No tracking.": "Streamen und herunterladen von LibriVox, Project Gutenberg, Litteratureaudio, Liber Liber, Wolne Lektury, Aozora Bunko, Project Ben-Yehuda, Kanripo, Ganjoor und Perseus/First1KGreek. Zuerst der Dunkelmodus, mit vollständiger Unterstützung des Hellmodus. Kein Konto. Keine Werbung. Keine Nachverfolgung.",
+    "Provider": "Anbieter",
+    "Languages": "Sprachen",
+    "Audiobooks": "Hörbücher",
+    "Logos and names are trademarks of their respective projects. Links open the original catalogs.": "Logos und Namen sind Marken ihrer jeweiligen Projekte. Die Links öffnen die Originalkataloge.",
+    "Download books to your watch and keep listening with no iPhone nearby — playback, position and controls stay on your wrist.": "Lade Bücher auf deine Uhr und höre ohne iPhone in der Nähe weiter – Wiedergabe, Position und Bedienelemente bleiben an deinem Handgelenk.",
+    "Standalone Watch": "Eigenständige Watch",
+    "49 languages": "49 Sprachen",
 }
 
 DE_PRIVACY = {
@@ -426,6 +463,47 @@ CATALOG_COUNTS = json.loads(
     (ROOT / "marketing" / "catalog-counts.json").read_text(encoding="utf-8")
 )
 
+# Localized words for the source-accurate count line. Brand names and numbers
+# are inserted verbatim so every page names the same providers.
+COUNT_COPY = {
+    "en": {"works": "English works", "sources": "sources for {n} other languages"},
+    "en-GB": {"works": "English works", "sources": "sources for {n} other languages"},
+    "de": {"works": "deutsche Werke", "sources": "Quellen für {n} weitere Sprachen"},
+    "fr": {"works": "œuvres françaises", "sources": "des sources pour {n} autres langues"},
+    "es": {"works": "obras en español", "sources": "fuentes para {n} idiomas más"},
+    "it": {"works": "opere in italiano", "sources": "fonti per altre {n} lingue"},
+    "pt-BR": {"works": "obras em português", "sources": "fontes para mais {n} idiomas"},
+    "nl": {"works": "Nederlandse werken", "sources": "bronnen voor {n} andere talen"},
+    "pl": {"works": "polskich dzieł", "sources": "źródła dla {n} innych języków"},
+    "fi": {"works": "suomenkielistä teosta", "sources": "lähteitä {n} muulle kielelle"},
+    "ja": {"works": "日本語の作品", "sources": "他 {n} 言語のソース"},
+    "he": {"works": "יצירות בעברית", "sources": "מקורות ל-{n} שפות נוספות"},
+    "fa": {"works": "آثار فارسی", "sources": "منابع برای {n} زبان دیگر"},
+    "zh-Hans": {"works": "中文作品", "sources": "另有 {n} 种语言的来源"},
+    "zh-Hant": {"works": "中文作品", "sources": "另有 {n} 種語言的來源"},
+}
+
+
+def format_count(locale: str, value: int) -> str:
+    if locale in {"de", "es", "it", "pt-BR", "nl"}:
+        return f"{value:,}".replace(",", ".")
+    if locale in {"fr", "pl", "fi"}:
+        return f"{value:,}".replace(",", " ")
+    return f"{value:,}"
+
+
+def source_claim(locale: str) -> str:
+    entry = CATALOG_COUNTS["languages"].get(locale)
+    if not entry:
+        return ""
+    copy = COUNT_COPY.get(locale, COUNT_COPY["en"])
+    sources = " · ".join(
+        f"{source['name']} {format_count(locale, source['count'])}"
+        for source in entry["sources"]
+    )
+    other = copy["sources"].format(n=CATALOG_COUNTS["otherLanguages"])
+    return f"({format_count(locale, entry['total'])} {copy['works']}: {sources} · {other})"
+
 
 def uk_spelling(text: str) -> str:
     for american, british in UK_SPELLINGS.items():
@@ -445,12 +523,16 @@ def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
             continue
         if isinstance(node, NavigableString) and node.parent and node.parent.name in {"style", "script"}:
             continue
+        if node.parent and (node.parent.get("translate") == "no" or node.parent.find_parent(attrs={"translate": "no"})):
+            continue
         raw = str(node)
         key = raw.strip()
         if key in strings:
             node.replace_with(text_with_whitespace(raw, strings[key]))
     for tag in soup.find_all():
         if tag.name == "meta" and tag.get("name") == "viewport":
+            continue
+        if tag.get("translate") == "no" or tag.find_parent(attrs={"translate": "no"}):
             continue
         for attribute in ("alt", "aria-label", "title", "content"):
             value = tag.get(attribute)
@@ -622,10 +704,14 @@ def apply_text_transform(soup: BeautifulSoup, transform) -> None:
             continue
         if isinstance(node, NavigableString) and node.parent and node.parent.name in {"style", "script"}:
             continue
+        if node.parent and node.parent.find_parent(attrs={"translate": "no"}):
+            continue
         raw = str(node)
         if raw.strip():
             node.replace_with(text_with_whitespace(raw, transform(raw.strip())))
     for tag in soup.find_all():
+        if tag.find_parent(attrs={"translate": "no"}):
+            continue
         for attribute in ("alt", "aria-label", "title", "content"):
             value = tag.get(attribute)
             if isinstance(value, str) and value.strip():
@@ -736,7 +822,7 @@ def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
     for existing in soup.select(".catalog-claim"):
         existing.decompose()
     entry = CATALOG_COUNTS.get("languages", {}).get(locale)
-    if not entry or "claim" not in entry:
+    if not entry or "sources" not in entry:
         return
     stats = soup.select_one(".stats")
     if not stats:
@@ -751,7 +837,7 @@ def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
             "title": "All Voxglass libraries",
         },
     )
-    claim.string = entry["claim"]
+    claim.string = source_claim(locale)
     first.append(claim)
 
 
@@ -828,7 +914,6 @@ def build_home(locale: str) -> str:
         add_head_metadata(soup, "en", "/")
         add_language_switcher(soup, "en")
         add_catalog_claim(soup, "en")
-        add_book_count_qualifiers(soup, "en")
         add_script(soup, "lang.js")
         return str(soup)
     strings = LOCALE_TRANSLATIONS.get(locale, {}).get("home", {})
@@ -848,7 +933,6 @@ def build_home(locale: str) -> str:
         cite.string = book_title
     rebuild_rails(soup, locale, book_title, strings)
     add_catalog_claim(soup, locale)
-    add_book_count_qualifiers(soup, locale)
     return str(soup)
 
 

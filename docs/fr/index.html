@@ -5,13 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Voxglass — Livres audio du domaine public, magnifiquement joués</title>
-<meta content="Diffusez et téléchargez plus de 22 000 livres audio LibriVox provenant du Internet Archive. Le mode sombre d’abord avec la prise en charge complète du mode lumière. Pas de compte, pas de publicité, pas de suivi. Sur iPhone, iPad, Apple Watch et CarPlay." name="description"/>
+<meta content="Diffusez et téléchargez 173 201 œuvres et éditions de LibriVox, du Projet Gutenberg et de toutes les bibliothèques directes. Mode sombre d’abord avec prise en charge complète du mode lumière. Pas de compte, pas de publicité, pas de suivi. Sur iPhone, iPad, Apple Watch et CarPlay." name="description"/>
 <meta content="#f5efe6" name="theme-color"/>
 <link href="../assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
 <meta content="site internet" property="og:type"/>
 <meta content="Voxglass — Livres audio du domaine public, magnifiquement joués" property="og:title"/>
-<meta content="Plus de 22 000 livres audio LibriVox, un lecteur silencieux, un mode sombre d'abord avec prise en charge complète du mode clair, et aucun compte ni suivi. Gratuit sur le App Store." property="og:description"/>
+<meta content="173 201 ouvrages et éditions de LibriVox, du Projet Gutenberg et de toutes les bibliothèques directes. Un joueur silencieux, le mode sombre d'abord, et aucun compte ni suivi. Gratuit sur l'App Store." property="og:description"/>
 <meta content="https://johnarleyburns.github.io/parso-voxglass/fr/" property="og:url"/>
 <meta content="https://johnarleyburns.github.io/parso-voxglass/assets/icon-512.png" property="og:image"/>
 <meta content="résumé_large_image" name="twitter:card"/>
@@ -150,6 +150,19 @@
   .device-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 4px 0 0; border-radius: 23px; background: linear-gradient(145deg, rgba(210, 160, 95, 0.2), rgba(154, 100, 46, 0.08)); color: var(--accent); border: 1px solid rgba(154, 100, 46, 0.16); }
   .device-icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+  .byob-figure { display: grid; gap: 14px; justify-items: center; margin: 0; }
+  .byob-phone { width: min(100%, 300px); }
+  .byob-figure figcaption { max-width: 320px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; text-align: center; }
+  .source-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 250, 242, 0.8); }
+  .source-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+  .source-table th, .source-table td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .source-table th { color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+  .source-table td { font-size: 0.95rem; line-height: 1.5; }
+  .source-table td:first-child { font-weight: 750; }
+  .source-table a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(154, 100, 46, 0.35); }
+  .source-table tr:last-child td { border-bottom: 0; }
+  .source-logo { display: inline-block; width: 24px; height: 24px; margin-right: 10px; object-fit: contain; vertical-align: -6px; border-radius: 6px; background: rgba(255, 255, 255, 0.7); }
+  .source-note { margin: 14px 4px 0; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
   .privacy-wrap { position: relative; overflow: hidden; margin-top: clamp(40px, 6vw, 80px); background: var(--dark); color: #f8f2e8; padding: clamp(72px, 9vw, 118px) 0; }
   .privacy-wrap::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(154, 100, 46, 0.28), transparent 65%); pointer-events: none; }
   .privacy { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: clamp(36px, 6vw, 72px); }
@@ -257,8 +270,8 @@
 <div class="wrap hero-grid">
 <div>
 <p class="eyebrow">Livres audio du domaine public, magnifiquement joués</p>
-<h1>Cent soixante-dix mille livres.<br/><span class="shine">Un lecteur silencieux.</span></h1>
-<p class="lede">Diffusez et téléchargez plus de 22 000 livres audio LibriVox provenant du Internet Archive. Le mode sombre d’abord, avec une prise en charge complète du mode lumière. Aucun compte. Aucune publicité. Aucun suivi. Juste les livres.<span class="libriVox-count"> (316 livres audio en français)</span></p>
+<h1>173 201 œuvres.<br/><span class="shine">Un lecteur silencieux.</span></h1>
+<p class="lede">Diffusez et téléchargez depuis LibriVox, Project Gutenberg, Litteratureaudio, Liber Liber, Wolne Lektury, Aozora Bunko, Project Ben-Yehuda, Kanripo, Ganjoor et Perseus/First1KGreek. Le mode sombre d’abord, avec une prise en charge complète du mode lumière. Aucun compte. Aucune publicité. Aucun suivi.</p>
 <div class="hero-actions">
 <a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
@@ -277,7 +290,7 @@
 </div>
 </section>
 <section aria-label="Voxglass en un coup d'œil" class="wrap stats">
-<div><strong>170,000+</strong><span>livres de toutes les bibliothèques</span><small class="libriVox-count">(316 livres audio en français)</small><small class="catalog-claim" title="All Voxglass libraries">(5 290 livres en français)</small></div>
+<div><strong>173,201</strong><span>ouvrages et éditions dans toutes les bibliothèques</span><small class="catalog-claim" title="All Voxglass libraries">(5 290 œuvres françaises: LibriVox 316 · Project Gutenberg 4 234 · Litteratureaudio 740 · des sources pour 14 autres langues)</small></div>
 <div><strong>16</strong><span>langues</span></div>
 <div><strong>0</strong><span>comptes ou trackers</span></div>
 <div><strong>Gratuit</strong><span>pas de publicité, pas d'abonnement</span></div>
@@ -285,11 +298,11 @@
 <section class="section wrap" id="features">
 <div class="section-head">
 <p class="kicker">La bibliothèque du domaine public</p>
-<h2>Tout LibriVox,<br/>aucun bruit.</h2>
-<p class="section-sub">Voxglass transforme le catalogue LibriVox en un véritable lecteur de livres audio : reprenez n'importe où, gardez votre place, écoutez hors ligne et emmenez-le dans la voiture.</p>
+<h2>Chaque bibliothèque,<br/>aucun bruit.</h2>
+<p class="section-sub">Voxglass transforme les bibliothèques du domaine public en un véritable lecteur de livres audio : reprenez n'importe où, gardez votre place, écoutez hors ligne et emportez-le dans la voiture.</p>
 </div>
 <div class="cards">
-<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>170 000+ livres<span class="libriVox-count"> (316 livres audio en français)</span></h3><p>Diffusez ou téléchargez le catalogue complet LibriVox de livres audio du domaine public, provenant du Internet Archive.</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>173 201 œuvres</h3><p>Diffusez ou téléchargez depuis LibriVox, Project Gutenberg et toutes les bibliothèques directes, provenant des catalogues originaux du domaine public.</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path><path d="M12 8v5l3 2"></path></svg></span><h3>Ne perdez jamais votre place</h3><p>Reprenez au chapitre exact et décalez le redémarrage, la fermeture forcée, la mise à niveau et même la suppression et la réinstallation.</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg></span><h3>Vitesse, sommeil, signets</h3><p>Vitesse de 0,5 × à 3,5 × avec mémoire par livre, minuterie de mise en veille, signets avec notes et intervalles de saut personnalisables.</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h3>Hors ligne, regarder et CarPlay</h3><p>Téléchargez des livres sur les vols, continuez à écouter sur Apple Watch et parcourez votre bibliothèque depuis le tableau de bord.</p></article>
@@ -338,16 +351,60 @@
 <section class="formats">
 <div class="wrap formats-inner">
 <div><p class="kicker">Conçu pour tout le livre</p><h2>L'écoute longue, maîtrisée.</h2><p>Reprise, minuterie d'arrêt, signets, vitesse, téléchargements hors ligne, égaliseur, normalisation du volume et saut de silence.</p></div>
-<div aria-label="Fonctionnalités de lecture" class="chips"><span>0.5×–3.5×</span><span>Minuterie de mise en veille</span><span>Signets</span><span>Hors ligne</span><span>CarPlay</span><span>Apple Watch</span><span>16 langues</span></div>
+<div aria-label="Fonctionnalités de lecture" class="chips"><span>0.5×–3.5×</span><span>Minuterie de mise en veille</span><span>Signets</span><span>Hors ligne</span><span>CarPlay</span><span>Montre autonome</span><span>Apple Watch</span><span>15 langues</span></div>
 </div>
 </section>
 <section class="section wrap">
 <div class="section-head"><p class="kicker">Au-delà du téléphone</p><h2>Vos livres vous suivent.</h2></div>
 <div class="devices">
-<article class="device-card"><div class="watch-frame"><img alt="Voxglass lecture d'un livre audio sur Apple Watch" height="496" loading="lazy" src="../assets/fr/watch-dark-home.webp" width="416"/></div><h3>Apple Watch</h3><p>Téléchargez des livres et continuez à écouter depuis votre poignet, grâce aux commandes de lecture et à la synchronisation de position.</p></article>
+<article class="device-card"><div class="watch-frame"><img alt="Voxglass lecture d'un livre audio sur Apple Watch" height="496" loading="lazy" src="../assets/fr/watch-dark-home.webp" width="416"/></div><h3>Apple Watch</h3><p>Téléchargez des livres sur votre montre et continuez à écouter sans iPhone à proximité — lecture, position et commandes restent sur votre poignet.</p></article>
 <article class="device-card"><div class="carplay-frame"><img alt="Voxglass sur CarPlay avec Continuer et Bibliothèque" height="720" loading="lazy" src="../assets/carplay-dark.webp" width="1280"/></div><h3>CarPlay</h3><p>Parcourez, reprenez et jouez à partir du tableau de bord – aucune manipulation téléphonique n’est requise.</p></article>
-<article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>16 langues</h3><p>L'interface suit votre iPhone et le filtre de bibliothèque couvre toutes les langues de la collection LibriVox.</p></article>
+<article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>15 langues</h3><p>L'interface suit votre iPhone et le filtre de bibliothèque couvre les 15 langues proposées par l'application.</p></article>
 </div>
+</section>
+<section class="split-wrap" id="bring-your-own-book">
+<div class="wrap split">
+<div>
+<p class="kicker">Apportez votre propre livre</p>
+<h2>Votre étagère. Vos fichiers.</h2>
+<p class="section-sub">Ajoutez votre propre livre audio à partir d'un fichier MP3, M4A ou autre. Voxglass conserve le fichier là où il se trouve et ne le télécharge jamais.</p>
+<ul class="checks">
+<li>Votre propre audio : un fichier pour l'ensemble du livre, avec une image de couverture facultative.</li>
+<li>Suivi des chapitres : ajoutez un fichier .txt nommant chaque chapitre et son heure de début.</li>
+<li>PDF et EPUB : importez un PDF ou un EPUB sous forme de texte et lisez-le à haute voix avec l'IA.</li>
+</ul>
+</div>
+<figure class="byob-figure">
+<div class="phone byob-phone"><img alt="Voxglass Add Audiobook sheet in dark mode showing Internet Archive, Read a document with AI, and Add from a Local Folder with a chapter text file" height="1955" loading="lazy" src="../assets/iphone-dark-add-book.webp" width="900"/></div>
+<figcaption>Ajoutez un livre audio en mode sombre : dossier local, fichier texte de chapitre et importation PDF/EPUB.</figcaption>
+</figure>
+</div>
+</section>
+<section class="section wrap" id="sources">
+<div class="section-head">
+<p class="kicker">Chaque source, chaque langue</p>
+<h2>D'où viennent les livres.</h2>
+<p class="section-sub">Voxglass recherche et diffuse en continu à partir de ces bibliothèques du domaine public et sous licence ouverte. Chaque nom de source renvoie au catalogue d'origine.</p>
+</div>
+<div class="source-table-wrap">
+<table class="source-table">
+<thead><tr><th>Fournisseur</th><th>Ce que vous obtenez</th><th>Langues</th></tr></thead>
+<tbody>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/librivox.webp" width="24"/><a href="https://librivox.org/" rel="noopener">LibriVox</a></td><td>Livres audio</td><td>49 langues</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/gutenberg.webp" width="24"/><a href="https://www.gutenberg.org/" rel="noopener">Project Gutenberg</a></td><td>Texte (EPUB)</td><td>68 langues</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/archive.webp" width="24"/><a href="https://archive.org/" rel="noopener">Internet Archive</a></td><td>Hébergement audio LibriVox ; importation directe d'articles</td><td>De nombreuses langues</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/litteratureaudio.webp" width="24"/><a href="https://www.litteratureaudio.com/" rel="noopener">Litteratureaudio</a></td><td>Livres audio</td><td translate="no">Français</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/liberliber.webp" width="24"/><a href="https://www.liberliber.it/" rel="noopener">Liber Liber</a></td><td>Livres audio + texte</td><td translate="no">Italiano</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/wolnelektury.webp" width="24"/><a href="https://wolnelektury.pl/" rel="noopener">Wolne Lektury</a></td><td>Livres audio + texte</td><td translate="no">Polski</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/aozora.webp" width="24"/><a href="https://www.aozora.gr.jp/" rel="noopener">Aozora Bunko</a></td><td>Texte</td><td translate="no">日本語</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/benyehuda.webp" width="24"/><a href="https://benyehuda.org/" rel="noopener">Project Ben-Yehuda</a></td><td>Texte</td><td translate="no">עברית</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/kanripo.webp" width="24"/><a href="https://www.kanripo.org/" rel="noopener">Kanripo</a></td><td>Texte</td><td translate="no">中文</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/ganjoor.webp" width="24"/><a href="https://ganjoor.net/" rel="noopener">Ganjoor</a></td><td>Audio</td><td translate="no">فارسی</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/first1k.webp" width="24"/><a href="https://scaife.perseus.org/" rel="noopener">Perseus</a> / <a href="https://github.com/OpenGreekAndLatin/First1KGreek" rel="noopener">First1KGreek</a></td><td>Texte</td><td translate="no">Latina · Ἀρχαία Ἑλληνική</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">Les logos et les noms sont des marques de leurs projets respectifs. Les liens ouvrent les catalogues originaux.</p>
 </section>
 <section class="privacy-wrap" id="privacy">
 <div class="wrap privacy">

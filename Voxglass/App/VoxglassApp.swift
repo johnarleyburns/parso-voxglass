@@ -220,6 +220,11 @@ enum ScreenshotAutomation {
         value(for: "-VoxglassScreenshotSettings") != nil
     }
 
+    /// Debug-only hook for the "Bring your own book" website screenshot.
+    static var addBookRequested: Bool {
+        value(for: "-VoxglassScreenshotAddBook") != nil
+    }
+
     static var purchaseRequested: Bool {
         value(for: "-VoxglassScreenshotPurchase") != nil
     }
