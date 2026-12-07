@@ -406,8 +406,13 @@ extension AppServices {
                 print("Screenshot seed: Persian LibriVox rubaiyat failed: \(error)")
             }
             await ganjoorStore.loadIfNeeded()
-            if let poem = ganjoorStore.search("حافظ").first
-                ?? ganjoorStore.poems.first {
+            let hafezPoems = ganjoorStore.search("حافظ")
+                .filter { !$0.recitations.isEmpty }
+            let fallbackPoems = ganjoorStore.poems
+                .filter { !$0.recitations.isEmpty }
+            // The localized iPad My Books capture needs enough Persian cards
+            // to fill the grid instead of leaving most of the page empty.
+            for poem in (hafezPoems.isEmpty ? fallbackPoems : hafezPoems).prefix(8) {
                 _ = await libraryStore.importGanjoorAudio(poem)
             }
         }
