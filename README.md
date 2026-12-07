@@ -4,6 +4,8 @@ A privacy-first iOS audiobook player for the public-domain **LibriVox** catalog,
 **Internet Archive** (`archive.org`). No accounts, no tracking, no analytics — nothing you listen to
 leaves your device (content is fetched from archive.org).
 
+**Website:** https://johnarleyburns.github.io/parso-voxglass/ · **App Store:** https://apps.apple.com/us/app/voxglass/id6788798079 · **Support:** https://github.com/johnarleyburns/parso-voxglass/issues
+
 The shipped app targets iPhone and iPad, with Apple Watch and CarPlay companion surfaces.
 
 Mac Catalyst support was tried and removed: the separate signing identity, provisioning profiles,
