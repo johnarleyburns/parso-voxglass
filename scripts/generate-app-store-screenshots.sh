@@ -14,7 +14,7 @@
 #
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
-#       --mode ipad|ipad-dark|ipad-dark-grid-all|iphone|iphone-dark|watch-light|watch-dark|carplay-light|carplay-dark \
+#       --mode ipad|ipad-dark|ipad-dark-grid-all|ipad-light-grid-all|iphone|iphone-dark|watch-light|watch-dark|carplay-light|carplay-dark \
 #       [--output DIR] [--search QUERY] [--now-playing TITLE] \
 #       [--language LANG] [--languages LANG,LANG,...] [--localized-only]
 #   Use --mode localized-all to capture all six localized modes in one job,
@@ -145,13 +145,14 @@ case "$mode" in
   add-book) base_mode="iphone"; appearance="dark"; prefix="iphone-dark"; capture_add_book=1 ;;
   add-book-localized) base_mode="iphone"; appearance="dark"; prefix="iphone-dark"; capture_add_book=1; capture_add_book_all=1 ;;
   ipad-dark-grid-all) base_mode="ipad"; appearance="dark"; prefix="ipad-dark"; capture_grid_all=1 ;;
+  ipad-light-grid-all) base_mode="ipad"; appearance="light"; prefix="ipad"; capture_grid_all=1 ;;
   watch-light) base_mode="watch"; appearance="light"; prefix="watch-light" ;;
   watch-dark) base_mode="watch"; appearance="dark"; prefix="watch-dark" ;;
   watch) base_mode="watch"; appearance="dark"; prefix="watch" ;;
   carplay-light) base_mode="carplay"; appearance="light"; prefix="carplay-light" ;;
   carplay-dark) base_mode="carplay"; appearance="dark"; prefix="carplay-dark" ;;
   carplay) base_mode="carplay"; appearance="light"; prefix="ipad" ;;
-  *) echo "--mode must be ipad, ipad-dark, ipad-dark-grid-all, iphone, iphone-dark, add-book, add-book-localized, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
+  *) echo "--mode must be ipad, ipad-dark, ipad-dark-grid-all, ipad-light-grid-all, iphone, iphone-dark, add-book, add-book-localized, watch-light, watch-dark, carplay-light, or carplay-dark" >&2; exit 2 ;;
 esac
 test -n "$output_dir"
 mkdir -p "$output_dir"

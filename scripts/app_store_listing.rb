@@ -14,10 +14,12 @@
 
 require "base64"
 require "digest"
+require "fileutils"
 require "json"
 require "net/http"
 require "openssl"
 require "optparse"
+require "tmpdir"
 require "uri"
 
 API = "https://api.appstoreconnect.apple.com/v1"
@@ -359,6 +361,80 @@ def delete_set_screenshots(api, set_id)
   end
 end
 
+def local_screenshot_path(screenshots_dir, locale, name)
+  # English App Store screenshots are stored flat, while localized capture
+  # artifacts use one subdirectory per app language.
+  if locale == "en-US"
+    flat = File.join(screenshots_dir, name)
+    return flat if File.file?(flat)
+  end
+
+  wanted = [locale, locale.split("-").first].map(&:downcase)
+  locale_dirs = Dir.children(screenshots_dir)
+                   .select { |entry| File.directory?(File.join(screenshots_dir, entry)) }
+                   .select { |entry| wanted.include?(entry.downcase) }
+                   .sort_by { |entry| entry.casecmp?(locale) ? 0 : 1 }
+  candidates = locale_dirs.map { |entry| File.join(screenshots_dir, entry, name) }
+  candidates << File.join(screenshots_dir, name)
+  candidates.find { |path| File.file?(path) }
+end
+
+def download_url(url, limit = 5)
+  abort "Too many redirects downloading #{url}" if limit <= 0
+
+  response = Net::HTTP.get_response(URI(url))
+  case response
+  when Net::HTTPSuccess
+    response.body
+  when Net::HTTPRedirection
+    download_url(URI.join(url, response.fetch("location")).to_s, limit - 1)
+  else
+    abort "Download failed: #{response.code} #{url}"
+  end
+end
+
+def download_existing_screenshot(screenshot, directory)
+  attributes = screenshot.fetch("attributes", {})
+  asset = attributes["imageAsset"]
+  abort "Screenshot #{screenshot.fetch('id')} has no image asset" unless asset
+
+  url = asset.fetch("templateUrl")
+             .gsub("{w}", asset.fetch("width").to_s)
+             .gsub("{h}", asset.fetch("height").to_s)
+             .gsub("{f}", "png")
+  name = attributes["fileName"].to_s
+  name = "#{screenshot.fetch('id')}.png" if name.empty?
+  path = File.join(directory, name)
+  File.binwrite(path, download_url(url))
+  path
+end
+
+# Replace one display type while preserving the current screenshot order and
+# carrying forward any screenshots that were not regenerated. This lets the
+# iPad layout refresh upload without touching the iPhone or Watch sets.
+def apply_display_type(api, localization, display_type, screenshots_dir, locale)
+  set = ensure_set(api, localization, display_type)
+  response = api.get("/appScreenshotSets/#{set.fetch('id')}/appScreenshots", { "limit" => 50 })
+  existing = response.fetch("data", [])
+  abort "No existing #{display_type} screenshots to update for #{locale}" if existing.empty?
+
+  Dir.mktmpdir("voxglass-asc-") do |tmp|
+    entries = existing.map do |screenshot|
+      attributes = screenshot.fetch("attributes", {})
+      name = attributes["fileName"].to_s
+      name = "#{screenshot.fetch('id')}.png" if name.empty?
+      local = local_screenshot_path(screenshots_dir, locale, name)
+      path = local || download_existing_screenshot(screenshot, tmp)
+      puts "#{local ? 'Replacing' : 'Keeping'} #{display_type} #{name}"
+      path
+    end
+
+    delete_set_screenshots(api, set.fetch("id"))
+    entries.each { |path| upload_screenshot(api, set.fetch("id"), path) }
+  end
+  puts "#{display_type} screenshots updated for #{locale}"
+end
+
 def upload_screenshot(api, set_id, path)
   bytes = File.binread(path)
   reservation = api.post("/appScreenshots", {
@@ -420,10 +496,12 @@ def apply_listing(
   create_version_string,
   metadata,
   localized,
-  metadata_only
+  metadata_only,
+  display_type,
+  screenshots_only
 )
   file_list = localized ? LOCALIZED_SCREENSHOT_FILES : SCREENSHOT_FILES
-  unless metadata_only
+  unless metadata_only || display_type
     required = file_list.values.flatten
     missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }
     abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
@@ -448,7 +526,9 @@ def apply_listing(
   localization = ensure_localization(api, version, source_version, locale)
   abort "No #{locale} localization found" unless localization
 
-  if metadata
+  if screenshots_only
+    puts "Skipping metadata update"
+  elsif metadata
     attributes = metadata.slice(
       "description", "keywords", "promotionalText", "supportUrl", "marketingUrl", "whatsNew"
     ).compact
@@ -483,15 +563,19 @@ def apply_listing(
   end
 
   unless metadata_only
-    file_list.each do |display_type, files|
-      set = ensure_set(api, localization, display_type)
-      delete_set_screenshots(api, set.fetch("id"))
-      files.each do |name|
-        puts "Uploading #{display_type} #{name}"
-        upload_screenshot(api, set.fetch("id"), File.join(screenshots_dir, name))
+    if display_type
+      apply_display_type(api, localization, display_type, screenshots_dir, locale)
+    else
+      file_list.each do |type, files|
+        set = ensure_set(api, localization, type)
+        delete_set_screenshots(api, set.fetch("id"))
+        files.each do |name|
+          puts "Uploading #{type} #{name}"
+          upload_screenshot(api, set.fetch("id"), File.join(screenshots_dir, name))
+        end
       end
+      puts "App Store screenshots updated"
     end
-    puts "App Store screenshots updated"
   end
 end
 
@@ -681,6 +765,8 @@ options = {
   create_version: nil,
   metadata: nil,
   localized: false,
+  display_type: nil,
+  screenshots_only: false,
   confirm: nil
 }
 command = ARGV.shift
@@ -692,6 +778,8 @@ OptionParser.new do |parser|
   parser.on("--create-version VERSION") { |value| options[:create_version] = value }
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
   parser.on("--localized") { options[:localized] = true }
+  parser.on("--display-type TYPE") { |value| options[:display_type] = value }
+  parser.on("--screenshots-only") { options[:screenshots_only] = true }
   parser.on("--metadata-only") { options[:metadata_only] = true }
   parser.on("--confirm WORD") { |value| options[:confirm] = value }
 end.parse!
@@ -712,7 +800,9 @@ when "apply"
     options[:create_version],
     metadata,
     options[:localized],
-    options[:metadata_only]
+    options[:metadata_only],
+    options[:display_type],
+    options[:screenshots_only]
   )
 when "submit"
   abort "--version and --build are required for submit" unless options[:version] && options[:build]
