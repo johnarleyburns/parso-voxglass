@@ -185,14 +185,31 @@ def inspect_listing(api)
     attrs = build.fetch("attributes")
     puts "    #{attrs['version']} (#{attrs['buildNumber']}) state=#{attrs['processingState']} uploaded=#{attrs['uploadedDate']} expires=#{attrs['expirationDate']}"
   end
+  purchases = api.get("/apps/#{app.fetch('id')}/inAppPurchases", { "limit" => 50 })
+  puts "  In-app purchases:"
+  purchases.fetch("data", []).each do |purchase|
+    attrs = purchase.fetch("attributes")
+    puts "    #{attrs['name']} (#{attrs['productId']}) type=#{attrs['inAppPurchaseType']} state=#{attrs['state']}"
+  end
   versions(api, app).each do |version|
     attrs = version.fetch("attributes")
     puts "  version #{attrs['versionString']} state=#{attrs['appStoreState']} id=#{version['id']} created=#{attrs['createdDate']}"
+    attached = api.get("/appStoreVersions/#{version.fetch('id')}/build")
+    attached_build = attached.fetch("data", nil)
+    if attached_build
+      build_id = attached_build.fetch("id")
+      build = builds.fetch("data", []).find { |item| item.fetch("id") == build_id }
+      build_attrs = build&.fetch("attributes", {}) || {}
+      puts "    build=#{build_attrs['version'] || '?'} (#{build_attrs['buildNumber'] || build_id})"
+    else
+      puts "    build=none"
+    end
     localizations = api.get("/appStoreVersions/#{version.fetch('id')}/appStoreVersionLocalizations", { "limit" => 50 })
     localizations.fetch("data", []).each do |localization|
       locale = localization.dig("attributes", "locale")
       description = localization.dig("attributes", "description").to_s
-      puts "    #{locale}: light-mode-note=#{description.include?('light mode support')}"
+      totals_line = description.lines.find { |line| line.match?(/173[.,\s\u00a0]?201/) }.to_s.strip
+      puts "    #{locale}: light-mode-note=#{description.include?('light mode support')} desc=#{description.length} totals=#{totals_line[0, 90].inspect}"
       sets = screenshot_sets(api, localization)
       included = sets.fetch("included", []).to_h { |item| [item.fetch("id"), item.dig("attributes", "fileName")] }
       sets.fetch("data", []).each do |set|

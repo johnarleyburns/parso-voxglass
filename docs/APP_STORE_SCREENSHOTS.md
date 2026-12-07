@@ -1,8 +1,8 @@
-# App Store screenshots — English and German
+# App Store screenshots — all supported languages
 
 This page records how the Voxglass iPhone, iPad and Apple Watch screenshots are
-created, reviewed and published. CarPlay captures are intentionally out of scope
-for this review.
+created, reviewed and published for the 14 App Store localizations. CarPlay
+captures are intentionally out of scope for this review.
 
 ## Surfaces and cross-links
 
@@ -20,16 +20,18 @@ linked above.
 
 ## Sets
 
-| Locale | iPhone | iPad | Watch |
+| Locale group | iPhone | iPad | Watch |
 | --- | --- | --- | --- |
 | en-US / en-GB | 10 (5 dark + 5 light) | 10 (5 dark + 5 light) | 2 (watchOS is always dark) |
 | de-DE | 8 (4 dark + 4 light) | 8 (4 dark + 4 light) | 2 (watchOS is always dark) |
+| fr-FR, es-ES, it, pt-BR, nl-NL, pl, fi, ja, he, zh-Hans, zh-Hant | 8 (4 dark + 4 light) | 7 (4 dark + 3 light) | 4 (legacy dark/light pair) |
 
 The full English set includes the Listen shelf and optional Support screen.
 Localized store sets use the four-screen localized sequence (Now Playing, My
 Books, Find, Settings) so no English generated copy can leak into a localized
-shot. Watch screenshots are dark-only: watchOS has no light appearance, so the
-old light/dark pairs were duplicates.
+shot. The refreshed English watch home and player capture the compact,
+standalone watch UI; the other localizations keep their existing localized sets
+because the watch refresh was intentionally scoped to English.
 
 ## Review findings fixed in this change
 
@@ -62,6 +64,7 @@ gh workflow run app-store-screenshots.yml --ref main -f mode=iphone-pair -f lang
 gh workflow run app-store-screenshots.yml --ref main -f mode=ipad-pair -f language=en \
   -f search='Alice in Wonderland' -f now_playing='Art of War'
 gh workflow run app-store-screenshots.yml --ref main -f mode=watch-pair -f language=en
+gh workflow run app-store-screenshots.yml --ref main -f mode=add-book -f language=en
 
 # German localized set
 gh workflow run app-store-screenshots.yml --ref main -f mode=localized-all -f language=de \
@@ -85,40 +88,55 @@ The website assets are the PNG captures resized to the existing webp dimensions:
 - iPhone: 900 × 1955
 - iPad: 1200 × 1600
 - Watch: 416 × 496
+- Add Audiobook (iPhone): 900 × 1955 — `docs/assets/iphone-dark-add-book.webp`
 
 ## Capture runs
 
 | Locale | Device | Run |
 | --- | --- | --- |
-| en | iPhone | 47707172873 |
-| en | iPad | 47710240925 |
-| en | Watch | 47707177558 |
+| en | iPhone | 47729175032 |
+| en | iPad | 47729186964 |
+| en | Watch | 47740024693 |
+| en | Add Audiobook | 47741819111 |
 | de | iPhone | 47707180228 |
 | de | iPad | 47707182794 |
 | de | Watch | 47707185239 |
 
-The artifact names are `screenshots-iphone-pair`, `screenshots-ipad-pair` and
-`screenshots-watch-pair`; language captures live under an `en/` or `de/`
-subdirectory. The combined workflow artifact is `app-store-screenshots`.
+The artifact names are `screenshots-iphone-pair`, `screenshots-ipad-pair`,
+`screenshots-watch-pair` and `screenshots-add-book`; language captures live
+under an `en/` or `de/` subdirectory. The combined workflow artifact is
+`app-store-screenshots`.
 
 ## Published in App Store Connect
 
-Editable version **1.1.1** now carries:
+Editable version **1.1.1** carries metadata for all 14 localizations from
+`marketing/<locale>.json`:
 
-- **en-US** — 10 iPhone, 10 iPad, 2 Watch; localized metadata from
-  `marketing/en-US.json`
-- **en-GB** — 10 iPhone, 10 iPad, 2 Watch; localized metadata from
-  `marketing/en-GB.json`
-- **de-DE** — 8 iPhone, 8 iPad, 2 Watch; localized metadata from
-  `marketing/de-DE.json`
+```text
+en-US en-GB de-DE fr-FR es-ES it pt-BR nl-NL pl fi ja he zh-Hans zh-Hant
+```
 
-The sets were verified with the listing inspector:
+Every description names its own language's exact works total and contributing
+sources, plus “sources for 14 other languages,” followed by the global source
+line below. Every description also states that a downloaded book plays on Apple
+Watch with no iPhone nearby:
+
+```text
+Library totals: 173,201 works and editions — LibriVox 21,816 · Project Gutenberg 78,377
+· Litteratureaudio 740 · Liber Liber 5,093 · Wolne Lektury 7,693 · Aozora Bunko 17,345
+· Project Ben-Yehuda 22,993 · Kanripo 3,305 · Ganjoor 13,758 · Perseus/First1KGreek 2,081
+```
+
+Screenshot sets were verified with the listing inspector:
 
 ```text
 en-US APP_IPHONE_67 (10) / APP_IPAD_PRO_3GEN_129 (10) / APP_WATCH_SERIES_10 (2)
 en-GB APP_IPHONE_67 (10) / APP_IPAD_PRO_3GEN_129 (10) / APP_WATCH_SERIES_10 (2)
 de-DE APP_IPHONE_67 (8)  / APP_IPAD_PRO_3GEN_129 (8)  / APP_WATCH_SERIES_10 (2)
+11 other localizations: APP_IPHONE_67 (8) / APP_IPAD_PRO_3GEN_129 (7) / APP_WATCH_SERIES_10 (4)
 ```
 
-The version is intentionally left **editable**, not submitted, so the owner can
-review the listing in App Store Connect before release.
+The English iPhone, iPad and watch sets were refreshed from the compact Now
+Playing and watch UI. The 11 other localizations keep their existing localized
+screenshots apart from the metadata update. The version is intentionally left
+**editable** until the release audit passes.
