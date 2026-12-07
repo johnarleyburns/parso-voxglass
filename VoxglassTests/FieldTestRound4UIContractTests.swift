@@ -45,12 +45,13 @@ import Testing
         let artwork = try source("Voxglass/DesignSystem/BookArtworkView.swift")
         let metrics = try source("Voxglass/DesignSystem/LayoutMetrics.swift")
 
-        #expect(listen.contains("LazyHStack(spacing: 16)"))
+        #expect(listen.contains("LazyHStack(alignment: .top, spacing: 16)"))
         #expect(!listen.contains("LazyHGrid(rows: largeShelfRows"))
         #expect(artwork.contains("var descriptionLineLimit = 8"))
         #expect(artwork.contains(".lineLimit(descriptionLineLimit)"))
-        #expect(metrics.contains("largeCardHeight: CGFloat { 440 }"))
         #expect(metrics.contains("gridCardMinHeight: CGFloat { 220 }"))
+        #expect(!listen.contains("height: LayoutMetrics.largeCardHeight"))
+        #expect(listen.contains("LazyHStack(alignment: .top, spacing: 16)"))
     }
 
     @Test func ipadMyBooksAndFindUseTwoColumnGrids() throws {

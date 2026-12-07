@@ -559,7 +559,7 @@ struct ListenView: View {
                 SectionTitle(title: "Jump Back In", usesThreeSizeTypography: true)
                 if LayoutMetrics.isPad {
                     ScrollView(.horizontal, showsIndicators: false) {
-                        LazyHStack(spacing: 16) {
+                        LazyHStack(alignment: .top, spacing: 16) {
                             ForEach(books) { book in
                                 Button {
                                     playback.selectAndPlay(book)
@@ -574,7 +574,7 @@ struct ListenView: View {
                                         accessory: .none,
                                         isImported: book.book.displayAuthorLine == nil
                                     )
-                                    .frame(width: LayoutMetrics.largeCardWidth, height: LayoutMetrics.largeCardHeight)
+                                    .frame(width: LayoutMetrics.largeCardWidth, alignment: .topLeading)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("Continue \(book.book.title) by \(book.book.displayAuthorLine)")
@@ -751,7 +751,7 @@ struct ListenView: View {
                 Group {
                     if LayoutMetrics.isPad {
                         ScrollView(.horizontal, showsIndicators: false) {
-                            LazyHStack(spacing: 16) {
+                            LazyHStack(alignment: .top, spacing: 16) {
                                 ForEach(results) { result in
                                     Button {
                                         Task { await presentResult(result) }
@@ -764,7 +764,7 @@ struct ListenView: View {
                                             metadata: result.recordingDetailsLine,
                                             accessory: .none
                                         )
-                                        .frame(width: LayoutMetrics.largeCardWidth, height: LayoutMetrics.largeCardHeight)
+                                        .frame(width: LayoutMetrics.largeCardWidth, alignment: .topLeading)
                                     }
                                     .buttonStyle(.plain)
                                     .tactileTap()

@@ -20,8 +20,6 @@ enum LayoutMetrics {
     static var shelfCoverSize: CGFloat { isPad ? 200 : 132 }
 
     static var largeCardWidth: CGFloat { 460 }
-    /// The tall card height used by the Listen carousel.
-    static var largeCardHeight: CGFloat { 440 }
     /// Grid cards size to their content. This small floor keeps short cards
     /// visually consistent without reserving the carousel's 440-point height
     /// and leaving a large blank area below each book.
