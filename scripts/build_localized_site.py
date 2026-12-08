@@ -652,6 +652,64 @@ def add_language_switcher(soup: BeautifulSoup, current: str, suffix: str = "") -
             footer.append(make_lang_links(soup, current, suffix))
 
 
+CREATOR_LABELS = {
+    "en": "Made by Parso",
+    "en-GB": "Made by Parso",
+    "de": "Von Parso",
+    "fr": "Par Parso",
+    "es": "Hecho por Parso",
+    "it": "Realizzato da Parso",
+    "pt-BR": "Feito por Parso",
+    "nl": "Gemaakt door Parso",
+    "pl": "Stworzone przez Parso",
+    "fi": "Parso tekemä",
+    "ja": "Parso 制作",
+    "he": "נוצר על ידי Parso",
+    "fa": "ساخته‌شده توسط پارسو",
+    "zh-Hans": "由 Parso 制作",
+    "zh-Hant": "由 Parso 製作",
+}
+
+CREATOR_TITLES = {
+    "en": "Parso, maker of Voxglass",
+    "en-GB": "Parso, maker of Voxglass",
+    "de": "Parso, Entwickler von Voxglass",
+    "fr": "Parso, créateur de Voxglass",
+    "es": "Parso, creador de Voxglass",
+    "it": "Parso, creatore di Voxglass",
+    "pt-BR": "Parso, criador do Voxglass",
+    "nl": "Parso, maker van Voxglass",
+    "pl": "Parso, twórca Voxglass",
+    "fi": "Parso, Voxglassin tekijä",
+    "ja": "Parso（Voxglass の開発者）",
+    "he": "Parso, יוצר Voxglass",
+    "fa": "پارسو، سازنده Voxglass",
+    "zh-Hans": "Parso，Voxglass 的开发者",
+    "zh-Hant": "Parso，Voxglass 的開發者",
+}
+
+
+def add_creator_link(soup: BeautifulSoup, locale: str) -> None:
+    """Add the studio backlink to the footer on every generated page."""
+    for existing in soup.select("a.parso-creator"):
+        existing.decompose()
+    footer = soup.find("footer")
+    if not footer:
+        return
+    link = soup.new_tag(
+        "a",
+        href="https://parso.guru/",
+        attrs={"class": "parso-creator"},
+    )
+    link["title"] = CREATOR_TITLES.get(locale, CREATOR_TITLES["en"])
+    link.string = CREATOR_LABELS.get(locale, CREATOR_LABELS["en"])
+    nav = footer.find("nav")
+    if nav:
+        nav.append(link)
+    else:
+        footer.append(link)
+
+
 def add_script(soup: BeautifulSoup, path: str) -> None:
     for existing in soup.find_all("script", src=True):
         if existing["src"].endswith("lang.js"):
@@ -919,6 +977,7 @@ def build_home(locale: str) -> str:
         add_language_css(soup)
         add_head_metadata(soup, "en", "/")
         add_language_switcher(soup, "en")
+        add_creator_link(soup, "en")
         add_catalog_claim(soup, "en")
         add_script(soup, "lang.js")
         return str(soup)
@@ -930,6 +989,7 @@ def build_home(locale: str) -> str:
     add_language_css(soup)
     add_head_metadata(soup, locale, LANGUAGE_PATHS[locale])
     add_language_switcher(soup, locale)
+    add_creator_link(soup, locale)
     add_script(soup, "../lang.js")
     rebase_assets(soup)
     set_localized_images(soup, locale)
@@ -949,6 +1009,7 @@ def build_legal(locale: str, page: str) -> str:
         add_language_css(soup)
         add_head_metadata(soup, "en", f"/{page}.html", f"{page}.html")
         add_language_switcher(soup, "en", f"{page}.html")
+        add_creator_link(soup, "en")
         add_script(soup, "lang.js")
         return str(soup)
     strings = LOCALE_TRANSLATIONS.get(locale, {}).get(page, {})
@@ -964,6 +1025,7 @@ def build_legal(locale: str, page: str) -> str:
         f"{page}.html",
     )
     add_language_switcher(soup, locale, f"{page}.html")
+    add_creator_link(soup, locale)
     add_script(soup, "../lang.js")
     rebase_assets(soup)
     note = LEGAL_NOTE.get(locale)
