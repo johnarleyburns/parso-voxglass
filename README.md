@@ -6,7 +6,8 @@ leaves your device (content is fetched from archive.org).
 
 **Website:** https://johnarleyburns.github.io/parso-voxglass/ · **App Store:** https://apps.apple.com/us/app/voxglass/id6788798079 · **Support:** https://github.com/johnarleyburns/parso-voxglass/issues
 
-The shipped app targets iPhone and iPad, with Apple Watch and CarPlay companion surfaces.
+The shipped app targets iPhone and iPad, with Apple Watch, CarPlay, widgets, Control Center
+controls and Siri/App Shortcuts as companion surfaces.
 
 Mac Catalyst support was tried and removed: the separate signing identity, provisioning profiles,
 and App Store Connect record it required caused repeated, hard-to-diagnose release failures with
@@ -26,8 +27,8 @@ pass/fail on the issue. Only the human owner closes issues.
 
 ## Highlights
 
-- Stream or download the full LibriVox catalog (22,000+ public-domain audiobooks) sourced through the
-  Internet Archive. Multi-format audio: FLAC, Opus, Vorbis, MP3.
+- Stream or download the full LibriVox catalog (21,816 public-domain audiobooks in the current
+  scan) sourced through the Internet Archive. Multi-format audio: FLAC, Opus, Vorbis, MP3.
 - **Never lose your place**: resume at the exact chapter and offset across restart, force-quit, crash,
   upgrade, and delete-and-reinstall. Positions persist redundantly (SQLite + UserDefaults snapshots),
   and identity is content-keyed, so a re-imported book keeps its position.
@@ -40,6 +41,9 @@ pass/fail on the issue. Only the human owner closes issues.
   from your listening history and persisted, so it appears instantly on cold launch — even offline —
   and never flashes back to generic popular titles. An animated launch splash hands off cleanly to
   the app.
+- **Widgets, Control Center and Siri**: a Continue Listening widget for the Home Screen, Lock Screen,
+  and Apple Watch Smart Stack; Control Center playback and sleep-timer controls; and Siri/App
+  Shortcuts for resuming or playing a book.
 - **Dark-mode-first design** with Dynamic Type support. No ads, no telemetry, no tracking — nothing
   you listen to leaves your device.
 - Future monetization will come from audiobook sales and library partnership integrations —
@@ -47,17 +51,18 @@ pass/fail on the issue. Only the human owner closes issues.
 
 ## Languages
 
-Voxglass ships in **16 languages**: English, English (UK), German (Deutsch), French (Français),
-Spanish (Español), Italian (Italiano), Brazilian Portuguese (Português do Brasil), Dutch (Nederlands),
-Finnish (Suomi), Greek (Ελληνικά), Japanese (日本語), Simplified Chinese (简体中文), Traditional Chinese
-(繁體中文), Russian (Русский), Polish (Polski), and Hebrew (עברית, right-to-left).
+Voxglass ships in **15 languages** (17 locale variants): English (US and UK), German (Deutsch),
+French (Français), Spanish (Español), Italian (Italiano), Brazilian Portuguese (Português do Brasil),
+Dutch (Nederlands), Finnish (Suomi), Greek (Ελληνικά), Japanese (日本語), Simplified Chinese (简体中文),
+Traditional Chinese (繁體中文), Russian (Русский), Polish (Polski), Hebrew (עברית, right-to-left) and
+Persian (فارسی, right-to-left).
 
 The app follows the iPhone's language. To use a different language for Voxglass only, open
 **Settings › Voxglass › Language** on the iPhone (the About screen has a shortcut). The iPhone app,
-Apple Watch app, widgets, Live Activity, CarPlay screens, Siri phrases and the microphone permission
-prompt are all localized, with plural forms for every language (including Russian and Polish
-few/many forms and the Hebrew dual). Book titles, authors and narrators are catalog data and are
-never translated. Siri doesn't support Greek, so the Greek App Shortcut phrases are localized but
+Apple Watch app, widgets, Control Center controls, CarPlay screens, Siri phrases and the microphone
+permission prompt are all localized, with plural forms for every language (including Russian and
+Polish few/many forms and the Hebrew dual). Book titles, authors and narrators are catalog data and
+are never translated. Siri doesn't support Greek, so the Greek App Shortcut phrases are localized but
 can't be spoken; Greek users get the shortcuts in the Shortcuts app and Spotlight.
 
 ### Book languages
@@ -78,8 +83,8 @@ new one) and run it again.
 
 Find and Settings show the curated core list from `LibriVoxLanguage.primary`: English, German,
 French, Spanish, Italian, Portuguese, Dutch, Polish, Finnish, Japanese, Chinese (both written
-standards), and Hebrew, plus the device language. The full collection stays available behind
-**All Languages**, so Russian, Latin, Ancient Greek, and the long tail are never removed.
+standards), Hebrew, Persian, Latin, and Ancient Greek, plus the device language. The full collection
+stays available behind **All Languages**, so Russian and the long tail are never removed.
 
 **Direct libraries:** Polish, Italian, French, Japanese, Hebrew, Chinese, Persian, Latin, and
 Ancient Greek have optional direct libraries.
@@ -119,18 +124,16 @@ unresolved rights caveat, so the app ships no Ganjoor text or AI translations. *
 First1KGreek are text-only:** they add 2,081 original-language CC BY-SA editions (1,938 Ancient Greek,
 143 Latin) from the GitHub TEI repositories, with no modern translations and no native audio.
 
-**Translation status:** every string has a first-pass translation marked `needs_review` in the
-String Catalogs. A native speaker should review each language in Xcode's catalog editor and flip
-reviewed entries to `translated`. Drafts ship to TestFlight so reviewers can check them in context;
-`scripts/audit_app_store_release.sh` reports how many remain, and running it with
-`REQUIRE_REVIEWED_TRANSLATIONS=1` before the final App Store submission fails while any entry still
-needs review. Term choices are recorded in the localization glossary.
+**Translation status:** the shipped String Catalogs are translated for every locale. New UI text
+must be added in every language with state `translated`; `scripts/audit_app_store_release.sh` reports
+any legacy `needs_review` entries as a note, not a release gate. Term choices are recorded in the
+localization glossary.
 
 **Adding or changing UI text:** write it as a SwiftUI literal, `LocalizedStringKey`, or
 `String(localized:)` (with `bundle: .module` in `Voxglass/Core`) — never pass UI text through a plain
 `String` parameter, and never build sentences from English fragments or hand-made plurals. Then run
 `scripts/sync_localization_catalogs.sh`, which extracts strings with the Swift compiler and syncs the
-catalogs the same way Xcode does, and add the new keys in every language as `needs_review`.
+catalogs the same way Xcode does, and add the new keys in every language as `translated`.
 
 ## Competitive position
 
@@ -157,6 +160,9 @@ The opening is: *the same catalog in a player that respects you*.
 - [x] Volume normalization, Dynamic Type support (P2 differentiation).
 - [x] Offline downloads, 10-band EQ, Folder Watch, listening stats, library backup & restore,
       bookmarks & favorites sync.
+- [x] **Widgets, Control Center & Siri** — a Continue Listening widget for the Home Screen, Lock
+      Screen and Apple Watch Smart Stack; playback and sleep-timer controls; Siri and App Shortcuts.
+- [x] **Skip silence** — speeds long silent gaps at the chosen playback rate.
 - [x] **Resume reliability**: resume at the right chapter and offset from every
       entry point, crash/force-quit durability, content-keyed identity, free position sync — the app
       never loses your place.
@@ -188,12 +194,11 @@ The opening is: *the same catalog in a player that respects you*.
 
 ### Future (not yet planned)
 
-- **Skip silence** device-sign-off (the toggle is built but not released).
-- **Apple Watch polish** — the companion is shipped; additional complications and richer controls
-  remain future work.
-- **Widgets, Siri & App Shortcuts** — needs an app-group entitlement and relocated SQLite database.
-- **Narrator-centric discovery, Project Gutenberg read-along** — longer-term differentiators unique to
-  public-domain content.
+- **Synchronized read-along** — Voxglass's named v1.1 differentiator; the Gutenberg R2 mirror is in
+  place, but synchronized text/audio playback is not shipped yet.
+- **Apple Watch polish** — additional complications and richer controls; standalone download
+  playback and the Continue Listening Smart Stack widget already ship.
+- **Narrator-centric discovery** — a longer-term differentiator unique to public-domain content.
 
 ## Future directions
 
@@ -351,6 +356,9 @@ bucket layout, permissions, costs, refresh behavior, and integrity guarantees ar
 
 ## Build and verification
 
+The app targets iOS 26.0 and watchOS 10.0. The package uses Swift tools 6.2; CI builds with
+Xcode 27.
+
 Run the host package tests during development and before committing:
 
 ```sh
@@ -394,9 +402,7 @@ xcodebuild -project Voxglass.xcodeproj -showdestinations -scheme VoxglassWatch
 The iOS target keeps `TARGETED_DEVICE_FAMILY: "1,2"`, so iPad remains a supported destination and
 uses the regular-width sidebar/detail interface when space permits.
 
-On iPad, `⌘1`–`⌘4` switch between Listen, My Books, Discover, and Narration. During narration,
-`⌘R` records/stops, `⌘Space` plays the current take, `⌘←`/`⌘→` move between paragraphs, and
-`⌘Return` accepts and advances.
+On iPad, `⌘1`, `⌘2` and `⌘3` switch between Listen, My Books, and Find.
 
 Audit the source-side App Store requirements before an archive:
 
@@ -478,24 +484,9 @@ the app and CI resolve that immutable version rather than a local or migration-b
 GNU General Public License v3.0 or later, with an additional permission under
 GPLv3 §7 allowing distribution through Apple's App Store. See `LICENSE`.
 
-### MP3 export — LAME, reintegrated in a PAE-compliant way
-
-MP3 export (`VoxTranscoder`, `Voxglass/Core/Encoders/LAMEEncoder.swift`) uses
-LAME 3.100 (`libmp3lame`, LGPL-2.1-or-later), vendored as real source in this
-app's own package (`Sources/CLAMEBridge`) — `parso-audio-engine` (PAE, MIT,
-shared with other apps) never links or depends on LAME itself. Voxglass
-implements PAE's own `MP3Encoding` protocol (PAE's BYO-CODEC seam) with
-`LAMEEncoder`, and PAE's `AudioFileWriter` is told to use it rather than
-having its audio handling overridden.
-
-This app previously used LAME via a binary `Lame.xcframework`, moved to
-PAE's own from-scratch Glint encoder in the audio-engine-unification's Phase
-4 for a dependency-free MP3 path, and has now moved back to LAME as its own
-licensing choice — Glint remains PAE's own default for any consumer that
-hasn't made that choice for itself. A perceptual A-B of LAME vs Glint on
-real spoken-word takes is still owed before either could be called the
-better choice on quality alone; this reintegration is a licensing/quality
-decision made independently of that open question.
+`Sources/CLAMEBridge` still carries the vendored LAME 3.100 source for reference, but no
+current target links it; the app has no MP3-export or narration-encoder surface. Playback uses
+`parso-audio-engine` only.
 
 ## Automatic TestFlight crash intake
 
