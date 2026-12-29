@@ -38,6 +38,9 @@ public final class PlaybackCoordinator {
     /// finished save — never a bare seek/skip). The recommendation layer uses
     /// the completion context to apply thresholded, delta-based profile updates.
     @ObservationIgnored public var onTasteSignal: ((PlaybackTasteSignal) -> Void)?
+    /// Called when the last chapter plays through to its end. Marking a book
+    /// finished by hand does not count.
+    @ObservationIgnored public var onBookPlayedToEnd: (() -> Void)?
     /// Persists a duration the engine discovers while playing. Direct-library
     /// imports probe durations up front, but this repairs any chapter whose
     /// probe was unavailable and keeps the Chapters sheet filling in.
@@ -1848,6 +1851,7 @@ public final class PlaybackCoordinator {
         guard session.chapters.indices.contains(nextIndex) else {
             await persistCurrentPosition(reason: .chapterChange, finished: true)
             updateNowPlayingInfo()
+            onBookPlayedToEnd?()
             return
         }
 
