@@ -108,6 +108,9 @@ final class AppServices: ObservableObject {
         playbackCoordinator.listeningStatsStore = listeningStatsStore
         folderWatchService.configure(libraryStore: libraryStore)
 
+        playbackCoordinator.onBookPlayedToEnd = {
+            ReviewPromptPolicy().recordFinishedBook()
+        }
         playbackCoordinator.onTasteSignal = { [weak self] signal in
             guard let self else { return }
             Task {

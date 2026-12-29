@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import VoxglassCore
 import VoxglassWatchCore
@@ -7,6 +8,8 @@ struct RootView: View {
     @Environment(PlaybackCoordinator.self) private var playback
     @EnvironmentObject private var offlineDownloadManager: OfflineDownloadManager
     @EnvironmentObject private var phoneAudioRelay: PhoneAudioRelay
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @State private var selectedTab: VoxglassTab = .launchDefault
     @State private var miniPlayerRouter = MiniPlayerPresentationRouter()
     @State private var deepLinkedBook: DeepLinkedBook?
@@ -116,6 +119,13 @@ struct RootView: View {
                 WidgetSnapshotWriter.write(playback: playback)
             }
         }
+        .task(id: canAskForReview) {
+            guard canAskForReview else { return }
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+            if ReviewPromptPolicy().consumePrompt(appVersion: version) { requestReview() }
+        }
         .task(id: "widget-command-poll") {
             while !Task.isCancelled {
                 await handleWidgetCommand()
@@ -146,6 +156,11 @@ struct RootView: View {
                   let bookID = UUID(uuidString: url.pathComponents.dropFirst().joined(separator: "/")) else { return }
             deepLinkedBook = DeepLinkedBook(id: bookID)
         }
+    }
+
+    /// Only while the app is open and nothing is playing.
+    private var canAskForReview: Bool {
+        scenePhase == .active && playback.currentSession?.isPlaying != true
     }
 
     private var tabShell: some View {

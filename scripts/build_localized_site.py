@@ -1042,6 +1042,23 @@ def locale_path(locale: str) -> str:
     return LANGUAGE_PATHS[locale].strip("/")
 
 
+def write_sitemap() -> None:
+    """List every published page so search engines can find all languages."""
+    urls = [
+        f"{BASE_URL}{path}{page}"
+        for locale, path in LANGUAGE_PATHS.items()
+        if locale in AVAILABLE
+        for page in ("", "privacy.html", "terms.html")
+    ]
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        *(f"  <url><loc>{html.escape(url)}</loc></url>" for url in urls),
+        "</urlset>",
+    ]
+    (DOCS / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     available_js = "{ " + ", ".join(f"'{locale}': true" for locale in AVAILABLE) + " }"
     (DOCS / "lang.js").write_text(
@@ -1062,6 +1079,7 @@ def main() -> None:
         (directory / "privacy.html").write_text(build_legal(locale, "privacy"), encoding="utf-8")
         (directory / "terms.html").write_text(build_legal(locale, "terms"), encoding="utf-8")
         print("built", locale)
+    write_sitemap()
     print("available:", ", ".join(AVAILABLE))
 
 

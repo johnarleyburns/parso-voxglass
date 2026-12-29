@@ -43,6 +43,24 @@ import Foundation
         }
     }
 
+    @Test func onlyTheLastChapterReportsTheBookPlayedToEnd() async {
+        let book = makeBook()
+        let (coordinator, engine) = await makeCoordinator(seeding: book)
+        var completions = 0
+        coordinator.onBookPlayedToEnd = { completions += 1 }
+
+        await coordinator.play(book)
+        engine.lastEndWasVerified = true
+        engine.firePlaybackEnded()
+        await waitUntil { coordinator.currentSession?.chapter.id == book.chapters[1].id }
+        #expect(completions == 0)
+
+        await coordinator.play(book, chapter: book.chapters.last)
+        engine.firePlaybackEnded()
+        await waitUntil { completions == 1 }
+        #expect(completions == 1)
+    }
+
     @Test func spuriousItemChangeRevertsToCurrentChapter() async {
         let book = makeBook()
         let (coordinator, engine) = await makeCoordinator(seeding: book)

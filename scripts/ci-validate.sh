@@ -50,6 +50,10 @@ bash scripts/tests/test-gutenberg-mirror-publication-gate.sh
 bash scripts/tests/test-gutenberg-mirror-refresh-wiring.sh
 endstep
 
+step "Marketing surfaces"
+python3 scripts/tests/test-marketing-surfaces.py
+endstep
+
 step "Source-level wiring guards"
 bash scripts/guard_wiring.sh
 bash scripts/guard_watch_foundation.sh
