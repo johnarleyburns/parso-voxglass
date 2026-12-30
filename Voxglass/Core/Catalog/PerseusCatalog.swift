@@ -50,6 +50,24 @@ public struct PerseusWork: Codable, Identifiable, Equatable, Sendable {
     }
     public var sourceLabel: String { source }
     public var isGreek: Bool { language == "grc" }
+
+    /// The text's own page in its source GitHub repository.
+    public var repositoryURL: URL {
+        let path = xmlURL.path.split(separator: "/").map(String.init)
+        guard xmlURL.host == "raw.githubusercontent.com", path.count > 3 else { return xmlURL }
+        let file = path.dropFirst(3).joined(separator: "/")
+        return URL(string: "https://github.com/\(path[0])/\(path[1])/blob/\(path[2])/\(file)") ?? xmlURL
+    }
+
+    /// The credit Perseus asks reusers to show, naming the library and linking to it.
+    public var citation: String {
+        let library = source == "Perseus"
+            ? "Perseus Digital Library, Tufts University"
+            : "First1KGreek, Open Greek and Latin Project and Perseus Digital Library"
+        let edition = editionLabel.isEmpty || editionLabel == title ? "" : " \(editionLabel)."
+        let byline = author.isEmpty ? "" : "\(author). "
+        return "\(byline)\(title).\(edition) \(library). \(PerseusSource.libraryURL.absoluteString)"
+    }
 }
 
 public struct PerseusIndex: Codable, Equatable, Sendable {
@@ -75,6 +93,7 @@ public struct PerseusIndex: Codable, Equatable, Sendable {
 
 public enum PerseusSource {
     public static let languageIDs: Set<String> = ["lat", "grc"]
+    public static let libraryURL = URL(string: "http://www.perseus.tufts.edu/")!
 
     public static func isEnabled(for selectedLanguages: Set<String>) -> Bool {
         selectedLanguages.isEmpty || !selectedLanguages.isDisjoint(with: languageIDs)

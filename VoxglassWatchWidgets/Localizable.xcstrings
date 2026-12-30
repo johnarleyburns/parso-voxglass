@@ -453,7 +453,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מאזין"
+            "value" : "בהאזנה"
           }
         },
         "it" : {
@@ -881,7 +881,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך או השהה את Voxglass"
+            "value" : "המשך או השהיה ב-Voxglass"
           }
         },
         "it" : {
@@ -988,7 +988,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ספר האודיו שאתה מאזין לו, עם הזמן שנותר והמשך."
+            "value" : "ספר השמע שבהאזנה, הזמן שנותר וכפתור להמשך."
           }
         },
         "it" : {
