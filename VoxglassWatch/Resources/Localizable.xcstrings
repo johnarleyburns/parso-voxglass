@@ -37,7 +37,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב-iPhone, פתחו את הסנכרון ובחרו ספרים ל-Apple Watch."
+            "value" : "ב-iPhone, פתחו את ״סנכרון״ ובחרו ספרים ל-Apple Watch."
           }
         },
         "it" : {
@@ -1099,7 +1099,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld אחוז"
+            "value" : "%lld אחוזים"
           }
         },
         "it" : {
@@ -2266,7 +2266,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אוגר נתונים…"
+            "value" : "טוען…"
           }
         },
         "it" : {
@@ -3871,7 +3871,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ממשיך את הספר שהאזנת לו, או משהה אותו."
+            "value" : "המשך הספר שהאזנתם לו, או השהייתו."
           }
         },
         "it" : {
@@ -7402,7 +7402,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לא מושמע דבר"
+            "value" : "אין השמעה כרגע"
           }
         },
         "it" : {
@@ -8900,7 +8900,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מושמע · %@"
+            "value" : "מתנגן · %@"
           }
         },
         "it" : {
@@ -9756,7 +9756,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "להסיר מה-Apple Watch?"
+            "value" : "להסיר מ-Apple Watch?"
           }
         },
         "it" : {
@@ -12431,7 +12431,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפרק הזה נעצר באופן בלתי צפוי."
+            "value" : "הפרק הזה נעצר במפתיע."
           }
         },
         "it" : {
@@ -14167,7 +14167,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אישור עטיפה: %@"
+            "value" : "אישור קבלת הכריכה: %@"
           }
         },
         "it" : {
@@ -15683,7 +15683,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בהפעלה הבאה יימחקו ספרי השמע, התמונות והגדרות ההאזנה המקומיות שבשעון. הקבצים המקוריים ב-iPhone ופעולות בדיקת ההקראה שעדיין לא נשלחו יישמרו."
+            "value" : "בהפעלה הבאה יימחקו מהשעון ספרי השמע, תמונות הכריכה והגדרות ההאזנה המקומיות. הקבצים המקוריים שב-iPhone ופעולות בדיקת ההקראה שעדיין לא נשלחו יישמרו."
           }
         },
         "fi" : {

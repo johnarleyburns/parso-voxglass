@@ -1368,7 +1368,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "עדיין לא מושמע דבר"
+            "value" : "עדיין אין השמעה"
           }
         },
         "fi" : {
@@ -2331,7 +2331,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך ספר השמע שהאזנת לו לאחרונה."
+            "value" : "המשך ספר השמע האחרון שהאזנתם לו."
           }
         },
         "fi" : {
@@ -2545,7 +2545,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ממשיך את ספר השמע שהאזנת לו לאחרונה ב-Voxglass."
+            "value" : "המשך ספר השמע האחרון שהאזנתם לו ב-Voxglass."
           }
         },
         "fi" : {
@@ -2652,7 +2652,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ממשיך את Voxglass"
+            "value" : "Voxglass ממשיכה בהשמעה"
           }
         },
         "fi" : {
