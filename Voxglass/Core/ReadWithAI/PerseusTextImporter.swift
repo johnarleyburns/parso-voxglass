@@ -72,7 +72,7 @@ public enum PerseusTextImporter {
             authors: [work.author],
             summary: attribution(work: work, parsed: parsed),
             sourceTitle: work.source,
-            sourceURL: work.scaifeURL,
+            sourceURL: work.repositoryURL,
             stableIdentifier: "perseus-\(work.urn)",
             language: work.language,
             isPending: true,
@@ -101,7 +101,8 @@ public enum PerseusTextImporter {
             localized: "CC BY-SA 4.0 edition from \(work.repo). The underlying classical text is public domain.",
             bundle: .module
         ))
-        lines.append(work.scaifeURL.absoluteString)
+        lines.append(work.citation)
+        lines.append(work.repositoryURL.absoluteString)
         lines.append(PerseusClient.licenceURL)
         if parsed.skippedNotes > 0 {
             lines.append(String(
