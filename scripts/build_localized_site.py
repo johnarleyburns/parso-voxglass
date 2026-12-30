@@ -411,7 +411,7 @@ LEGAL_NOTE = {
     "pl": "To tłumaczenie ma charakter informacyjny. Wiążąca jest wersja angielska.",
     "fi": "Tämä käännös on vain tiedoksi. Englanninkielinen versio on ratkaiseva.",
     "ja": "この翻訳は参考情報です。英語版が正式です。",
-    "he": "תרגום זה הוא למטרות מידע בלבד. הנוסח האנגלי הוא המחייב.",
+    "he": "תרגום זה נועד לנוחות בלבד; הנוסח המחייב הוא הנוסח האנגלי.",
     "fa": "این ترجمه فقط برای اطلاع است. نسخه انگلیسی معتبر است.",
     "zh-Hans": "本文仅为方便阅读提供翻译，以英文版本为准。",
     "zh-Hant": "本文僅為方便閱讀提供翻譯，以英文版本為準。",
@@ -672,7 +672,7 @@ CREATOR_LABELS = {
     "pl": "Stworzone przez Parso",
     "fi": "Parso tekemä",
     "ja": "Parso 制作",
-    "he": "נוצר על ידי Parso",
+    "he": "מבית Parso",
     "fa": "ساخته‌شده توسط پارسو",
     "zh-Hans": "由 Parso 制作",
     "zh-Hant": "由 Parso 製作",
@@ -906,7 +906,7 @@ def add_catalog_claim(soup: BeautifulSoup, locale: str) -> None:
         "small",
         attrs={
             "class": "catalog-claim",
-            "title": "All Voxglass libraries",
+            "title": "כל הספריות של Voxglass" if locale == "he" else "All Voxglass libraries",
         },
     )
     claim.string = source_claim(locale)
