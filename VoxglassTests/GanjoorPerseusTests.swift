@@ -71,6 +71,15 @@ import Testing
         #expect(parsed.skippedNotes == 1)
     }
 
+    @Test func perseusIndexPointsAtTheRealRepositoryFiles() throws {
+        let index = try #require(PerseusClient.loadIndex())
+        for work in index.works {
+            // Repository files are named after the whole work, such as tlg0012.tlg001.perseus-grc2.xml.
+            let name = work.urn.split(separator: ":").last.map(String.init) ?? ""
+            #expect(work.xmlURL.lastPathComponent == "\(name).xml")
+        }
+    }
+
     @Test func perseusImporterCreatesGreekReadWithAIChapters() throws {
         let xml = """
         <TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>

@@ -483,6 +483,10 @@ COUNT_COPY = {
 }
 
 
+# Libraries that have their own name in the page's language.
+SOURCE_NAMES = {"he": {"Project Ben-Yehuda": "פרויקט בן־יהודה"}}
+
+
 def format_count(locale: str, value: int) -> str:
     if locale in {"de", "es", "it", "pt-BR", "nl"}:
         return f"{value:,}".replace(",", ".")
@@ -497,7 +501,7 @@ def source_claim(locale: str) -> str:
         return ""
     copy = COUNT_COPY.get(locale, COUNT_COPY["en"])
     sources = " · ".join(
-        f"{source['name']} {format_count(locale, source['count'])}"
+        f"{SOURCE_NAMES.get(locale, {}).get(source['name'], source['name'])} {format_count(locale, source['count'])}"
         for source in entry["sources"]
     )
     other = copy["sources"].format(n=CATALOG_COUNTS["otherLanguages"])
@@ -516,6 +520,10 @@ def text_with_whitespace(original: str, translated: str) -> str:
     return f"{leading}{translated}{trailing}"
 
 
+# Tags read by browsers and social networks. Their values are not prose.
+MACHINE_READABLE_META = {"viewport", "og:type", "og:url", "og:image", "twitter:card"}
+
+
 def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
     for node in list(soup.find_all(string=True)):
         if isinstance(node, Doctype):
@@ -529,7 +537,7 @@ def translate(soup: BeautifulSoup, strings: dict[str, str]) -> None:
         if key in strings:
             node.replace_with(text_with_whitespace(raw, strings[key]))
     for tag in soup.find_all():
-        if tag.name == "meta" and tag.get("name") == "viewport":
+        if tag.name == "meta" and (tag.get("name") or tag.get("property")) in MACHINE_READABLE_META:
             continue
         if tag.get("translate") == "no" or tag.find_parent(attrs={"translate": "no"}):
             continue

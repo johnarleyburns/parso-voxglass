@@ -97,7 +97,7 @@ def perseus_works(refresh: bool) -> list[dict]:
                 textgroup, work, edition_name = urn_parts[3].split(".", 2)
                 xml_url = (
                     f"https://raw.githubusercontent.com/{repo}/master/"
-                    f"data/{textgroup}/{work}/{edition_name}.xml"
+                    f"data/{textgroup}/{work}/{textgroup}.{work}.{edition_name}.xml"
                 )
                 works.append({
                     "source": "Perseus",

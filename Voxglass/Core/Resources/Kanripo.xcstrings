@@ -85,7 +85,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מְפוּשָׁט"
+            "value": "סינית מפושטת"
           }
         },
         "fi": {
@@ -192,7 +192,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מָסוֹרתִי"
+            "value": "סינית מסורתית"
           }
         },
         "fi": {
@@ -299,7 +299,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קאנריפו השיב תגובה בלתי צפויה."
+            "value": "התקבלה תשובה לא צפויה מ-Kanripo."
           }
         },
         "fi": {
@@ -370,13 +370,13 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo lavoro Kanripo non ha testo leggibile."
+            "value": "Quest’opera di Kanripo non ha testo leggibile."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este trabalho de Kanripo não possui texto legível."
+            "value": "Esta obra de Kanripo não possui texto legível."
           }
         },
         "nl": {
@@ -394,19 +394,19 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "В этой работе Канрипо нет читаемого текста."
+            "value": "В этом произведении из Kanripo нет читаемого текста."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta praca Kanripo nie ma czytelnego tekstu."
+            "value": "To dzieło z Kanripo nie ma czytelnego tekstu."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לעבודה זו של Kanripo אין טקסט קריא."
+            "value": "ליצירה הזו מ-Kanripo אין טקסט קריא."
           }
         },
         "fi": {
@@ -620,7 +620,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ארכיון הטקסט הזה של Kanripo גדול מכדי לייבא."
+            "value": "קובץ הטקסט הזה מ-Kanripo גדול מדי לייבוא."
           }
         },
         "fi": {
@@ -691,13 +691,13 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo lavoro Kanripo non ha indice."
+            "value": "Quest’opera di Kanripo non ha indice."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este trabalho do Kanripo não possui índice."
+            "value": "Esta obra do Kanripo não possui índice."
           }
         },
         "nl": {
@@ -715,19 +715,19 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эта работа Канрипо не имеет оглавления."
+            "value": "У этого произведения из Kanripo нет оглавления."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta praca Kanripo nie ma spisu treści."
+            "value": "To dzieło z Kanripo nie ma spisu treści."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לעבודה זו של Kanripo אין תוכן עניינים."
+            "value": "ליצירה הזו מ-Kanripo אין תוכן עניינים."
           }
         },
         "fi": {
@@ -780,31 +780,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanseki-Repository (Kanripo) – Werk %@"
+            "value": "Kanseki Repository (Kanripo) – Werk %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Référentiel Kanseki (Kanripo) — travail %@"
+            "value": "Kanseki Repository (Kanripo) — œuvre %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositorio Kanseki (Kanripo) — trabajo %@"
+            "value": "Kanseki Repository (Kanripo): obra %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Kanseki (Kanripo) - opera %@"
+            "value": "Kanseki Repository (Kanripo) — opera %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositório Kanseki (Kanripo) — trabalho %@"
+            "value": "Kanseki Repository (Kanripo) — obra %@"
           }
         },
         "nl": {
@@ -816,37 +816,37 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanseki Repository (Kanripo) — 作業 %@"
+            "value": "Kanseki Repository (Kanripo) — 作品 %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Репозиторий Кансеки (Канрипо) — работа %@"
+            "value": "Kanseki Repository (Kanripo) — произведение %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repozytorium Kanseki (Kanripo) — praca %@"
+            "value": "Kanseki Repository (Kanripo) — dzieło %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מאגר קנסקי (קנריפו) - עבודה %@"
+            "value": "Kanseki Repository ‏(Kanripo) — יצירה %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanseki-arkisto (Kanripo) — työ %@"
+            "value": "Kanseki Repository (Kanripo) — teos %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanseki Repository (Kanripo) — εργασία %@"
+            "value": "Kanseki Repository (Kanripo) — έργο %@"
           }
         },
         "fa": {
@@ -1583,7 +1583,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "טקסט סיני פרה-מודרני. התמלול של Kanripo הוא ברישיון CC BY-SA 4.0."
+            "value": "טקסט סיני טרום־מודרני. התעתיק של Kanripo הוא ברישיון CC BY-SA 4.0."
           }
         },
         "fi": {
@@ -1690,7 +1690,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "טקסט ראשי בלבד; פרשנות בין-ליניארית הושמטה כאשר היא קיימת."
+            "value": "הטקסט הראשי בלבד; הערות פירוש שבין השורות הושמטו."
           }
         },
         "fi": {
@@ -1797,7 +1797,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "זוהי מהדורת WYG ללא פיסוק; קריאה עם AI עשויה להשהות באופן פחות טבעי."
+            "value": "זו מהדורת WYG ללא סימני פיסוק; בקריאה עם AI ייתכנו הפסקות פחות טבעיות."
           }
         },
         "fi": {
@@ -1904,7 +1904,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מהדורת WYG זו מכילה כמה סמני עדים משניים של SBCK."
+            "value": "מהדורת WYG הזו כוללת כמה סימונים משניים של עד הנוסח SBCK."
           }
         },
         "fi": {
@@ -2011,7 +2011,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%ld גושי פרשנות הושמטו לקריינות."
+            "value": "%ld קטעי פירוש הושמטו מההקראה."
           }
         },
         "fi": {

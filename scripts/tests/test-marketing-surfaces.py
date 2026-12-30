@@ -68,5 +68,65 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(urls, expected)
 
 
+class TranslationTests(unittest.TestCase):
+    """Mistranslations that reached the live site or the app, kept out for good."""
+
+    WRONG_SENSE = {
+        "he": ["קורות חיים", "משחק", "מקרצף", "עבודות", "צפייה ו-CarPlay", "[\u05b0-\u05bc]"],
+        "es": ["currículum", "fregadora", "[Jj]ugando", "Voxglass casa"],
+        "fr": ["épurateur", "Voxglass maison", "joueur silencieux", "mode lumière"],
+        "it": ["curriculum", "giocatore", "Voxglass casa", "modalità luce"],
+        "pt-br": ["purificador", "[Jj]ogando", "Voxglass casa"],
+        "nl": ["offset-cv", "Voxglass thuis", "stille speler, eerst"],
+        "pl": ["płuczka", "Cichy gracz", "do domu"],
+        "fi": ["ansioluettelo", "pesuri", "verkkotunnus", "Nyt pelaa"],
+        "ja": ["プレイ中", "正直なまま"],
+        "zh-hans": ["除渣器", "玩家", "物品进口"],
+        "zh-hant": ["除渣器", "玩家", "物品進口"],
+        "fa": ["رزومه", "حمل و نقل", "واردات مستقیم کالا", "فروشگاه App"],
+    }
+
+    def test_known_wrong_senses_stay_off_the_site(self) -> None:
+        for slug, patterns in self.WRONG_SENSE.items():
+            for page in ("index", "privacy", "terms"):
+                source = (DOCS / slug / f"{page}.html").read_text(encoding="utf-8")
+                for pattern in patterns:
+                    self.assertIsNone(re.search(pattern, source), f"{slug}/{page}: {pattern}")
+
+    def test_machine_readable_tags_are_not_translated(self) -> None:
+        for page in DOCS.glob("*/index.html"):
+            if not (page.parent / "privacy.html").is_file():
+                continue
+            tags = re.findall(r"<meta [^>]+>", page.read_text(encoding="utf-8"))
+            for name, value in (("og:type", "website"), ("twitter:card", "summary_large_image")):
+                for tag in (t for t in tags if name in t):
+                    self.assertIn(f'content="{value}"', tag, page)
+
+    def test_nothing_is_parked_off_the_left_edge(self) -> None:
+        # In a right-to-left page that makes the document thousands of pixels wide.
+        for page in [*DOCS.glob("*.html"), *DOCS.glob("*/*.html")]:
+            self.assertNotRegex(page.read_text(encoding="utf-8"), r"left:\s*-\d{4,}px", page)
+
+    def test_app_text_keeps_every_placeholder(self) -> None:
+        def kinds(text: str) -> list[str]:
+            return sorted(t[-1] for t in re.findall(r"%(?:\d+\$)?(@|l{0,2}d|s|\.\d+f)", text))
+
+        for path in ROOT.glob("Voxglass*/**/*.xcstrings"):
+            for key, entry in json.loads(path.read_text(encoding="utf-8"))["strings"].items():
+                texts = entry.get("localizations", {})
+                english = texts.get("en", {}).get("stringUnit", {}).get("value") or key
+                for locale, text in texts.items():
+                    value = text.get("stringUnit", {}).get("value")
+                    if value is None:
+                        continue
+                    self.assertNotIn("[[", value, f"{path.name} {locale}: {key}")
+                    self.assertEqual(kinds(value), kinds(english), f"{path.name} {locale}: {key}")
+
+    def test_perseus_links_go_to_the_perseus_digital_library(self) -> None:
+        for page in [DOCS / "index.html", *DOCS.glob("*/index.html")]:
+            self.assertNotIn("scaife.perseus.org", page.read_text(encoding="utf-8"), page)
+        self.assertIn('href="http://www.perseus.tufts.edu/"', (DOCS / "index.html").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

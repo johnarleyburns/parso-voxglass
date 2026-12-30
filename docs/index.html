@@ -48,8 +48,8 @@
   a { color: inherit; }
   ::selection { background: rgba(154, 100, 46, 0.22); }
   .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-  .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; }
-  .skip:focus { left: 0; }
+  .skip { position: absolute; inset-inline-start: 0; top: 0; transform: translateY(-110%); z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; }
+  .skip:focus { transform: none; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(245, 239, 230, 0.82); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25); }
@@ -418,7 +418,7 @@
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="assets/sources/benyehuda.webp" width="24"/><a href="https://benyehuda.org/" rel="noopener">Project Ben-Yehuda</a></td><td>Text</td><td translate="no">עברית</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="assets/sources/kanripo.webp" width="24"/><a href="https://www.kanripo.org/" rel="noopener">Kanripo</a></td><td>Text</td><td translate="no">中文</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="assets/sources/ganjoor.webp" width="24"/><a href="https://ganjoor.net/" rel="noopener">Ganjoor</a></td><td>Audio</td><td translate="no">فارسی</td></tr>
-<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="assets/sources/first1k.webp" width="24"/><a href="https://scaife.perseus.org/" rel="noopener">Perseus</a> / <a href="https://github.com/OpenGreekAndLatin/First1KGreek" rel="noopener">First1KGreek</a></td><td>Text</td><td translate="no">Latina · Ἀρχαία Ἑλληνική</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="assets/sources/first1k.webp" width="24"/><a href="http://www.perseus.tufts.edu/" rel="noopener">Perseus</a> / <a href="https://github.com/OpenGreekAndLatin/First1KGreek" rel="noopener">First1KGreek</a></td><td>Text</td><td translate="no">Latina · Ἀρχαία Ἑλληνική</td></tr>
 </tbody>
 </table>
 </div>

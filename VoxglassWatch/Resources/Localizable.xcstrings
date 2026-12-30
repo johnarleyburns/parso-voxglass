@@ -37,7 +37,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב־iPhone, פתחו את הסנכרון ובחרו ספרים ל־Apple Watch."
+            "value" : "ב-iPhone, פתחו את הסנכרון ובחרו ספרים ל-Apple Watch."
           }
         },
         "it" : {
@@ -778,7 +778,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · סטרימינג"
+            "value" : "%@ · בהזרמה"
           }
         },
         "it" : {
@@ -1410,7 +1410,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld ד׳"
+            "value" : "%lld דק׳"
           }
         },
         "it" : {
@@ -2159,7 +2159,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הספרים מושמעים דרך אוזניות או רמקולים בלוטות׳ שמחוברים לשעון הזה."
+            "value" : "הספרים מושמעים דרך אוזניות או רמקולים Bluetooth שמחוברים לשעון הזה."
           }
         },
         "it" : {
@@ -2694,7 +2694,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פרק %lld לא נמצא בשעון, וה‑iPhone לא בקרבת מקום כדי להזרים אותו."
+            "value" : "פרק %lld לא נמצא בשעון, וה-iPhone לא בקרבת מקום כדי להזרים אותו."
           }
         },
         "it" : {
@@ -3170,7 +3170,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדקו את ה‑iPhone"
+            "value" : "בדקו את ה-iPhone"
           }
         },
         "fi" : {
@@ -3663,7 +3663,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך את %@, פרק %lld"
+            "value" : "המשך האזנה: %@, פרק %lld"
           }
         },
         "it" : {
@@ -3812,7 +3812,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשיכו ב‑iPhone"
+            "value" : "המשיכו ב-iPhone"
           }
         },
         "fi" : {
@@ -7188,7 +7188,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לא בשעון הזה. קרבו את ה‑iPhone כדי להזרים או להוריד."
+            "value" : "לא בשעון הזה. קרבו את ה-iPhone כדי להזרים או להוריד."
           }
         },
         "it" : {
@@ -7402,7 +7402,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שום דבר לא מושמע"
+            "value" : "לא מושמע דבר"
           }
         },
         "it" : {
@@ -7937,7 +7937,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב‑iPhone, פתחו ספר והקישו על ״הורדה ל‑Apple Watch״. המיקום שלכם יישמר."
+            "value" : "ב-iPhone, פתחו ספר והקישו על ״הורדה ל-Apple Watch״. המיקום שלכם יישמר."
           }
         },
         "it" : {
@@ -8199,7 +8199,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב‑iPhone, פתחו את מחליף היישומים והקישו על הבאנר של Voxglass."
+            "value" : "ב-iPhone, פתחו את מחליף היישומים והקישו על הבאנר של Voxglass."
           }
         },
         "fi" : {
@@ -8472,7 +8472,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השהו זאת מ‑Voxglass ב‑iPhone."
+            "value" : "השהו מתוך Voxglass ב-iPhone."
           }
         },
         "it" : {
@@ -9435,7 +9435,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בקריאת %@"
+            "value" : "בקריינות %@"
           }
         },
         "it" : {
@@ -9756,7 +9756,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "להסיר מה‑Apple Watch?"
+            "value" : "להסיר מה-Apple Watch?"
           }
         },
         "it" : {
@@ -9970,7 +9970,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך או השהה את Voxglass"
+            "value" : "המשך או השהיה ב-Voxglass"
           }
         },
         "it" : {
@@ -10291,7 +10291,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נשלח מה‑iPhone · %@"
+            "value" : "נשלח מה-iPhone · %@"
           }
         },
         "it" : {
@@ -12324,7 +12324,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפרק הזה לא הפך מעולם לזמין להשמעה (%@)."
+            "value" : "הפרק הזה לא נעשה זמין להשמעה (%@)."
           }
         },
         "it" : {
@@ -12966,7 +12966,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voxglass מנגן ספרי שמע שהורדו מה-iPhone ישירות על פרק היד — אחרי שהספר נמצא בשעון, אין צורך בטלפון בקרבת מקום."
+            "value" : "Voxglass משמיעה ספרי שמע שהורדו מה-iPhone ישירות על פרק היד — אחרי שהספר נמצא בשעון, אין צורך בטלפון בקרבת מקום."
           }
         },
         "it" : {
@@ -13073,7 +13073,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ממתין שה‑iPhone ישלח"
+            "value" : "ממתין לשליחה מה-iPhone"
           }
         },
         "it" : {
@@ -13180,7 +13180,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המיקום שלכם יישמר. אפשר להוריד שוב מה‑iPhone."
+            "value" : "המיקום שלכם יישמר. אפשר להוריד שוב מה-iPhone."
           }
         },
         "it" : {
@@ -13608,7 +13608,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone מחובר"
+            "value" : "ה-iPhone מחובר"
           }
         },
         "it" : {
@@ -13822,7 +13822,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב‑iPhone"
+            "value" : "ב-iPhone"
           }
         },
         "it" : {
@@ -14274,7 +14274,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "דוח Apple Watch: %@"
+            "value" : "דוח מהשעון: %@"
           }
         },
         "it" : {
@@ -14613,7 +14613,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "האפשרות ״סנכרן עכשיו״ זמינה כאשר יש חיבור ל-iPhone."
+            "value" : "האפשרות ״סנכרון עכשיו״ זמינה כשיש חיבור ל-iPhone."
           }
         },
         "fi" : {
@@ -14720,7 +14720,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אודיו מותקן"
+            "value" : "השמע המותקן"
           }
         },
         "fi" : {
@@ -14827,7 +14827,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "האודיו נשלח מה-iPhone; ההתקנה לא אושרה."
+            "value" : "השמע נשלח מה-iPhone; ההתקנה לא אושרה."
           }
         },
         "fi" : {
@@ -15683,7 +15683,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בהפעלה הבאה יימחקו ספרי השמע, התמונות וההגדרות המקומיות של ההאזנה בשעון. הקבצים המקוריים ב-iPhone ואירועי סקירת ההקראה שלא נשלחו יישמרו."
+            "value" : "בהפעלה הבאה יימחקו ספרי השמע, התמונות והגדרות ההאזנה המקומיות שבשעון. הקבצים המקוריים ב-iPhone ופעולות בדיקת ההקראה שעדיין לא נשלחו יישמרו."
           }
         },
         "fi" : {
@@ -15902,7 +15902,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld ספרים על Apple Watch זה"
+            "value" : "%lld ספרים בשעון הזה"
           }
         },
         "el" : {
@@ -16223,7 +16223,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פרק %lld אינו ב-Apple Watch הזה. שלח את הספר שוב מה-iPhone שלך."
+            "value" : "פרק %lld לא נמצא בשעון הזה. יש לשלוח את הספר שוב מה-iPhone."
           }
         },
         "el" : {
@@ -16330,7 +16330,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בודק ספרים מותקנים..."
+            "value" : "בודק את הספרים המותקנים…"
           }
         },
         "el" : {
@@ -16437,7 +16437,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר פלט שמע"
+            "value" : "בחירת פלט שמע"
           }
         },
         "el" : {
@@ -16544,7 +16544,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר פלט אודיו ולאחר מכן נסה שוב."
+            "value" : "יש לבחור פלט שמע ולנסות שוב."
           }
         },
         "el" : {
@@ -16651,7 +16651,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חבר אוזניות או בחר ברמקול Apple Watch."
+            "value" : "חברו אוזניות או בחרו ברמקול של השעון."
           }
         },
         "el" : {
@@ -16758,7 +16758,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קטלוג iPhone אחרון: %@"
+            "value" : "הקטלוג האחרון מה-iPhone: %@"
           }
         },
         "el" : {
@@ -16972,7 +16972,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב-iPhone, פתח את ההגדרות ובחר ספרים עבור Apple Watch."
+            "value" : "ב-iPhone, פתחו את ההגדרות ובחרו ספרים ל-Apple Watch."
           }
         },
         "el" : {
@@ -17079,7 +17079,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הסר מ-Apple Watch"
+            "value" : "הסרה מהשעון"
           }
         },
         "el" : {
@@ -17186,7 +17186,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שלח מה-iPhone שלך"
+            "value" : "שליחה מה-iPhone"
           }
         },
         "el" : {
@@ -17293,7 +17293,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שלח את הספר הזה אל Apple Watch מה-iPhone שלך."
+            "value" : "שלחו את הספר הזה ל-Apple Watch מה-iPhone."
           }
         },
         "el" : {
@@ -17400,7 +17400,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone לא מחובר"
+            "value" : "ה-iPhone לא מחובר"
           }
         },
         "el" : {

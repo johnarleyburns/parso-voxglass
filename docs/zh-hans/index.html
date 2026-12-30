@@ -5,13 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Voxglass — 公有领域有声读物，演绎精彩</title>
-<meta content="从 LibriVox、古腾堡计划和每个直接图书馆流式传输和下载 173,201 部作品和版本。首先是深色模式，并支持全亮模式。没有帐户，没有广告，没有跟踪。在 iPhone、iPad、Apple Watch 和 CarPlay 上。" name="description"/>
+<meta content="在线收听并下载来自 LibriVox、Project Gutenberg 及其他图书馆的 173,201 部作品和版本。以深色模式为主，全面支持浅色模式。无需账户，没有广告，没有跟踪。支持 iPhone、iPad、Apple Watch 和 CarPlay。" name="description"/>
 <meta content="#f5efe6" name="theme-color"/>
 <link href="../assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../assets/icon-180.png" rel="apple-touch-icon"/>
-<meta content="网站" property="og:type"/>
+<meta content="website" property="og:type"/>
 <meta content="Voxglass — 公有领域有声读物，演绎精彩" property="og:title"/>
-<meta content="来自 LibriVox、古腾堡计划和每个直接图书馆的 173,201 部作品和版本。一个安静的玩家，首先是黑暗模式，没有帐户或跟踪。在 App Store 上免费。" property="og:description"/>
+<meta content="来自 LibriVox、Project Gutenberg 及其他图书馆的 173,201 部作品和版本。安静的播放器，以深色模式为主，无需账户，没有跟踪。App Store 免费下载。" property="og:description"/>
 <meta content="https://johnarleyburns.github.io/parso-voxglass/zh-hans/" property="og:url"/>
 <meta content="https://johnarleyburns.github.io/parso-voxglass/assets/og-image.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -48,8 +48,8 @@
   a { color: inherit; }
   ::selection { background: rgba(154, 100, 46, 0.22); }
   .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-  .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; }
-  .skip:focus { left: 0; }
+  .skip { position: absolute; inset-inline-start: 0; top: 0; transform: translateY(-110%); z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; }
+  .skip:focus { transform: none; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(245, 239, 230, 0.82); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25); }
@@ -267,7 +267,7 @@
 <header class="nav">
 <div class="wrap nav-inner">
 <a aria-label="Voxglass主页" class="brand" href="#top"><img alt="" height="30" src="../assets/icon-32.png" width="30"/><span>Voxglass</span></a>
-<nav aria-label="首先"><a href="#features">功能</a><a href="#screens">屏幕截图</a><a href="#light-mode">浅色模式</a><a href="#privacy">隐私</a></nav>
+<nav aria-label="主导航"><a href="#features">功能</a><a href="#screens">屏幕截图</a><a href="#light-mode">浅色模式</a><a href="#privacy">隐私</a></nav>
 <select aria-label="Language" class="lang-select" data-lang="zh-Hans"><option data-lang="en" value="/parso-voxglass/">English (US)</option><option data-lang="en-GB" value="/parso-voxglass/en-gb/">English (UK)</option><option data-lang="de" value="/parso-voxglass/de/">Deutsch</option><option data-lang="fr" value="/parso-voxglass/fr/">Français</option><option data-lang="es" value="/parso-voxglass/es/">Español</option><option data-lang="it" value="/parso-voxglass/it/">Italiano</option><option data-lang="pt-BR" value="/parso-voxglass/pt-br/">Português (Brasil)</option><option data-lang="nl" value="/parso-voxglass/nl/">Nederlands</option><option data-lang="pl" value="/parso-voxglass/pl/">Polski</option><option data-lang="fi" value="/parso-voxglass/fi/">Suomi</option><option data-lang="ja" value="/parso-voxglass/ja/">日本語</option><option data-lang="he" value="/parso-voxglass/he/">עברית</option><option data-lang="fa" value="/parso-voxglass/fa/">فارسی</option><option data-lang="zh-Hans" selected="selected" value="/parso-voxglass/zh-hans/">简体中文</option><option data-lang="zh-Hant" value="/parso-voxglass/zh-hant/">繁體中文</option></select><span class="pill">在App Store上免费</span>
 </div>
 </header>
@@ -277,15 +277,15 @@
 <div>
 <p class="eyebrow">精彩演绎的公有领域有声读物</p>
 <h1>173,201 件作品。<br/><span class="shine">静心聆听。</span></h1>
-<p class="lede">从 LibriVox、Project Gutenberg、Litteratureaudio、Liber Liber、Wolne Lektury、Aozora Bunko、Project Ben-Yehuda、Kanripo、Ganjoor 和 Perseus/First1KGreek 进行流式传输和下载。首先是深色模式，并支持完整的浅色模式。没有帐户。没有广告。没有跟踪。</p>
+<p class="lede">从 LibriVox、Project Gutenberg、Litteratureaudio、Liber Liber、Wolne Lektury、Aozora Bunko、Project Ben-Yehuda、Kanripo、Ganjoor 和 Perseus/First1KGreek 在线收听并下载。以深色模式为主，全面支持浅色模式。无需账户。没有广告。没有跟踪。</p>
 <div class="hero-actions">
 <a class="store" href="https://apps.apple.com/us/app/voxglass/id6788798079" rel="noopener">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
-<span><small>从</small><strong>App Store</strong></span>
+<span><small>前往下载</small><strong>App Store</strong></span>
 </a>
 <a class="ghost" href="#screens">查看屏幕截图 <span aria-hidden="true">→</span></a>
 </div>
-<ul aria-label="快速概览" class="meta"><li>免费</li><li>iPhone · iPad · Apple Watch · CarPlay</li><li>暗/亮模式</li><li>无追溯设置</li></ul>
+<ul aria-label="快速概览" class="meta"><li>免费</li><li>iPhone · iPad · Apple Watch · CarPlay</li><li>暗/亮模式</li><li>没有跟踪</li></ul>
 </div>
 <div aria-hidden="true" class="hero-art">
 <div class="glow"></div>
@@ -304,14 +304,14 @@
 <section class="section wrap" id="features">
 <div class="section-head">
 <p class="kicker">公共领域图书馆</p>
-<h2>每个图书馆，<br/>没有噪音。</h2>
-<p class="section-sub">Voxglass 将公共领域的图书馆变成了一个合适的有声读物播放器：随时随地恢复、保留位置、离线收听，然后将其带到车上。</p>
+<h2>每个图书馆，<br/>没有嘈杂。</h2>
+<p class="section-sub">Voxglass 把公共领域图书馆变成真正的有声书播放器：随时随地接着上次的位置收听，支持离线收听，也能带上车。</p>
 </div>
 <div class="cards">
-<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>173,201 件作品</h3><p>从 LibriVox、Project Gutenberg 和每个直接库进行流式传输或下载，这些库均源自原始的公共领域目录。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path></svg></span><h3>173,201 件作品</h3><p>从 LibriVox、Project Gutenberg 及其他图书馆在线收听或下载，内容直接来自原始的公共领域目录。</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path><path d="M12 8v5l3 2"></path></svg></span><h3>不丢失收听进度</h3><p>在重启、强制退出、升级，甚至卸载并重新安装后，从确切的章节和偏移位置继续。</p></article>
-<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg></span><h3>速度、睡眠、书签</h3><p>0.5×–3.5× 倍速，提供单本书籍记忆功能、睡眠定时器、带笔记的书签以及可自定义的跳过间隔。</p></article>
-<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h3>离线收听、Apple Watch 和 CarPlay</h3><p>下载书籍以供在航班上阅读，在Apple Watch上继续收听，并通过仪表板浏览您的图书馆。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg></span><h3>速度、睡眠定时器、书签</h3><p>0.5×–3.5× 倍速，提供单本书籍记忆功能、睡眠定时器、带笔记的书签以及可自定义的跳过间隔。</p></article>
+<article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><h3>离线收听、Apple Watch 和 CarPlay</h3><p>下载书籍供乘机时收听，在 Apple Watch 上继续播放，并在车载屏幕上浏览书库。</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path><path d="M17 15l3 3-3 3"></path></svg></span><h3>AI朗读</h3><p>Project Gutenberg、Aozora Bunko、Project Ben-Yehuda 和 Kanripo 的书籍都可以用 AI 语音朗读，并共用书库和播放器控制。</p></article>
 <article class="card"><span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span><h3>设计之初即注重隐私</h3><p>无账号、无广告、无分析、无Voxglass服务器。您的媒体库、历史记录和播放位置都保存在您的设备上。</p></article>
 </div>
@@ -321,15 +321,15 @@
 <div>
 <p class="kicker">专为长时间聆听而打造</p>
 <h2>一个书库。所有屏幕。</h2>
-<p class="section-sub">一款真正的有声读物播放器，适合听上几个小时而不是几分钟的人。界面不会碍事，位置始终如实显示。</p>
+<p class="section-sub">真正的有声书播放器，适合一听就是几个小时的人。界面不碍事，播放位置始终准确。</p>
 <ul class="checks">
-<li>跨次启动保持准确的章节和偏移量</li>
+<li>每次打开都从准确的章节和位置继续</li>
 <li>睡眠定时器、书签、速度和跳过控件</li>
 <li>离线下载和本地库</li>
-<li>Apple Watch和CarPlay伴生表面</li>
+<li>同样支持 Apple Watch 和 CarPlay</li>
 </ul>
 </div>
-<div class="tablet-stage"><div class="tablet"><img alt="Voxglass在iPad上以深色模式显示“继续收听”、阅读统计数据和推荐内容" height="1600" loading="lazy" src="../assets/zh-hans/ipad-dark-my-books.webp" width="1200"/></div></div>
+<div class="tablet-stage"><div class="tablet"><img alt="iPad 上深色模式的 Voxglass：继续收听、阅读统计和推荐" height="1600" loading="lazy" src="../assets/zh-hans/ipad-dark-my-books.webp" width="1200"/></div></div>
 </div>
 </section>
 <section class="section wrap" id="screens">
@@ -337,34 +337,34 @@
 <div>
 <p class="kicker">屏幕截图 · 深色模式</p>
 <h2>专为黑暗环境打造。</h2>
-<p class="section-sub">Voxglass的设计以深色为主。播放器、曲库和阅读界面均针对低光和长时间聆听进行了优化，并配备 <cite>《孙子兵法》</cite> 来自“正在播放”屏幕上的LibriVox。</p>
+<p class="section-sub">Voxglass 优先为深色模式设计。播放器、书库和阅读界面均针对弱光环境和长时间收听进行了优化。截图所示： <cite>《孙子兵法》</cite> （LibriVox），“正在播放”界面。</p>
 </div>
 <span class="appearance-pill">深色模式是主要外观</span>
 </div>
-<div aria-label="Voxglass 深色模式屏幕截图" class="shot-rail" tabindex="0"><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 正在播放" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-now-playing.webp" width="900"/></div><figcaption><strong>正在播放 · 《孙子兵法》</strong><span>盖板、分瓣器、除渣器和输送机。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 我的书籍" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-my-books.webp" width="900"/></div><figcaption><strong>我的书籍</strong><span>您的图书馆、进度和离线副本。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 寻找" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-find.webp" width="900"/></div><figcaption><strong>寻找</strong><span>搜索LibriVox和Project Gutenberg。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 设置" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-settings.webp" width="900"/></div><figcaption><strong>设置</strong><span>播放、媒体库、语言和隐私。</span></figcaption></figure></div>
+<div aria-label="Voxglass 深色模式屏幕截图" class="shot-rail" tabindex="0"><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 正在播放" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-now-playing.webp" width="900"/></div><figcaption><strong>正在播放 · 《孙子兵法》</strong><span>封面、章节、进度条和播放控制。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 我的书籍" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-my-books.webp" width="900"/></div><figcaption><strong>我的书籍</strong><span>您的图书馆、进度和离线副本。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 查找" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-find.webp" width="900"/></div><figcaption><strong>查找</strong><span>搜索LibriVox和Project Gutenberg。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 设置" height="1955" loading="lazy" src="../assets/zh-hans/iphone-dark-settings.webp" width="900"/></div><figcaption><strong>设置</strong><span>播放、媒体库、语言和隐私。</span></figcaption></figure></div>
 </section>
 <section class="light-wrap" id="light-mode">
 <div class="section wrap">
 <div class="section-head">
-<p class="kicker">光明与黑暗</p>
-<h2>同一款应用程序。更轻便的房间。</h2>
+<p class="kicker">浅色与深色模式</p>
+<h2>同一款应用，更明亮的房间。</h2>
 <p class="section-sub">Voxglass同时支持浅色和深色模式。它会自动跟随您的iPhone或iPad的系统外观，因此播放器、媒体库、搜索和设置都会随您的设备切换。</p>
-<div class="appearance-badges"><span>先使用深色模式</span><span>全面支持浅色模式</span></div>
+<div class="appearance-badges"><span>以深色模式为主</span><span>全面支持浅色模式</span></div>
 </div>
-<div aria-label="Voxglass浅色模式屏幕截图" class="shot-rail light-rail" tabindex="0"><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 正在播放" height="1955" loading="lazy" src="../assets/zh-hans/iphone-now-playing.webp" width="900"/></div><figcaption><strong>正在播放 · 《孙子兵法》</strong><span>盖板、分瓣器、除渣器和输送机。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 我的书籍" height="1955" loading="lazy" src="../assets/zh-hans/iphone-my-books.webp" width="900"/></div><figcaption><strong>我的书籍</strong><span>您的图书馆、进度和离线副本。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 寻找" height="1955" loading="lazy" src="../assets/zh-hans/iphone-find.webp" width="900"/></div><figcaption><strong>寻找</strong><span>搜索LibriVox和Project Gutenberg。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 设置" height="1955" loading="lazy" src="../assets/zh-hans/iphone-settings.webp" width="900"/></div><figcaption><strong>设置</strong><span>播放、媒体库、语言和隐私。</span></figcaption></figure></div>
+<div aria-label="Voxglass浅色模式屏幕截图" class="shot-rail light-rail" tabindex="0"><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 正在播放" height="1955" loading="lazy" src="../assets/zh-hans/iphone-now-playing.webp" width="900"/></div><figcaption><strong>正在播放 · 《孙子兵法》</strong><span>封面、章节、进度条和播放控制。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 我的书籍" height="1955" loading="lazy" src="../assets/zh-hans/iphone-my-books.webp" width="900"/></div><figcaption><strong>我的书籍</strong><span>您的图书馆、进度和离线副本。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 查找" height="1955" loading="lazy" src="../assets/zh-hans/iphone-find.webp" width="900"/></div><figcaption><strong>查找</strong><span>搜索LibriVox和Project Gutenberg。</span></figcaption></figure><figure class="shot"><div class="phone"><img alt="《孙子兵法》 — 设置" height="1955" loading="lazy" src="../assets/zh-hans/iphone-settings.webp" width="900"/></div><figcaption><strong>设置</strong><span>播放、媒体库、语言和隐私。</span></figcaption></figure></div>
 </div>
 </section>
 <section class="formats">
 <div class="wrap formats-inner">
 <div><p class="kicker">专为整本书打造</p><h2>长时间聆听，轻松搞定。</h2><p>恢复、睡眠定时器、书签、速度、离线下载、均衡器、音量归一化和跳过静音。</p></div>
-<div aria-label="回放功能" class="chips"><span>0.5×–3.5×</span><span>睡眠定时器</span><span>书签</span><span>线下</span><span>CarPlay</span><span>独立 Watch</span><span>Apple Watch</span><span>15种语言</span></div>
+<div aria-label="回放功能" class="chips"><span>0.5×–3.5×</span><span>睡眠定时器</span><span>书签</span><span>离线</span><span>CarPlay</span><span>独立 Watch</span><span>Apple Watch</span><span>15种语言</span></div>
 </div>
 </section>
 <section class="section wrap">
 <div class="section-head"><p class="kicker">超越手机</p><h2>您的书籍将随身相伴。</h2></div>
 <div class="devices">
 <article class="device-card"><div class="watch-frame"><img alt="Voxglass正在Apple Watch上播放有声读物" height="496" loading="lazy" src="../assets/zh-hans/watch-dark-home.webp" width="416"/></div><h3>Apple Watch</h3><p>将书籍下载到手表，即使 iPhone 不在身边也能继续收听——播放、进度和控制都在手腕上。</p></article>
-<article class="device-card"><div class="carplay-frame"><img alt="Voxglass，CarPlay，带“继续”和“库”" height="720" loading="lazy" src="../assets/carplay-dark.webp" width="1280"/></div><h3>CarPlay</h3><p>从仪表板浏览、恢复和播放——无需操作手机。</p></article>
+<article class="device-card"><div class="carplay-frame"><img alt="CarPlay 上的 Voxglass，显示“继续”和“书库”" height="720" loading="lazy" src="../assets/carplay-dark.webp" width="1280"/></div><h3>CarPlay</h3><p>在车载屏幕上浏览、继续和播放，无需操作手机。</p></article>
 <article class="device-card"><div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"></path><path d="M18 16v6M15 19h6"></path></svg></div><h3>15种语言</h3><p>该界面遵循您的 iPhone，库过滤器涵盖该应用程序的 15 种特色语言。</p></article>
 </div>
 </section>
@@ -373,10 +373,10 @@
 <div>
 <p class="kicker">添加你自己的书</p>
 <h2>你的书架。你的文件。</h2>
-<p class="section-sub">从 MP3、M4A 或其他音频文件添加您自己的有声读物。 Voxglass 将文件保留在原处并且​​从不上传。</p>
+<p class="section-sub">从 MP3、M4A 或其他音频文件添加自己的有声书。Voxglass 会将文件保留在原处，绝不上传。</p>
 <ul class="checks">
 <li>您自己的音频 - 整本书的一个文件，带有可选的封面图像。</li>
-<li>章节跟踪 — 添加一个 .txt 文件，命名每个章节及其开始时间。</li>
+<li>章节划分 — 添加一个 .txt 文件，列出每章的名称和开始时间。</li>
 <li>PDF 和 EPUB — 导入基于文本的 PDF 或 EPUB 并使用 AI 大声朗读。</li>
 </ul>
 </div>
@@ -398,7 +398,7 @@
 <tbody>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/librivox.webp" width="24"/><a href="https://librivox.org/" rel="noopener">LibriVox</a></td><td>有声读物</td><td>49种语言</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/gutenberg.webp" width="24"/><a href="https://www.gutenberg.org/" rel="noopener">Project Gutenberg</a></td><td>文本（EPUB）</td><td>68种语言</td></tr>
-<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/archive.webp" width="24"/><a href="https://archive.org/" rel="noopener">Internet Archive</a></td><td>LibriVox 音频托管；直接物品进口</td><td>多种语言</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/archive.webp" width="24"/><a href="https://archive.org/" rel="noopener">Internet Archive</a></td><td>LibriVox 音频托管；直接导入条目</td><td>多种语言</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/litteratureaudio.webp" width="24"/><a href="https://www.litteratureaudio.com/" rel="noopener">Litteratureaudio</a></td><td>有声读物</td><td translate="no">Français</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/liberliber.webp" width="24"/><a href="https://www.liberliber.it/" rel="noopener">Liber Liber</a></td><td>有声读物 + 文本</td><td translate="no">Italiano</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/wolnelektury.webp" width="24"/><a href="https://wolnelektury.pl/" rel="noopener">Wolne Lektury</a></td><td>有声读物 + 文本</td><td translate="no">Polski</td></tr>
@@ -406,7 +406,7 @@
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/benyehuda.webp" width="24"/><a href="https://benyehuda.org/" rel="noopener">Project Ben-Yehuda</a></td><td>文本</td><td translate="no">עברית</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/kanripo.webp" width="24"/><a href="https://www.kanripo.org/" rel="noopener">Kanripo</a></td><td>文本</td><td translate="no">中文</td></tr>
 <tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/ganjoor.webp" width="24"/><a href="https://ganjoor.net/" rel="noopener">Ganjoor</a></td><td>音频</td><td translate="no">فارسی</td></tr>
-<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/first1k.webp" width="24"/><a href="https://scaife.perseus.org/" rel="noopener">Perseus</a> / <a href="https://github.com/OpenGreekAndLatin/First1KGreek" rel="noopener">First1KGreek</a></td><td>文本</td><td translate="no">Latina · Ἀρχαία Ἑλληνική</td></tr>
+<tr><td><img alt="" class="source-logo" height="24" loading="lazy" src="../assets/sources/first1k.webp" width="24"/><a href="http://www.perseus.tufts.edu/" rel="noopener">Perseus</a> / <a href="https://github.com/OpenGreekAndLatin/First1KGreek" rel="noopener">First1KGreek</a></td><td>文本</td><td translate="no">Latina · Ἀρχαία Ἑλληνική</td></tr>
 </tbody>
 </table>
 </div>
@@ -424,7 +424,7 @@
 <div aria-label="隐私概览" class="privacy-grid">
 <div><strong>0</strong><span>账户</span></div>
 <div><strong>0</strong><span>追踪器</span></div>
-<div><strong>0</strong><span>Voxglass 台服务器</span></div>
+<div><strong>0</strong><span>Voxglass 服务器</span></div>
 <div><strong>免费</strong><span>无广告或订阅</span></div>
 </div>
 </div>
@@ -433,7 +433,7 @@
 <footer class="footer">
 <div class="wrap footer-inner">
 <div class="footer-brand"><img alt="" height="42" src="../assets/icon-180.png" width="42"/><div><strong>Voxglass</strong><span>精彩演绎的公共领域有声读物。</span></div></div>
-<nav aria-label="页脚"><a href="#features">功能</a><a href="#screens">屏幕截图</a><a href="#light-mode">浅色模式</a><a href="privacy.html">隐私</a><a href="terms.html">服务条款</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">支持 / 支持</a><a href="https://github.com/johnarleyburns/parso-voxglass">来源</a><a class="parso-creator" href="https://parso.guru/" title="Parso，Voxglass 的开发者">由 Parso 制作</a></nav>
+<nav aria-label="页脚"><a href="#features">功能</a><a href="#screens">屏幕截图</a><a href="#light-mode">浅色模式</a><a href="privacy.html">隐私</a><a href="terms.html">服务条款</a><a href="https://apps.apple.com/us/app/voxglass/id6788798079">App Store</a><a href="https://github.com/johnarleyburns/parso-voxglass/issues">支持</a><a href="https://github.com/johnarleyburns/parso-voxglass">源代码</a><a class="parso-creator" href="https://parso.guru/" title="Parso，Voxglass 的开发者">由 Parso 制作</a></nav>
 </div>
 <div aria-label="Languages" class="lang-links"><a data-lang="en" href="/parso-voxglass/" hreflang="en">English (US)</a><a data-lang="en-GB" href="/parso-voxglass/en-gb/" hreflang="en-GB">English (UK)</a><a data-lang="de" href="/parso-voxglass/de/" hreflang="de">Deutsch</a><a data-lang="fr" href="/parso-voxglass/fr/" hreflang="fr">Français</a><a data-lang="es" href="/parso-voxglass/es/" hreflang="es">Español</a><a data-lang="it" href="/parso-voxglass/it/" hreflang="it">Italiano</a><a data-lang="pt-BR" href="/parso-voxglass/pt-br/" hreflang="pt-BR">Português (Brasil)</a><a data-lang="nl" href="/parso-voxglass/nl/" hreflang="nl">Nederlands</a><a data-lang="pl" href="/parso-voxglass/pl/" hreflang="pl">Polski</a><a data-lang="fi" href="/parso-voxglass/fi/" hreflang="fi">Suomi</a><a data-lang="ja" href="/parso-voxglass/ja/" hreflang="ja">日本語</a><a data-lang="he" href="/parso-voxglass/he/" hreflang="he">עברית</a><a data-lang="fa" href="/parso-voxglass/fa/" hreflang="fa">فارسی</a><a aria-current="true" data-lang="zh-Hans" href="/parso-voxglass/zh-hans/" hreflang="zh-Hans">简体中文</a><a data-lang="zh-Hant" href="/parso-voxglass/zh-hant/" hreflang="zh-Hant">繁體中文</a></div><div class="wrap footer-bottom"><span>© 2026 Parso Consulting。Voxglass是开源软件，采用GPLv3许可，并附有App Store例外条款。</span><span>专为iPhone、iPad、Apple Watch和CarPlay打造。</span></div>
 </footer>
