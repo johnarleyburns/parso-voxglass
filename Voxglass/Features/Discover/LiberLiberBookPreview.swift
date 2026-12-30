@@ -832,18 +832,10 @@ struct PerseusBookPreview: View {
                             Text("CC BY-SA 4.0 edition from \(work.repo).")
                                 .voxFont(.caption)
                                 .foregroundStyle(Palette.ink3)
-                            Text(verbatim: work.citation)
+                            Text(work.scaifeURL.absoluteString)
                                 .voxFont(.caption2)
                                 .foregroundStyle(Palette.ink3)
                                 .textSelection(.enabled)
-                            ForEach([PerseusSource.libraryURL, work.repositoryURL], id: \.self) { url in
-                                Link(destination: url) {
-                                    Text(verbatim: url.absoluteString)
-                                        .voxFont(.caption2)
-                                        .multilineTextAlignment(.leading)
-                                }
-                                .tint(Palette.brass)
-                            }
                         }
 
                         Button {

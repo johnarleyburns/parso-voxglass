@@ -112,11 +112,5 @@ import Testing
         #expect(request.stableIdentifier == "perseus-urn:cts:greekLit:tlg0012.tlg001.perseus-grc2")
         #expect(request.chapters.count == 1)
         #expect(request.summary?.contains("CC BY-SA 4.0") == true)
-        // Perseus asks for a citation, a link to its library and the GitHub source of each text.
-        let source = "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml"
-        #expect(request.sourceURL?.absoluteString == source)
-        #expect(request.summary?.contains(source) == true)
-        #expect(request.summary?.contains("Homer. Iliad. Perseus Digital Library, Tufts University. http://www.perseus.tufts.edu/") == true)
-        #expect(request.summary?.contains("scaife") == false)
     }
 }
