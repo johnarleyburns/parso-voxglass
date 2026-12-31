@@ -90,6 +90,8 @@ struct BrowseView: View {
     @State private var searchLifecycle = FindSearchLifecycle()
     @State private var preflightTask: Task<Void, Never>?
     @State private var selectedCatalogResult: CatalogResultRoute?
+    @State private var selectedMyBookID: UUID?
+    @State private var showsAllMyBooks = false
     @State private var showingHistory = false
     @State private var showingFindLanguages = false
     @State private var showingCollectionInfo: IACollection?
@@ -339,6 +341,7 @@ struct BrowseView: View {
             handleSourceChange()
         }
         .onChange(of: catalogStore.query) { _, query in
+            showsAllMyBooks = false
             preflightTask?.cancel()
             preflightTask = nil
             if FindSearchLifecycle.normalized(query).isEmpty { searchLifecycle.reset() }
@@ -354,6 +357,7 @@ struct BrowseView: View {
                 if shouldShowFeaturedCollections {
                     collectionShelves
                 }
+                myBooksResults
                 catalogResults
             }
             .padding(.top, 12)
@@ -363,6 +367,9 @@ struct BrowseView: View {
             .navigationDestination(item: $selectedCatalogResult) { route in
                 CatalogBookDestinationView(result: route.result, showingNowPlaying: $showingNowPlaying)
                     .id(route.id)
+            }
+            .navigationDestination(item: $selectedMyBookID) { bookID in
+                BookPageView(book: libraryStore.book(withID: bookID), showingNowPlaying: $showingNowPlaying)
             }
     }
 
@@ -631,6 +638,70 @@ struct BrowseView: View {
 
     private var shouldShowFeaturedCollections: Bool {
         sourceFilter == .collections && selectedCollection == nil
+    }
+
+    /// The reader's own books, apart from the catalog and shown while typing.
+    /// Choosing one catalog in the source menu searches only that catalog.
+    @ViewBuilder
+    private var myBooksResults: some View {
+        let matches = sourceFilter == .all
+            ? LibraryVoiceSearch.books(matching: catalogStore.query, in: libraryStore.books)
+            : []
+        if !matches.isEmpty {
+            let limit = 5
+            let books = showsAllMyBooks ? matches : Array(matches.prefix(limit))
+            VStack(alignment: .leading, spacing: 6) {
+                SectionTitle(
+                    title: "My Books",
+                    actionTitle: books.count < matches.count ? "See More" : nil,
+                    action: { showsAllMyBooks = true },
+                    actionIdentifier: "discover.myBooks.seeMore",
+                    titleIdentifier: "discover.myBooks",
+                    usesThreeSizeTypography: true
+                )
+                if LayoutMetrics.isPad {
+                    LazyVGrid(columns: discoverColumns, spacing: 16) {
+                        ForEach(books) { myBookButton($0) }
+                    }
+                    .padding(.top, 4)
+                } else {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(books.enumerated()), id: \.element.id) { index, book in
+                            myBookButton(book)
+                            if index < books.count - 1 {
+                                VoxglassListDivider()
+                            }
+                        }
+                    }
+                    .padding(.top, 4)
+                    .raisedSurface()
+                }
+            }
+        }
+    }
+
+    private func myBookButton(_ book: BookWithChapters) -> some View {
+        Button {
+            searchFocused = false
+            selectedMyBookID = book.id
+        } label: {
+            if LayoutMetrics.isPad {
+                LargeBookCard(
+                    title: book.book.title,
+                    author: book.book.displayAuthorLine,
+                    description: book.book.summary,
+                    coverURL: book.book.coverURL,
+                    accessory: .navigation,
+                    isImported: book.book.displayAuthorLine == nil,
+                    style: .card
+                )
+                .frame(maxWidth: .infinity, minHeight: LayoutMetrics.gridCardMinHeight, alignment: .topLeading)
+            } else {
+                CompactBookRowView(book: book, style: .grouped, usesThreeSizeTypography: true)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("discover.myBooks.\(book.id.uuidString)")
     }
 
     @ViewBuilder

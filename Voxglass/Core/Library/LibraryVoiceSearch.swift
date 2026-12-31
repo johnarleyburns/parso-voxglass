@@ -1,8 +1,8 @@
 import Foundation
 
 /// The one matcher for "find a book in My Books from a short phrase" — used by
-/// CarPlay's keyboard search (`CarPlayMenuBuilder.myBooksSearchResults`) and by
-/// Siri's book lookup (`BookEntityQuery`). Pure and host-testable.
+/// CarPlay's keyboard search (`CarPlayMenuBuilder.myBooksSearchResults`), by
+/// Siri's book lookup (`BookEntityQuery`) and by Find. Pure and host-testable.
 ///
 /// Every token must appear in the title, an author or a narrator (AND of
 /// tokens). Spoken queries carry filler that typed ones rarely do ("the
@@ -63,6 +63,25 @@ public enum LibraryVoiceSearch {
             return lhs.candidate.title.localizedCaseInsensitiveCompare(rhs.candidate.title) == .orderedAscending
         }
         .map(\.candidate.id)
+    }
+
+    /// The books in My Books that match, best first. Catalog previews the
+    /// reader has not added are left out.
+    public static func books(matching query: String, in books: [BookWithChapters]) -> [BookWithChapters] {
+        let owned = Dictionary(
+            books.filter { !$0.book.isPending }.map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let candidates = owned.values.map { item in
+            Candidate(
+                id: item.id,
+                title: item.book.title,
+                authorLine: item.book.authors.joined(separator: ", "),
+                authors: item.book.authors,
+                narrators: item.book.narrators
+            )
+        }
+        return rank(query: query, candidates: candidates).compactMap { owned[$0] }
     }
 
     private static func score(_ candidate: Candidate, tokens: [String]) -> Int {

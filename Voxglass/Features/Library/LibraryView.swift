@@ -12,8 +12,6 @@ struct LibraryView: View {
     @EnvironmentObject private var phoneAudioRelay: PhoneAudioRelay
     @Binding var showingNowPlaying: Bool
     @State private var pendingDeletion: BookWithChapters?
-    @State private var showSearch = false
-    @State private var searchText = ""
     @ScaledMetric(relativeTo: .footnote) private var libraryRowMinimumHeight = BookListRow.libraryRowMinimumHeight
     @State private var showingAddArchiveURL = false
     @State private var showingWatchBookPicker = false
@@ -39,8 +37,7 @@ struct LibraryView: View {
     var body: some View {
         VoxglassScreen(
             title: "My Books",
-            headerLeadingContent: AnyView(libraryAddButton),
-            headerTrailingContent: onMyWatchOnly ? nil : AnyView(librarySearchButton)
+            headerLeadingContent: AnyView(libraryAddButton)
         ) {
             VStack(alignment: .leading, spacing: 18) {
                 shelfPicker
@@ -370,10 +367,6 @@ struct LibraryView: View {
                     usesThreeSizeTypography: true
                 )
             } else {
-                if showSearch {
-                    searchBar
-                }
-
                 let books = orderedFilteredBooks
                 if books.isEmpty {
                     filteredEmptyState
@@ -476,14 +469,6 @@ struct LibraryView: View {
     private var filteredEmptyState: some View {
         if onMyWatchOnly {
             EmptyStatePanel(title: "Nothing on My Watch", message: "Choose books in Sync to listen on Apple Watch.", systemImage: "applewatch", usesThreeSizeTypography: true)
-        } else if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            EmptyStatePanel(
-                title: "No Matching Books",
-                message: "Try a different title, author, or narrator.",
-                systemImage: "magnifyingglass",
-                usesThreeSizeTypography: true
-            )
-            .accessibilityIdentifier("library.filteredEmptyState")
         } else {
             EmptyStatePanel(
                 title: "No Books in This View",
@@ -606,59 +591,6 @@ struct LibraryView: View {
         .accessibilityIdentifier("library.addButton")
     }
 
-    private var librarySearchButton: some View {
-        Button {
-            withAnimation(.easeInOut(duration: 0.2)) {
-                showSearch.toggle()
-                if !showSearch {
-                    searchText = ""
-                }
-            }
-        } label: {
-            Image(systemName: showSearch ? "magnifyingglass.circle.fill" : "magnifyingglass")
-                .voxFont(LibraryScreenTypography.controls, weight: .semibold)
-                .foregroundStyle(Palette.brass)
-                .frame(width: 36, height: 36)
-        }
-        .contentShape(Rectangle())
-        .accessibilityLabel(showSearch ? "Close search" : "Search my books")
-        .accessibilityIdentifier("library.searchButton")
-    }
-
-    private var searchBar: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(Palette.ink3)
-
-                TextField("", text: $searchText, prompt: Text("Search my books").foregroundStyle(Palette.ink3))
-                    .foregroundStyle(Palette.ink)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .accessibilityLabel("Search My Books")
-                    .accessibilityIdentifier("library.booksSearch")
-
-                if !searchText.isEmpty {
-                    Button {
-                        searchText = ""
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(Palette.ink3)
-                            .frame(width: 32, height: 32)
-                    }
-                    .accessibilityLabel("Clear search")
-                }
-            }
-            .voxFont(LibraryScreenTypography.controls)
-            .padding(.horizontal, 14)
-            .frame(minHeight: 40)
-            .contentShape(Rectangle())
-            .raisedSurface()
-
-
-        }
-    }
-
     private func isMyNarration(_ book: BookWithChapters) -> Bool {
         libraryStore.source(for: book.book)?.kind == .localFiles && book.book.authors != ["Local Files"]
     }
@@ -700,15 +632,7 @@ struct LibraryView: View {
                     || phoneAudioRelay.watchStorageInfo(for: $0.book.id) != nil
             }
         }
-
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !query.isEmpty else { return books }
-
-        return books.filter { book in
-            book.book.title.localizedCaseInsensitiveContains(query)
-                || book.book.authors.contains { $0.localizedCaseInsensitiveContains(query) }
-                || book.book.narrators.contains { $0.localizedCaseInsensitiveContains(query) }
-        }
+        return books
     }
 
     private var orderedFilteredBooks: [BookWithChapters] {
