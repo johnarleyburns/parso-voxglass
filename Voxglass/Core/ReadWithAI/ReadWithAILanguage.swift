@@ -89,6 +89,16 @@ public enum ReadWithAILanguage {
         "luo": "luo"
     ]
 
+    /// Languages without an Apple system voice, and the modern voice that
+    /// reads them: Greek for Ancient Greek, Italian for Latin.
+    private static let standInVoiceLanguages = ["grc": "el", "la": "it"]
+
+    /// The language of the system voice that should read a book, for choosing
+    /// a voice and for telling the reader which one to download.
+    public static func voiceLanguage(for bookLanguage: String?) -> String? {
+        canonicalCode(bookLanguage).flatMap { standInVoiceLanguages[$0] } ?? bookLanguage
+    }
+
     /// The canonical BCP-47 primary subtag used for matching, or nil when the
     /// input is empty or explicitly unknown/multilingual.
     public static func canonicalCode(_ raw: String?) -> String? {
@@ -142,7 +152,8 @@ public enum ReadWithAILanguage {
     /// existing interface-language default instead of gating playback.
     public static func matches(bookLanguage: String?, voiceLanguage: String) -> Bool {
         guard let book = canonicalCode(bookLanguage) else { return true }
-        guard canonicalCode(voiceLanguage) == book else { return false }
+        let voice = canonicalCode(voiceLanguage)
+        guard voice == book || voice == canonicalCode(self.voiceLanguage(for: book)) else { return false }
         // Chinese Simplified and Traditional are the same primary language but
         // different written standards. Do not silently read a Traditional book
         // with a mainland Simplified voice or vice versa.

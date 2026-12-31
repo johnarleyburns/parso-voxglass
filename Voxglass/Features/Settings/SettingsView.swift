@@ -359,9 +359,9 @@ struct ReadWithAIVoicePicker: View {
     }
 
     private var languageLabel: String? {
-        guard let bookLanguage,
-              ReadWithAILanguage.canonicalCode(bookLanguage) != nil else { return nil }
-        return ReadWithAILanguage.displayName(for: bookLanguage)
+        guard let voiceLanguage = ReadWithAILanguage.voiceLanguage(for: bookLanguage),
+              ReadWithAILanguage.canonicalCode(voiceLanguage) != nil else { return nil }
+        return ReadWithAILanguage.displayName(for: voiceLanguage)
     }
 
     private var effectiveSelectionIdentifier: String {

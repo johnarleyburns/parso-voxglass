@@ -35,6 +35,28 @@ import Testing
         #expect(ReadWithAILanguage.matches(bookLanguage: "und", voiceLanguage: "en-US"))
     }
 
+    @Test func classicalLanguagesUseTheirModernVoices() {
+        // Apple has no Ancient Greek or Latin voice, so modern Greek and Italian read them.
+        for book in ["grc", "Ancient Greek"] {
+            #expect(ReadWithAILanguage.voiceLanguage(for: book) == "el")
+            #expect(ReadWithAILanguage.matches(bookLanguage: book, voiceLanguage: "el-GR"))
+            #expect(!ReadWithAILanguage.matches(bookLanguage: book, voiceLanguage: "it-IT"))
+            #expect(!ReadWithAILanguage.matches(bookLanguage: book, voiceLanguage: "en-US"))
+        }
+        for book in ["la", "lat", "Latin"] {
+            #expect(ReadWithAILanguage.voiceLanguage(for: book) == "it")
+            #expect(ReadWithAILanguage.matches(bookLanguage: book, voiceLanguage: "it-IT"))
+            #expect(!ReadWithAILanguage.matches(bookLanguage: book, voiceLanguage: "el-GR"))
+            #expect(!ReadWithAILanguage.matches(bookLanguage: book, voiceLanguage: "en-US"))
+        }
+        // The book keeps its own language, and modern books are unaffected.
+        #expect(ReadWithAILanguage.canonicalCode("grc") == "grc")
+        #expect(ReadWithAILanguage.canonicalCode("lat") == "la")
+        #expect(ReadWithAILanguage.voiceLanguage(for: "zh-Hant") == "zh-Hant")
+        #expect(ReadWithAILanguage.voiceLanguage(for: nil) == nil)
+        #expect(!ReadWithAILanguage.matches(bookLanguage: "it", voiceLanguage: "la"))
+    }
+
     @Test func detectionRecognizesPolishProse() {
         let polish = """
         W początkach waszego rodu, gdy jeszcze mieszkał w lasach i puszczach, \
