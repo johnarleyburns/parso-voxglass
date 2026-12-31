@@ -71,7 +71,7 @@ import Testing
         let library = try source("Voxglass/Features/Library/LibraryView.swift")
 
         #expect(library.contains("headerLeadingContent: AnyView(libraryAddButton)"))
-        #expect(library.contains("headerTrailingContent: onMyWatchOnly ? nil : AnyView(librarySearchButton)"))
+        #expect(!library.contains("headerTrailingContent"), "search lives in Find")
         #expect(!library.contains("library.moreMenu"))
         #expect(!library.contains("Toggle(\"Favorites\""))
         #expect(!library.contains("Toggle(\"Downloaded\""))

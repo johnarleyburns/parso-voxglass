@@ -59,6 +59,27 @@ import Testing
         #expect(Set(ranked) == [odyssey.id, iliad.id])
     }
 
+    /// Find lists the reader's own books above the catalog.
+    @Test func booksReturnsOwnedMatchesAndLeavesOutPreviews() {
+        let source = UUID()
+        func book(_ title: String, _ author: String, narrator: String = "", pending: Bool = false) -> BookWithChapters {
+            BookWithChapters(
+                book: Book(title: title, authors: [author], narrators: [narrator], sourceID: source, isPending: pending),
+                chapters: []
+            )
+        }
+        let library = [
+            book("Bleak House", "Charles Dickens", narrator: "Mil Nicholson"),
+            book("Les Misérables", "Victor Hugo"),
+            book("Hard Times", "Charles Dickens", pending: true)
+        ]
+        #expect(LibraryVoiceSearch.books(matching: "dickens", in: library).map(\.book.title) == ["Bleak House"])
+        #expect(LibraryVoiceSearch.books(matching: "nicholson bleak", in: library).map(\.book.title) == ["Bleak House"])
+        #expect(LibraryVoiceSearch.books(matching: "miserables", in: library).map(\.book.title) == ["Les Misérables"])
+        #expect(LibraryVoiceSearch.books(matching: " ", in: library).isEmpty)
+        #expect(LibraryVoiceSearch.books(matching: "tolstoy", in: library).isEmpty)
+    }
+
     @Test func emptyQueryMatchesNothing() {
         #expect(LibraryVoiceSearch.rank(query: "  ", candidates: all, allowPartial: true).isEmpty)
     }

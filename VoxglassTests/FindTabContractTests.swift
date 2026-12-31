@@ -12,6 +12,23 @@ import Testing
         #expect(root.contains("[.listen, .library, .find]"))
     }
 
+    /// Owner request: one search, in Find, that shows the reader's own books
+    /// apart from the catalog. My Books carries no search of its own.
+    @Test func searchLivesInFindWithMyBooksAboveTheCatalog() throws {
+        let library = try source("Voxglass/Features/Library/LibraryView.swift")
+        for gone in ["searchText", "showSearch", "magnifyingglass", "TextField(\"\"", "library.booksSearch"] {
+            #expect(!library.contains(gone), "My Books must not carry \(gone)")
+        }
+
+        let find = try source("Voxglass/Features/Discover/DiscoverView.swift")
+        let content = try #require(find.components(separatedBy: "private var discoverContent").last)
+        let myBooks = try #require(content.range(of: "myBooksResults\n"))
+        let catalog = try #require(content.range(of: "catalogResults\n"))
+        #expect(myBooks.lowerBound < catalog.lowerBound)
+        #expect(find.contains("LibraryVoiceSearch.books(matching: catalogStore.query, in: libraryStore.books)"))
+        #expect(find.contains("discover.myBooks"))
+    }
+
     @Test func legacyAndCurrentAliasesResolveToFind() throws {
         let root = try source("Voxglass/App/RootView.swift")
         #expect(root.contains("case \"find\", \"search\", \"explore\", \"browse\", \"discover\": self = .find"))
