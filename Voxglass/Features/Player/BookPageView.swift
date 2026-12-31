@@ -989,7 +989,7 @@ struct BookPageView: View {
     }
 
     private var missingVoiceLanguageName: String {
-        guard let language = missingReadWithAIVoiceLanguage else { return "" }
+        guard let language = ReadWithAILanguage.voiceLanguage(for: missingReadWithAIVoiceLanguage) else { return "" }
         return ReadWithAILanguage.displayName(for: language)
     }
 
