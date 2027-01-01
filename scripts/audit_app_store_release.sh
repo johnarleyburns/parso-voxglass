@@ -103,7 +103,7 @@ for path in (
     require(path in project, f"project.yml: missing target resource wiring for {path}")
 require("ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon" in project, "project.yml: AppIcon must be explicit for shipped targets")
 require('TARGETED_DEVICE_FAMILY: "1,2"' in project, "project.yml: iPhone and iPad must remain supported")
-require("exactVersion: 1.2.2" in project, "project.yml: PAE must remain pinned to the published release")
+require("exactVersion: 1.6.3" in project, "project.yml: PAE must remain pinned to the published release")
 
 for info_path, required_keys in (
     (root / "Voxglass/Resources/Info.plist", {"CFBundleIconName", "ITSAppUsesNonExemptEncryption"}),

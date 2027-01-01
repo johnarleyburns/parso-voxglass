@@ -41,7 +41,7 @@ let package = Package(
         // immutable engine revision.
         .package(
             url: "https://github.com/johnarleyburns/parso-audio-engine.git",
-            exact: "1.2.2"
+            exact: "1.6.3"
         )
     ],
     targets: portableTargets + [

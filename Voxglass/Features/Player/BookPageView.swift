@@ -954,11 +954,23 @@ struct BookPageView: View {
         return VStack(spacing: 8) {
             controls
             if isActiveSession, let attempt = playback.decodeRecoveryAttempt {
-                Text("Recovering audio: skipping forward 1 second (\(attempt)/3).")
+                Group {
+                    if attempt == 0 {
+                        Text("The saved audio was damaged. Downloading it again.")
+                    } else {
+                        Text("Recovering audio: skipping forward 1 second (\(attempt)/3).")
+                    }
+                }
+                .voxFont(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("nowplaying.decodeRecovery")
+            } else if isActiveSession, playback.isWaitingForAudio {
+                Text("Waiting for the connection. Playback will continue by itself.")
                     .voxFont(.caption2)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("nowplaying.decodeRecovery")
+                    .accessibilityIdentifier("nowplaying.waitingForAudio")
             }
         }
         .frame(maxWidth: 360)

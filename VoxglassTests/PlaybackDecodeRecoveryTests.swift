@@ -254,7 +254,7 @@ import Testing
         if case .decodeFailed = AudioEngineIssue.playbackFailure(wrapped, fallback: "fallback") {} else {
             Issue.record("Wrapped decoder error was not classified")
         }
-        #expect(AudioEngineIssue.playbackFailure(URLError(.timedOut), fallback: "fallback") == .failed(URLError(.timedOut).localizedDescription))
+        #expect(AudioEngineIssue.playbackFailure(URLError(.timedOut), fallback: "fallback") == .connectionFailed(URLError(.timedOut).localizedDescription))
     }
 
     @Test func decodeClassifierRecognizesCannotDecodeFromOtherErrorDomains() {

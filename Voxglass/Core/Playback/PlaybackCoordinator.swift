@@ -91,14 +91,26 @@ public final class PlaybackCoordinator {
     /// this budget; a failed retry falls through to the normal retryable error.
     @ObservationIgnored private var transientRecoveryAttempts = 0
     @ObservationIgnored private var isAutomaticTransientRecovery = false
+    /// Where the last automatic reload happened. Playing past it proves the
+    /// reload worked and renews the budget for the next outage.
+    @ObservationIgnored private var transientRecoveryPosition: TimeInterval?
+
+    /// Streamed audio has run dry and playback will continue by itself. The
+    /// session still counts as playing: the listener's button must say Pause.
+    public private(set) var isWaitingForAudio = false
+    private var isPlayingOrWaiting: Bool { engine.isPlaying || isWaitingForAudio }
 
     /// Current one-second decode skip attempt, visible without a failure alert.
+    /// Zero means the saved audio was dropped and is being downloaded again.
     public private(set) var decodeRecoveryAttempt: Int?
     @ObservationIgnored private var decodeRecoveryAttempts = 0
     @ObservationIgnored private var decodeRecoveryTask: Task<Void, Never>?
     @ObservationIgnored private var decodeRecoveryGeneration = 0
     @ObservationIgnored private var pendingDecodeFailure: AudioEngineIssue?
     @ObservationIgnored private var decodeRecoveryTarget: TimeInterval?
+    /// The chapter already given a fresh download, so a recording that is itself
+    /// damaged is not downloaded over and over.
+    @ObservationIgnored private var freshCopyChapterID: UUID?
 
     private func cancelDecodeRecovery() {
         decodeRecoveryGeneration += 1
@@ -108,6 +120,7 @@ public final class PlaybackCoordinator {
         decodeRecoveryAttempt = nil
         decodeRecoveryAttempts = 0
         decodeRecoveryTarget = nil
+        freshCopyChapterID = nil
     }
 
     /// Last position observed from a healthy engine for the current chapter.
@@ -243,6 +256,11 @@ public final class PlaybackCoordinator {
         self.engine.onPlaybackIssue = { [weak self] issue in
             guard let self else { return }
             self.handleEngineIssue(issue, engineGeneration: self.engineSettledGeneration)
+        }
+        self.engine.onWaitingForAudio = { [weak self] waiting in
+            guard let self, self.isWaitingForAudio != waiting else { return }
+            self.isWaitingForAudio = waiting
+            self.updateNowPlayingInfo()
         }
         self.engine.onItemChanged = { [weak self] in
             Task { @MainActor in
@@ -816,6 +834,7 @@ public final class PlaybackCoordinator {
         let generation = invalidatePlaybackOwnership()
         if !isAutomaticTransientRecovery {
             transientRecoveryAttempts = 0
+            transientRecoveryPosition = nil
         }
         guard let target = await presentationTarget(for: book, chapter: requestedChapter),
               owns(generation) else { return }
@@ -964,11 +983,11 @@ public final class PlaybackCoordinator {
 
         if isEngineLoaded {
             saveCurrentSnapshot()
-            if engine.isPlaying {
+            if isPlayingOrWaiting {
                 engine.pause()
             }
             await persistCurrentPosition(reason: .pause)
-        } else if engine.isPlaying {
+        } else if isPlayingOrWaiting {
             engine.pause()
         }
 
@@ -1058,7 +1077,7 @@ public final class PlaybackCoordinator {
     /// Safe for CarPlay, lock-screen, and intent "play" commands: if playback is
     /// already active, this is a no-op rather than a pause toggle.
     public func resumeCurrentSession() {
-        guard currentSession != nil, !engine.isPlaying else { return }
+        guard currentSession != nil, !isPlayingOrWaiting else { return }
         resume()
     }
 
@@ -1066,7 +1085,7 @@ public final class PlaybackCoordinator {
         if decodeRecoveryTask != nil { pause(); return }
         if case .failed = playbackPhase { cancelDecodeRecovery() }
         guard currentSession != nil else { return }
-        if engine.isPlaying {
+        if isPlayingOrWaiting {
             pause()
             return
         }
@@ -1226,7 +1245,7 @@ public final class PlaybackCoordinator {
         pushNavigationHistory()
         engine.cancelPreload()
 
-        await loadChapter(session.chapters[nextIndex], in: session, startTime: 0, shouldPlay: engine.isPlaying)
+        await loadChapter(session.chapters[nextIndex], in: session, startTime: 0, shouldPlay: isPlayingOrWaiting)
 
         // Set up preload for the chapter after next
         let afterNextIndex = nextIndex + 1
@@ -1248,7 +1267,7 @@ public final class PlaybackCoordinator {
         await persistCurrentPosition(reason: .skip)
         let previousIndex = session.chapterIndex - 1
         guard session.chapters.indices.contains(previousIndex) else { return }
-        await loadChapter(session.chapters[previousIndex], in: session, startTime: 0, shouldPlay: engine.isPlaying)
+        await loadChapter(session.chapters[previousIndex], in: session, startTime: 0, shouldPlay: isPlayingOrWaiting)
     }
 
     // MARK: - Skip silence (P2-2, Pro)
@@ -1546,7 +1565,7 @@ public final class PlaybackCoordinator {
         guard let session = currentSession, session.book.id == bookmark.bookID else { return }
         if bookmark.chapterID == session.chapter.id {
             await seek(to: bookmark.position)
-            if !engine.isPlaying { togglePlayPause() }
+            if !isPlayingOrWaiting { togglePlayPause() }
         } else if let chapter = session.chapters.first(where: { $0.id == bookmark.chapterID }) {
             await loadChapter(chapter, in: session, startTime: bookmark.position, shouldPlay: true)
         }
@@ -1930,6 +1949,11 @@ public final class PlaybackCoordinator {
             decodeRecoveryAttempts = 0
             decodeRecoveryTarget = nil
         }
+        if let position = transientRecoveryPosition, engine.isPlaying,
+           relativeEngineTime(for: session) >= position + 2 {
+            transientRecoveryAttempts = 0
+            transientRecoveryPosition = nil
+        }
 
         let livePosition = relativeEngineTime(for: session)
 
@@ -1964,7 +1988,7 @@ public final class PlaybackCoordinator {
             playheadDuration = liveDuration
         }
 
-        let liveIsPlaying = engine.isPlaying
+        let liveIsPlaying = isPlayingOrWaiting
         let durationChanged = false
 
         if engine.isPlaying,
@@ -2224,17 +2248,23 @@ public final class PlaybackCoordinator {
                 pendingDecodeFailure = issue
                 return
             }
+            // The saved copy may be what is damaged. Fetch the audio again
+            // before giving up any of it.
+            if freshCopyChapterID != session.chapter.id, let key = streamedCopyKey(for: session.chapter) {
+                freshCopyChapterID = session.chapter.id
+                startDecodeRecovery(issue, session: session, droppingCopy: key)
+                return
+            }
             if decodeRecoveryAttempts < 3 {
                 startDecodeRecovery(issue, session: session)
                 return
             }
         }
 
-        if case .failed(let message) = issue,
-           isTransientPlaybackFailure(message),
-           transientRecoveryAttempts < 2 {
+        if isTransientPlaybackFailure(issue), transientRecoveryAttempts < 2 {
             transientRecoveryAttempts += 1
             let position = confirmedPosition(for: session)
+            transientRecoveryPosition = position
             let book = BookWithChapters(book: session.book, chapters: session.chapters)
             let chapter = session.chapter
             mutateSession {
@@ -2306,10 +2336,19 @@ public final class PlaybackCoordinator {
         updateNowPlayingInfo()
     }
 
-    private func startDecodeRecovery(_ issue: AudioEngineIssue, session: PlaybackSession) {
-        decodeRecoveryAttempts += 1
-        decodeRecoveryAttempt = decodeRecoveryAttempts
-        let position = confirmedPosition(for: session) + 1
+    private func streamedCopyKey(for chapter: Chapter) -> String? {
+        guard let url = chapter.remoteURL, RemoteAudioURL.isCacheable(url) else { return nil }
+        return AudioCache.key(for: url)
+    }
+
+    /// Reloads after a decode failure: at the same spot with a fresh download
+    /// when `damagedCopy` names a streamed file, otherwise one second further on.
+    private func startDecodeRecovery(
+        _ issue: AudioEngineIssue, session: PlaybackSession, droppingCopy damagedCopy: String? = nil
+    ) {
+        if damagedCopy == nil { decodeRecoveryAttempts += 1 }
+        decodeRecoveryAttempt = damagedCopy == nil ? decodeRecoveryAttempts : 0
+        let position = confirmedPosition(for: session) + (damagedCopy == nil ? 1 : 0)
         decodeRecoveryTarget = position
         playhead = position
         mutateSession {
@@ -2336,6 +2375,14 @@ public final class PlaybackCoordinator {
         let generation = decodeRecoveryGeneration
         decodeRecoveryTask = Task { @MainActor [weak self] in
             guard let self else { return }
+            if let damagedCopy, await !self.cacheStore.discardStreamedCopy(for: damagedCopy) {
+                // Nothing to drop (an offline download or local file): skip ahead.
+                guard !Task.isCancelled, self.decodeRecoveryGeneration == generation,
+                      let session = self.currentSession else { return }
+                self.pendingDecodeFailure = nil
+                self.startDecodeRecovery(issue, session: session)
+                return
+            }
             do {
                 try await self.decodeRecoveryDelay()
                 guard !Task.isCancelled, self.decodeRecoveryGeneration == generation,
@@ -2383,7 +2430,9 @@ public final class PlaybackCoordinator {
         }
     }
 
-    private func isTransientPlaybackFailure(_ message: String) -> Bool {
+    private func isTransientPlaybackFailure(_ issue: AudioEngineIssue) -> Bool {
+        if case .connectionFailed = issue { return true }
+        guard case .failed(let message) = issue else { return false }
         let normalized = message.localizedLowercase
         return normalized.contains("interrupted")
             || normalized.contains("action could not be completed")
@@ -2493,7 +2542,7 @@ public final class PlaybackCoordinator {
     /// navigation prompt). Pause and persist, remembering whether playback was
     /// active so an interruption that merely paused us can be resumed.
     public func handleAudioInterruptionBegan() {
-        wasPlayingWhenInterruptionBegan = engine.isPlaying
+        wasPlayingWhenInterruptionBegan = isPlayingOrWaiting
         invalidatePlaybackOwnership()
         saveCurrentSnapshot()
         engine.pause()
