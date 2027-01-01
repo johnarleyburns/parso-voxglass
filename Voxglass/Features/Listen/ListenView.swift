@@ -892,7 +892,7 @@ struct ListenView: View {
     }
 
     private var errorMessage: String {
-        playback.playbackError ?? catalogStore.catalogError ?? libraryStore.importError ?? ""
+        playback.playbackErrorMessage ?? catalogStore.catalogError ?? libraryStore.importError ?? ""
     }
 
     private func presentResult(_ result: InternetArchiveSearchResult) async {

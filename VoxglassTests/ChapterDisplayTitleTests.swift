@@ -25,6 +25,17 @@ import Testing
         #expect(display == ChapterDisplayTitle(eyebrow: nil, title: "Preface"))
     }
 
+    /// LibriVox splits long chapters as "- Part 3"; the dash must not be left behind.
+    @Test func removedPartLeavesNoTrailingDash() {
+        let chapter = Chapter(
+            bookID: UUID(),
+            title: "61 - Chapter 32 Of Title by Testament, and Administration - Part 3",
+            index: 60
+        )
+        #expect(ChapterDisplayTitles.make(for: [chapter])[chapter.id]?.compactLine
+            == "Part 3 · Ch. 32 · Of Title by Testament, and Administration")
+    }
+
     @Test func compactLineFrontLoadsTheLocatorAndDropsEmptyParts() {
         #expect(ChapterDisplayTitle(eyebrow: "Ch. 6", title: "The Basement").compactLine
             == "Ch. 6 · The Basement")

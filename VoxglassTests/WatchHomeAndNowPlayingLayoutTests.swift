@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 @Suite struct WatchHomeAndNowPlayingLayoutTests {
-    @Test func nowPlayingKeepsOneCompactNarratorRowAndHidesChapterLine() throws {
+    @Test func nowPlayingShowsTheChapterUnderOneCompactNarratorRow() throws {
         let page = try source("Voxglass/Features/Player/BookPageView.swift")
         let compact = try block(
             in: page,
@@ -13,6 +13,9 @@ import Testing
         #expect(compact.contains("nowPlayingNarratorText(resolved)"))
         #expect(page.contains("if presentationContext != .nowPlayingSheet {"))
         #expect(page.contains("nowPlayingNarratorLine(resolved)"))
+        // Owner request: Now Playing names the chapter in every presentation.
+        let metadata = try block(in: page, from: "private func metadataSection(", to: "private func authorLinks(")
+        #expect(metadata.contains("                }\n            }\n            chapterLine(resolved)\n"))
     }
 
     @Test func nowPlayingCoverIsHeightCappedOnPhone() throws {

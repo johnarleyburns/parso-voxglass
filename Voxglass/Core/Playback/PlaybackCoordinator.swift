@@ -16,6 +16,15 @@ public final class PlaybackCoordinator {
     public private(set) var currentSession: PlaybackSession?
     public var playbackError: String?
 
+    /// `playbackError` under the chapter it happened in, for alerts.
+    public var playbackErrorMessage: String? {
+        guard let playbackError else { return nil }
+        guard let session = currentSession else { return playbackError }
+        let chapter = ChapterDisplayTitles.make(for: session.chapters)[session.chapter.id]?.compactLine
+            ?? session.chapter.title
+        return chapter.isEmpty ? playbackError : "\(chapter)\n\n\(playbackError)"
+    }
+
     /// Selection-phase state. Tracked so the miniplayer can show preparing.
     public private(set) var playbackPhase: PlaybackPhase = .idle
 
