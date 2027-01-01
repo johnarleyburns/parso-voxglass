@@ -48,6 +48,16 @@ struct BrowseView: View {
     @State private var kanripoResults: [KanripoWork] = []
     @State private var ganjoorResults: [GanjoorPoem] = []
     @State private var perseusResults: [PerseusWork] = []
+    /// A single catalog listed without a search. Rows move from here into the
+    /// results a page at a time as the reader scrolls.
+    @State private var isBrowsingCatalog = false
+    @State private var isLoadingBrowse = false
+    @State private var isLoadingMoreBrowse = false
+    @State private var browseLoadFailed = false
+    @State private var browseID = UUID()
+    @State private var browseRemaining: ArraySlice<MergedSearchCandidate> = []
+    @State private var gutenbergBrowseRemaining: ArraySlice<GutenbergCatalogIndexBook> = []
+    @State private var liberLiberBrowseNext: LiberLiberBrowsePage?
     @State private var isSearchingGutenberg = false
     @State private var isSearchingWolne = false
     @State private var isSearchingLiberLiber = false
@@ -311,7 +321,7 @@ struct BrowseView: View {
                     sourceFilter = .all
                 }
             }
-            if searchLifecycle.isCurrent(draft: catalogStore.query) {
+            if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                 Task { await runSearch() }
             }
             Task {
@@ -404,7 +414,10 @@ struct BrowseView: View {
         } else {
             if let selectedCollection { rememberedCollection = selectedCollection }
             selectedCollection = nil
-            if hasQuery { Task { await runSearch() } }
+            // Choosing a catalog with nothing typed lists its books.
+            let browses = sourceFilter.listsBooksWithoutQuery
+                && FindSearchLifecycle.normalized(catalogStore.query).isEmpty
+            if hasQuery || browses { Task { await runSearch() } }
         }
     }
 
@@ -723,14 +736,16 @@ struct BrowseView: View {
                     }
                 }
 
-                if sourceFilter == .all {
+                if isLoadingBrowse {
+                    combinedLoadingSection
+                } else if sourceFilter == .all {
                     if !combinedResults.isEmpty {
                         combinedResultSection
                     } else if isSearchingCurrentSource {
                         combinedLoadingSection
                     } else if !gutenbergIndex.isAvailable, gutenbergIndex.lastRefreshError != nil {
                         gutenbergUnavailablePanel
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
                     }
                 } else if sourceFilter == .wolneAudiobooks || sourceFilter == .wolneText {
@@ -740,7 +755,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = activeWolneError {
                         wolneUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(title: wolneEmptyTitle, message: wolneEmptyMessage, systemImage: "books.vertical", usesThreeSizeTypography: true)
                     }
                 } else if sourceFilter == .litteratureAudioAudiobooks {
@@ -750,7 +765,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = litteratureAudio.error {
                         litteratureAudioUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: litteratureAudioEmptyTitle,
                             message: litteratureAudioEmptyMessage,
@@ -765,7 +780,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = aozoraBunko.error {
                         aozoraUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: aozoraEmptyTitle,
                             message: aozoraEmptyMessage,
@@ -780,7 +795,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = projectBenYehuda.error {
                         projectBenYehudaUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: projectBenYehudaEmptyTitle,
                             message: projectBenYehudaEmptyMessage,
@@ -795,7 +810,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = kanripo.error {
                         kanripoUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: LocalizedStringKey(KanripoCopy.text("No Kanripo Books")),
                             message: LocalizedStringKey(KanripoCopy.text("Try a Chinese title or author, like 論語 (论语) or 司馬遷 (司马迁).")),
@@ -810,7 +825,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = ganjoor.error {
                         ganjoorUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: "No Ganjoor Recitations",
                             message: "Try a Persian poet or poem, like حافظ or سعدی.",
@@ -825,7 +840,7 @@ struct BrowseView: View {
                         combinedLoadingSection
                     } else if let error = perseus.error {
                         perseusUnavailablePanel(error)
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: "No Perseus Editions",
                             message: "Try a Latin or Ancient Greek author, like Homer or Virgil.",
@@ -838,7 +853,7 @@ struct BrowseView: View {
                         combinedResultSection
                     } else if isSearchingLiberLiber {
                         combinedLoadingSection
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(
                             title: liberLiberEmptyTitle,
                             message: liberLiberEmptyMessage,
@@ -853,7 +868,7 @@ struct BrowseView: View {
                         gutenbergLoadingSection
                     } else if !gutenbergIndex.isAvailable, gutenbergIndex.lastRefreshError != nil {
                         gutenbergUnavailablePanel
-                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) {
+                    } else if searchLifecycle.isCurrent(draft: catalogStore.query) || isBrowsingCatalog {
                         EmptyStatePanel(title: "No Results Yet", message: "Try a different title, author, or narrator.", systemImage: "magnifyingglass", usesThreeSizeTypography: true)
                     }
                 } else if catalogStore.results.isEmpty {
@@ -978,7 +993,8 @@ struct BrowseView: View {
     }
 
     private var isSearchingCurrentSource: Bool {
-        switch sourceFilter {
+        if isLoadingBrowse { return true }
+        return switch sourceFilter {
         case .all: catalogStore.isSearching || isSearchingGutenberg || isSearchingWolne || isSearchingLiberLiber || isSearchingLitteratureAudio || isSearchingAozora || isSearchingProjectBenYehuda || isSearchingKanripo || isSearchingGanjoor || isSearchingPerseus
         case .gutenberg: isSearchingGutenberg
         case .wolneAudiobooks, .wolneText: isSearchingWolne
@@ -996,7 +1012,7 @@ struct BrowseView: View {
     private var hasActiveCatalogResultsSurface: Bool {
         searchLifecycle.showsResultsSurface(
             draft: catalogStore.query,
-            hasSelectedCollection: selectedCollection != nil,
+            hasSelectedCollection: selectedCollection != nil || isBrowsingCatalog,
             isSearching: isSearchingCurrentSource,
             hasResults: {
                 switch sourceFilter {
@@ -1020,7 +1036,26 @@ struct BrowseView: View {
         !hasActiveCatalogResultsSurface
     }
 
+    private var browseTitle: String {
+        switch sourceFilter {
+        case .all, .collections: ""
+        case .librivox: "LibriVox"
+        case .gutenberg: "Gutenberg Read by AI"
+        case .wolneAudiobooks: "Wolne Lektury Audiobooks"
+        case .wolneText: "Wolne Lektury Books"
+        case .liberLiberAudiobooks: "Liber Liber Audiobooks"
+        case .liberLiberText: "Liber Liber Books"
+        case .litteratureAudioAudiobooks: "Litteratureaudio Audiobooks"
+        case .aozoraBunkoBooks: "Aozora Bunko Books"
+        case .projectBenYehudaBooks: "Project Ben-Yehuda Books"
+        case .kanripoBooks: KanripoCopy.text("Kanripo Books")
+        case .ganjoorAudiobooks: "Ganjoor Audiobooks"
+        case .perseusBooks: "Perseus Books"
+        }
+    }
+
     private var resultsTitle: String {
+        if isBrowsingCatalog { return browseTitle }
         let draft = FindSearchLifecycle.normalized(catalogStore.query)
         if !draft.isEmpty {
             return searchLifecycle.isCurrent(draft: draft)
@@ -1205,6 +1240,7 @@ struct BrowseView: View {
         let destination = sourceFilter.searchDestination(hasSelectedCollection: selectedCollection != nil)
         guard destination != .none, !term.isEmpty || destination == .collection else {
             searchLifecycle.reset()
+            if sourceFilter.listsBooksWithoutQuery { await browseCatalog() }
             return
         }
         searchLifecycle.submit(draft: term)
@@ -1443,6 +1479,150 @@ struct BrowseView: View {
         }
     }
 
+    /// Lists the chosen catalog: LibriVox by popularity, Liber Liber's texts in
+    /// its own A–Z title order, and every other catalog by author.
+    private func browseCatalog() async {
+        let source = sourceFilter
+        let id = UUID()
+        browseID = id
+        isBrowsingCatalog = true
+        if source == .librivox {
+            await catalogStore.searchAdvanced(LibriVoxCatalogScope.query, sort: .popularity)
+            return
+        }
+
+        isLoadingBrowse = true
+        defer { if browseID == id { isLoadingBrowse = false } }
+
+        if source == .gutenberg {
+            await gutenbergIndex.prepareForSearch()
+            let books = await gutenbergIndex.browse(preferredLanguages: selectedLanguages)
+            guard browseID == id else { return }
+            gutenbergBrowseRemaining = books[...]
+            appendBrowsePage()
+            return
+        }
+        if source == .liberLiberText {
+            liberLiberBrowseNext = .first
+            await loadLiberLiberBrowsePage(id: id)
+            return
+        }
+
+        let books = await browseCandidates(for: source)
+        let languages = selectedLanguages
+        let ordered = await Task.detached(priority: .userInitiated) {
+            CatalogBrowser.ordered(books, preferredLanguages: languages)
+        }.value
+        guard browseID == id else { return }
+        browseRemaining = ordered[...]
+        appendBrowsePage()
+    }
+
+    private func browseCandidates(for source: FindSourceFilter) async -> [MergedSearchCandidate] {
+        switch source {
+        case .wolneAudiobooks:
+            await wolneLektury.loadAudiobooksIfNeeded()
+            return wolneLektury.audiobooks.map { .wolneLektury($0) }
+        case .wolneText:
+            await wolneLektury.loadBooksIfNeeded()
+            return wolneLektury.books.map { .wolneLektury($0) }
+        case .liberLiberAudiobooks:
+            return liberLiber.audiobooks.map { .liberLiber($0) }
+        case .litteratureAudioAudiobooks:
+            return litteratureAudio.audiobooks.map { .litteratureAudio($0) }
+        case .aozoraBunkoBooks:
+            await aozoraBunko.loadIfNeeded()
+            return aozoraBunko.works.map { .aozoraBunko($0) }
+        case .projectBenYehudaBooks:
+            await projectBenYehuda.loadIfNeeded()
+            return projectBenYehuda.works.map { .projectBenYehuda($0) }
+        case .kanripoBooks:
+            await kanripo.loadIfNeeded()
+            return kanripo.works.map { .kanripo($0) }
+        case .ganjoorAudiobooks:
+            await ganjoor.loadIfNeeded()
+            return ganjoor.poems.map { .ganjoor($0) }
+        case .perseusBooks:
+            await perseus.loadIfNeeded()
+            return perseus.works.map { .perseus($0) }
+        case .all, .collections, .librivox, .gutenberg, .liberLiberText:
+            return []
+        }
+    }
+
+    private var browseHasMore: Bool {
+        !browseRemaining.isEmpty || !gutenbergBrowseRemaining.isEmpty || liberLiberBrowseNext != nil
+    }
+
+    private func appendBrowsePage() {
+        let size = CatalogBrowser.pageSize
+        combinedResults += CatalogBrowser.rows(browseRemaining.prefix(size))
+        browseRemaining = browseRemaining.dropFirst(size)
+        gutenbergResults += gutenbergIndex.books(from: gutenbergBrowseRemaining.prefix(size))
+        gutenbergBrowseRemaining = gutenbergBrowseRemaining.dropFirst(size)
+    }
+
+    private func loadMoreBrowse() {
+        guard liberLiberBrowseNext != nil else {
+            appendBrowsePage()
+            return
+        }
+        let id = browseID
+        Task { await loadLiberLiberBrowsePage(id: id) }
+    }
+
+    private func loadLiberLiberBrowsePage(id: UUID) async {
+        guard browseID == id, !isLoadingMoreBrowse, let page = liberLiberBrowseNext else { return }
+        isLoadingMoreBrowse = true
+        browseLoadFailed = false
+        defer { if browseID == id { isLoadingMoreBrowse = false } }
+        do {
+            let result = try await liberLiber.browseTextBooks(from: page)
+            guard browseID == id else { return }
+            let shown = Set(combinedResults.map(\.id))
+            combinedResults += CatalogBrowser.rows(result.books.map { .liberLiber($0) })
+                .filter { !shown.contains($0.id) }
+            liberLiberBrowseNext = result.next
+        } catch {
+            guard browseID == id else { return }
+            browseLoadFailed = true
+            catalogStore.catalogError = error.localizedDescription
+        }
+    }
+
+    /// The last row of a browsed catalog: adds the next page when it scrolls
+    /// into view. After a failed download it waits for a tap.
+    @ViewBuilder
+    private func browseMoreRow(shown: Int) -> some View {
+        if isBrowsingCatalog, browseHasMore {
+            Group {
+                if browseLoadFailed {
+                    Button("See More") { loadMoreBrowse() }
+                        .foregroundStyle(Palette.brass)
+                } else {
+                    ProgressView()
+                        .onAppear { loadMoreBrowse() }
+                }
+            }
+            .voxFont(LibraryScreenTypography.controls, weight: .semibold)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .id("discover.browseMore.\(shown)")
+            .accessibilityIdentifier("discover.browseMore")
+        }
+    }
+
+    private func resetBrowse() {
+        browseID = UUID()
+        isBrowsingCatalog = false
+        isLoadingBrowse = false
+        isLoadingMoreBrowse = false
+        browseLoadFailed = false
+        browseRemaining = []
+        gutenbergBrowseRemaining = []
+        liberLiberBrowseNext = nil
+    }
+
     private func refreshCombinedResults(term: String, searchID: UUID) async {
         guard sourceFilter == .all,
               combinedSearchID == searchID,
@@ -1464,6 +1644,7 @@ struct BrowseView: View {
     }
 
     private func cancelSearchRequests() {
+        resetBrowse()
         collectionLoadTask?.cancel()
         collectionLoadTask = nil
         loadingCollectionID = nil
@@ -2042,6 +2223,7 @@ struct BrowseView: View {
                 ForEach(combinedResults) { result in
                     combinedResultRow(result)
                 }
+                browseMoreRow(shown: combinedResults.count)
             }
             .padding(.top, 4)
         } else {
@@ -2052,6 +2234,7 @@ struct BrowseView: View {
                         VoxglassListDivider()
                     }
                 }
+                browseMoreRow(shown: combinedResults.count)
             }
             .padding(.top, 4)
             .raisedSurface()
@@ -2570,12 +2753,14 @@ struct BrowseView: View {
                     ForEach(gutenbergResults) { book in
                         gutenbergResultButton(book)
                     }
+                    browseMoreRow(shown: gutenbergResults.count)
                 }
             } else {
                 LazyVStack(spacing: 0) {
                     ForEach(gutenbergResults) { book in
                         gutenbergResultButton(book)
                     }
+                    browseMoreRow(shown: gutenbergResults.count)
                 }
                 .raisedSurface()
             }
@@ -2673,6 +2858,8 @@ struct BrowseView: View {
         searchScope = .all
         if sourceFilter == .collections, let selectedCollection {
             startCollectionLoad(selectedCollection, sort: collectionSort)
+        } else if sourceFilter.listsBooksWithoutQuery {
+            Task { await runSearch() }
         }
     }
 

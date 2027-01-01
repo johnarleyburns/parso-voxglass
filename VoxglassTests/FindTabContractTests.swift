@@ -29,6 +29,16 @@ import Testing
         #expect(find.contains("discover.myBooks"))
     }
 
+    /// Owner request: choosing one catalog, or searching it with nothing typed,
+    /// lists its books.
+    @Test func anEmptySearchBrowsesTheChosenCatalog() throws {
+        let find = try source("Voxglass/Features/Discover/DiscoverView.swift")
+        #expect(find.contains("if sourceFilter.listsBooksWithoutQuery { await browseCatalog() }"))
+        #expect(find.contains("if hasQuery || browses { Task { await runSearch() } }"))
+        #expect(find.contains("browseMoreRow(shown: combinedResults.count)"))
+        #expect(find.contains("browseMoreRow(shown: gutenbergResults.count)"))
+    }
+
     @Test func legacyAndCurrentAliasesResolveToFind() throws {
         let root = try source("Voxglass/App/RootView.swift")
         #expect(root.contains("case \"find\", \"search\", \"explore\", \"browse\", \"discover\": self = .find"))

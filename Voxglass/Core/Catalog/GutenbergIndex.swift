@@ -181,6 +181,23 @@ struct GutenbergPreparedSearchIndex: Sendable {
             .prefix(limit)
             .map { $0.record.book.asGutenbergBook(baseURL: baseURL) }
     }
+
+    /// Every book in the chosen languages by author, then title. Catalog
+    /// authors are already written surname first; books without one go last.
+    func browse(preferredLanguages: Set<String>) -> [GutenbergCatalogIndexBook] {
+        let codes = GutenbergLanguagePreference.codes(for: preferredLanguages)
+        return records
+            .filter { codes.isEmpty || !$0.languageCodes.isDisjoint(with: codes) }
+            .sorted {
+                if $0.authors != $1.authors {
+                    if $0.authors.isEmpty || $1.authors.isEmpty { return $1.authors.isEmpty }
+                    return $0.authors < $1.authors
+                }
+                if $0.title != $1.title { return $0.title < $1.title }
+                return $0.book.id < $1.book.id
+            }
+            .map(\.book)
+    }
 }
 
 public struct GutenbergCatalogIndexBook: Codable, Equatable, Sendable, Identifiable {
@@ -483,6 +500,19 @@ public final class GutenbergIndexStore {
                 preferredLanguages: preferredLanguages
             )
         }.value
+    }
+
+    /// The whole catalog in browsing order; see `books(from:)` for rows.
+    public func browse(preferredLanguages: Set<String> = []) async -> [GutenbergCatalogIndexBook] {
+        guard hasUsableIndex, let index else { return [] }
+        let prepared = preparedSearchIndex
+        return await Task.detached(priority: .userInitiated) {
+            (prepared ?? index.preparedForSearch()).browse(preferredLanguages: preferredLanguages)
+        }.value
+    }
+
+    public func books(from entries: some Sequence<GutenbergCatalogIndexBook>) -> [GutenbergBook] {
+        entries.map { $0.asGutenbergBook(baseURL: baseURL) }
     }
 
     private var manifestURL: URL {

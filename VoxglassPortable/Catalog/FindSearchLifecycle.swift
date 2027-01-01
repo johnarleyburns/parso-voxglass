@@ -81,6 +81,12 @@ public enum FindSourceFilter: CaseIterable, Hashable, Sendable {
     /// Latin and Ancient Greek Perseus/First1KGreek editions.
     case perseusBooks
 
+    /// A single catalog lists its books before any search. `all` stays
+    /// search-only, and collections list their own books once one is chosen.
+    public var listsBooksWithoutQuery: Bool {
+        self != .all && self != .collections
+    }
+
     public enum SearchDestination: Equatable, Sendable {
         case combined, librivox, collection, gutenberg, wolneAudiobooks, wolneText,
              liberLiberAudiobooks, liberLiberText, litteratureAudioAudiobooks,

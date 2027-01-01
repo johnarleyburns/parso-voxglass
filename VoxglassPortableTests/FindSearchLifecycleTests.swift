@@ -28,6 +28,12 @@ import Foundation
         #expect(FindSourceFilter.collections.searchDestination(hasSelectedCollection: true) == .collection)
     }
 
+    @Test func everySingleCatalogListsBooksWithoutAQuery() {
+        for filter in FindSourceFilter.allCases {
+            #expect(filter.listsBooksWithoutQuery == (filter != .all && filter != .collections))
+        }
+    }
+
     private func surface(_ l: FindSearchLifecycle, _ draft: String, collection: Bool = false,
                          searching: Bool = false, results: Bool = false) -> Bool {
         l.showsResultsSurface(draft: draft, hasSelectedCollection: collection, isSearching: searching, hasResults: results)
