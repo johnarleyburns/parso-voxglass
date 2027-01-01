@@ -58,7 +58,11 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     func configureAudioSession() {
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .spokenAudio, options: [.allowAirPlay, .allowBluetoothA2DP])
+            // No options: `.playback` already supports AirPlay and Bluetooth,
+            // and Apple documents the explicit options as valid only with
+            // input categories. A rejected call would leave the default
+            // category in place, which goes silent when the screen locks.
+            try session.setCategory(.playback, mode: .spokenAudio)
             try session.setActive(true)
         } catch {
             // A route can briefly reject a category transition (notably while
@@ -125,6 +129,9 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     }
 
     func play() {
+        // A repeated Play (lock screen, headphones) must not queue the same
+        // text a second time behind the utterance already being spoken.
+        if speaking, activeUtterance != nil, synthesizer.isSpeaking, !synthesizer.isPaused { return }
         let selectedVoice = Self.resolvedVoice(for: preferredVoice, language: preferredLanguage)
         if synthesizer.isPaused {
             guard activeVoiceIdentifier == selectedVoice?.identifier else {
@@ -137,15 +144,24 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
                 speak(from: offset, voice: selectedVoice)
                 return
             }
+            configureAudioSession()
             speaking = true
-            synthesizer.continueSpeaking()
+            if !synthesizer.continueSpeaking() {
+                let offset = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
+                stopImmediately()
+                speak(from: offset, voice: selectedVoice)
+            }
         } else {
             speak(from: utteranceStart, voice: selectedVoice)
         }
     }
     func pause() {
+        // `.immediate`, and reported at once: waiting for a word boundary can
+        // take a while in Chinese, and the lock screen is told the state right
+        // after this call returns.
+        speaking = false
         guard synthesizer.isSpeaking else { return }
-        synthesizer.pauseSpeaking(at: .word)
+        synthesizer.pauseSpeaking(at: .immediate)
     }
     func seek(to position: TimeInterval) async {
         self.position = min(max(0, position), estimatedDuration ?? position)
@@ -203,6 +219,14 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }
         speaking = true
+    }
+    /// Our own stops clear `activeUtterance` first, so this is the system
+    /// dropping the speech. Stop claiming to play, and keep the place.
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        guard utterance === activeUtterance else { return }
+        activeUtterance = nil
+        speaking = false
+        utteranceStart = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
     }
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }

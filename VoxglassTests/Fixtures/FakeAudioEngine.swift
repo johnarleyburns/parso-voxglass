@@ -35,6 +35,8 @@ final class FakeAudioEngine: AudioEngine {
     var duration: TimeInterval?
     var isPlaying: Bool = false
     var isReady: Bool = true
+    /// Mimics an engine that still reports playing when `pause()` returns.
+    var windsDownAfterPause = false
     private(set) var rate: Float = 1.0
     var isEQEngaged: Bool = false
 
@@ -130,7 +132,7 @@ final class FakeAudioEngine: AudioEngine {
 
     func pause() {
         calls.append(.pause)
-        isPlaying = false
+        if !windsDownAfterPause { isPlaying = false }
     }
 
     func seek(to position: TimeInterval) async {

@@ -51,6 +51,31 @@ import Foundation
 
     private func drain() async { try? await Task.sleep(nanoseconds: 200_000_000) }
 
+    /// System speech still reports playing when `pause()` returns. The lock
+    /// screen must show paused anyway, or its button offers Pause again.
+    @Test func pauseIsPublishedEvenWhileTheEngineWindsDown() async {
+        let h = makeHarness()
+        await h.coordinator.play(makeBook())
+        await drain()
+        #expect(h.bridge.lastNowPlaying?.reportedRate == 1)
+        h.engine.windsDownAfterPause = true
+        h.coordinator.pause()
+        await drain()
+        #expect(h.bridge.lastNowPlaying?.reportedRate == 0)
+    }
+
+    /// The speech engine is app code with no host test target, so pin the parts
+    /// that keep Read with AI working from a locked screen.
+    @Test func speechEngineKeepsItsLockScreenContract() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Voxglass/App/ReadWithAISpeechAudioEngine.swift")
+        let source = try String(contentsOf: url, encoding: .utf8)
+        #expect(source.contains("setCategory(.playback, mode: .spokenAudio)"))
+        #expect(source.contains("pauseSpeaking(at: .immediate)"))
+        #expect(!source.contains("pauseSpeaking(at: .word)"))
+        #expect(source.contains("didCancel utterance: AVSpeechUtterance"))
+    }
+
     @Test func playSubmitsNativeNowPlayingOnly() async {
         let h = makeHarness()
         await h.coordinator.play(makeBook())
