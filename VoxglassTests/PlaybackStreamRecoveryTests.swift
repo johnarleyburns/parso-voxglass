@@ -14,6 +14,13 @@ import Testing
         let key: String
     }
 
+    private actor EmptyPositionStore: PositionStore {
+        func save(_ position: PlaybackPosition) async throws {}
+        func position(for bookID: UUID, chapterID: UUID) async throws -> PlaybackPosition? { nil }
+        func latestPosition() async throws -> PlaybackPosition? { nil }
+        func latestPosition(forBookID bookID: UUID) async throws -> PlaybackPosition? { nil }
+    }
+
     /// A streamed chapter playing at 513 s (8:33) with part of it cached.
     private func makeHarness(durable: Bool = false) async throws -> Harness {
         let id = UUID()
@@ -31,7 +38,7 @@ import Testing
         let defaults = InMemoryDefaultsStore()
         let coordinator = PlaybackCoordinator(
             engine: engine,
-            positionStore: SQLitePositionStore(database: AppDatabase.makeTemporaryDatabase(named: "stream-\(id)")),
+            positionStore: EmptyPositionStore(),
             snapshotStore: LastPlaybackSnapshotStore(defaults: defaults),
             cacheStore: store,
             decodeRecoveryDelay: {},
