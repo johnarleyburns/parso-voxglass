@@ -34,6 +34,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
 
     var onPlaybackEnded: (@MainActor () -> Void)?
     var onPlaybackIssue: (@MainActor (AudioEngineIssue) -> Void)?
+    var onWaitingForAudio: (@MainActor (Bool) -> Void)?
     var onItemChanged: (@MainActor () -> Void)?
     var onSilenceChanged: (@MainActor (Bool) -> Void)?
     var currentTime: TimeInterval { position }

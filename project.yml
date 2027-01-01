@@ -32,7 +32,7 @@ packages:
   # immutable revision.
   ParsoAudioEngine:
     url: https://github.com/johnarleyburns/parso-audio-engine.git
-    exactVersion: 1.2.2
+    exactVersion: 1.6.3
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation.git
     from: 0.9.20

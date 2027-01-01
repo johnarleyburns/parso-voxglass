@@ -22,6 +22,9 @@ public protocol AudioEngine: AnyObject {
     /// Reports a stall or unverified/failed playback event. Issues preserve the
     /// current chapter; only `onPlaybackEnded` may advance the queue.
     var onPlaybackIssue: (@MainActor (AudioEngineIssue) -> Void)? { get set }
+    /// True when streamed audio has run dry and the engine is waiting to carry
+    /// on by itself; false once it is playing, paused, or has given up.
+    var onWaitingForAudio: (@MainActor (Bool) -> Void)? { get set }
     var onItemChanged: (@MainActor () -> Void)? { get set }
     var onSilenceChanged: (@MainActor (Bool) -> Void)? { get set }
 
@@ -98,6 +101,8 @@ public extension AudioEngine {
 public enum AudioEngineIssue: Equatable, Sendable {
     case stalled
     case failed(String)
+    /// The connection dropped or timed out; worth reloading at the same spot.
+    case connectionFailed(String)
     /// A damaged or undecodable media packet; eligible for bounded forward recovery.
     case decodeFailed(String)
     case unverifiedEnd
@@ -126,9 +131,29 @@ public enum AudioEngineIssue: Equatable, Sendable {
             guard let underlying = current.userInfo[NSUnderlyingErrorKey] as? NSError else { break }
             current = underlying
         }
-        return isDecodeDescription(error.localizedDescription)
-            ? .decodeFailed(error.localizedDescription)
+        if isDecodeDescription(error.localizedDescription) {
+            return .decodeFailed(error.localizedDescription)
+        }
+        return isConnectionFailure(error as NSError)
+            ? .connectionFailed(error.localizedDescription)
             : .failed(error.localizedDescription)
+    }
+
+    /// AVFoundation wraps the loader's URL error, so look through the chain.
+    /// Codes, not messages: the message is in the listener's language.
+    private static func isConnectionFailure(_ error: NSError) -> Bool {
+        let codes: Set<Int> = [
+            NSURLErrorTimedOut, NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost,
+            NSURLErrorNetworkConnectionLost, NSURLErrorDNSLookupFailed,
+            NSURLErrorNotConnectedToInternet, NSURLErrorSecureConnectionFailed
+        ]
+        var current: NSError? = error
+        for _ in 0..<8 {
+            guard let candidate = current else { return false }
+            if candidate.domain == NSURLErrorDomain, codes.contains(candidate.code) { return true }
+            current = candidate.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        return false
     }
 
     private static func isDecodeDescription(_ message: String?) -> Bool {
@@ -142,7 +167,7 @@ public enum AudioEngineIssue: Equatable, Sendable {
         switch self {
         case .stalled:
             return String(localized: "Playback paused while the audio source was buffering.", bundle: .module)
-        case .failed(let message), .decodeFailed(let message):
+        case .failed(let message), .connectionFailed(let message), .decodeFailed(let message):
             return message.isEmpty ? String(localized: "The audio could not continue playing.", bundle: .module) : message
         case .unverifiedEnd:
             return String(localized: "Playback stopped before the chapter end could be verified.", bundle: .module)

@@ -45,10 +45,14 @@ final class AVPlayerAudioEngine: NSObject, AudioEngine {
     private var prefetchLoaders: [CachingResourceLoader] = []
     private var prefetchItems: [AVPlayerItem] = []
     private var stallRecoveryTask: Task<Void, Never>?
+    private var isWaitingForAudio = false {
+        didSet { if oldValue != isWaitingForAudio { onWaitingForAudio?(isWaitingForAudio) } }
+    }
     private var eqEngagedDesired = false
 
     var onPlaybackEnded: (@MainActor () -> Void)?
     var onPlaybackIssue: (@MainActor (AudioEngineIssue) -> Void)?
+    var onWaitingForAudio: (@MainActor (Bool) -> Void)?
     var onItemChanged: (@MainActor () -> Void)?
     var onSilenceChanged: (@MainActor (Bool) -> Void)? {
         get { eqProcessor.onSilenceChanged }
@@ -293,8 +297,7 @@ final class AVPlayerAudioEngine: NSObject, AudioEngine {
     }
 
     private func tearDownCurrentItem() {
-        stallRecoveryTask?.cancel()
-        stallRecoveryTask = nil
+        cancelStallRecovery()
         eqProcessor.detachAll()
         removeObservers()
         itemStatusObservers.removeAll()
@@ -327,6 +330,8 @@ final class AVPlayerAudioEngine: NSObject, AudioEngine {
     }
 
     func pause() {
+        // Otherwise the recovery would start playing again after the user paused.
+        cancelStallRecovery()
         player.pause()
     }
 
@@ -410,26 +415,35 @@ final class AVPlayerAudioEngine: NSObject, AudioEngine {
         }
     }
 
-    /// AVPlayer reports short network/route stalls as playback failures even
-    /// while the item is still healthy. Retry these transient interruptions
-    /// before surfacing an error to the user; normal streaming should never
-    /// turn a recoverable buffer refill into a playback alert.
+    /// A stalled item is still healthy: the loader reconnects and AVPlayer
+    /// refills its buffer. Wait for that, tell the listener, and only report an
+    /// issue when the audio stays away.
     private func scheduleStallRecovery(for item: AVPlayerItem) {
+        guard item === player.currentItem else { return }
         stallRecoveryTask?.cancel()
+        isWaitingForAudio = true
         stallRecoveryTask = Task { @MainActor [weak self, weak item] in
-            try? await Task.sleep(for: .milliseconds(500))
-            guard !Task.isCancelled, let self, let item,
-                  self.player.currentItem === item,
-                  item.status != .failed else { return }
-            self.configureAudioSession()
-            self.player.play()
-
-            try? await Task.sleep(for: .seconds(2))
-            guard !Task.isCancelled,
-                  self.player.currentItem === item,
-                  self.player.timeControlStatus != .playing else { return }
-            self.reportIssue(.stalled, for: item)
+            let outcome = await StallRecovery.wait(
+                isCurrent: {
+                    guard let self, let item else { return false }
+                    return self.player.currentItem === item && item.status != .failed
+                },
+                isPlaying: { self?.player.timeControlStatus == .playing },
+                nudge: {
+                    self?.configureAudioSession()
+                    self?.player.play()
+                }
+            )
+            guard !Task.isCancelled, let self else { return }
+            self.isWaitingForAudio = false
+            if outcome == .timedOut, let item { self.reportIssue(.stalled, for: item) }
         }
+    }
+
+    private func cancelStallRecovery() {
+        stallRecoveryTask?.cancel()
+        stallRecoveryTask = nil
+        isWaitingForAudio = false
     }
 
     /// Handles an end-of-playback event. AVFoundation can report
@@ -487,7 +501,7 @@ final class AVPlayerAudioEngine: NSObject, AudioEngine {
         let kind: String
         switch issue {
         case .stalled: kind = "stalled"
-        case .failed, .decodeFailed: kind = "failed"
+        case .failed, .connectionFailed, .decodeFailed: kind = "failed"
         case .unverifiedEnd: kind = "unverifiedEnd"
         }
         guard !reportedIssueKinds[key, default: []].contains(kind) else { return }
