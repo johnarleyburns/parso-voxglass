@@ -96,17 +96,24 @@ The website assets are the PNG captures resized to the existing webp dimensions:
 
 | Locale | Device | Run |
 | --- | --- | --- |
-| en | iPhone | 47729175032 |
-| en | iPad | 47729186964 |
+| en, en-GB | iPhone | 53083666198 |
+| en, en-GB | iPad | 53083667819 |
+| de, ja | iPhone | 53080528357 |
+| fr, es, it | iPhone | 53083088397 |
+| de, fr, es, it | iPad | 53083091233 |
+| pt-BR, nl, pl, fi | iPhone | 53083670138 |
+| pt-BR, nl, pl, fi | iPad | 53083671957 |
+| he, zh-Hans, zh-Hant, fa | iPhone | 53083673778 |
+| ja, he, zh-Hans, zh-Hant, fa | iPad | 53083675955 |
 | en | Watch | 47740024693 |
 | en | Add Audiobook | 47741819111 |
-| de | iPhone | 47707180228 |
-| de | iPad | 47707182794 |
 | de | Watch | 47707185239 |
 
 The artifact names are `screenshots-iphone-pair`, `screenshots-ipad-pair`,
 `screenshots-watch-pair` and `screenshots-add-book`; language captures live
-under an `en/` or `de/` subdirectory. The combined workflow artifact is
+under a subdirectory per language. One run can take several languages, such as
+`-f language=de,fr`; each uses `search` and `nowPlaying` from its marketing file.
+Publish iPhone and iPad sets and keep Watch with `-f publish_phone_and_ipad=true`. The combined workflow artifact is
 `app-store-screenshots`.
 
 ## Published in App Store Connect
