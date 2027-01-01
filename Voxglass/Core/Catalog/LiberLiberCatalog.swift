@@ -121,6 +121,27 @@ public enum LiberLiberSearch {
     }
 }
 
+/// A place in Liber Liber's A–Z title index.
+public struct LiberLiberBrowsePage: Equatable, Sendable {
+    private static let letters = "abcdefghijklmnopqrstuvwxyz".map(String.init) + ["0-9"]
+
+    private var letter: Int
+    private var page: Int
+
+    public static let first = LiberLiberBrowsePage(letter: 0, page: 1)
+
+    var path: String {
+        let index = "opere/libri/opere-\(Self.letters[letter])"
+        return page == 1 ? index : "\(index)/page/\(page)"
+    }
+
+    var nextInLetter: LiberLiberBrowsePage { .init(letter: letter, page: page + 1) }
+
+    var nextLetter: LiberLiberBrowsePage? {
+        letter + 1 < Self.letters.count ? .init(letter: letter + 1, page: 1) : nil
+    }
+}
+
 public enum LiberLiberError: Error, LocalizedError, Equatable, Sendable {
     case invalidResponse
     case noPlayableAudio
@@ -208,6 +229,30 @@ public struct LiberLiberClient: @unchecked Sendable {
             .map { $0 }
     }
 
+    /// One page of the site's own A–Z title index, and where the next starts.
+    /// A letter without a page is skipped.
+    public func browseTextBooks(
+        from start: LiberLiberBrowsePage
+    ) async throws -> (books: [LiberLiberBook], next: LiberLiberBrowsePage?) {
+        var page: LiberLiberBrowsePage? = start
+        while let current = page {
+            let url = baseURL.appendingPathComponent(current.path, isDirectory: true)
+            let (data, response) = try await session.data(for: request(for: url))
+            guard let http = response as? HTTPURLResponse,
+                  (200..<300).contains(http.statusCode) || http.statusCode == 404 else {
+                throw LiberLiberError.invalidResponse
+            }
+            let html = http.statusCode == 404 ? "" : String(decoding: data, as: UTF8.self)
+            let next = html.contains(current.nextInLetter.path + "/")
+                ? current.nextInLetter
+                : current.nextLetter
+            let books = Self.parseTitleIndexHTML(html)
+            if !books.isEmpty { return (books, next) }
+            page = next
+        }
+        return ([], nil)
+    }
+
     public func detail(for book: LiberLiberBook) async throws -> LiberLiberDetail {
         let (data, response) = try await session.data(for: request(for: book.url))
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
@@ -285,6 +330,30 @@ public struct LiberLiberClient: @unchecked Sendable {
         }
         return byURL.values.sorted {
             fold($0.title) < fold($1.title)
+        }
+    }
+
+    /// The A–Z index links each title to /autori/autori-x/<author>/<work>/.
+    static func parseTitleIndexHTML(_ html: String) -> [LiberLiberBook] {
+        let pattern = #"(?is)<a[^>]+href="([^"]*/autori/autori-[^"/]+/[^"/]+/[^"/]+/)"[^>]*>(.*?)</a>"#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+        let range = NSRange(html.startIndex..<html.endIndex, in: html)
+        var seen: Set<String> = []
+        return regex.matches(in: html, range: range).compactMap { match in
+            guard let hrefRange = Range(match.range(at: 1), in: html),
+                  let titleRange = Range(match.range(at: 2), in: html),
+                  let url = URL(string: String(html[hrefRange])),
+                  !url.path.hasSuffix("-audiolibro"),
+                  seen.insert(url.path).inserted else { return nil }
+            let title = cleanTitle(String(html[titleRange]), isAudio: false)
+            guard !title.isEmpty else { return nil }
+            return LiberLiberBook(
+                id: url.path,
+                title: title,
+                author: displayAuthor(from: url),
+                url: url,
+                hasAudio: false
+            )
         }
     }
 
@@ -422,6 +491,12 @@ public final class LiberLiberStore {
 
     public func searchTextBooks(_ query: String, limit: Int = 50) async -> [LiberLiberBook] {
         (try? await client.searchTextBooks(query, limit: limit)) ?? []
+    }
+
+    public func browseTextBooks(
+        from page: LiberLiberBrowsePage
+    ) async throws -> (books: [LiberLiberBook], next: LiberLiberBrowsePage?) {
+        try await client.browseTextBooks(from: page)
     }
 
     public func searchAll(_ query: String, limit: Int = 50) async -> [LiberLiberBook] {
