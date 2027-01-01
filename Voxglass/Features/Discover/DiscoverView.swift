@@ -252,7 +252,11 @@ struct BrowseView: View {
         }
         #if DEBUG
         .task {
-            guard let query = ScreenshotAutomation.searchQuery else { return }
+            guard let query = ScreenshotAutomation.searchQuery else {
+                // Localized store shots browse LibriVox instead of searching.
+                if ScreenshotAutomation.findLibriVoxOnly { await runSearch() }
+                return
+            }
             catalogStore.query = query
             await runSearch()
         }

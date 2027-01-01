@@ -104,7 +104,7 @@ DE_HOME = {
     "My Books": "Meine Bücher",
     "Your library, progress and offline copies.": "Deine Bibliothek, Fortschritt und Offline-Kopien.",
     "Find": "Finden",
-    "Search LibriVox and Project Gutenberg.": "Durchsuche LibriVox und Project Gutenberg.",
+    "Search your books and every catalog at once, or browse one catalog.": "Durchsuche deine Bücher und alle Kataloge auf einmal oder stöbere in einem Katalog.",
     "Settings": "Einstellungen",
     "Playback, library, languages and privacy.": "Wiedergabe, Bibliothek, Sprachen und Datenschutz.",
     "Support": "Unterstützen",
@@ -826,7 +826,7 @@ def rebuild_rails(
     settings = strings.get("Settings", "Settings")
     cover_subtitle = strings.get("Cover, chapter, scrubber and transport.", "Cover, chapter, scrubber and transport.")
     books_subtitle = strings.get("Your library, progress and offline copies.", "Your library, progress and offline copies.")
-    find_subtitle = strings.get("Search LibriVox and Project Gutenberg.", "Search LibriVox and Project Gutenberg.")
+    find_subtitle = strings.get("Search your books and every catalog at once, or browse one catalog.", "Search your books and every catalog at once, or browse one catalog.")
     settings_subtitle = strings.get("Playback, library, languages and privacy.", "Playback, library, languages and privacy.")
     dark_rail = soup.select_one("#screens .shot-rail")
     if dark_rail:

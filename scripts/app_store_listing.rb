@@ -578,7 +578,9 @@ def apply_listing(
 
   unless metadata_only
     if display_type
-      apply_display_type(api, localization, display_type, screenshots_dir, locale)
+      display_type.split(",").each do |type|
+        apply_display_type(api, localization, type, screenshots_dir, locale)
+      end
     else
       file_list.each do |type, files|
         set = ensure_set(api, localization, type)
