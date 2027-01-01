@@ -1882,8 +1882,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/johnarleyburns/parso-audio-engine.git";
 			requirement = {
-				kind = revision;
-				revision = 2733eb5a91e0437d1a54350f79524f1a21a12202;
+				kind = exactVersion;
+				version = 1.6.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
