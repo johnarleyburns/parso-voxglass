@@ -22,9 +22,11 @@
 #   --mode localized-pairs (or iphone-pair, ipad-pair, watch-pair) to capture
 #   light and dark for one device in the same job.
 #
-# `--language` captures one app language into an output subdirectory. The
-# `--languages` form builds once and loops the capture sequence over every
-# comma-separated app language. `--localized-only` captures the four screens
+# `--language` captures one app language into an output subdirectory. It also
+# takes a comma-separated list: the app is built once and reinstalled for each
+# language, so seeded libraries never mix. Without --search or --now-playing,
+# each language uses `search` and `nowPlaying` from marketing/<locale>.json.
+# `--localized-only` captures the four screens
 # used by localized App Store listings (Now Playing, My Books, Find, Settings)
 # and skips the Language-dependent "Your reading" summary.
 #
@@ -41,6 +43,8 @@ capture_add_book=0
 output_dir="$(cd "$ROOT/.." && pwd)/voxglass-screenshots"
 search_query="Alice in Wonderland"
 now_playing_title="Art of War"
+search_given=0
+now_playing_given=0
 language_list=""
 localized_only=0
 derived_data="${VOXGLASS_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshots}"
@@ -54,8 +58,8 @@ while [ "$#" -gt 0 ]; do
   case "$1" in
     --mode) mode="$2"; shift 2 ;;
     --output) output_dir="$2"; shift 2 ;;
-    --search) search_query="$2"; shift 2 ;;
-    --now-playing) now_playing_title="$2"; shift 2 ;;
+    --search) search_query="$2"; search_given=1; shift 2 ;;
+    --now-playing) now_playing_title="$2"; now_playing_given=1; shift 2 ;;
     --language) language_list="$2"; shift 2 ;;
     --languages) language_list="$2"; shift 2 ;;
     --localized-only) localized_only=1; shift ;;
@@ -70,7 +74,8 @@ run_screenshot_mode() {
   if [ -n "$language_list" ]; then
     args+=(--language "$language_list")
   fi
-  args+=(--search "$search_query" --now-playing "$now_playing_title")
+  if [ "$search_given" = 1 ]; then args+=(--search "$search_query"); fi
+  if [ "$now_playing_given" = 1 ]; then args+=(--now-playing "$now_playing_title"); fi
   if [ "$localized_only" = 1 ]; then
     args+=(--localized-only)
   fi
@@ -191,11 +196,41 @@ set_language_args() {
     -AppleLanguages "($language)"
     -AppleLocale "$locale"
   )
-  # Hebrew's marketing Find screen should show the new Project Ben-Yehuda
-  # library. Every other localized capture stays LibriVox-only so an English
-  # Gutenberg result cannot leak into the shot.
-  if [ "$language" != "he" ] && [ "$language" != "zh-Hans" ] && [ "$language" != "zh-Hant" ] && [ "$language" != "fa" ]; then
-    LAUNCH_LANGUAGE_ARGS+=( -VoxglassScreenshotFindLibriVoxOnly 1 )
+  # English searches every catalog, so Find shows My Books above the results.
+  # Hebrew, Chinese and Persian search their own library. Every other language
+  # browses LibriVox, which fills the screen without English text in the shot.
+  case "$language" in
+    en|en-GB|he|zh-Hans|zh-Hant|fa) ;;
+    *) LAUNCH_LANGUAGE_ARGS+=( -VoxglassScreenshotFindLibriVoxOnly 1 ) ;;
+  esac
+}
+
+# Prints `search` or `nowPlaying` for one app language.
+store_value() {
+  python3 - "$1" "$2" <<'PY'
+import glob, json, sys
+language, field = sys.argv[1:]
+# The Persian site has no App Store listing of its own.
+values = {"fa": {"search": "حافظ", "nowPlaying": "The Rubaiyat of Omar Khayyám (Whinfield)"}}
+for path in glob.glob("marketing/*.json"):
+    with open(path, encoding="utf-8") as handle:
+        listing = json.load(handle)
+    if "language" in listing:
+        values[listing["language"]] = listing
+print(values.get(language, {}).get(field, ""))
+PY
+}
+
+set_store_queries() {
+  local language="$1" value
+  if [ "$language" = "__default__" ]; then return; fi
+  if [ "$search_given" = 0 ]; then
+    value="$(store_value "$language" search)"
+    if [ -n "$value" ]; then search_query="$value"; fi
+  fi
+  if [ "$now_playing_given" = 0 ]; then
+    value="$(store_value "$language" nowPlaying)"
+    if [ -n "$value" ]; then now_playing_title="$value"; fi
   fi
 }
 
@@ -410,64 +445,77 @@ case "$base_mode" in
       exit 0
     fi
 
-    # Language isolation: a localized seed imports only that language, so a
-    # single simulator run must not mix languages. The workflow fans out one
-    # run per language instead.
-    if [ "${#language_codes[@]}" -gt 1 ]; then
-      echo "Localized screenshots require one language per run for language isolation." >&2
+    if [ "$base_mode" = "carplay" ] && [ "${#language_codes[@]}" -gt 1 ]; then
+      echo "CarPlay screenshots take one language per run." >&2
       exit 2
-    fi
-    selected_language="${language_codes[0]}"
-    set_language_args "$selected_language"
-    if [ "$base_mode" != "carplay" ]; then
-      set_simulator_language "$udid" "$selected_language"
     fi
 
     build_and_install_ios "$udid" "$prefix"
-    echo "Seeding library and listening history"
-    seed_ios "$udid"
-
-    if [ "$base_mode" = "carplay" ]; then
-      capture_ios "$udid" "$prefix" "carplay-full" 6 \
-        -VoxglassInitialTab listen -VoxglassCarPlayScreenshot 1
-      sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
-        --out "$output_dir/$prefix-preview.png" >/dev/null
-      echo "Captured $output_dir/$prefix-preview.png (1920x1080)"
-    elif [ "$capture_add_book" = 1 ]; then
-      capture_prefix="$(capture_prefix_for "$selected_language")"
-      capture_ios "$udid" "$capture_prefix" "add-book" 15 \
-        -VoxglassInitialTab library -VoxglassScreenshotAddBook 1
-    else
-      capture_prefix="$(capture_prefix_for "$selected_language")"
-      if [ "$localized_only" = 1 ]; then
-        # A localized seed imports many catalog items. The library and
-        # settings surfaces need longer than the old five-second delay to
-        # finish their first paint after that import.
-        capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
-        capture_ios "$udid" "$capture_prefix" "find" 30 \
-          -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-        capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
-          VoxglassScreenshotNowPlayingReady 45 \
-          -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
-        capture_ios "$udid" "$capture_prefix" "settings" 15 \
-          -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
-      else
-        capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
-        capture_ios "$udid" "$capture_prefix" "find" 30 \
-          -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
-        # The Listen shelf includes the generated "Your reading" summary; give
-        # the on-device model enough time to replace its loading state before
-        # the screenshot is taken.
-        capture_ios "$udid" "$capture_prefix" "listen" 30 -VoxglassInitialTab listen
-        capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
-          VoxglassScreenshotNowPlayingReady 45 \
-          -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
-        capture_ios "$udid" "$capture_prefix" "settings" 15 \
-          -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
-        capture_ios "$udid" "$capture_prefix" "purchase" 12 \
-          -VoxglassInitialTab listen -VoxglassScreenshotSettings 1 -VoxglassScreenshotPurchase 1
+    ios_app="$derived_data/Build/Products/Debug-iphonesimulator/Voxglass.app"
+    installed_language=""
+    for selected_language in "${language_codes[@]}"; do
+      # A localized seed imports only that language. Start every language from a
+      # clean app container so libraries never mix.
+      if [ -n "$installed_language" ]; then
+        xcrun simctl uninstall "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
+        xcrun simctl install "$udid" "$ios_app"
       fi
-    fi
+      installed_language="$selected_language"
+      set_language_args "$selected_language"
+      set_store_queries "$selected_language"
+      if [ "$base_mode" != "carplay" ]; then
+        set_simulator_language "$udid" "$selected_language"
+      fi
+      echo "Seeding library and listening history for $selected_language"
+      seed_ios "$udid"
+
+      if [ "$base_mode" = "carplay" ]; then
+        capture_ios "$udid" "$prefix" "carplay-full" 6 \
+          -VoxglassInitialTab listen -VoxglassCarPlayScreenshot 1
+        sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
+          --out "$output_dir/$prefix-preview.png" >/dev/null
+        echo "Captured $output_dir/$prefix-preview.png (1920x1080)"
+      elif [ "$capture_add_book" = 1 ]; then
+        capture_prefix="$(capture_prefix_for "$selected_language")"
+        capture_ios "$udid" "$capture_prefix" "add-book" 15 \
+          -VoxglassInitialTab library -VoxglassScreenshotAddBook 1
+      else
+        capture_prefix="$(capture_prefix_for "$selected_language")"
+        if [ "$localized_only" = 1 ]; then
+          # A localized seed imports many catalog items. The library and
+          # settings surfaces need longer than the old five-second delay to
+          # finish their first paint after that import.
+          capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
+          find_args=(-VoxglassInitialTab find)
+          case " ${LAUNCH_LANGUAGE_ARGS[*]-} " in
+            *" -VoxglassScreenshotFindLibriVoxOnly "*) ;;
+            *) find_args+=(-VoxglassScreenshotSearch "$search_query") ;;
+          esac
+          capture_ios "$udid" "$capture_prefix" "find" 30 "${find_args[@]}"
+          capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
+            VoxglassScreenshotNowPlayingReady 45 \
+            -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+          capture_ios "$udid" "$capture_prefix" "settings" 15 \
+            -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
+        else
+          capture_ios "$udid" "$capture_prefix" "my-books" 15 -VoxglassInitialTab library
+          capture_ios "$udid" "$capture_prefix" "find" 30 \
+            -VoxglassInitialTab find -VoxglassScreenshotSearch "$search_query"
+          # The Listen shelf includes the generated "Your reading" summary; give
+          # the on-device model enough time to replace its loading state before
+          # the screenshot is taken.
+          capture_ios "$udid" "$capture_prefix" "listen" 30 -VoxglassInitialTab listen
+          capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
+            VoxglassScreenshotNowPlayingReady 45 \
+            -VoxglassInitialTab listen -VoxglassScreenshotNowPlaying "$now_playing_title"
+          capture_ios "$udid" "$capture_prefix" "settings" 15 \
+            -VoxglassInitialTab listen -VoxglassScreenshotSettings 1
+          capture_ios "$udid" "$capture_prefix" "purchase" 12 \
+            -VoxglassInitialTab listen -VoxglassScreenshotSettings 1 -VoxglassScreenshotPurchase 1
+        fi
+      fi
+
+    done
 
     xcrun simctl terminate "$udid" guru.parso.voxglass >/dev/null 2>&1 || true
     ;;

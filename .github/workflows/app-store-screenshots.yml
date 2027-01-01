@@ -29,7 +29,7 @@ on:
           - carplay-light
           - carplay-dark
       language:
-        description: App language for localized screenshots (for example de)
+        description: App language or comma-separated languages (for example de or de,fr)
         required: false
       search:
         description: Search query for the Find screenshot (use the target language)
@@ -85,6 +85,11 @@ on:
         default: false
       publish_ipad_only:
         description: Update only the iPad screenshot set, keeping iPhone and Watch
+        required: false
+        type: boolean
+        default: false
+      publish_phone_and_ipad:
+        description: Update the iPhone and iPad screenshot sets, keeping Watch
         required: false
         type: boolean
         default: false
@@ -156,7 +161,7 @@ jobs:
     # The xcode-27 image ships iOS/watchOS simulator runtimes preinstalled;
     # standard macos-15 images do not, and xlarge runners are billing-blocked.
     runs-on: ${{ inputs.runner_label || 'xcode-27' }}
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -284,6 +289,7 @@ jobs:
           METADATA: ${{ inputs.publish_metadata }}
           LOCALIZED: ${{ inputs.publish_localized }}
           IPAD_ONLY: ${{ inputs.publish_ipad_only }}
+          PHONE_AND_IPAD: ${{ inputs.publish_phone_and_ipad }}
           SCREENSHOTS_ONLY: ${{ inputs.publish_screenshots_only }}
           METADATA_ONLY: ${{ inputs.publish_metadata_only }}
         run: |
@@ -294,6 +300,7 @@ jobs:
           if [ -n "$METADATA" ]; then args+=(--metadata "$METADATA"); fi
           if [ "$LOCALIZED" = "true" ]; then args+=(--localized); fi
           if [ "$IPAD_ONLY" = "true" ]; then args+=(--display-type APP_IPAD_PRO_3GEN_129); fi
+          if [ "$PHONE_AND_IPAD" = "true" ]; then args+=(--display-type APP_IPHONE_67,APP_IPAD_PRO_3GEN_129); fi
           if [ "$SCREENSHOTS_ONLY" = "true" ]; then args+=(--screenshots-only); fi
           if [ "$METADATA_ONLY" = "true" ]; then args+=(--metadata-only); fi
           ruby scripts/app_store_listing.rb "${args[@]}"
