@@ -1126,7 +1126,7 @@ public final class PlaybackCoordinator {
         bridge.runWithBackgroundTask { [weak self] in
             await self?.persistCurrentPosition(reason: .pause)
         }
-        updateNowPlayingInfo()
+        updateNowPlayingInfo(paused: true)
     }
 
     /// Applies both halves of a book's Read with AI voice choice. The
@@ -2505,7 +2505,8 @@ public final class PlaybackCoordinator {
         }
         bridge.runWithBackgroundTask { [weak self] in
             await self?.persistCurrentPosition(reason: .interruption)
-            self?.updateNowPlayingInfo()
+            guard let self else { return }
+            self.updateNowPlayingInfo(paused: self.currentSession?.isPlaying != true)
         }
     }
 
@@ -2531,13 +2532,15 @@ public final class PlaybackCoordinator {
         updateNowPlayingInfo()
     }
 
-    private func updateNowPlayingInfo() {
+    /// `paused` overrides the engine, which may still be winding down when a
+    /// pause is published. Nothing corrects the lock screen afterwards.
+    private func updateNowPlayingInfo(paused: Bool = false) {
         guard let session = currentSession else {
             bridge.updateLockScreen(nowPlaying: nil)
             return
         }
         let currentTime = isEngineLoaded ? relativeEngineTime(for: session) : session.position
-        let isPlaying = isEngineLoaded && engine.isPlaying
+        let isPlaying = !paused && isEngineLoaded && engine.isPlaying
         // While unloaded, the engine reports 0/paused; the session is the truth,
         // so the lock screen matches the miniplayer.
         let info = Self.nowPlayingInfo(
