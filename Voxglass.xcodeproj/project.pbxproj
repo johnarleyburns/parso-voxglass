@@ -1883,7 +1883,7 @@
 			repositoryURL = "https://github.com/johnarleyburns/parso-audio-engine.git";
 			requirement = {
 				kind = exactVersion;
-				version = 1.2.2;
+				version = 1.6.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

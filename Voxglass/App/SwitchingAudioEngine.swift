@@ -17,6 +17,7 @@ final class SwitchingAudioEngine: AudioEngine {
     }
     var onPlaybackEnded: (@MainActor () -> Void)? { didSet { wire(audio); wire(speech) } }
     var onPlaybackIssue: (@MainActor (AudioEngineIssue) -> Void)? { didSet { wire(audio); wire(speech) } }
+    var onWaitingForAudio: (@MainActor (Bool) -> Void)? { didSet { wire(audio); wire(speech) } }
     var onItemChanged: (@MainActor () -> Void)? { didSet { wire(audio); wire(speech) } }
     var onSilenceChanged: (@MainActor (Bool) -> Void)? { didSet { wire(audio); wire(speech) } }
     var currentTime: TimeInterval { active.currentTime }; var duration: TimeInterval? { active.duration }
@@ -49,6 +50,7 @@ final class SwitchingAudioEngine: AudioEngine {
     private func wire(_ engine: any AudioEngine) {
         engine.onPlaybackEnded = { [weak self] in self?.onPlaybackEnded?() }
         engine.onPlaybackIssue = { [weak self] issue in self?.onPlaybackIssue?(issue) }
+        engine.onWaitingForAudio = { [weak self] waiting in self?.onWaitingForAudio?(waiting) }
         engine.onItemChanged = { [weak self] in self?.onItemChanged?() }
         engine.onSilenceChanged = { [weak self] value in self?.onSilenceChanged?(value) }
     }
