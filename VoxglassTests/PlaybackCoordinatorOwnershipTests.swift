@@ -234,6 +234,26 @@ import Foundation
         #expect(h.coordinator.playbackPhase == .playing)
     }
 
+    /// A failure late in a long book must say which chapter it happened in.
+    @Test func playbackErrorMessageNamesTheChapter() async {
+        let h = makeHarness()
+        let bookID = UUID()
+        let chapter = Chapter(
+            bookID: bookID, title: "61 - Chapter 32 Of Title by Testament", index: 0, duration: 100,
+            localURL: URL(fileURLWithPath: "/tmp/\(bookID.uuidString).mp3")
+        )
+        #expect(h.coordinator.playbackErrorMessage == nil)
+        h.coordinator.selectAndPlay(BookWithChapters(
+            book: Book(id: bookID, title: "Commentaries", authors: ["A"], sourceID: UUID()),
+            chapters: [chapter]
+        ))
+        await waitUntil { h.coordinator.playbackPhase == .playing }
+        #expect(h.coordinator.playbackErrorMessage == nil)
+        h.engine.firePlaybackIssue(.failed("The audio stopped unexpectedly."))
+        #expect(h.coordinator.playbackErrorMessage
+            == "Ch. 32 · Of Title by Testament\n\nThe audio stopped unexpectedly.")
+    }
+
     @Test func staleEngineIssueCannotMutateNewerSession() async {
         let h = makeHarness()
         let a = makeBook(title: "A"), b = makeBook(title: "B")

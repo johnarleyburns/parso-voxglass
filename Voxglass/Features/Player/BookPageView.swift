@@ -285,7 +285,7 @@ struct BookPageView: View {
                 playback.playbackError = nil
             }
         } message: {
-            Text(playback.playbackError ?? "")
+            Text(playback.playbackErrorMessage ?? "")
         }
         .alert("Install a Voice", isPresented: missingReadWithAIVoiceBinding) {
             Button("OK", role: .cancel) { missingReadWithAIVoiceLanguage = nil }
@@ -602,8 +602,8 @@ struct BookPageView: View {
                         .voxFont(.footnote)
                         .foregroundStyle(Palette.brass)
                 }
-                chapterLine(resolved)
             }
+            chapterLine(resolved)
         }
         .padding(.horizontal, 16)
         .accessibilityIdentifier("nowplaying.title")
@@ -691,10 +691,15 @@ struct BookPageView: View {
             let display = displayTitles[session.chapter.id]
             VStack(spacing: 2) {
                 Text(display?.compactLine ?? session.chapter.title)
-                    .voxFont(.caption)
+                    .voxFont(presentationContext == .nowPlayingSheet ? .footnote : .caption)
                     .foregroundStyle(Palette.ink3)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
                     .contentTransition(.opacity)
-                if let narratorLine = NarratorDisplay.chapterLine(chapter: session.chapter, bookNarrators: resolved.book.narrators) {
+                    .accessibilityIdentifier("nowplaying.chapter")
+                // The Now Playing sheet already names this chapter's narrator.
+                if presentationContext != .nowPlayingSheet,
+                   let narratorLine = NarratorDisplay.chapterLine(chapter: session.chapter, bookNarrators: resolved.book.narrators) {
                     Text(narratorLine)
                         .voxFont(.caption2)
                         .foregroundStyle(Palette.ink3.opacity(0.8))

@@ -70,8 +70,10 @@ public enum ChapterDisplayTitles {
         value = value.replacingOccurrences(of: #"(?i)\b(?:Pt\.?|Part|Book|Bk\.?)\s*(?:[0-9]+|[IVXLCDM]+)\s*,?\s*"#, with: "", options: .regularExpression)
         value = value.replacingOccurrences(of: #"(?i)\b(?:Ch\.?|Chapter|Chap\.?)\s*(?:[0-9]+|[IVXLCDM]+)\s*:?\s*"#, with: "", options: .regularExpression)
         value = value.replacingOccurrences(of: #"(?i)\(\s*(?:Section|Sec\.?|Part|Pt\.?)\s+[0-9]+\s*\)"#, with: "", options: .regularExpression)
-        return Parsed(part: part, chapter: chapter, section: section, name: value.trimmingCharacters(in: .whitespacesAndNewlines))
+        return Parsed(part: part, chapter: chapter, section: section, name: value.trimmingCharacters(in: separators))
     }
+
+    private static let separators = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "-–—"))
 
     private static func capture(_ pattern: String, _ value: String) -> String? {
         guard let regex = try? NSRegularExpression(pattern: pattern), let match = regex.firstMatch(in: value, range: NSRange(value.startIndex..., in: value)), match.numberOfRanges > 1,
