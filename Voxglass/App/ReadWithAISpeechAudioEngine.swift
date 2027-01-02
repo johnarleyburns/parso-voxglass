@@ -25,7 +25,16 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     private var preferredVoice = ReadWithAIVoicePreference.automatic
     /// The book's source language, used to choose an installed voice instead
     /// of falling back to the interface language.
-    private var preferredLanguage: String?
+    private var preferredLanguage: String? {
+        didSet {
+            // The reading pace depends on the language, so a language learned
+            // after loading changes the length, and the time of the same place.
+            guard oldValue != preferredLanguage, !text.isEmpty, estimatedDuration != nil else { return }
+            let offset = Self.characterOffset(in: text, at: position, language: oldValue)
+            estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, language: preferredLanguage)
+            position = Self.time(forCharacterOffset: offset, language: preferredLanguage)
+        }
+    }
     /// Delegate callbacks can arrive after `stopSpeaking(at: .immediate)`.
     /// Keep the exact utterance identity so a canceled voice never completes
     /// the newly-created voice's chapter.
@@ -79,6 +88,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         defer { lease?.release() }
         guard url.pathExtension == "voxtext" else { throw AudioEngineError.unplayableAudio }
         stopImmediately()
+        estimatedDuration = nil
         text = try String(contentsOf: url, encoding: .utf8)
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AudioEngineError.unplayableAudio }
         // First-preview imports can reach the engine before BookPageView has
