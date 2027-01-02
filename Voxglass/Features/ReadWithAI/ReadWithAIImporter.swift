@@ -55,7 +55,8 @@ enum ReadWithAIImporter {
                 title: section.heading?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
                     ?? "Chapter \(chapters.count + 1)",
                 textURL: url,
-                estimatedDuration: ReadWithAIDurationEstimate.duration(for: text, language: document.language)
+                estimatedDuration: ReadWithAIDurationEstimate.duration(
+                    for: text, language: document.language ?? ReadWithAILanguage.detect(in: text))
             ))
         }
 
@@ -69,7 +70,8 @@ enum ReadWithAIImporter {
             try text.write(to: url, atomically: true, encoding: .utf8)
             chapters = [ReadWithAIChapterImport(
                 title: "Book", textURL: url,
-                estimatedDuration: ReadWithAIDurationEstimate.duration(for: text, language: document.language)
+                estimatedDuration: ReadWithAIDurationEstimate.duration(
+                    for: text, language: document.language ?? ReadWithAILanguage.detect(in: text))
             )]
         }
 

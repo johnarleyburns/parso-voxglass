@@ -1177,7 +1177,10 @@ public final class LibraryRepository: @unchecked Sendable {
         )
         return request.chapters.enumerated().map { index, item in
             let estimated = item.estimatedDuration ?? (try? String(contentsOf: item.textURL, encoding: .utf8))
-                .map { ReadWithAIDurationEstimate.duration(for: $0, language: request.language) }
+                .map {
+                    ReadWithAIDurationEstimate.duration(
+                        for: $0, language: request.language ?? ReadWithAILanguage.detect(in: $0))
+                }
             return Chapter(
                 id: reusable[item.title]?.id ?? UUID(),
                 bookID: bookID,
@@ -1281,7 +1284,8 @@ public final class LibraryRepository: @unchecked Sendable {
             else { continue }
             try await database.execute(
                 "UPDATE chapters SET duration_seconds = ? WHERE id = ? AND duration_seconds IS NULL",
-                [.double(ReadWithAIDurationEstimate.duration(for: text)), .string(id)]
+                [.double(ReadWithAIDurationEstimate.duration(
+                    for: text, language: ReadWithAILanguage.detect(in: text))), .string(id)]
             )
             updated += 1
         }
