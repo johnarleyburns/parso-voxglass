@@ -127,6 +127,7 @@ import Foundation
         await coordinator.play(book)
 
         engine.currentTime = 120
+        engine.duration = 45 // what the engine reports once the second chapter loads
         engine.lastEndPosition = 120
         engine.lastEndDuration = 120
         engine.lastEndWasVerified = true
@@ -142,6 +143,53 @@ import Foundation
         // progress task must own the new generation and update the scrubber.
         await waitUntil { coordinator.playhead == 12 }
         #expect(coordinator.playhead == 12)
+    }
+
+    /// Read with AI chapters were cut short when the estimated length ran out
+    /// before the voice did: at slow speeds, and in Chinese imports that did
+    /// not state their language.
+    @Test func spokenChapterEndsOnlyWhenTheVoiceFinishes() async {
+        let bookID = UUID()
+        let chapters = (0..<2).map { index in
+            Chapter(
+                bookID: bookID, title: "Ch \(index)", index: index, duration: 100,
+                localURL: URL(fileURLWithPath: "/tmp/\(bookID.uuidString)-\(index).voxtext")
+            )
+        }
+        let book = BookWithChapters(
+            book: Book(id: bookID, title: "Spoken", authors: [], sourceID: UUID()), chapters: chapters)
+        let (coordinator, engine) = await makeCoordinator(seeding: book)
+        engine.duration = 311
+        await coordinator.play(book)
+
+        engine.currentTime = 150
+        await coordinator.tickProgress()
+        #expect(coordinator.currentSession?.chapter.id == chapters[0].id)
+        #expect(coordinator.playhead == 150)
+        #expect(coordinator.playheadDuration == 311)
+        #expect(coordinator.currentSession?.duration == 311)
+
+        engine.currentTime = 311
+        await coordinator.tickProgress()
+        #expect(coordinator.currentSession?.chapter.id == chapters[0].id)
+
+        engine.lastEndPosition = 311
+        engine.lastEndDuration = 311
+        engine.lastEndWasVerified = true
+        engine.firePlaybackEnded()
+        await waitUntil { coordinator.currentSession?.chapter.id == chapters[1].id }
+        #expect(coordinator.currentSession?.chapter.id == chapters[1].id)
+    }
+
+    /// The speech engine is app code without a host test target: its clock must
+    /// stay in normal-speed time, like the stored chapter lengths.
+    @Test func speechPositionsAreNotScaledByTheSpeed() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Voxglass/App/ReadWithAISpeechAudioEngine.swift")
+        let source = try String(contentsOf: url, encoding: .utf8)
+        #expect(source.contains("charactersPerSecond(language: language)"))
+        #expect(!source.contains("charactersPerSecond(rate:"))
+        #expect(!source.contains("duration(for: text, rate:"))
     }
 
     @Test func unverifiedEndDoesNotAdvance() async {

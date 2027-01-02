@@ -25,7 +25,16 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     private var preferredVoice = ReadWithAIVoicePreference.automatic
     /// The book's source language, used to choose an installed voice instead
     /// of falling back to the interface language.
-    private var preferredLanguage: String?
+    private var preferredLanguage: String? {
+        didSet {
+            // The reading pace depends on the language, so a language learned
+            // after loading changes the length, and the time of the same place.
+            guard oldValue != preferredLanguage, !text.isEmpty, estimatedDuration != nil else { return }
+            let offset = Self.characterOffset(in: text, at: position, language: oldValue)
+            estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, language: preferredLanguage)
+            position = Self.time(forCharacterOffset: offset, language: preferredLanguage)
+        }
+    }
     /// Delegate callbacks can arrive after `stopSpeaking(at: .immediate)`.
     /// Keep the exact utterance identity so a canceled voice never completes
     /// the newly-created voice's chapter.
@@ -79,6 +88,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         defer { lease?.release() }
         guard url.pathExtension == "voxtext" else { throw AudioEngineError.unplayableAudio }
         stopImmediately()
+        estimatedDuration = nil
         text = try String(contentsOf: url, encoding: .utf8)
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AudioEngineError.unplayableAudio }
         // First-preview imports can reach the engine before BookPageView has
@@ -89,9 +99,9 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
             preferredLanguage = ReadWithAILanguage.detect(in: text)
         }
         activeVoiceIdentifier = nil
-        estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, rate: activeRate, language: preferredLanguage)
+        estimatedDuration = ReadWithAIDurationEstimate.duration(for: text, language: preferredLanguage)
         position = min(max(0, startTime), estimatedDuration ?? startTime)
-        utteranceStart = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
+        utteranceStart = Self.characterOffset(in: text, at: position, language: preferredLanguage)
         lastEndPosition = 0
         lastEndDuration = estimatedDuration
         lastEndWasVerified = false
@@ -121,7 +131,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     @discardableResult
     func restartReadWithAIVoice() -> Bool {
         guard !text.isEmpty, synthesizer.isSpeaking else { return false }
-        let offset = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
+        let offset = Self.characterOffset(in: text, at: position, language: preferredLanguage)
         _ = synthesizer.pauseSpeaking(at: .immediate)
         stopImmediately()
         speak(from: offset)
@@ -139,7 +149,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
                 // (and thus its original voice). Recreate the remainder at the
                 // current word boundary so a newly chosen voice takes effect
                 // on the very next Play press.
-                let offset = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
+                let offset = Self.characterOffset(in: text, at: position, language: preferredLanguage)
                 stopImmediately()
                 speak(from: offset, voice: selectedVoice)
                 return
@@ -147,7 +157,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
             configureAudioSession()
             speaking = true
             if !synthesizer.continueSpeaking() {
-                let offset = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
+                let offset = Self.characterOffset(in: text, at: position, language: preferredLanguage)
                 stopImmediately()
                 speak(from: offset, voice: selectedVoice)
             }
@@ -165,7 +175,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     }
     func seek(to position: TimeInterval) async {
         self.position = min(max(0, position), estimatedDuration ?? position)
-        utteranceStart = Self.characterOffset(in: text, at: self.position, rate: activeRate, language: preferredLanguage)
+        utteranceStart = Self.characterOffset(in: text, at: self.position, language: preferredLanguage)
         let resume = speaking
         stopImmediately()
         if resume { speak(from: utteranceStart) }
@@ -209,7 +219,8 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange, utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }
         let offset = utteranceStart + characterRange.location
-        position = Self.time(forCharacterOffset: offset, rate: activeRate, language: preferredLanguage)
+        let time = Self.time(forCharacterOffset: offset, language: preferredLanguage)
+        position = min(time, estimatedDuration ?? time)
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) {
@@ -226,7 +237,7 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
         guard utterance === activeUtterance else { return }
         activeUtterance = nil
         speaking = false
-        utteranceStart = Self.characterOffset(in: text, at: position, rate: activeRate, language: preferredLanguage)
+        utteranceStart = Self.characterOffset(in: text, at: position, language: preferredLanguage)
     }
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }
@@ -265,22 +276,23 @@ final class ReadWithAISpeechAudioEngine: NSObject, AudioEngine, @preconcurrency 
     ) -> String {
         ReadWithAIVoiceCatalog.displayName(for: preference, language: language)
     }
+    // Positions are in normal-speed time, as AVPlayer reports them and as
+    // chapter durations are stored. Scaling them by the speed made a slowed
+    // chapter reach its "end" while text was still unread.
     private static func characterOffset(
         in text: String,
         at time: TimeInterval,
-        rate: Float,
         language: String?
     ) -> Int {
-        let cps = ReadWithAIDurationEstimate.charactersPerSecond(rate: rate, language: language)
+        let cps = ReadWithAIDurationEstimate.charactersPerSecond(language: language)
         return min(text.count, max(0, Int((time * cps).rounded())))
     }
 
     private static func time(
         forCharacterOffset offset: Int,
-        rate: Float,
         language: String?
     ) -> TimeInterval {
-        let cps = ReadWithAIDurationEstimate.charactersPerSecond(rate: rate, language: language)
+        let cps = ReadWithAIDurationEstimate.charactersPerSecond(language: language)
         return Double(offset) / cps
     }
 }

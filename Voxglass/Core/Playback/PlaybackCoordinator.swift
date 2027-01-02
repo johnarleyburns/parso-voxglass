@@ -1978,7 +1978,14 @@ public final class PlaybackCoordinator {
                 engineDuration
             )
         }
-        let liveDuration = validTime(session.duration) ?? engineDuration
+        // A text chapter's stored length is only an estimate, and may have been
+        // made without knowing the language. The speech engine has the text.
+        let isSpokenText = session.chapter.localURL?.pathExtension.lowercased() == "voxtext"
+        if isSpokenText, isEngineLoaded, let engineDuration,
+           abs(engineDuration - (session.duration ?? 0)) > 1 {
+            mutateSession { $0.duration = engineDuration }
+        }
+        let liveDuration = validTime(currentSession?.duration) ?? engineDuration
 
         if playhead != livePosition {
             playhead = livePosition
@@ -1991,7 +1998,9 @@ public final class PlaybackCoordinator {
         let liveIsPlaying = isPlayingOrWaiting
         let durationChanged = false
 
-        if engine.isPlaying,
+        // Speech reports its own end. Judging it by an estimated length would
+        // cut off text that has not been read yet.
+        if engine.isPlaying, !isSpokenText,
            let chapterDuration = session.duration,
            livePosition >= chapterDuration - 0.25 {
             guard owns(generation) else { return }
